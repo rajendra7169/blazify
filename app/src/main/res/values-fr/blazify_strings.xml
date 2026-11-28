@@ -1409,7 +1409,7 @@
     <string name="whats_new_kind_improved">Amélioré</string>
     <string name="whats_new_kind_fixed">Corrigé</string>
     <string name="whats_new_card_position">%1$d sur %2$d</string>
-    <string name="whats_new_spatial_sound_title">Le <annotation type="accent">son 3D</annotation> fait bouger le titre autour de vous</string>
+    <string name="whats_new_spatial_sound_title">Le <annotation type="accent">son 3D</annotation> vous plonge au cœur du morceau</string>
     <string name="whats_new_spatial_sound_desc">Surround le place sur des enceintes autour de vous, 8D tourne autour de votre tête. À retrouver dans les paramètres du lecteur.</string>
     <string name="whats_new_offline_search_title">La <annotation type="accent">recherche</annotation> fonctionne sans connexion</string>
     <string name="whats_new_offline_search_desc">Elle trouve vos titres téléchargés, en cache et locaux par titre, artiste ou album.</string>
@@ -1431,7 +1431,7 @@
     <string name="whats_new_core_lyrics_desc">Avec traduction et romanisation, depuis les sources de votre choix.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Sept designs de lecteur</annotation> au choix</string>
     <string name="whats_new_core_player_designs_desc">Classique, Anneau, Pochette pleine, Vinyle, Cassette, Radio et Pochette vidéo, aux couleurs du titre.</string>
-    <string name="whats_new_core_equalizer_title">Un <annotation type="accent">égaliseur 10 bandes</annotation> avec préréglages</string>
+    <string name="whats_new_core_equalizer_title">Un <annotation type="accent">égaliseur à 10 bandes</annotation> avec des préréglages</string>
     <string name="whats_new_core_equalizer_desc">Faites glisser chaque bande, choisissez un préréglage ou importez un profil AutoEQ pour votre casque.</string>
     <string name="whats_new_core_sleep_timer_title">La <annotation type="accent">minuterie de sommeil</annotation> arrête la musique pour vous</string>
     <string name="whats_new_core_sleep_timer_desc">Touchez la lune dans le lecteur et choisissez les minutes, ou arrêtez à la fin du titre.</string>
