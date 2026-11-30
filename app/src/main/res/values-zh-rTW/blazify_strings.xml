@@ -1391,8 +1391,8 @@
     <string name="whats_new_offline_search_desc">依標題、演出者或專輯，找出你已下載、已快取和本機的歌曲。</string>
     <string name="whats_new_trending_title"><annotation type="accent">發燒</annotation>依你所在的國家而定</string>
     <string name="whats_new_trending_desc">排行榜和首頁的新區塊會顯示你所在地區的熱門內容。</string>
-    <string name="whats_new_keeps_playing_title">清單結束後音樂<annotation type="accent">繼續播放</annotation></string>
-    <string name="whats_new_keeps_playing_desc">專輯或播放清單播完時，相似的歌曲會加入播放佇列。</string>
+    <string name="whats_new_keeps_playing_title">接下來的歌曲<annotation type="accent">契合你的心情</annotation></string>
+    <string name="whats_new_keeps_playing_desc">從首頁播放一首歌後，會接著播放同語言、同風格的歌曲；清單結束後音樂也會繼續播放。</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">影片封面</annotation>會找到真正的音樂影片</string>
     <string name="whats_new_video_art_finder_desc">只要歌曲有自己的官方影片，就不會再出現翻唱、現場或歌詞影片。</string>
     <string name="whats_new_accounts_title">輕觸一下就能<annotation type="accent">切換帳號</annotation></string>
@@ -1425,5 +1425,5 @@
     <string name="whats_new_core_cast_desc">從播放器將音樂傳送到 Chromecast 或 Google TV。</string>
     <string name="player_design_radio">收音機</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">復古收音機</annotation>為你播放歌曲</string>
-    <string name="whats_new_radio_player_desc">全新播放器樣式：封面嵌在視窗中，調頻指針隨歌曲移動。拖曳指針即可調整進度。</string>
+    <string name="whats_new_radio_player_desc">全新播放器樣式：封面嵌在視窗中，調頻指針隨歌曲移動，一個旋鈕用來播放和暫停，另一個用來調整音量。</string>
 </resources>

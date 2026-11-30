@@ -1410,8 +1410,8 @@
     <string name="whats_new_offline_search_desc">Trova i brani scaricati, in cache e locali per titolo, artista o album.</string>
     <string name="whats_new_trending_title">Le <annotation type="accent">tendenze</annotation> seguono il tuo paese</string>
     <string name="whats_new_trending_desc">Le classifiche e una nuova sezione nella Home mostrano cosa è popolare dove vivi.</string>
-    <string name="whats_new_keeps_playing_title">La musica <annotation type="accent">continua</annotation> quando un elenco finisce</string>
-    <string name="whats_new_keeps_playing_desc">Brani simili si aggiungono alla coda quando un album o una playlist finisce.</string>
+    <string name="whats_new_keeps_playing_title">I brani successivi <annotation type="accent">seguono il tuo umore</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Un brano dalla Home è seguito da altri nella sua lingua e nel suo stile, e la musica continua quando un elenco finisce.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> trova il vero video musicale</string>
     <string name="whats_new_video_art_finder_desc">Niente più cover, live o video con testo quando esiste il video ufficiale del brano.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Cambia account</annotation> con un tocco</string>
@@ -1444,5 +1444,5 @@
     <string name="whats_new_core_cast_desc">Invia la musica a un Chromecast o a Google TV dal lettore.</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Una <annotation type="accent">radio d\'epoca</annotation> suona i tuoi brani</string>
-    <string name="whats_new_radio_player_desc">Un nuovo stile di lettore: la copertina nella sua finestra, una lancetta che segue il brano. Trascinala per spostarti nel brano.</string>
+    <string name="whats_new_radio_player_desc">Un nuovo stile di lettore: la copertina nella sua finestra, una lancetta che segue il brano, una manopola per riprodurre e mettere in pausa e una per il volume.</string>
 </resources>

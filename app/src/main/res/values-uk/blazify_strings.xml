@@ -1427,8 +1427,8 @@
     <string name="whats_new_offline_search_desc">Він знаходить завантажені, кешовані й локальні пісні за назвою, виконавцем чи альбомом.</string>
     <string name="whats_new_trending_title"><annotation type="accent">Тренди</annotation> враховують вашу країну</string>
     <string name="whats_new_trending_desc">Чарти й нова полиця на головній показують, що популярне там, де ви живете.</string>
-    <string name="whats_new_keeps_playing_title">Музика <annotation type="accent">грає далі</annotation>, коли список закінчився</string>
-    <string name="whats_new_keeps_playing_desc">Схожі пісні додаються в чергу, коли альбом чи плейлист закінчується.</string>
+    <string name="whats_new_keeps_playing_title">Наступні пісні <annotation type="accent">під ваш настрій</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Після пісні з головної звучать інші тією ж мовою та в тому ж стилі, а коли список закінчився, музика грає далі.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Відеоарт</annotation> знаходить справжній кліп</string>
     <string name="whats_new_video_art_finder_desc">Більше ніяких каверів, концертних записів чи лірик-відео, коли існує власне відео пісні.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Перемикайте облікові записи</annotation> одним дотиком</string>
@@ -1461,5 +1461,5 @@
     <string name="whats_new_core_cast_desc">Надсилайте музику на Chromecast або Google TV прямо з плеєра.</string>
     <string name="player_design_radio">Радіо</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Вінтажне радіо</annotation> грає ваші пісні</string>
-    <string name="whats_new_radio_player_desc">Новий дизайн плеєра: обкладинка у віконці, стрілка шкали рухається разом із піснею. Перетягніть її, щоб перемотати.</string>
+    <string name="whats_new_radio_player_desc">Новий дизайн плеєра: обкладинка у віконці, стрілка шкали рухається разом із піснею, одна ручка вмикає відтворення й паузу, друга регулює гучність.</string>
 </resources>

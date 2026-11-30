@@ -1415,8 +1415,8 @@
     <string name="whats_new_offline_search_desc">הוא מוצא שירים שהורדו, שבמטמון ומקומיים לפי שם, אמן או אלבום.</string>
     <string name="whats_new_trending_title"><annotation type="accent">הפופולרי</annotation> מותאם למדינה שלך</string>
     <string name="whats_new_trending_desc">המצעדים ומדף חדש במסך הבית מראים מה פופולרי איפה שאתה גר.</string>
-    <string name="whats_new_keeps_playing_title">המוזיקה <annotation type="accent">ממשיכה להתנגן</annotation> כשרשימה נגמרת</string>
-    <string name="whats_new_keeps_playing_desc">שירים דומים מצטרפים לתור כשאלבום או פלייליסט מסתיימים.</string>
+    <string name="whats_new_keeps_playing_title">מה שמתנגן הבא <annotation type="accent">מתאים למצב הרוח שלך</annotation></string>
+    <string name="whats_new_keeps_playing_desc">אחרי שיר ממסך הבית מגיעים עוד שירים בשפה ובסגנון שלו, והמוזיקה ממשיכה להתנגן כשרשימה נגמרת.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">וידאו ארט</annotation> מוצא את הקליפ האמיתי</string>
     <string name="whats_new_video_art_finder_desc">לא עוד קאברים, הופעות חיות או סרטוני מילים כשהקליפ של השיר עצמו קיים.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">החלפת חשבונות</annotation> בהקשה אחת</string>
@@ -1449,5 +1449,5 @@
     <string name="whats_new_core_cast_desc">שלח את המוזיקה ל-Chromecast או ל-Google TV מהנגן.</string>
     <string name="player_design_radio">רדיו</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">רדיו ישן</annotation> מנגן את השירים שלך</string>
-    <string name="whats_new_radio_player_desc">עיצוב נגן חדש: העטיפה בחלון שלה, ומחוג סקאלה שעוקב אחרי השיר. גרור אותו כדי לדלג בשיר.</string>
+    <string name="whats_new_radio_player_desc">עיצוב נגן חדש: העטיפה בחלון שלה, מחוג סקאלה שעוקב אחרי השיר, כפתור סיבובי אחד להפעלה ולהשהיה ואחד לעוצמת השמע.</string>
 </resources>

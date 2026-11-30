@@ -1427,8 +1427,8 @@
     <string name="whats_new_offline_search_desc">Znajduje pobrane, zapisane w pamięci podręcznej i lokalne utwory po tytule, artyście lub albumie.</string>
     <string name="whats_new_trending_title"><annotation type="accent">Na czasie</annotation> według Twojego kraju</string>
     <string name="whats_new_trending_desc">Listy przebojów i nowa półka na stronie głównej pokazują, co jest popularne tam, gdzie mieszkasz.</string>
-    <string name="whats_new_keeps_playing_title">Muzyka <annotation type="accent">gra dalej</annotation>, gdy lista się kończy</string>
-    <string name="whats_new_keeps_playing_desc">Podobne utwory trafiają do kolejki, gdy album lub playlista się skończy.</string>
+    <string name="whats_new_keeps_playing_title">Kolejne utwory <annotation type="accent">pasują do twojego nastroju</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Po utworze ze strony głównej grają kolejne w tym samym języku i stylu, a muzyka gra dalej, gdy lista się kończy.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> znajduje prawdziwy teledysk</string>
     <string name="whats_new_video_art_finder_desc">Koniec z coverami, nagraniami na żywo i filmami z tekstem, gdy istnieje oryginalny teledysk.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Przełączaj konta</annotation> jednym stuknięciem</string>
@@ -1461,5 +1461,5 @@
     <string name="whats_new_core_cast_desc">Wyślij muzykę z odtwarzacza na Chromecast lub Google TV.</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Stare radio</annotation> odtwarza utwory</string>
-    <string name="whats_new_radio_player_desc">Nowy wygląd odtwarzacza: okładka w okienku i wskazówka skali, która podąża za utworem. Przeciągnij ją, aby przewinąć.</string>
+    <string name="whats_new_radio_player_desc">Nowy wygląd odtwarzacza: okładka w okienku, wskazówka skali, która podąża za utworem, jedno pokrętło do odtwarzania i wstrzymywania, a drugie do głośności.</string>
 </resources>

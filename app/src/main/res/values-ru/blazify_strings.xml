@@ -1427,8 +1427,8 @@
     <string name="whats_new_offline_search_desc">Находит скачанные, кэшированные и локальные песни по названию, исполнителю или альбому.</string>
     <string name="whats_new_trending_title"><annotation type="accent">Тренды</annotation> учитывают вашу страну</string>
     <string name="whats_new_trending_desc">Чарты и новая подборка на Главной показывают, что популярно там, где вы живёте.</string>
-    <string name="whats_new_keeps_playing_title">Музыка <annotation type="accent">играет дальше</annotation>, когда список заканчивается</string>
-    <string name="whats_new_keeps_playing_desc">Когда альбом или плейлист заканчивается, в очередь добавляются похожие песни.</string>
+    <string name="whats_new_keeps_playing_title">Следующие песни <annotation type="accent">под ваше настроение</annotation></string>
+    <string name="whats_new_keeps_playing_desc">После песни с Главной звучат другие на том же языке и в том же стиле, а когда список заканчивается, музыка играет дальше.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> находит настоящий клип</string>
     <string name="whats_new_video_art_finder_desc">Больше никаких каверов, живых записей и лирик-видео, если у песни есть собственный клип.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Смена аккаунта</annotation> одним касанием</string>
@@ -1461,5 +1461,5 @@
     <string name="whats_new_core_cast_desc">Отправьте музыку на Chromecast или Google TV прямо из плеера.</string>
     <string name="player_design_radio">Радио</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Винтажное радио</annotation> играет ваши песни</string>
-    <string name="whats_new_radio_player_desc">Новый дизайн плеера: обложка в окошке, стрелка шкалы движется вместе с песней. Перетащите её для перемотки.</string>
+    <string name="whats_new_radio_player_desc">Новый дизайн плеера: обложка в окошке, стрелка шкалы движется вместе с песней, одна ручка включает воспроизведение и паузу, другая регулирует громкость.</string>
 </resources>

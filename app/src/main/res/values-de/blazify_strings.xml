@@ -1403,8 +1403,8 @@
     <string name="whats_new_offline_search_desc">Sie findet deine heruntergeladenen, gecachten und lokalen Songs nach Titel, Künstler oder Album.</string>
     <string name="whats_new_trending_title"><annotation type="accent">Im Trend</annotation> richtet sich nach deinem Land</string>
     <string name="whats_new_trending_desc">Charts und ein neuer Bereich auf der Startseite zeigen, was dort beliebt ist, wo du lebst.</string>
-    <string name="whats_new_keeps_playing_title">Die Musik <annotation type="accent">spielt weiter</annotation>, wenn eine Liste endet</string>
-    <string name="whats_new_keeps_playing_desc">Ähnliche Songs kommen in die Warteschlange, wenn ein Album oder eine Playlist zu Ende ist.</string>
+    <string name="whats_new_keeps_playing_title">Als Nächstes läuft, <annotation type="accent">was zu deiner Stimmung passt</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Auf einen Song von der Startseite folgen weitere in seiner Sprache und seinem Stil, und die Musik spielt weiter, wenn eine Liste endet.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Videocover</annotation> findet das echte Musikvideo</string>
     <string name="whats_new_video_art_finder_desc">Keine Cover-Versionen, Live- oder Lyric-Uploads mehr, wenn es das eigene Video des Songs gibt.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Konten wechseln</annotation> mit einem Tippen</string>
@@ -1437,5 +1437,5 @@
     <string name="whats_new_core_cast_desc">Schick die Musik vom Player aus an einen Chromecast oder Google TV.</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Ein <annotation type="accent">Vintage-Radio</annotation> spielt deine Songs</string>
-    <string name="whats_new_radio_player_desc">Ein neues Player-Design: das Cover im Sichtfenster, ein Skalenzeiger, der dem Song folgt. Zum Spulen ziehen.</string>
+    <string name="whats_new_radio_player_desc">Ein neues Player-Design: das Cover im Sichtfenster, ein Skalenzeiger, der dem Song folgt, ein Drehknopf für Wiedergabe und Pause und einer für die Lautstärke.</string>
 </resources>

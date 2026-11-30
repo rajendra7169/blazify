@@ -1391,8 +1391,8 @@
     <string name="whats_new_offline_search_desc">ダウンロード済み・キャッシュ済み・端末内の曲を、曲名、アーティスト、アルバムで見つけます。</string>
     <string name="whats_new_trending_title"><annotation type="accent">急上昇</annotation>があなたの国に合わせて表示</string>
     <string name="whats_new_trending_desc">チャートとホームの新しい棚で、あなたの住む地域の人気曲がわかります。</string>
-    <string name="whats_new_keeps_playing_title">リストが終わっても音楽が<annotation type="accent">再生され続ける</annotation></string>
-    <string name="whats_new_keeps_playing_desc">アルバムやプレイリストが終わると、似た曲が再生キューに追加されます。</string>
+    <string name="whats_new_keeps_playing_title">次に流れる曲が<annotation type="accent">気分にぴったり</annotation></string>
+    <string name="whats_new_keeps_playing_desc">ホームから再生した曲のあとに、同じ言語やスタイルの曲が続きます。リストが終わっても音楽は再生され続けます。</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">ビデオアート</annotation>が本物のミュージックビデオを見つける</string>
     <string name="whats_new_video_art_finder_desc">その曲の公式ビデオがあれば、カバーやライブ、歌詞動画が使われることはもうありません。</string>
     <string name="whats_new_accounts_title">ワンタップで<annotation type="accent">アカウントを切り替え</annotation></string>
@@ -1425,5 +1425,5 @@
     <string name="whats_new_core_cast_desc">プレーヤーから Chromecast や Google TV に音楽を送れます。</string>
     <string name="player_design_radio">ラジオ</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">レトロなラジオ</annotation>で曲を再生</string>
-    <string name="whats_new_radio_player_desc">新しいプレーヤーデザイン。窓の中にカバーが映り、ダイヤルの針が曲に合わせて動きます。針をドラッグすると再生位置を変えられます。</string>
+    <string name="whats_new_radio_player_desc">新しいプレーヤーデザイン。窓の中にカバーが映り、ダイヤルの針が曲に合わせて動きます。ノブの一つで再生と一時停止、もう一つで音量を操作できます。</string>
 </resources>

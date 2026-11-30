@@ -1391,8 +1391,8 @@
     <string name="whats_new_offline_search_desc">ค้นหาเพลงที่ดาวน์โหลด แคชไว้ และเพลงในเครื่องได้จากชื่อเพลง ศิลปิน หรืออัลบั้ม</string>
     <string name="whats_new_trending_title"><annotation type="accent">กำลังมาแรง</annotation> ตามประเทศของคุณ</string>
     <string name="whats_new_trending_desc">ชาร์ตเพลงและแถวใหม่บนหน้าแรกแสดงสิ่งที่กำลังนิยมในที่ที่คุณอยู่</string>
-    <string name="whats_new_keeps_playing_title">เพลง<annotation type="accent">เล่นต่อไม่หยุด</annotation>เมื่อรายการจบ</string>
-    <string name="whats_new_keeps_playing_desc">เพลงที่คล้ายกันจะเข้าคิวเมื่ออัลบั้มหรือเพลย์ลิสต์เล่นจบ</string>
+    <string name="whats_new_keeps_playing_title">เพลงถัดไป<annotation type="accent">เข้ากับอารมณ์ของคุณ</annotation></string>
+    <string name="whats_new_keeps_playing_desc">เพลงจากหน้าแรกจะตามด้วยเพลงอื่นในภาษาและสไตล์เดียวกัน และเพลงจะเล่นต่อไม่หยุดเมื่อรายการจบ</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">วิดีโออาร์ต</annotation> ค้นหามิวสิกวิดีโอตัวจริง</string>
     <string name="whats_new_video_art_finder_desc">ไม่มีเพลงคัฟเวอร์ คลิปแสดงสด หรือวิดีโอเนื้อเพลงอีกต่อไป เมื่อเพลงนั้นมีวิดีโอของตัวเอง</string>
     <string name="whats_new_accounts_title"><annotation type="accent">สลับบัญชี</annotation>ได้ในแตะเดียว</string>
@@ -1425,5 +1425,5 @@
     <string name="whats_new_core_cast_desc">ส่งเพลงไปยัง Chromecast หรือ Google TV จากเครื่องเล่น</string>
     <string name="player_design_radio">วิทยุ</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">วิทยุวินเทจ</annotation>เล่นเพลงของคุณ</string>
-    <string name="whats_new_radio_player_desc">ดีไซน์เครื่องเล่นใหม่: ปกอยู่ในหน้าต่างของวิทยุ เข็มหน้าปัดเคลื่อนตามเพลง ลากเข็มเพื่อเลื่อนไปยังช่วงที่ต้องการ</string>
+    <string name="whats_new_radio_player_desc">ดีไซน์เครื่องเล่นใหม่: ปกอยู่ในหน้าต่างของวิทยุ เข็มหน้าปัดเคลื่อนตามเพลง ปุ่มหมุนหนึ่งใช้เล่นและหยุดชั่วคราว อีกปุ่มใช้ปรับระดับเสียง</string>
 </resources>

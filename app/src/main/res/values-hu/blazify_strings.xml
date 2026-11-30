@@ -1403,8 +1403,8 @@
     <string name="whats_new_offline_search_desc">Cím, előadó vagy album alapján megtalálja a letöltött, gyorsítótárazott és helyi dalaidat.</string>
     <string name="whats_new_trending_title">A <annotation type="accent">Felkapott</annotation> az országodat követi</string>
     <string name="whats_new_trending_desc">A slágerlisták és egy új sáv a Kezdőlapon megmutatják, mi népszerű ott, ahol élsz.</string>
-    <string name="whats_new_keeps_playing_title">A zene <annotation type="accent">tovább szól</annotation>, amikor egy lista véget ér</string>
-    <string name="whats_new_keeps_playing_desc">Hasonló dalok kerülnek a lejátszási sorba, amikor egy album vagy lejátszási lista véget ér.</string>
+    <string name="whats_new_keeps_playing_title">A következő dalok <annotation type="accent">illenek a hangulatodhoz</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Egy Kezdőlapról indított dalt további, azonos nyelvű és stílusú dalok követnek, és a zene tovább szól, amikor egy lista véget ér.</string>
     <string name="whats_new_video_art_finder_title">A <annotation type="accent">Videós borító</annotation> megtalálja az igazi videoklipet</string>
     <string name="whats_new_video_art_finder_desc">Nincs több feldolgozás, élő vagy dalszöveges feltöltés, ha a dalnak van saját videója.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Fiókváltás</annotation> egyetlen koppintással</string>
@@ -1437,5 +1437,5 @@
     <string name="whats_new_core_cast_desc">Küldd a zenét Chromecastra vagy Google TV-re a lejátszóból.</string>
     <string name="player_design_radio">Rádió</string>
     <string name="whats_new_radio_player_title">Egy <annotation type="accent">régi rádió</annotation> játssza a dalaidat</string>
-    <string name="whats_new_radio_player_desc">Új lejátszódizájn: a borító az ablakában, a skálamutató követi a dalt. Húzással ugorhatsz a dalban.</string>
+    <string name="whats_new_radio_player_desc">Új lejátszódizájn: a borító az ablakában, a skálamutató követi a dalt, az egyik forgatógomb lejátszik és szüneteltet, a másik a hangerőt állítja.</string>
 </resources>

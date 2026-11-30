@@ -1415,8 +1415,8 @@
     <string name="whats_new_offline_search_desc">Găsește melodiile descărcate, din cache și locale după titlu, artist sau album.</string>
     <string name="whats_new_trending_title"><annotation type="accent">Tendințele</annotation> urmează țara ta</string>
     <string name="whats_new_trending_desc">Clasamentele și un nou raft pe ecranul Acasă arată ce este popular acolo unde locuiești.</string>
-    <string name="whats_new_keeps_playing_title">Muzica <annotation type="accent">continuă să cânte</annotation> când se termină o listă</string>
-    <string name="whats_new_keeps_playing_desc">Melodii similare se adaugă la coadă când un album sau un playlist se termină.</string>
+    <string name="whats_new_keeps_playing_title">Ce urmează <annotation type="accent">se potrivește cu starea ta</annotation></string>
+    <string name="whats_new_keeps_playing_desc">După o melodie de pe ecranul Acasă urmează altele în aceeași limbă și stil, iar muzica continuă când se termină o listă.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Artă video</annotation> găsește videoclipul muzical original</string>
     <string name="whats_new_video_art_finder_desc">Gata cu coverurile, înregistrările live sau videoclipurile cu versuri atunci când există videoclipul oficial al melodiei.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Schimbă conturile</annotation> cu o singură atingere</string>
@@ -1449,5 +1449,5 @@
     <string name="whats_new_core_cast_desc">Trimite muzica pe un Chromecast sau Google TV din player.</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Un <annotation type="accent">radio de epocă</annotation> îți cântă melodiile</string>
-    <string name="whats_new_radio_player_desc">Un nou design de player: coperta în fereastra ei, un ac de scală care urmează melodia. Trage-l pentru a derula.</string>
+    <string name="whats_new_radio_player_desc">Un nou design de player: coperta în fereastra ei, un ac de scală care urmează melodia, un buton pentru redare și pauză și unul pentru volum.</string>
 </resources>

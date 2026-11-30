@@ -1391,8 +1391,8 @@
     <string name="whats_new_offline_search_desc">다운로드한 노래, 캐시된 노래, 기기 속 노래를 제목, 아티스트, 앨범으로 찾아요.</string>
     <string name="whats_new_trending_title"><annotation type="accent">트렌드</annotation>가 내 나라에 맞춰져요</string>
     <string name="whats_new_trending_desc">차트와 홈의 새 섹션에서 내가 사는 곳의 인기 음악을 보여 줘요.</string>
-    <string name="whats_new_keeps_playing_title">목록이 끝나도 음악이 <annotation type="accent">계속 재생돼요</annotation></string>
-    <string name="whats_new_keeps_playing_desc">앨범이나 재생목록이 끝나면 비슷한 노래가 대기열에 추가돼요.</string>
+    <string name="whats_new_keeps_playing_title">다음 곡이 <annotation type="accent">내 기분에 딱 맞아요</annotation></string>
+    <string name="whats_new_keeps_playing_desc">홈에서 튼 노래 뒤에는 같은 언어와 스타일의 노래가 이어지고, 목록이 끝나도 음악이 계속 재생돼요.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">비디오 아트</annotation>가 진짜 뮤직비디오를 찾아요</string>
     <string name="whats_new_video_art_finder_desc">노래의 공식 영상이 있으면 커버, 라이브, 가사 영상은 더 이상 나오지 않아요.</string>
     <string name="whats_new_accounts_title">한 번의 탭으로 <annotation type="accent">계정 전환</annotation></string>
@@ -1425,5 +1425,5 @@
     <string name="whats_new_core_cast_desc">플레이어에서 Chromecast나 Google TV로 음악을 보내세요.</string>
     <string name="player_design_radio">라디오</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">빈티지 라디오</annotation>로 노래를 들어요</string>
-    <string name="whats_new_radio_player_desc">새 플레이어 디자인: 창 안에 커버가 보이고, 다이얼 바늘이 노래를 따라 움직여요. 바늘을 드래그해서 원하는 위치로 이동하세요.</string>
+    <string name="whats_new_radio_player_desc">새 플레이어 디자인: 창 안에 커버가 보이고, 다이얼 바늘이 노래를 따라 움직여요. 노브 하나로 재생과 일시정지를, 다른 하나로 음량을 조절해요.</string>
 </resources>

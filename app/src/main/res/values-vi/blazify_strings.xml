@@ -1391,8 +1391,8 @@
     <string name="whats_new_offline_search_desc">Tìm các bài hát đã tải xuống, trong bộ nhớ đệm và trên máy theo tên bài, nghệ sĩ hoặc album.</string>
     <string name="whats_new_trending_title"><annotation type="accent">Thịnh hành</annotation> theo quốc gia của bạn</string>
     <string name="whats_new_trending_desc">Biểu đồ và một mục mới trên Trang chủ cho thấy những gì đang phổ biến nơi bạn sống.</string>
-    <string name="whats_new_keeps_playing_title">Nhạc <annotation type="accent">vẫn tiếp tục phát</annotation> khi danh sách kết thúc</string>
-    <string name="whats_new_keeps_playing_desc">Các bài hát tương tự được thêm vào hàng đợi khi album hoặc danh sách phát hết bài.</string>
+    <string name="whats_new_keeps_playing_title">Bài tiếp theo <annotation type="accent">hợp với tâm trạng của bạn</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Sau một bài hát từ Trang chủ là những bài cùng ngôn ngữ và phong cách, và nhạc vẫn tiếp tục phát khi danh sách kết thúc.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> tìm đúng video âm nhạc gốc</string>
     <string name="whats_new_video_art_finder_desc">Không còn bản cover, bản live hay video lời bài hát khi bài hát đã có video chính thức.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Chuyển tài khoản</annotation> chỉ với một chạm</string>
@@ -1425,5 +1425,5 @@
     <string name="whats_new_core_cast_desc">Gửi nhạc tới Chromecast hoặc Google TV ngay từ trình phát.</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Chiếc radio cổ</annotation> phát nhạc của bạn</string>
-    <string name="whats_new_radio_player_desc">Một kiểu trình phát mới: ảnh bìa trong ô kính, kim dò đài chạy theo bài hát. Kéo kim để tua.</string>
+    <string name="whats_new_radio_player_desc">Một kiểu trình phát mới: ảnh bìa trong ô kính, kim dò đài chạy theo bài hát, một núm để phát và tạm dừng, một núm để chỉnh âm lượng.</string>
 </resources>

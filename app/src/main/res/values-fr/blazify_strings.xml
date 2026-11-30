@@ -1415,8 +1415,8 @@
     <string name="whats_new_offline_search_desc">Elle trouve vos titres téléchargés, en cache et locaux par titre, artiste ou album.</string>
     <string name="whats_new_trending_title">Les <annotation type="accent">tendances</annotation> suivent votre pays</string>
     <string name="whats_new_trending_desc">Les classements et une nouvelle section sur l\'Accueil montrent ce qui est populaire là où vous vivez.</string>
-    <string name="whats_new_keeps_playing_title">La musique <annotation type="accent">continue</annotation> quand une liste se termine</string>
-    <string name="whats_new_keeps_playing_desc">Des titres similaires rejoignent la file d\'attente quand un album ou une playlist se termine.</string>
+    <string name="whats_new_keeps_playing_title">La suite <annotation type="accent">s\'accorde à votre humeur</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Un titre lancé depuis l\'Accueil est suivi d\'autres dans sa langue et son style, et la musique continue quand une liste se termine.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Pochette vidéo</annotation> trouve le vrai clip</string>
     <string name="whats_new_video_art_finder_desc">Fini les reprises, les versions live ou les vidéos de paroles quand le clip officiel du titre existe.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Changez de compte</annotation> en un geste</string>
@@ -1449,5 +1449,5 @@
     <string name="whats_new_core_cast_desc">Envoyez la musique vers un Chromecast ou une Google TV depuis le lecteur.</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Une <annotation type="accent">radio vintage</annotation> joue vos titres</string>
-    <string name="whats_new_radio_player_desc">Un nouveau design de lecteur : la pochette dans sa fenêtre, une aiguille de cadran qui suit le titre. Faites-la glisser pour vous déplacer dans le titre.</string>
+    <string name="whats_new_radio_player_desc">Un nouveau design de lecteur : la pochette dans sa fenêtre, une aiguille de cadran qui suit le titre, un bouton pour lire et mettre en pause et un autre pour le volume.</string>
 </resources>

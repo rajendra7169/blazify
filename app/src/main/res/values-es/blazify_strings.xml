@@ -1414,8 +1414,8 @@
     <string name="whats_new_offline_search_desc">Encuentra tus canciones descargadas, en caché y locales por título, artista o álbum.</string>
     <string name="whats_new_trending_title"><annotation type="accent">Tendencias</annotation> se adapta a tu país</string>
     <string name="whats_new_trending_desc">Las listas de éxitos y una nueva sección en Inicio muestran lo que se escucha donde vives.</string>
-    <string name="whats_new_keeps_playing_title">La música <annotation type="accent">sigue sonando</annotation> cuando termina una lista</string>
-    <string name="whats_new_keeps_playing_desc">Se añaden canciones similares a la cola cuando se acaba un álbum o una lista.</string>
+    <string name="whats_new_keeps_playing_title">Lo siguiente <annotation type="accent">va con tu estado de ánimo</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Tras una canción de Inicio suenan más en su idioma y estilo, y la música sigue sonando cuando termina una lista.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> encuentra el videoclip real</string>
     <string name="whats_new_video_art_finder_desc">Se acabaron las versiones, los directos y los vídeos con letra cuando existe el vídeo oficial de la canción.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Cambia de cuenta</annotation> con un toque</string>
@@ -1448,5 +1448,5 @@
     <string name="whats_new_core_cast_desc">Envía la música a un Chromecast o Google TV desde el reproductor.</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Una <annotation type="accent">radio antigua</annotation> reproduce tus canciones</string>
-    <string name="whats_new_radio_player_desc">Un nuevo diseño de reproductor: la portada en su ventana y una aguja del dial que sigue la canción. Arrástrala para avanzar o retroceder.</string>
+    <string name="whats_new_radio_player_desc">Un nuevo diseño de reproductor: la portada en su ventana, una aguja del dial que sigue la canción, un mando para reproducir y pausar y otro para el volumen.</string>
 </resources>

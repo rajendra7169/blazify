@@ -1391,8 +1391,8 @@
     <string name="whats_new_offline_search_desc">Menemukan lagu yang diunduh, tersimpan di cache, dan lokal berdasarkan judul, artis, atau album.</string>
     <string name="whats_new_trending_title"><annotation type="accent">Sedang Tren</annotation> mengikuti negara Anda</string>
     <string name="whats_new_trending_desc">Tangga lagu dan bagian baru di Beranda menampilkan apa yang populer di tempat Anda.</string>
-    <string name="whats_new_keeps_playing_title">Musik <annotation type="accent">terus berputar</annotation> saat daftar selesai</string>
-    <string name="whats_new_keeps_playing_desc">Lagu serupa masuk ke antrean saat album atau playlist habis.</string>
+    <string name="whats_new_keeps_playing_title">Lagu berikutnya <annotation type="accent">sesuai suasana hati Anda</annotation></string>
+    <string name="whats_new_keeps_playing_desc">Lagu dari Beranda diikuti lagu lain dengan bahasa dan gaya yang sama, dan musik terus berputar saat daftar selesai.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Sampul Video</annotation> menemukan video musik yang asli</string>
     <string name="whats_new_video_art_finder_desc">Tidak ada lagi cover, versi live, atau video lirik jika video resmi lagu itu tersedia.</string>
     <string name="whats_new_accounts_title"><annotation type="accent">Ganti akun</annotation> dengan sekali ketuk</string>
@@ -1425,5 +1425,5 @@
     <string name="whats_new_core_cast_desc">Kirim musik ke Chromecast atau Google TV dari pemutar.</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Radio antik</annotation> memutar lagu Anda</string>
-    <string name="whats_new_radio_player_desc">Desain pemutar baru: sampul di jendelanya, jarum penunjuk yang mengikuti lagu. Seret untuk melompat ke bagian lain.</string>
+    <string name="whats_new_radio_player_desc">Desain pemutar baru: sampul di jendelanya, jarum penunjuk yang mengikuti lagu, satu kenop untuk memutar dan menjeda, satu lagi untuk volume.</string>
 </resources>

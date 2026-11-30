@@ -118,7 +118,7 @@
     <string name="artist_page_settings">Sənətçinin səhifəsi</string>
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Mahnılarını <annotation type="accent">köhnə radio</annotation> çalır</string>
-    <string name="whats_new_radio_player_desc">Yeni pleyer dizaynı: üzlük öz pəncərəsində, mahnını izləyən şkala əqrəbi. Mahnıda irəli-geri keçmək üçün onu sürüşdür.</string>
+    <string name="whats_new_radio_player_desc">Yeni pleyer dizaynı: üzlük öz pəncərəsində, mahnını izləyən şkala əqrəbi, bir fırlanan düymə oxutmaq və dayandırmaq üçün, digəri səs səviyyəsi üçün.</string>
     <string name="whats_new_core_player_designs_title">Seçmək üçün <annotation type="accent">yeddi pleyer dizaynı</annotation></string>
     <string name="whats_new_core_player_designs_desc">Klassik, Halqa, Tam üzlük, Plastinka, Kaset, Radio və Video Art, mahnının rənglərində.</string>
 </resources>

@@ -1403,8 +1403,8 @@
     <string name="whats_new_offline_search_desc">यह आपके डाउनलोड किए, कैश्ड और लोकल गानों को शीर्षक, कलाकार या एल्बम से ढूँढती है।</string>
     <string name="whats_new_trending_title"><annotation type="accent">प्रचलित</annotation> अब आपके देश के हिसाब से</string>
     <string name="whats_new_trending_desc">चार्ट और मुख्य स्थान पर एक नई पंक्ति दिखाती है कि आपके इलाके में क्या लोकप्रिय है।</string>
-    <string name="whats_new_keeps_playing_title">सूची खत्म होने पर भी संगीत <annotation type="accent">चलता रहता है</annotation></string>
-    <string name="whats_new_keeps_playing_desc">एल्बम या प्लेलिस्ट खत्म होने पर मिलते-जुलते गाने कतार में जुड़ जाते हैं।</string>
+    <string name="whats_new_keeps_playing_title">आगे के गाने <annotation type="accent">आपके मूड से मेल खाते हैं</annotation></string>
+    <string name="whats_new_keeps_playing_desc">मुख्य स्थान से चलाए गए गाने के बाद उसी भाषा और शैली के और गाने आते हैं, और सूची खत्म होने पर भी संगीत चलता रहता है।</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">वीडियो कवर</annotation> असली म्यूज़िक वीडियो ढूँढता है</string>
     <string name="whats_new_video_art_finder_desc">जब गाने का अपना वीडियो मौजूद हो, तो कवर, लाइव या लिरिक वीडियो अब नहीं आएँगे।</string>
     <string name="whats_new_accounts_title">एक टैप में <annotation type="accent">खाता बदलें</annotation></string>
@@ -1437,5 +1437,5 @@
     <string name="whats_new_core_cast_desc">प्लेयर से संगीत को Chromecast या Google TV पर भेजें।</string>
     <string name="player_design_radio">रेडियो</string>
     <string name="whats_new_radio_player_title">एक <annotation type="accent">पुराना रेडियो</annotation> बजाता है आपके गाने</string>
-    <string name="whats_new_radio_player_desc">नया प्लेयर डिज़ाइन: खिड़की में कवर, और गाने के साथ चलती डायल की सुई। गाने में आगे-पीछे जाने के लिए उसे खींचें।</string>
+    <string name="whats_new_radio_player_desc">नया प्लेयर डिज़ाइन: खिड़की में कवर, गाने के साथ चलती डायल की सुई, एक नॉब चलाने और रोकने के लिए और दूसरा वॉल्यूम के लिए।</string>
 </resources>

@@ -503,7 +503,7 @@
     <string name="hide_youtube_shorts">Скрий YouTube Shorts</string>
     <string name="player_design_radio">Радио</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Старо радио</annotation> пуска вашите песни</string>
-    <string name="whats_new_radio_player_desc">Нов дизайн на плейъра: корицата в прозорче, стрелка на скалата, която следва песента. Плъзнете я, за да превъртите.</string>
+    <string name="whats_new_radio_player_desc">Нов дизайн на плейъра: корицата в прозорче, стрелка на скалата, която следва песента, едно копче за пускане и пауза и едно за силата на звука.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Седем дизайна на плейъра</annotation> за избор</string>
     <string name="whats_new_core_player_designs_desc">Класически, Пръстен, Цяла корица, Плоча, Касета, Радио и Video Art, в цветовете на песента.</string>
 </resources>
