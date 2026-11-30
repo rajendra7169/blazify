@@ -29,7 +29,9 @@ import java.util.concurrent.TimeUnit
 object ConnectionHealth {
     /** Answers with nothing at all, quickly, wherever YouTube itself answers. */
     private const val REACH_URL = "https://www.youtube.com/generate_204"
-    private const val REACH_TIMEOUT_MS = 4_000L
+    // Long enough for a first connection on slow mobile data or a budget phone: at four
+    // seconds such a network was taken for none at all, and its songs left waiting.
+    private const val REACH_TIMEOUT_MS = 8_000L
 
     /** How long a failed look is trusted before asking again is worth the wait. */
     private const val MEMORY_MS = 10 * 60_000L

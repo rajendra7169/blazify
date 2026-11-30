@@ -542,6 +542,9 @@ class MusicService :
     private val liveManifestUrls = java.util.concurrent.ConcurrentHashMap<String, String>()
     private var initialStallCheckedMediaId: String? = null
     private var retryCount = 0
+
+    /** Times playback went on by itself after giving up on a dead connection; reset once it plays. */
+    private var autoResumesAfterGiveUp = 0
     // True only when stopOnError() paused playback purely because of a network outage
     // (waitOnNetworkError exhausting its attempts). Lets triggerRetry() know it's safe —
     // and necessary — to explicitly resume playback once connectivity returns, rather than
@@ -669,14 +672,17 @@ class MusicService :
     private val INITIAL_STALL_TIMEOUT_MS = 15_000L
     private val INITIAL_STALL_POSITION_MS = 1_000L
 
-    /** One fresh link, and then the song is treated as failed rather than buffering forever. */
-    private val MAX_INITIAL_STALL_ATTEMPTS = 2
-
     /**
      * The wait after the fresh link is shorter than the first one: by then the song has already
      * had its patience, and every extra second is somebody staring at a screen playing nothing.
      */
     private val RETRY_STALL_TIMEOUT_MS = 7_000L
+
+    /** How often a song waiting on a connection that seems gone looks again. */
+    private val NO_CONNECTION_RECHECK_MS = 20_000L
+
+    /** The longest a song may sit silent waiting on a connection before playback stops. */
+    private val MAX_SILENT_WAIT_MS = 90_000L
 
     /** The stream lookup runs on the player's own thread, so it must never wait forever. */
     private val STREAM_RESOLVE_TIMEOUT_MS = 45_000L
@@ -930,11 +936,21 @@ class MusicService :
         }
 
         scope.launch {
+            var wasConnected = isNetworkConnected.value
+            var lastNetwork = connectivityManager.activeNetwork
             connectivityObserver.networkStatus.collect { isConnected ->
                 isNetworkConnected.value = isConnected
                 // Back on a connection: the songs ahead may be saved now, if it is Wi-Fi.
                 if (isConnected) restartSaveAhead()
-                if (isConnected && waitingForNetworkConnection.value) {
+                // Only a connection that is really new: back from none, or a different network.
+                // Mobile data reports a change with every flicker of signal, and each report used
+                // to restart the waiting song, and after the give-up press play on it again: on a
+                // line that carried nothing that went on all night, the notification up, no sound.
+                val network = connectivityManager.activeNetwork
+                val reconnected = isConnected && (!wasConnected || network != lastNetwork)
+                wasConnected = isConnected
+                lastNetwork = network
+                if (reconnected && waitingForNetworkConnection.value) {
                     triggerRetry()
                 }
                 if (isConnected && DiscordRpcManager.isReady()) {
@@ -1843,7 +1859,11 @@ class MusicService :
     private fun triggerRetry() {
         waitingForNetworkConnection.value = false
         retryJob?.cancel()
-        val shouldResumePlayback = pausedDueToNetworkError
+        // After a give-up, playing on by itself is allowed only a couple of times: a connection
+        // that keeps coming back and carrying nothing would otherwise restart the song for hours.
+        // Past that it stays paused until someone presses play.
+        val shouldResumePlayback = pausedDueToNetworkError && autoResumesAfterGiveUp < MAX_AUTO_RESUMES
+        if (shouldResumePlayback) autoResumesAfterGiveUp++
         pausedDueToNetworkError = false
 
         if (player.currentMediaItem != null) {
@@ -1893,6 +1913,13 @@ class MusicService :
 
     private fun stopOnError() {
         player.pause()
+    }
+
+    /** A short message over whatever is on screen, from the service's own thread or any other. */
+    private fun showToast(@androidx.annotation.StringRes text: Int) {
+        Handler(Looper.getMainLooper()).post {
+            runCatching { Toast.makeText(this, getString(text), Toast.LENGTH_LONG).show() }
+        }
     }
 
     private fun updateNotification(isLiked: Boolean? = currentSong.value?.song?.let { if (it.isEpisode) it.inLibrary != null else it.liked }) {
@@ -3395,9 +3422,10 @@ class MusicService :
 
         initialStallJob =
             scope.launch {
-                repeat(MAX_INITIAL_STALL_ATTEMPTS) { attempt ->
-                    delay(if (attempt == 0) INITIAL_STALL_TIMEOUT_MS else RETRY_STALL_TIMEOUT_MS)
-
+                val since = SystemClock.elapsedRealtime()
+                var freshLinkTried = false
+                delay(INITIAL_STALL_TIMEOUT_MS)
+                while (true) {
                     // Anything that got better while we waited — it started, it was paused, the
                     // song was changed — means there is nothing to recover from.
                     if (player.playbackState != Player.STATE_BUFFERING ||
@@ -3415,18 +3443,33 @@ class MusicService :
                     if (!isOnPhone(mediaId) && !canReachYouTube()) {
                         if (player.currentMediaItem?.mediaId != mediaId) return@launch
                         if (carryOnWithoutConnection()) return@launch
-                        Timber.tag(TAG).d("No connection for $mediaId and nothing on the phone: waiting")
-                        return@launch
+                        // This used to wait here for good, with the song "playing" and the
+                        // notification up: people found it hours later, never having heard a
+                        // note. Look again now and then, in case the connection is back (or
+                        // only slow), and if it is still silent a minute and a half on, stop
+                        // and say why, so the phone is not left holding a song that never comes.
+                        if (SystemClock.elapsedRealtime() - since >= MAX_SILENT_WAIT_MS) {
+                            Timber.tag(TAG).w("No connection for $mediaId after ${MAX_SILENT_WAIT_MS / 1000} s: stopping")
+                            stopOnError()
+                            showToast(R.string.error_no_internet)
+                            return@launch
+                        }
+                        Timber.tag(TAG).d("No connection for $mediaId and nothing on the phone: looking again soon")
+                        delay(NO_CONNECTION_RECHECK_MS)
+                        continue
                     }
-                    if (attempt == 0) {
+                    if (!freshLinkTried) {
+                        freshLinkTried = true
                         Timber.tag(TAG).w("Stream for $mediaId never started playing — fetching a fresh one")
                         performAggressiveCacheClear(mediaId)
                         handleExpiredUrlError(mediaId)
-                    } else {
-                        Timber.tag(TAG).w("Stream for $mediaId is still silent after a fresh link — giving up")
-                        markSongAsFailed(mediaId)
-                        handleFinalFailure()
+                        delay(RETRY_STALL_TIMEOUT_MS)
+                        continue
                     }
+                    Timber.tag(TAG).w("Stream for $mediaId is still silent after a fresh link — giving up")
+                    markSongAsFailed(mediaId)
+                    handleFinalFailure()
+                    return@launch
                 }
             }
     }
@@ -3485,6 +3528,7 @@ class MusicService :
             consecutivePlaybackErr = 0
             offlineJumps = 0
             retryCount = 0
+            autoResumesAfterGiveUp = 0
             waitingForNetworkConnection.value = false
             retryJob?.cancel()
 
@@ -3512,7 +3556,12 @@ class MusicService :
 
         // Pressing play on a song that is already buffering does not change the playback state,
         // so nothing tells the stall watch to start. That is exactly the case it exists for —
-        // a restored queue whose song never starts — so it is re-armed here as well.
+        // a restored queue whose song never starts — so it is re-armed here as well. A press of
+        // play is a fresh try: the watch also forgets it gave up on this song before, or a song
+        // that had stalled once was never watched again and could load in silence for hours.
+        if (playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) {
+            initialStallCheckedMediaId = null
+        }
         watchForInitialStall(player.playbackState)
 
         if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) {
@@ -4911,8 +4960,11 @@ class MusicService :
     /** Whether all of [id] can be played without a connection. */
     private fun isOnPhone(id: String): Boolean {
         if (LocalMusic.isLocal(id)) return true
+        // The download's own record of its length counts too: a downloaded song whose length
+        // the song list never got was taken for one that needs the internet.
         val length =
             runBlocking(Dispatchers.IO) { database.formatOnce(id)?.contentLength }
+                ?: ContentMetadata.getContentLength(downloadCache.getContentMetadata(id)).takeIf { it > 0 }
                 ?: ContentMetadata.getContentLength(playerCache.getContentMetadata(id)).takeIf { it > 0 }
                 ?: return false
         return downloadCache.isCached(id, 0, length) || playerCache.isCached(id, 0, length)
@@ -5792,8 +5844,17 @@ class MusicService :
         session: MediaSession,
         startInForegroundRequired: Boolean,
     ) {
+        // A song that failed leaves the player in its error state, which Media3 takes for "not
+        // playing" and lets the service drop out of the foreground. The recovery that follows (a
+        // fresh link, or the next song saved on the phone when the connection is gone) then has
+        // to come back into the foreground from the background, which Android 12 and later
+        // refuse: the music stayed paused with the screen off, a saved song ready to play. While
+        // playback is still wanted, stay in the foreground through the error. Every way out of an
+        // error ends in playing or in a pause within minutes, and a pause lets the service go.
+        val recovering =
+            runCatching { playerInitialized.value && player.playWhenReady && player.playerError != null }.getOrDefault(false)
         try {
-            super.onUpdateNotification(session, startInForegroundRequired)
+            super.onUpdateNotification(session, startInForegroundRequired || recovering)
         } catch (e: ForegroundServiceStartNotAllowedException) {
             handleForegroundServiceStartNotAllowed(e)
         } catch (e: IllegalStateException) {
@@ -6495,6 +6556,9 @@ class MusicService :
         const val PERSISTENT_PLAYER_STATE_FILE = "persistent_player_state.data"
         const val MAX_CONSECUTIVE_ERR = 5
         const val MAX_RETRY_COUNT = 10
+
+        /** How often a song given up on for want of a connection may start again by itself. */
+        const val MAX_AUTO_RESUMES = 2
 
         private const val MAX_GAIN_MB = 300 // Maximum gain in millibels (3 dB)
         private const val MIN_GAIN_MB = -1500 // Minimum gain in millibels (-15 dB)
