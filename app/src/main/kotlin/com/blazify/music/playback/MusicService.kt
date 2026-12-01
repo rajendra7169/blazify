@@ -4014,7 +4014,9 @@ class MusicService :
             return
         }
 
-        if (mediaId != null) {
+        // The sound output failing (a Bluetooth speaker dropping its link for a moment, say) says
+        // nothing about the song: keep what is saved of it rather than fetching it all again.
+        if (mediaId != null && !isAudioRendererError(error)) {
             performAggressiveCacheClear(mediaId)
         }
 
@@ -4158,6 +4160,11 @@ class MusicService :
 
         incrementRetryCount(mediaId)
 
+        // Whether music was meant to be playing when the output failed. Recovery has to give it
+        // back: it used to stay paused, so on a speaker whose link kept dropping, every press of
+        // its button bought only a few seconds of music.
+        val resume = player.playWhenReady
+
         retryJob?.cancel()
         retryJob =
             scope.launch {
@@ -4183,12 +4190,14 @@ class MusicService :
 
                         Timber.tag(TAG).d("Retrying playback for $mediaId after AudioTrack error")
 
-                        if (wasPlayingBeforeAudioFocusLoss) {
+                        // A call or another app that took the sound meanwhile has its own way back
+                        // (the audio focus handler); otherwise carry on where it was.
+                        val focusLost = lastAudioFocusState == AudioManager.AUDIOFOCUS_LOSS ||
+                            lastAudioFocusState == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+                        if ((resume && !focusLost) || (wasPlayingBeforeAudioFocusLoss && hasAudioFocus)) {
                             delay(500) // Brief delay to allow renderer to be ready
-                            if (hasAudioFocus && playerInitialized.value) {
-                                if (castConnectionHandler?.isCasting?.value != true) {
-                                    player.play()
-                                }
+                            if (playerInitialized.value && castConnectionHandler?.isCasting?.value != true) {
+                                player.play()
                             }
                         }
                     } else {
