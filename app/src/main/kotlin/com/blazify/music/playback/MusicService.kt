@@ -684,8 +684,12 @@ class MusicService :
     /** The longest a song may sit silent waiting on a connection before playback stops. */
     private val MAX_SILENT_WAIT_MS = 90_000L
 
-    /** The stream lookup runs on the player's own thread, so it must never wait forever. */
-    private val STREAM_RESOLVE_TIMEOUT_MS = 45_000L
+    /**
+     * The stream lookup runs on the player's own thread, so it must never wait forever. A lookup
+     * that hangs (a connection that opened and then went quiet) used to hold the song for 45 s;
+     * the retry that follows a timeout usually answers in a second or two, so give up sooner.
+     */
+    private val STREAM_RESOLVE_TIMEOUT_MS = 25_000L
 
     /** How long a broadcast must play before it is allowed to be started over again. */
     private val LIVE_RESTART_INTERVAL_MS = 30_000L
