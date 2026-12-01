@@ -1,3 +1,3 @@
 New: up next matches your mood (a song from Home is followed by more in its language and style), 3D sound (Surround and 8D), a vintage Radio player with working knobs, search that works offline, Trending for your country, and a What's new card after each update.
 
-Fixed: songs that would not load no longer sit silently for hours, lyrics readable in light mode, the mini player staying after a theme change, Previous while offline, and faster starts.
+Fixed: music going quiet after a few seconds on some Bluetooth speakers, songs that would not load no longer sit silently for hours, lyrics readable in light mode, the mini player staying after a theme change, Previous while offline, and faster starts.
