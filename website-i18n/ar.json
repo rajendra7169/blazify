@@ -470,5 +470,8 @@
  "Yes. Blazify runs on any 64-bit PC or laptop with Windows 10 or Windows 11, and it plays through your speakers, headphones or Bluetooth earbuds like any other music app.": "نعم. يعمل Blazify على أي كمبيوتر أو حاسوب محمول 64 بت بنظام Windows 10 أو Windows 11، ويشغّل الصوت عبر السمّاعات أو سمّاعات الرأس أو سمّاعات Bluetooth مثل أي تطبيق موسيقى آخر.",
  "Version 1.4.1 · installer": "الإصدار 1.4.1 · مثبّت",
  "Version 1.4.1 · deb · AppImage · tar.gz": "الإصدار 1.4.1 · deb · AppImage · tar.gz",
- "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "محرك الصوت مدمج في التطبيق، فلا حاجة لإعداد مشغّل منفصل أولًا. والحزم الثلاث كلها على صفحة Blazify المذكورة أعلاه، والتي تحمل الإصدار الحالي لسطح المكتب، 1.4.1."
+ "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "محرك الصوت مدمج في التطبيق، فلا حاجة لإعداد مشغّل منفصل أولًا. والحزم الثلاث كلها على صفحة Blazify المذكورة أعلاه، والتي تحمل الإصدار الحالي لسطح المكتب، 1.4.1.",
+ "9.20.0, Dec 2026": "9.20.0، ديسمبر 2026",
+ "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "تم التحقق في 2 ديسمبر 2026. أرقام الإصدارات تتغيّر بسرعة، لذا راجع صفحة كل مشروع لمعرفة أحدثها.",
+ "Version 9.20.0 · 15 MB · Android 8+": "الإصدار 9.20.0 · 15 MB · Android 8+"
 }

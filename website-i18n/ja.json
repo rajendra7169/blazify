@@ -470,5 +470,8 @@
  "Yes. Blazify runs on any 64-bit PC or laptop with Windows 10 or Windows 11, and it plays through your speakers, headphones or Bluetooth earbuds like any other music app.": "はい。Windows 10またはWindows 11の64ビットPCやノートPCならどれでも動き、ほかの音楽アプリと同じようにスピーカー、ヘッドホン、Bluetoothイヤホンで聴けます。",
  "Version 1.4.1 · installer": "バージョン 1.4.1 · インストーラー",
  "Version 1.4.1 · deb · AppImage · tar.gz": "バージョン 1.4.1 · deb · AppImage · tar.gz",
- "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "オーディオエンジンはアプリに内蔵されているので、別のプレーヤーを先に用意する必要はありません。3つのパッケージはすべて、上のリンク先のBlazifyページにあります。最新のデスクトップ版は1.4.1です。"
+ "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "オーディオエンジンはアプリに内蔵されているので、別のプレーヤーを先に用意する必要はありません。3つのパッケージはすべて、上のリンク先のBlazifyページにあります。最新のデスクトップ版は1.4.1です。",
+ "9.20.0, Dec 2026": "9.20.0（2026年12月）",
+ "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "2026年12月2日時点の情報です。リリース番号はすぐに変わるので、最新版は各プロジェクトのページで確認してください。",
+ "Version 9.20.0 · 15 MB · Android 8+": "バージョン 9.20.0 · 15 MB · Android 8以上"
 }
