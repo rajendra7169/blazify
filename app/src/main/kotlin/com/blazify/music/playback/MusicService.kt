@@ -878,6 +878,13 @@ class MusicService :
                         PendingIntent.FLAG_IMMUTABLE,
                     ),
                 ).setBitmapLoader(CoilBitmapLoader(this, scope))
+                // Left on, the session re-sends its state every 3 s while playing, and Android
+                // passes each one on to a Bluetooth speaker. Some speakers go quiet on every update,
+                // so music played for 3 s, fell silent while the app went on counting, and came
+                // back only for a few seconds at a press of the speaker's button. Nothing needs
+                // them: the app reads the position from the player itself, and Android and the
+                // speaker work it out from the last state they were sent.
+                .setPeriodicPositionUpdateEnabled(false)
                 .build()
         player.repeatMode = startupPrefs!![RepeatModeKey] ?: REPEAT_MODE_OFF
 
