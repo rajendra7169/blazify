@@ -5046,9 +5046,11 @@ class MusicService :
         val shuffle = player.shuffleModeEnabled
         val around = mutableListOf<Int>()
         var index = current
-        repeat(2) {
+        // Stop at the end of the queue: asking for the song after "none" throws.
+        for (step in 0 until 2) {
             index = timeline.getNextWindowIndex(index, repeatMode, shuffle)
-            if (index != C.INDEX_UNSET && index != current) around += index
+            if (index == C.INDEX_UNSET || index == current) break
+            around += index
         }
         timeline.getPreviousWindowIndex(current, repeatMode, shuffle).takeIf { it != C.INDEX_UNSET }?.let(around::add)
 
