@@ -2163,7 +2163,14 @@ class MusicService :
                             fallbackQueueStatus(queue.preloadItem) ?: throw error
                         }
                         .filterExplicit(dataStore.get(HideExplicitKey, false))
-                        .filterVideoSongs(dataStore.get(HideVideoSongsKey, false))
+                        .let { status ->
+                            // A music video's mix is all music videos (Bohemian Rhapsody's has not
+                            // one song in it), so hiding videos left nothing after the song that
+                            // was tapped: Next did nothing and the music stopped at its end. When
+                            // that would empty the queue, play the videos as songs instead.
+                            val noVideos = status.filterVideoSongs(dataStore.get(HideVideoSongsKey, false))
+                            if (noVideos.items.isEmpty() && status.items.isNotEmpty()) status else noVideos
+                        }
                         .filterHidden(dataStore.get(HiddenSongIdsKey, emptySet()))
                             .filterBlockedArtists(dataStore.get(BlockedArtistsKey, emptySet()))
                 }
