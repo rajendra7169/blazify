@@ -1173,7 +1173,7 @@
     <string name="settings_group_about">Quant a</string>
     <string name="search_settings">Cerca a la configuració</string>
     <string name="hint_appearance">Aspecte del reproductor, gestos, pantalla, targetes de la Col·lecció</string>
-    <string name="look_and_feel">Aspecte</string>
+    <string name="look_and_feel">Aspecte i estil</string>
     <string name="look_and_feel_desc">Tema, reproductor, minireproductor, lletres i Inici, amb previsualització en directe</string>
     <string name="stop_music_on_task_clear_desc">Atura la reproducció quan treus l\'aplicació de les Recents</string>
     <string name="pause_on_mute_desc">Posa en pausa automàticament quan el volum multimèdia està silenciat</string>
@@ -1377,7 +1377,7 @@
     <string name="festival_greeting_halloween">Feliç Halloween</string>
     <string name="festival_turn_off">Desactiva el mode festiu</string>
     <string name="festival_wish_joy">Alegria, amor i música per a tu i els teus</string>
-    <string name="festival_turned_off">El mode festiu està desactivat. Torna\'l a activar a Aspecte › Inici.</string>
+    <string name="festival_turned_off">El mode festiu està desactivat. Torna\'l a activar a Aspecte i estil › Inici.</string>
     <string name="artist_latest_release">Darrer llançament</string>
     <string name="artist_you_and">Tu i %1$s</string>
     <string name="star_prompt_title_short">T\'agrada Blazify?</string>
@@ -1447,7 +1447,7 @@
     <string name="whats_new_core_recognition_desc">Toca l\'ona de so de la barra de cerca i Blazify et diu el nom de la cançó.</string>
     <string name="whats_new_core_local_music_title"><annotation type="accent">La teva pròpia música</annotation> sona al costat de l\'streaming</string>
     <string name="whats_new_core_local_music_desc">Els fitxers de música del telèfon comparteixen la mateixa col·lecció, cua i reproductor.</string>
-    <string name="whats_new_core_look_and_feel_title"><annotation type="accent">Aspecte</annotation> canvia l\'estil de l\'aplicació</string>
+    <string name="whats_new_core_look_and_feel_title"><annotation type="accent">Aspecte i estil</annotation> renova l\'aplicació</string>
     <string name="whats_new_core_look_and_feel_desc">Tema, reproductor, minireproductor, lletres i Inici, amb previsualització en directe.</string>
     <string name="whats_new_core_video_art_title"><annotation type="accent">Video Art</annotation> reprodueix el videoclip</string>
     <string name="whats_new_core_video_art_desc">El vídeo propi de la cançó sona darrere del reproductor, sense so i sincronitzat.</string>
