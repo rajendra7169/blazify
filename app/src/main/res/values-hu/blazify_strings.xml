@@ -1438,4 +1438,37 @@
     <string name="player_design_radio">Rádió</string>
     <string name="whats_new_radio_player_title">Egy <annotation type="accent">régi rádió</annotation> játssza a dalaidat</string>
     <string name="whats_new_radio_player_desc">Új lejátszódizájn: a borító az ablakában, a skálamutató követi a dalt, az egyik forgatógomb lejátszik és szüneteltet, a másik a hangerőt állítja.</string>
+    <string name="together_tagline">Hallgassa ugyanazt a dalt ugyanabban a pillanatban, mint a barátai, bárhol is vannak.</string>
+    <string name="together_your_name">Az Ön neve</string>
+    <string name="together_name_hint">A barátai ezt a nevet látják a szobában</string>
+    <string name="together_start_room">Szoba létrehozása</string>
+    <string name="together_code_hint">8 karakteres kód a házigazdától</string>
+    <string name="together_host_hint">Ön választja a zenét. Kap egy kódot, egy linket és egy QR-kódot a megosztáshoz.</string>
+    <string name="together_join_hint">Kérje el a kódot a házigazdától, vagy nyissa meg a tőle kapott meghívó linket.</string>
+    <string name="together_paste">Beillesztés</string>
+    <string name="together_how_title">Hogyan működnek a szobák</string>
+    <string name="together_how_sync_title">Mindig összhangban</string>
+    <string name="together_how_sync_desc">Mindenki ugyanannak a dalnak ugyanazt a másodpercét hallja. A lejátszást, a szünetet és a léptetést a házigazda irányítja.</string>
+    <string name="together_how_invite_title">Hívjon meg, ahogy szeretne</string>
+    <string name="together_how_invite_desc">Ossza meg a kódot, egy linket vagy egy QR-kódot. A házigazda egyenként engedi be a vendégeket, vagy a beállításokban mindenkit automatikusan beenged.</string>
+    <string name="together_how_suggest_title">Mindenki adhat hozzá dalt</string>
+    <string name="together_how_suggest_desc">A vendégek bármelyik dal menüjéből javasolhatnak dalokat, a házigazda pedig eldönti, mi kerül a listára.</string>
+    <string name="together_how_free_title">Ingyenes, fiók nélkül</string>
+    <string name="together_how_free_desc">Csak válasszon egy nevet. Nincs bejelentkezés, és nem kell fizetni.</string>
+    <string name="together_listeners">Hallgatók · %d</string>
+    <string name="together_away">Távol</string>
+    <string name="together_manage_hint">Koppintson egy hallgatóra a kezeléséhez</string>
+    <string name="together_now_playing">Most szól</string>
+    <string name="together_playing">Lejátszás</string>
+    <string name="together_paused">Szüneteltetve</string>
+    <string name="together_nothing_playing">Még nem szól semmi</string>
+    <string name="together_nothing_playing_host">Indítson el egy dalt, és a szobában mindenki hallani fogja.</string>
+    <string name="together_nothing_playing_guest">A házigazda még nem választott dalt.</string>
+    <string name="together_up_next">Következik: %d</string>
+    <string name="together_suggested_by">Javasolta: %s</string>
+    <string name="together_share_invite">Megosztás</string>
+    <string name="together_invite_text">Hallgass velem zenét a Blazifyon. Szoba %1$s: %2$s</string>
+    <string name="together_qr">QR-kód</string>
+    <string name="together_scan_to_join">Olvassa be a csatlakozáshoz</string>
+    <string name="together_scan_desc">Irányítson egy telefonkamerát erre a kódra a meghívó megnyitásához.</string>
 </resources>
