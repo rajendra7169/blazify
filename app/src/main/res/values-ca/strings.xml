@@ -285,4 +285,10 @@
     <string name="dismiss">Ignora</string>
     <string name="error_no_stream">Cap transmissió disponible</string>
     <string name="sided">Amb vores</string>
+    <string name="pause">Pausa</string>
+    <string name="theme_desc">Personalitza el tema de l\'aplicació</string>
+    <string name="theme_colors">Tema i colors</string>
+    <string name="theme_mode">Mode del tema</string>
+    <string name="color_palette">Paleta de colors</string>
+    <string name="use_system_colors">Fes servir els colors del sistema</string>
 </resources>
