@@ -1426,4 +1426,37 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Chiếc radio cổ</annotation> phát nhạc của bạn</string>
     <string name="whats_new_radio_player_desc">Một kiểu trình phát mới: ảnh bìa trong ô kính, kim dò đài chạy theo bài hát, một núm để phát và tạm dừng, một núm để chỉnh âm lượng.</string>
+    <string name="together_tagline">Nghe cùng một bài hát vào cùng một lúc với bạn bè, dù họ ở bất cứ đâu.</string>
+    <string name="together_your_name">Tên của bạn</string>
+    <string name="together_name_hint">Bạn bè sẽ thấy tên này trong phòng</string>
+    <string name="together_start_room">Tạo phòng</string>
+    <string name="together_code_hint">Mã 8 ký tự từ chủ phòng</string>
+    <string name="together_host_hint">Bạn chọn nhạc. Bạn sẽ nhận được mã, liên kết và mã QR để chia sẻ.</string>
+    <string name="together_join_hint">Hãy xin mã từ chủ phòng, hoặc mở liên kết mời mà họ đã gửi.</string>
+    <string name="together_paste">Dán</string>
+    <string name="together_how_title">Cách phòng hoạt động</string>
+    <string name="together_how_sync_title">Luôn đồng bộ</string>
+    <string name="together_how_sync_desc">Mọi người nghe cùng một giây của cùng một bài hát. Phát, tạm dừng và chuyển bài đều theo chủ phòng.</string>
+    <string name="together_how_invite_title">Mời theo cách của bạn</string>
+    <string name="together_how_invite_desc">Chia sẻ mã, liên kết hoặc mã QR. Chủ phòng duyệt từng khách vào, hoặc cho tất cả vào tự động trong cài đặt.</string>
+    <string name="together_how_suggest_title">Ai cũng thêm được bài hát</string>
+    <string name="together_how_suggest_desc">Khách gợi ý bài hát từ menu của bất kỳ bài nào, và chủ phòng chọn bài nào vào hàng đợi.</string>
+    <string name="together_how_free_title">Miễn phí, không cần tài khoản</string>
+    <string name="together_how_free_desc">Chỉ cần chọn một cái tên. Không cần đăng nhập, không phải trả tiền.</string>
+    <string name="together_listeners">Người nghe · %d</string>
+    <string name="together_away">Vắng mặt</string>
+    <string name="together_manage_hint">Nhấn vào một người nghe để quản lý</string>
+    <string name="together_now_playing">Đang phát</string>
+    <string name="together_playing">Đang phát</string>
+    <string name="together_paused">Đã tạm dừng</string>
+    <string name="together_nothing_playing">Chưa phát gì</string>
+    <string name="together_nothing_playing_host">Phát bài bất kỳ và mọi người trong phòng đều nghe thấy.</string>
+    <string name="together_nothing_playing_guest">Chủ phòng chưa chọn bài hát.</string>
+    <string name="together_up_next">%d bài tiếp theo</string>
+    <string name="together_suggested_by">Gợi ý bởi %s</string>
+    <string name="together_share_invite">Chia sẻ</string>
+    <string name="together_invite_text">Nghe nhạc cùng mình trên Blazify nhé. Phòng %1$s: %2$s</string>
+    <string name="together_qr">Mã QR</string>
+    <string name="together_scan_to_join">Quét để tham gia</string>
+    <string name="together_scan_desc">Hướng camera điện thoại vào mã này để mở lời mời.</string>
 </resources>
