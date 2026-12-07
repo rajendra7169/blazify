@@ -1438,4 +1438,37 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Ein <annotation type="accent">Vintage-Radio</annotation> spielt deine Songs</string>
     <string name="whats_new_radio_player_desc">Ein neues Player-Design: das Cover im Sichtfenster, ein Skalenzeiger, der dem Song folgt, ein Drehknopf für Wiedergabe und Pause und einer für die Lautstärke.</string>
+    <string name="together_tagline">Hör denselben Song im selben Moment wie deine Freunde, egal wo sie sind.</string>
+    <string name="together_your_name">Dein Name</string>
+    <string name="together_name_hint">Freunde sehen diesen Namen im Raum</string>
+    <string name="together_start_room">Raum erstellen</string>
+    <string name="together_code_hint">8-stelliger Code vom Gastgeber</string>
+    <string name="together_host_hint">Du wählst die Musik. Du bekommst einen Code, einen Link und einen QR-Code zum Teilen.</string>
+    <string name="together_join_hint">Frag den Gastgeber nach seinem Code oder öffne den Einladungslink, den er dir geschickt hat.</string>
+    <string name="together_paste">Einfügen</string>
+    <string name="together_how_title">So funktionieren Räume</string>
+    <string name="together_how_sync_title">Immer im Takt</string>
+    <string name="together_how_sync_desc">Alle hören dieselbe Sekunde desselben Songs. Wiedergabe, Pause und Überspringen folgen dem Gastgeber.</string>
+    <string name="together_how_invite_title">Lade ein, wie du willst</string>
+    <string name="together_how_invite_desc">Teile den Code, einen Link oder einen QR-Code. Der Gastgeber lässt jeden Gast einzeln herein oder in den Einstellungen alle automatisch.</string>
+    <string name="together_how_suggest_title">Alle fügen Songs hinzu</string>
+    <string name="together_how_suggest_desc">Gäste schlagen Songs über das Menü jedes Songs vor, und der Gastgeber entscheidet, was in die Warteschlange kommt.</string>
+    <string name="together_how_free_title">Kostenlos, ohne Konto</string>
+    <string name="together_how_free_desc">Wähl einfach einen Namen. Keine Anmeldung, nichts zu bezahlen.</string>
+    <string name="together_listeners">Zuhörer · %d</string>
+    <string name="together_away">Abwesend</string>
+    <string name="together_manage_hint">Tippe auf einen Zuhörer, um ihn zu verwalten</string>
+    <string name="together_now_playing">Läuft gerade</string>
+    <string name="together_playing">Läuft</string>
+    <string name="together_paused">Pausiert</string>
+    <string name="together_nothing_playing">Noch läuft nichts</string>
+    <string name="together_nothing_playing_host">Spiel einen beliebigen Song ab und alle im Raum hören ihn.</string>
+    <string name="together_nothing_playing_guest">Der Gastgeber hat noch keinen Song ausgewählt.</string>
+    <string name="together_up_next">%d als Nächstes</string>
+    <string name="together_suggested_by">Vorgeschlagen von %s</string>
+    <string name="together_share_invite">Teilen</string>
+    <string name="together_invite_text">Hör mit mir auf Blazify. Raum %1$s: %2$s</string>
+    <string name="together_qr">QR-Code</string>
+    <string name="together_scan_to_join">Zum Beitreten scannen</string>
+    <string name="together_scan_desc">Richte eine Handykamera auf diesen Code, um die Einladung zu öffnen.</string>
 </resources>
