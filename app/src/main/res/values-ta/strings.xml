@@ -276,4 +276,10 @@
         <item quantity="other">%d தேர்ந்தெடுக்கப்பட்டன</item>
     </plurals>
     <string name="action_login">புகுபதிகை</string>
+    <string name="pause">இடைநிறுத்து</string>
+    <string name="theme_desc">உங்கள் ஆப் தீமைத் தனிப்பயனாக்குங்கள்</string>
+    <string name="theme_colors">தீம் &amp; நிறங்கள்</string>
+    <string name="theme_mode">தீம் பயன்முறை</string>
+    <string name="color_palette">வண்ணத்தொகுப்பு</string>
+    <string name="use_system_colors">சிஸ்டம் நிறங்களைப் பயன்படுத்து</string>
 </resources>
