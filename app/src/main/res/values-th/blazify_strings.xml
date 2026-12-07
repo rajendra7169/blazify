@@ -1426,4 +1426,37 @@
     <string name="player_design_radio">วิทยุ</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">วิทยุวินเทจ</annotation>เล่นเพลงของคุณ</string>
     <string name="whats_new_radio_player_desc">ดีไซน์เครื่องเล่นใหม่: ปกอยู่ในหน้าต่างของวิทยุ เข็มหน้าปัดเคลื่อนตามเพลง ปุ่มหมุนหนึ่งใช้เล่นและหยุดชั่วคราว อีกปุ่มใช้ปรับระดับเสียง</string>
+    <string name="together_tagline">ฟังเพลงเดียวกันในเวลาเดียวกันกับเพื่อน ไม่ว่าจะอยู่ที่ไหน</string>
+    <string name="together_your_name">ชื่อของคุณ</string>
+    <string name="together_name_hint">เพื่อนจะเห็นชื่อนี้ในห้อง</string>
+    <string name="together_start_room">สร้างห้อง</string>
+    <string name="together_code_hint">รหัส 8 ตัวอักษรจากโฮสต์</string>
+    <string name="together_host_hint">คุณเป็นคนเลือกเพลง และจะได้รหัส ลิงก์ และโค้ด QR ไว้แชร์</string>
+    <string name="together_join_hint">ขอรหัสจากโฮสต์ หรือเปิดลิงก์เชิญที่โฮสต์ส่งมา</string>
+    <string name="together_paste">วาง</string>
+    <string name="together_how_title">ห้องทำงานอย่างไร</string>
+    <string name="together_how_sync_title">ตรงกันเสมอ</string>
+    <string name="together_how_sync_desc">ทุกคนได้ยินวินาทีเดียวกันของเพลงเดียวกัน การเล่น หยุดชั่วคราว และข้ามเพลงเป็นไปตามโฮสต์</string>
+    <string name="together_how_invite_title">เชิญแบบที่คุณชอบ</string>
+    <string name="together_how_invite_desc">แชร์รหัส ลิงก์ หรือโค้ด QR โฮสต์อนุญาตให้ผู้เข้าร่วมเข้าทีละคน หรือให้ทุกคนเข้าได้อัตโนมัติจากการตั้งค่า</string>
+    <string name="together_how_suggest_title">ทุกคนเพิ่มเพลงได้</string>
+    <string name="together_how_suggest_desc">ผู้เข้าร่วมแนะนำเพลงได้จากเมนูของทุกเพลง และโฮสต์เป็นคนเลือกว่าเพลงไหนจะเข้าคิว</string>
+    <string name="together_how_free_title">ฟรี ไม่ต้องมีบัญชี</string>
+    <string name="together_how_free_desc">แค่ตั้งชื่อ ไม่ต้องลงชื่อเข้าใช้ และไม่ต้องจ่ายเงิน</string>
+    <string name="together_listeners">ผู้ฟัง · %d</string>
+    <string name="together_away">ไม่อยู่</string>
+    <string name="together_manage_hint">แตะผู้ฟังเพื่อจัดการ</string>
+    <string name="together_now_playing">กำลังเล่น</string>
+    <string name="together_playing">กำลังเล่น</string>
+    <string name="together_paused">หยุดชั่วคราว</string>
+    <string name="together_nothing_playing">ยังไม่มีเพลงที่เล่นอยู่</string>
+    <string name="together_nothing_playing_host">เล่นเพลงใดก็ได้ แล้วทุกคนในห้องจะได้ยิน</string>
+    <string name="together_nothing_playing_guest">โฮสต์ยังไม่ได้เลือกเพลง</string>
+    <string name="together_up_next">ถัดไปอีก %d เพลง</string>
+    <string name="together_suggested_by">แนะนำโดย %s</string>
+    <string name="together_share_invite">แชร์</string>
+    <string name="together_invite_text">มาฟังเพลงกับฉันบน Blazify ห้อง %1$s: %2$s</string>
+    <string name="together_qr">โค้ด QR</string>
+    <string name="together_scan_to_join">สแกนเพื่อเข้าร่วม</string>
+    <string name="together_scan_desc">หันกล้องโทรศัพท์มาที่โค้ดนี้เพื่อเปิดคำเชิญ</string>
 </resources>
