@@ -127,7 +127,7 @@ private fun copyLink(context: Context, link: String) {
 }
 
 /** [text] as a square of black and white pixels, or null if it will not fit in one. */
-private fun qrCode(text: String, size: Int = 640): Bitmap? =
+internal fun qrCode(text: String, size: Int = 640): Bitmap? =
     runCatching {
         val matrix = QRCodeWriter().encode(
             text,
