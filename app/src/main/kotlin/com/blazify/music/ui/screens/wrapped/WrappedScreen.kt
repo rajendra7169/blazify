@@ -6,6 +6,11 @@
 
 package com.blazify.music.ui.screens.wrapped
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.fillMaxSize
@@ -198,7 +203,20 @@ fun WrappedScreenContent() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { },
+                title = {
+                    // The Blaze stamp on every page: glyph, BLAZIFY WRAPPED and the year.
+                    androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Icon(painterResource(R.drawable.small_icon), null, tint = com.blazify.music.ui.screens.wrapped.components.WrappedColors.Amber, modifier = androidx.compose.ui.Modifier.size(18.dp))
+                        androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.width(8.dp))
+                        Text(
+                            text = "BLAZIFY " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year(),
+                            color = Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                            letterSpacing = 2.sp,
+                        )
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = onClose) {
                         Icon(painterResource(R.drawable.arrow_back), stringResource(R.string.back_button_desc), tint = Color.White)

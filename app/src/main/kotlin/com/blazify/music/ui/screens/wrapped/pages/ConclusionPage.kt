@@ -1,76 +1,72 @@
+/**
+ * Blazify Project (C) 2026
+ * Licensed under GPL-3.0 | See NOTICE for contributors
+ */
+
 package com.blazify.music.ui.screens.wrapped.pages
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.blazify.music.R
-import com.blazify.music.ui.screens.wrapped.components.AnimatedBackground
-import com.blazify.music.ui.screens.wrapped.components.ShapeType
+import com.blazify.music.ui.screens.wrapped.WrappedConstants
+import com.blazify.music.ui.screens.wrapped.components.FloatingLogo
+import com.blazify.music.ui.screens.wrapped.components.Glow
+import com.blazify.music.ui.screens.wrapped.components.Reveal
+import com.blazify.music.ui.screens.wrapped.components.WrappedColors
+import com.blazify.music.ui.screens.wrapped.components.WrappedColumn
+import com.blazify.music.ui.screens.wrapped.components.WrappedSubline
 
 @Composable
 fun ConclusionPage(onClose: () -> Unit) {
-    Box(modifier = Modifier.fillMaxSize()) {
-        AnimatedBackground(elementCount = 30, shapeTypes = listOf(ShapeType.Circle, ShapeType.Line))
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.small_icon),
-                contentDescription = stringResource(R.string.wrapped_logo_content_description),
-                modifier = Modifier.size(96.dp),
-                tint = Color.White
-            )
-            Spacer(modifier = Modifier.height(24.dp))
+    val shown = rememberShown(true)
+    WrappedColumn(glow = Glow(0.5f, 0.4f)) {
+        Reveal(shown, 0) { FloatingLogo(size = 88.dp) }
+        Reveal(shown, 250) {
             Text(
                 text = stringResource(R.string.wrapped_thank_you),
-                style = TextStyle(
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
+                color = WrappedColors.Text,
+                fontSize = 30.sp,
+                lineHeight = 36.sp,
+                fontWeight = FontWeight.Black,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 28.dp),
             )
-            Spacer(modifier = Modifier.height(8.dp))
+        }
+        Spacer(Modifier.height(8.dp))
+        Reveal(shown, 450) { WrappedSubline(stringResource(R.string.wrapped_special_thanks)) }
+        Spacer(Modifier.height(6.dp))
+        Reveal(shown, 600) {
             Text(
-                text = stringResource(R.string.wrapped_special_thanks),
-                style = TextStyle(
-                    fontSize = 16.sp,
-                    color = Color.Gray
-                )
+                text = "BLAZIFY · " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year(),
+                color = WrappedColors.Amber,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 3.sp,
             )
-            Spacer(modifier = Modifier.height(48.dp))
-            Button(
+        }
+        Spacer(Modifier.height(40.dp))
+        Reveal(shown, 800) {
+            OutlinedButton(
                 onClick = onClose,
-                shape = CircleShape,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White)
+                shape = RoundedCornerShape(26.dp),
+                border = BorderStroke(1.5.dp, WrappedColors.Amber),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = WrappedColors.Text),
+                modifier = Modifier.height(52.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.wrapped_close),
-                    style = TextStyle(
-                        color = Color.Black,
-                        fontWeight = FontWeight.Bold
-                    )
-                )
+                Text(stringResource(R.string.wrapped_close), fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 16.dp))
             }
         }
     }
