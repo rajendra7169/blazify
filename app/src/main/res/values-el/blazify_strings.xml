@@ -1438,4 +1438,37 @@
     <string name="player_design_radio">Ραδιόφωνο</string>
     <string name="whats_new_radio_player_title">Ένα <annotation type="accent">παλιό ραδιόφωνο</annotation> παίζει τα τραγούδια σας</string>
     <string name="whats_new_radio_player_desc">Νέο σχέδιο αναπαραγωγέα: το εξώφυλλο στο παράθυρό του, μια βελόνα κλίμακας που ακολουθεί το τραγούδι, ένα περιστροφικό κουμπί για αναπαραγωγή και παύση κι ένα για την ένταση.</string>
+    <string name="together_tagline">Ακούστε το ίδιο τραγούδι την ίδια στιγμή με τους φίλους σας, όπου κι αν βρίσκονται.</string>
+    <string name="together_your_name">Το όνομά σας</string>
+    <string name="together_name_hint">Οι φίλοι σας βλέπουν αυτό το όνομα στο δωμάτιο</string>
+    <string name="together_start_room">Δημιουργία δωματίου</string>
+    <string name="together_code_hint">Κωδικός 8 χαρακτήρων από τον οικοδεσπότη</string>
+    <string name="together_host_hint">Εσείς επιλέγετε τη μουσική. Θα λάβετε κωδικό, σύνδεσμο και κωδικό QR για κοινή χρήση.</string>
+    <string name="together_join_hint">Ζητήστε τον κωδικό από τον οικοδεσπότη ή ανοίξτε τον σύνδεσμο πρόσκλησης που σας έστειλε.</string>
+    <string name="together_paste">Επικόλληση</string>
+    <string name="together_how_title">Πώς λειτουργούν τα δωμάτια</string>
+    <string name="together_how_sync_title">Πάντα συγχρονισμένα</string>
+    <string name="together_how_sync_desc">Όλοι ακούνε το ίδιο δευτερόλεπτο του ίδιου τραγουδιού. Αναπαραγωγή, παύση και παράλειψη ακολουθούν τον οικοδεσπότη.</string>
+    <string name="together_how_invite_title">Προσκαλέστε όπως θέλετε</string>
+    <string name="together_how_invite_desc">Μοιραστείτε τον κωδικό, έναν σύνδεσμο ή έναν κωδικό QR. Ο οικοδεσπότης εγκρίνει κάθε επισκέπτη ξεχωριστά ή αφήνει όλους να μπαίνουν αυτόματα από τις ρυθμίσεις.</string>
+    <string name="together_how_suggest_title">Όλοι προσθέτουν τραγούδια</string>
+    <string name="together_how_suggest_desc">Οι επισκέπτες προτείνουν τραγούδια από το μενού οποιουδήποτε τραγουδιού και ο οικοδεσπότης επιλέγει τι μπαίνει στην ουρά.</string>
+    <string name="together_how_free_title">Δωρεάν, χωρίς λογαριασμό</string>
+    <string name="together_how_free_desc">Απλώς επιλέξτε ένα όνομα. Χωρίς σύνδεση και χωρίς πληρωμή.</string>
+    <string name="together_listeners">Ακροατές · %d</string>
+    <string name="together_away">Εκτός</string>
+    <string name="together_manage_hint">Πατήστε έναν ακροατή για να τον διαχειριστείτε</string>
+    <string name="together_now_playing">Παίζει τώρα</string>
+    <string name="together_playing">Αναπαραγωγή</string>
+    <string name="together_paused">Σε παύση</string>
+    <string name="together_nothing_playing">Δεν παίζει τίποτα ακόμα</string>
+    <string name="together_nothing_playing_host">Βάλτε οποιοδήποτε τραγούδι και θα το ακούσουν όλοι στο δωμάτιο.</string>
+    <string name="together_nothing_playing_guest">Ο οικοδεσπότης δεν έχει επιλέξει ακόμα τραγούδι.</string>
+    <string name="together_up_next">Επόμενα: %d</string>
+    <string name="together_suggested_by">Πρόταση από %s</string>
+    <string name="together_share_invite">Κοινή χρήση</string>
+    <string name="together_invite_text">Άκου μαζί μου στο Blazify. Δωμάτιο %1$s: %2$s</string>
+    <string name="together_qr">Κωδικός QR</string>
+    <string name="together_scan_to_join">Σαρώστε για συμμετοχή</string>
+    <string name="together_scan_desc">Στρέψτε την κάμερα ενός τηλεφώνου σε αυτόν τον κωδικό για να ανοίξει η πρόσκληση.</string>
 </resources>
