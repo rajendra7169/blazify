@@ -1426,4 +1426,37 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Radio antik</annotation> memutar lagu Anda</string>
     <string name="whats_new_radio_player_desc">Desain pemutar baru: sampul di jendelanya, jarum penunjuk yang mengikuti lagu, satu kenop untuk memutar dan menjeda, satu lagi untuk volume.</string>
+    <string name="together_tagline">Dengarkan lagu yang sama di detik yang sama dengan teman-teman Anda, di mana pun mereka berada.</string>
+    <string name="together_your_name">Nama Anda</string>
+    <string name="together_name_hint">Teman akan melihat nama ini di ruangan</string>
+    <string name="together_start_room">Buat ruangan</string>
+    <string name="together_code_hint">Kode 8 karakter dari host</string>
+    <string name="together_host_hint">Anda yang memilih musik. Anda akan mendapat kode, tautan, dan kode QR untuk dibagikan.</string>
+    <string name="together_join_hint">Minta kode dari host, atau buka tautan undangan yang mereka kirim.</string>
+    <string name="together_paste">Tempel</string>
+    <string name="together_how_title">Cara kerja ruangan</string>
+    <string name="together_how_sync_title">Selalu sinkron</string>
+    <string name="together_how_sync_desc">Semua orang mendengar detik yang sama dari lagu yang sama. Putar, jeda, dan lewati mengikuti host.</string>
+    <string name="together_how_invite_title">Undang sesuka Anda</string>
+    <string name="together_how_invite_desc">Bagikan kode, tautan, atau kode QR. Host mengizinkan setiap tamu masuk satu per satu, atau mengizinkan semua orang masuk otomatis lewat pengaturan.</string>
+    <string name="together_how_suggest_title">Semua bisa menambah lagu</string>
+    <string name="together_how_suggest_desc">Tamu menyarankan lagu dari menu lagu mana pun, dan host memilih apa yang masuk ke antrean.</string>
+    <string name="together_how_free_title">Gratis, tanpa akun</string>
+    <string name="together_how_free_desc">Cukup pilih nama. Tanpa masuk akun dan tanpa biaya.</string>
+    <string name="together_listeners">Pendengar · %d</string>
+    <string name="together_away">Tidak di tempat</string>
+    <string name="together_manage_hint">Ketuk pendengar untuk mengelolanya</string>
+    <string name="together_now_playing">Sedang diputar</string>
+    <string name="together_playing">Diputar</string>
+    <string name="together_paused">Dijeda</string>
+    <string name="together_nothing_playing">Belum ada yang diputar</string>
+    <string name="together_nothing_playing_host">Putar lagu apa saja dan semua orang di ruangan akan mendengarnya.</string>
+    <string name="together_nothing_playing_guest">Host belum memilih lagu.</string>
+    <string name="together_up_next">%d berikutnya</string>
+    <string name="together_suggested_by">Disarankan oleh %s</string>
+    <string name="together_share_invite">Bagikan</string>
+    <string name="together_invite_text">Dengarkan bersamaku di Blazify. Ruangan %1$s: %2$s</string>
+    <string name="together_qr">Kode QR</string>
+    <string name="together_scan_to_join">Pindai untuk bergabung</string>
+    <string name="together_scan_desc">Arahkan kamera ponsel ke kode ini untuk membuka undangan.</string>
 </resources>
