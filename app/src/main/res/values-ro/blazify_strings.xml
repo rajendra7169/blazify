@@ -1450,4 +1450,37 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Un <annotation type="accent">radio de epocă</annotation> îți cântă melodiile</string>
     <string name="whats_new_radio_player_desc">Un nou design de player: coperta în fereastra ei, un ac de scală care urmează melodia, un buton pentru redare și pauză și unul pentru volum.</string>
+    <string name="together_tagline">Ascultă aceeași melodie în același moment cu prietenii tăi, oriunde s-ar afla.</string>
+    <string name="together_your_name">Numele tău</string>
+    <string name="together_name_hint">Prietenii văd acest nume în cameră</string>
+    <string name="together_start_room">Creează cameră</string>
+    <string name="together_code_hint">Codul de 8 litere de la gazdă</string>
+    <string name="together_host_hint">Tu alegi muzica. Primești un cod, un link și un cod QR pe care să le distribui.</string>
+    <string name="together_join_hint">Cere-i gazdei codul sau deschide linkul de invitație primit de la ea.</string>
+    <string name="together_paste">Lipește</string>
+    <string name="together_how_title">Cum funcționează camerele</string>
+    <string name="together_how_sync_title">Mereu sincronizați</string>
+    <string name="together_how_sync_desc">Toată lumea aude aceeași secundă din aceeași melodie. Redarea, pauza și salturile urmează gazda.</string>
+    <string name="together_how_invite_title">Invită cum vrei</string>
+    <string name="together_how_invite_desc">Distribuie codul, un link sau un cod QR. Gazda primește fiecare invitat sau îi lasă pe toți să intre automat, din setări.</string>
+    <string name="together_how_suggest_title">Toată lumea adaugă melodii</string>
+    <string name="together_how_suggest_desc">Invitații sugerează melodii din meniul oricărei melodii, iar gazda alege ce intră în coadă.</string>
+    <string name="together_how_free_title">Gratuit, fără cont</string>
+    <string name="together_how_free_desc">Alege doar un nume. Fără autentificare și nimic de plătit.</string>
+    <string name="together_listeners">Ascultători · %d</string>
+    <string name="together_away">Absent</string>
+    <string name="together_manage_hint">Atinge un ascultător pentru a-l gestiona</string>
+    <string name="together_now_playing">Acum se redă</string>
+    <string name="together_playing">Se redă</string>
+    <string name="together_paused">Întrerupt</string>
+    <string name="together_nothing_playing">Nu se redă nimic încă</string>
+    <string name="together_nothing_playing_host">Redă orice melodie și toată lumea din cameră o va auzi.</string>
+    <string name="together_nothing_playing_guest">Gazda nu a ales încă o melodie.</string>
+    <string name="together_up_next">%d urmează</string>
+    <string name="together_suggested_by">Sugerată de %s</string>
+    <string name="together_share_invite">Distribuie</string>
+    <string name="together_invite_text">Ascultă cu mine pe Blazify. Camera %1$s: %2$s</string>
+    <string name="together_qr">Cod QR</string>
+    <string name="together_scan_to_join">Scanează pentru a intra</string>
+    <string name="together_scan_desc">Îndreaptă camera unui telefon spre acest cod pentru a deschide invitația.</string>
 </resources>
