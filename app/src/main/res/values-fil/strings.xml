@@ -272,4 +272,14 @@
     <string name="new_version_available">Magagamit ang bagong bersyon</string>
     <string name="translation_models">Mga Modelo ng Pagsasalin</string>
     <string name="clear_translation_models">Alisin ang mga modelo ng pagsasalin</string>
+    <string name="pause">I-pause</string>
+    <string name="theme_desc">I-customize ang tema ng app mo</string>
+    <string name="theme_colors">Tema at Mga Kulay</string>
+    <string name="theme_mode">Mode ng Tema</string>
+    <string name="color_palette">Palette ng Kulay</string>
+    <string name="use_system_colors">Gamitin ang mga kulay ng sistema</string>
+    <plurals name="n_selected">
+        <item quantity="one">%d ang napili</item>
+        <item quantity="other">%d ang napili</item>
+    </plurals>
 </resources>
