@@ -1438,4 +1438,37 @@
     <string name="player_design_radio">Radyo</string>
     <string name="whats_new_radio_player_title">Şarkılarını <annotation type="accent">eski bir radyo</annotation> çalıyor</string>
     <string name="whats_new_radio_player_desc">Yeni bir oynatıcı tasarımı: kapak kendi penceresinde, şarkıyı takip eden bir kadran ibresi, çalıp duraklatan bir düğme ve sesi ayarlayan bir düğme daha.</string>
+    <string name="together_tagline">Arkadaşların nerede olursa olsun, aynı şarkıyı aynı anda onlarla birlikte dinle.</string>
+    <string name="together_your_name">Adın</string>
+    <string name="together_name_hint">Arkadaşların odada bu adı görür</string>
+    <string name="together_start_room">Oda oluştur</string>
+    <string name="together_code_hint">Oda sahibinden 8 karakterlik kod</string>
+    <string name="together_host_hint">Müziği sen seçersin. Paylaşmak için bir kod, bir bağlantı ve bir QR kod alırsın.</string>
+    <string name="together_join_hint">Oda sahibinden kodunu iste ya da gönderdiği davet bağlantısını aç.</string>
+    <string name="together_paste">Yapıştır</string>
+    <string name="together_how_title">Odalar nasıl çalışır</string>
+    <string name="together_how_sync_title">Her zaman senkron</string>
+    <string name="together_how_sync_desc">Herkes aynı şarkının aynı saniyesini duyar. Oynatma, duraklatma ve şarkı geçişlerini oda sahibi yönetir.</string>
+    <string name="together_how_invite_title">İstediğin gibi davet et</string>
+    <string name="together_how_invite_desc">Kodu, bir bağlantıyı ya da QR kodu paylaş. Oda sahibi her misafiri tek tek içeri alır ya da ayarlardan herkesi otomatik olarak kabul eder.</string>
+    <string name="together_how_suggest_title">Herkes şarkı ekler</string>
+    <string name="together_how_suggest_desc">Misafirler herhangi bir şarkının menüsünden şarkı önerir, sıraya neyin gireceğine oda sahibi karar verir.</string>
+    <string name="together_how_free_title">Ücretsiz, hesap gerekmez</string>
+    <string name="together_how_free_desc">Sadece bir ad seç. Giriş yok, ödeme yok.</string>
+    <string name="together_listeners">Dinleyiciler · %d</string>
+    <string name="together_away">Uzakta</string>
+    <string name="together_manage_hint">Yönetmek için bir dinleyiciye dokun</string>
+    <string name="together_now_playing">Şimdi çalıyor</string>
+    <string name="together_playing">Çalıyor</string>
+    <string name="together_paused">Duraklatıldı</string>
+    <string name="together_nothing_playing">Henüz bir şey çalmıyor</string>
+    <string name="together_nothing_playing_host">Herhangi bir şarkı çal, odadaki herkes duysun.</string>
+    <string name="together_nothing_playing_guest">Oda sahibi henüz bir şarkı seçmedi.</string>
+    <string name="together_up_next">Sırada %d şarkı</string>
+    <string name="together_suggested_by">Öneren: %s</string>
+    <string name="together_share_invite">Paylaş</string>
+    <string name="together_invite_text">Blazify\'da benimle dinle. Oda %1$s: %2$s</string>
+    <string name="together_qr">QR kod</string>
+    <string name="together_scan_to_join">Katılmak için tara</string>
+    <string name="together_scan_desc">Daveti açmak için bir telefon kamerasını bu koda doğrult.</string>
 </resources>
