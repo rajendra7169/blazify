@@ -285,4 +285,10 @@
     <string name="use_login_for_browse">Koristi prijavu za pregledavanje sadržaja</string>
     <string name="use_login_for_browse_desc">Ovo može utjecati na sadržaj koji vidiš i, na primjer, prikazuje samo premium albume ako si prijavljen/a s Premium računom</string>
     <string name="action_login">Prijavi se</string>
+    <string name="pause">Pauza</string>
+    <string name="theme_desc">Prilagodite temu aplikacije</string>
+    <string name="theme_colors">Tema i boje</string>
+    <string name="theme_mode">Način teme</string>
+    <string name="color_palette">Paleta boja</string>
+    <string name="use_system_colors">Koristi boje sustava</string>
 </resources>
