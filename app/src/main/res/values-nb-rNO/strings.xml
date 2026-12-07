@@ -273,4 +273,13 @@
     <string name="action_logout">Logg ut</string>
     <string name="preview">Forhåndsvisning</string>
     <string name="about">Om</string>
+    <string name="pause">Pause</string>
+    <string name="theme_desc">Tilpass apptemaet ditt</string>
+    <string name="theme_colors">Tema og farger</string>
+    <string name="theme_mode">Temamodus</string>
+    <string name="color_palette">Fargepalett</string>
+    <string name="use_system_colors">Bruk systemfarger</string>
+    <string name="action_login">Logg inn</string>
+    <string name="use_login_for_browse">Bruk innlogging når du blar i innhold</string>
+    <string name="use_login_for_browse_desc">Dette kan påvirke hvilket innhold du ser, og viser for eksempel album som bare er for Premium hvis du er logget inn med en Premium-konto</string>
 </resources>
