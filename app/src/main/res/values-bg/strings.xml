@@ -276,4 +276,10 @@
     <string name="use_login_for_browse">Използвай вход за разглеждане на съдържание</string>
     <string name="use_login_for_browse_desc">Това може да повлияе какво съдържание виждате и например показва само премиум албуми, ако сте влезли с Премиум профил</string>
     <string name="action_login">Вход</string>
+    <string name="pause">Пауза</string>
+    <string name="theme_desc">Персонализирайте темата на приложението</string>
+    <string name="theme_colors">Тема и цветове</string>
+    <string name="theme_mode">Режим на темата</string>
+    <string name="color_palette">Цветова палитра</string>
+    <string name="use_system_colors">Използвай системните цветове</string>
 </resources>
