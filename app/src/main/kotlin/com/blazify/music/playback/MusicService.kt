@@ -479,8 +479,12 @@ class MusicService :
     private var cachedNormalizationGainMb: Int? = null
     private var cachedNormalizationEnabled: Boolean = false
 
-    /** 3D sound: one processor for the service's life, so a new player keeps the person's choice. */
-    private val spatialProcessor = com.blazify.music.eq.audio.SpatialAudioProcessor()
+    /**
+     * 3D sound: one processor per player, like the other sound steps. A single one shared by two players (the
+     * two sides of a crossfade) was fed by both playback threads at once and stopped songs with a
+     * BufferOverflowException, even with 3D sound off, since the step passes the sound through then.
+     */
+    private val playerSpatialProcessors = HashMap<Player, com.blazify.music.eq.audio.SpatialAudioProcessor>()
     @Volatile
     private var cachedSpatialSound = com.blazify.music.eq.audio.SpatialSound.OFF
 
@@ -1228,7 +1232,7 @@ class MusicService :
             .distinctUntilChanged()
             .collectLatest(scope) { sound ->
                 cachedSpatialSound = sound
-                spatialProcessor.sound = sound
+                playerSpatialProcessors.values.forEach { it.sound = sound }
             }
 
         combine(
@@ -1274,6 +1278,7 @@ class MusicService :
                 sleepTimer?.let { player.removeListener(it) }
                 playerNormalizationProcessors.remove(player)
                 playerSilenceProcessors.remove(player)
+                playerSpatialProcessors.remove(player)
                 player.release()
 
                 val newPlayer = createExoPlayer()
@@ -1643,7 +1648,7 @@ class MusicService :
         val eqProcessor = CustomEqualizerAudioProcessor()
         equalizerService.addAudioProcessor(eqProcessor)
         // 3D sound comes after the equalizer, so the sound placed round the head is the sound the person tuned.
-        spatialProcessor.sound = cachedSpatialSound
+        val spatialProcessor = com.blazify.music.eq.audio.SpatialAudioProcessor().also { it.sound = cachedSpatialSound }
 
         val silenceProcessor = SilenceDetectorAudioProcessor { handleLongSilenceDetected() }
 
@@ -1689,6 +1694,7 @@ class MusicService :
 
         playerNormalizationProcessors[player] = normalizationProcessor
         playerSilenceProcessors[player] = silenceProcessor
+        playerSpatialProcessors[player] = spatialProcessor
 
         if (prefs != null) {
             val offload = prefs[AudioOffload] ?: false
@@ -5812,6 +5818,7 @@ class MusicService :
         sleepTimer?.let { player.removeListener(it) }
         playerNormalizationProcessors.remove(player)
         playerSilenceProcessors.remove(player)
+        playerSpatialProcessors.remove(player)
         controllerFuture?.let { MediaController.releaseFuture(it) }
         controllerFuture = null
         player.release()
@@ -6408,6 +6415,8 @@ class MusicService :
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Failed to prepare secondary player for crossfade")
             playerNormalizationProcessors.remove(secPlayer)
+            playerSilenceProcessors.remove(secPlayer)
+            playerSpatialProcessors.remove(secPlayer)
             secPlayer.release()
             secondaryPlayer = null
             return
@@ -6510,7 +6519,11 @@ class MusicService :
     }
 
     private fun cleanupCrossfade(fadingPlayerSessionId: Int = C.AUDIO_SESSION_ID_UNSET) {
-        fadingPlayer?.let { playerNormalizationProcessors.remove(it) }
+        fadingPlayer?.let {
+            playerNormalizationProcessors.remove(it)
+            playerSilenceProcessors.remove(it)
+            playerSpatialProcessors.remove(it)
+        }
         fadingPlayer?.stop()
         fadingPlayer?.clearMediaItems()
         fadingPlayer?.release()
