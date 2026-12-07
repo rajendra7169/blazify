@@ -276,4 +276,10 @@
     <string name="new_version_available">కొత్త వెర్షన్ అందుబాటులో ఉంది</string>
     <string name="translation_models">అనువాద మోడల్స్</string>
     <string name="clear_translation_models">అనువాద నమూనాలను క్లియర్ చెయ్యండి</string>
+    <string name="pause">పాజ్</string>
+    <string name="theme_desc">మీ యాప్ థీమ్‌ను అనుకూలీకరించండి</string>
+    <string name="theme_colors">థీమ్ &amp; రంగులు</string>
+    <string name="theme_mode">థీమ్ మోడ్</string>
+    <string name="color_palette">రంగుల పాలెట్</string>
+    <string name="use_system_colors">సిస్టమ్ రంగులు ఉపయోగించు</string>
 </resources>
