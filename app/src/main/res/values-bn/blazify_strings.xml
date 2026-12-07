@@ -1438,4 +1438,37 @@
     <string name="player_design_radio">রেডিও</string>
     <string name="whats_new_radio_player_title">আপনার গান বাজায় একটি <annotation type="accent">পুরোনো দিনের রেডিও</annotation></string>
     <string name="whats_new_radio_player_desc">নতুন প্লেয়ার ডিজাইন: জানালায় কভার, গানের সঙ্গে এগোয় ডায়ালের কাঁটা, একটি নব চালানো ও পজের জন্য আর একটি ভলিউমের জন্য।</string>
+    <string name="together_tagline">বন্ধুরা যেখানেই থাকুক, একই মুহূর্তে একই গান শুনুন।</string>
+    <string name="together_your_name">আপনার নাম</string>
+    <string name="together_name_hint">রুমে বন্ধুরা এই নামটি দেখবে</string>
+    <string name="together_start_room">রুম শুরু করুন</string>
+    <string name="together_code_hint">আয়োজকের দেওয়া ৮ অক্ষরের কোড</string>
+    <string name="together_host_hint">গান বাছবেন আপনি। শেয়ার করার জন্য একটি কোড, একটি লিঙ্ক আর একটি QR কোড পাবেন।</string>
+    <string name="together_join_hint">আয়োজকের কাছে কোডটি চেয়ে নিন, অথবা তাঁর পাঠানো আমন্ত্রণ লিঙ্কটি খুলুন।</string>
+    <string name="together_paste">পেস্ট</string>
+    <string name="together_how_title">রুম কীভাবে কাজ করে</string>
+    <string name="together_how_sync_title">সবসময় একসাথে</string>
+    <string name="together_how_sync_desc">সবাই একই গানের একই সেকেন্ড শোনে। প্লে, পজ আর স্কিপ আয়োজকের হাতে।</string>
+    <string name="together_how_invite_title">নিজের মতো করে আমন্ত্রণ</string>
+    <string name="together_how_invite_desc">কোড, লিঙ্ক বা QR কোড শেয়ার করুন। আয়োজক প্রত্যেক অতিথিকে ঢুকতে দেন, অথবা সেটিংস থেকে সবাইকে স্বয়ংক্রিয়ভাবে ঢুকতে দেন।</string>
+    <string name="together_how_suggest_title">সবাই গান যোগ করে</string>
+    <string name="together_how_suggest_desc">অতিথিরা যেকোনো গানের মেনু থেকে গান প্রস্তাব করেন, আর কিউতে কী যাবে তা আয়োজক ঠিক করেন।</string>
+    <string name="together_how_free_title">বিনামূল্যে, অ্যাকাউন্ট ছাড়াই</string>
+    <string name="together_how_free_desc">শুধু একটি নাম বেছে নিন। সাইন-ইন নেই, কোনো খরচও নেই।</string>
+    <string name="together_listeners">শ্রোতা · %d</string>
+    <string name="together_away">দূরে</string>
+    <string name="together_manage_hint">কোনো শ্রোতাকে পরিচালনা করতে তাঁর ওপর ট্যাপ করুন</string>
+    <string name="together_now_playing">এখন চলছে</string>
+    <string name="together_playing">চলছে</string>
+    <string name="together_paused">পজ করা</string>
+    <string name="together_nothing_playing">এখনো কিছু চলছে না</string>
+    <string name="together_nothing_playing_host">যেকোনো গান চালান, রুমের সবাই শুনতে পাবে।</string>
+    <string name="together_nothing_playing_guest">আয়োজক এখনো কোনো গান বাছেননি।</string>
+    <string name="together_up_next">এরপর %dটি গান</string>
+    <string name="together_suggested_by">%s প্রস্তাব করেছেন</string>
+    <string name="together_share_invite">শেয়ার</string>
+    <string name="together_invite_text">Blazify-তে আমার সাথে শুনুন। রুম %1$s: %2$s</string>
+    <string name="together_qr">QR কোড</string>
+    <string name="together_scan_to_join">যোগ দিতে স্ক্যান করুন</string>
+    <string name="together_scan_desc">আমন্ত্রণ খুলতে এই কোডের দিকে ফোনের ক্যামেরা ধরুন।</string>
 </resources>
