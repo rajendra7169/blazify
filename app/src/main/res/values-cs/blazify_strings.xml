@@ -1462,4 +1462,37 @@
     <string name="player_design_radio">Rádio</string>
     <string name="whats_new_radio_player_title">Skladby vám hraje <annotation type="accent">staré rádio</annotation></string>
     <string name="whats_new_radio_player_desc">Nový vzhled přehrávače: obal v okénku, ručička stupnice, která sleduje skladbu, jeden knoflík pro přehrávání a pozastavení a druhý pro hlasitost.</string>
+    <string name="together_tagline">Poslouchejte stejnou skladbu ve stejnou chvíli jako vaši přátelé, ať jsou kdekoli.</string>
+    <string name="together_your_name">Vaše jméno</string>
+    <string name="together_name_hint">Přátelé uvidí toto jméno v místnosti</string>
+    <string name="together_start_room">Vytvořit místnost</string>
+    <string name="together_code_hint">Osmiznakový kód od hostitele</string>
+    <string name="together_host_hint">Hudbu vybíráte vy. Dostanete kód, odkaz a QR kód ke sdílení.</string>
+    <string name="together_join_hint">Požádejte hostitele o kód nebo otevřete odkaz s pozvánkou, který vám poslal.</string>
+    <string name="together_paste">Vložit</string>
+    <string name="together_how_title">Jak místnosti fungují</string>
+    <string name="together_how_sync_title">Vždy synchronně</string>
+    <string name="together_how_sync_desc">Všichni slyší stejnou sekundu stejné skladby. Přehrávání, pozastavení a přeskakování řídí hostitel.</string>
+    <string name="together_how_invite_title">Pozvěte po svém</string>
+    <string name="together_how_invite_desc">Sdílejte kód, odkaz nebo QR kód. Hostitel pouští každého hosta zvlášť, nebo v nastavení zapne automatické připojení pro všechny.</string>
+    <string name="together_how_suggest_title">Skladby přidává každý</string>
+    <string name="together_how_suggest_desc">Hosté navrhují skladby z nabídky kterékoli skladby a hostitel rozhoduje, co se dostane do fronty.</string>
+    <string name="together_how_free_title">Zdarma, bez účtu</string>
+    <string name="together_how_free_desc">Stačí si zvolit jméno. Žádné přihlášení a nic se neplatí.</string>
+    <string name="together_listeners">Posluchači · %d</string>
+    <string name="together_away">Pryč</string>
+    <string name="together_manage_hint">Klepnutím na posluchače ho můžete spravovat</string>
+    <string name="together_now_playing">Právě hraje</string>
+    <string name="together_playing">Hraje</string>
+    <string name="together_paused">Pozastaveno</string>
+    <string name="together_nothing_playing">Zatím nic nehraje</string>
+    <string name="together_nothing_playing_host">Pusťte jakoukoli skladbu a uslyší ji všichni v místnosti.</string>
+    <string name="together_nothing_playing_guest">Hostitel zatím nevybral skladbu.</string>
+    <string name="together_up_next">Další: %d</string>
+    <string name="together_suggested_by">Navrhl/a %s</string>
+    <string name="together_share_invite">Sdílet</string>
+    <string name="together_invite_text">Poslouchej se mnou v Blazify. Místnost %1$s: %2$s</string>
+    <string name="together_qr">QR kód</string>
+    <string name="together_scan_to_join">Naskenujte a připojte se</string>
+    <string name="together_scan_desc">Namiřte fotoaparát telefonu na tento kód a otevře se pozvánka.</string>
 </resources>
