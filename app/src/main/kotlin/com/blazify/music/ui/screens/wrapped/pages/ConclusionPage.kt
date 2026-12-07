@@ -22,18 +22,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.blazify.music.R
 import com.blazify.music.ui.screens.wrapped.WrappedConstants
-import com.blazify.music.ui.screens.wrapped.components.FloatingLogo
-import com.blazify.music.ui.screens.wrapped.components.Glow
+import com.blazify.music.ui.screens.wrapped.components.PulseLogo
 import com.blazify.music.ui.screens.wrapped.components.Reveal
 import com.blazify.music.ui.screens.wrapped.components.WrappedColors
 import com.blazify.music.ui.screens.wrapped.components.WrappedColumn
 import com.blazify.music.ui.screens.wrapped.components.WrappedSubline
 
 @Composable
-fun ConclusionPage(onClose: () -> Unit) {
-    val shown = rememberShown(true)
-    WrappedColumn(glow = Glow(0.5f, 0.4f)) {
-        Reveal(shown, 0) { FloatingLogo(size = 88.dp) }
+fun ConclusionPage(
+    isVisible: Boolean,
+    onClose: () -> Unit,
+) {
+    val shown = rememberShown(isVisible)
+    WrappedColumn {
+        Reveal(shown, 0) { PulseLogo(size = 88.dp) }
         Reveal(shown, 250) {
             Text(
                 text = stringResource(R.string.wrapped_thank_you),
@@ -51,7 +53,7 @@ fun ConclusionPage(onClose: () -> Unit) {
         Reveal(shown, 600) {
             Text(
                 text = "BLAZIFY · " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year(),
-                color = WrappedColors.Amber,
+                color = WrappedColors.Accent,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 3.sp,
@@ -62,7 +64,7 @@ fun ConclusionPage(onClose: () -> Unit) {
             OutlinedButton(
                 onClick = onClose,
                 shape = RoundedCornerShape(26.dp),
-                border = BorderStroke(1.5.dp, WrappedColors.Amber),
+                border = BorderStroke(1.5.dp, WrappedColors.Accent),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = WrappedColors.Text),
                 modifier = Modifier.height(52.dp),
             ) {

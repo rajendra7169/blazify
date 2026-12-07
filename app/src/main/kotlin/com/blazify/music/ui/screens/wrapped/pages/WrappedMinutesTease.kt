@@ -22,7 +22,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.blazify.music.ui.screens.wrapped.MessagePair
-import com.blazify.music.ui.screens.wrapped.components.Glow
 import com.blazify.music.ui.screens.wrapped.components.WrappedColors
 import com.blazify.music.ui.screens.wrapped.components.WrappedPage
 import kotlinx.coroutines.delay
@@ -32,15 +31,19 @@ fun WrappedMinutesTease(
     messagePair: MessagePair?,
     onNavigateForward: () -> Unit,
     isDataReady: Boolean,
+    isVisible: Boolean,
 ) {
-    LaunchedEffect(Unit) {
-        delay(3500)
-        onNavigateForward()
+    // The next page is composed ahead of time, so the countdown waits until this one is on screen.
+    LaunchedEffect(isVisible) {
+        if (isVisible) {
+            delay(3500)
+            onNavigateForward()
+        }
     }
-    WrappedPage(glow = Glow(0.5f, 0.85f), embers = 30) {
+    WrappedPage {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             AnimatedVisibility(
-                visible = messagePair != null && isDataReady,
+                visible = messagePair != null && isDataReady && isVisible,
                 enter = fadeIn(tween(1000)) + scaleIn(initialScale = 0.9f, animationSpec = tween(1000)),
             ) {
                 Text(

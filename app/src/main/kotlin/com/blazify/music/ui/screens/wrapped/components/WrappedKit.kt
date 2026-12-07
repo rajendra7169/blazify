@@ -8,24 +8,25 @@ package com.blazify.music.ui.screens.wrapped.components
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.RectF
-import android.graphics.Shader
-import android.graphics.Typeface
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -39,30 +40,51 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.Typeface
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -71,99 +93,137 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.blazify.music.R
+import kotlin.math.PI
+import kotlin.math.exp
+import kotlin.math.floor
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** The Blaze colours Wrapped is drawn in: the brand amber running into ember orange. */
-object WrappedColors {
-    val Amber = Color(0xFFFFA726)
-    val Ember = Color(0xFFFF7043)
-    val Deep = Color(0xFFE64A19)
-    val Text = Color.White
-    val Soft = Color.White.copy(alpha = 0.72f)
-    val Faint = Color.White.copy(alpha = 0.10f)
-    val Fire = Brush.linearGradient(listOf(Amber, Ember))
+/**
+ * Wrapped's colours. Dark is black with white type, the way people who use dark mode want it; light is
+ * near-white with near-black type. Amber is only an accent: the year, a stripe, a button, a ring.
+ */
+@Immutable
+data class WrappedPalette(
+    val dark: Boolean,
+    val background: Color,
+    val text: Color,
+    val soft: Color,
+    val faint: Color,
+    val card: Color,
+    val accent: Color,
+    val onAccent: Color,
+    val vinyl: Color,
+)
+
+private val DarkWrapped =
+    WrappedPalette(
+        dark = true,
+        background = Color.Black,
+        text = Color.White,
+        soft = Color.White.copy(alpha = 0.62f),
+        faint = Color.White.copy(alpha = 0.08f),
+        card = Color(0xFF141414),
+        accent = Color(0xFFFFA726),
+        onAccent = Color(0xFF1A0E00),
+        vinyl = Color(0xFF242424),
+    )
+
+private val LightWrapped =
+    WrappedPalette(
+        dark = false,
+        background = Color(0xFFFAFAFA),
+        text = Color(0xFF121212),
+        soft = Color(0xFF121212).copy(alpha = 0.62f),
+        faint = Color.Black.copy(alpha = 0.06f),
+        card = Color(0xFFEFEFEF),
+        accent = Color(0xFFEF6C00),
+        onAccent = Color.White,
+        vinyl = Color(0xFF161616),
+    )
+
+val LocalWrappedPalette = staticCompositionLocalOf { DarkWrapped }
+
+/** Picks the dark or light Wrapped palette from the app's own theme. */
+@Composable
+fun WrappedTheme(content: @Composable () -> Unit) {
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    CompositionLocalProvider(LocalWrappedPalette provides if (dark) DarkWrapped else LightWrapped, content = content)
 }
 
-/** Where a page's glow sits, as a fraction of its width and height. */
-data class Glow(val x: Float, val y: Float)
+object WrappedColors {
+    val Text: Color @Composable @ReadOnlyComposable get() = LocalWrappedPalette.current.text
+    val Soft: Color @Composable @ReadOnlyComposable get() = LocalWrappedPalette.current.soft
+    val Faint: Color @Composable @ReadOnlyComposable get() = LocalWrappedPalette.current.faint
+    val Card: Color @Composable @ReadOnlyComposable get() = LocalWrappedPalette.current.card
+    val Accent: Color @Composable @ReadOnlyComposable get() = LocalWrappedPalette.current.accent
+    val OnAccent: Color @Composable @ReadOnlyComposable get() = LocalWrappedPalette.current.onAccent
+    val Background: Color @Composable @ReadOnlyComposable get() = LocalWrappedPalette.current.background
+}
 
-/**
- * Every Wrapped page stands on this: black, one slow amber glow and embers drifting up. The
- * embers and the glow's breathing are read only while drawing, so they repaint without
- * recomposing the page.
- */
+/** Roboto Condensed bold italic: the scoreboard face for every big number. */
+val SportFamily: FontFamily =
+    FontFamily(Typeface(android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.BOLD_ITALIC)))
+
+/** Every Wrapped page stands on this: the plain background with Blaze flames and notes drifting up. */
 @Composable
 fun WrappedPage(
-    glow: Glow = Glow(0.5f, 0.35f),
-    embers: Int = 22,
+    particles: Int = 14,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val breathe = rememberInfiniteTransition(label = "glow")
-    val glowAlpha by breathe.animateFloat(
-        initialValue = 0.75f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(3200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "glowAlpha",
-    )
     Box(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(Color.Black)
-                .drawBehind {
-                    val center = Offset(size.width * glow.x, size.height * glow.y)
-                    drawCircle(
-                        brush =
-                            Brush.radialGradient(
-                                colors =
-                                    listOf(
-                                        WrappedColors.Amber.copy(alpha = 0.34f * glowAlpha),
-                                        WrappedColors.Ember.copy(alpha = 0.14f * glowAlpha),
-                                        Color.Transparent,
-                                    ),
-                                center = center,
-                                radius = size.maxDimension * 0.62f,
-                            ),
-                        radius = size.maxDimension * 0.62f,
-                        center = center,
-                    )
-                },
+                .background(LocalWrappedPalette.current.background),
     ) {
-        EmberField(count = embers)
+        MusicParticles(count = particles)
         content()
     }
 }
 
-private class Ember(
+private class Particle(
     val x: Float,
     val y: Float,
-    val radius: Float,
+    val size: Float,
     val speed: Float,
-    val sway: Float,
-    val warmth: Float,
+    val wobble: Float,
+    val phase: Float,
+    val flame: Boolean,
+    val warm: Boolean,
     val alpha: Float,
 )
 
-/** Small sparks rising and swaying, like embers off a fire. One clock drives them all. */
+/**
+ * Small Blaze flames and music notes floating up, tilting as they go. Mostly in the text colour at a
+ * whisper, a few in amber. One clock drives them all and they are read only while drawing.
+ */
 @Composable
-fun EmberField(count: Int = 22) {
-    val embers =
+fun MusicParticles(count: Int = 14) {
+    val palette = LocalWrappedPalette.current
+    val flame = painterResource(R.drawable.small_icon)
+    val note = painterResource(R.drawable.music_note)
+    val particles =
         remember(count) {
-            val random = Random(count * 31 + 7)
+            val random = Random(count * 17 + 3)
             List(count) {
-                Ember(
-                    x = random.nextFloat(),
+                Particle(
+                    x = 0.06f + random.nextFloat() * 0.88f,
                     y = random.nextFloat(),
-                    radius = 1.2f + random.nextFloat() * 2.8f,
-                    speed = 0.025f + random.nextFloat() * 0.06f,
-                    sway = random.nextFloat() * 6.28f,
-                    warmth = random.nextFloat(),
-                    alpha = 0.35f + random.nextFloat() * 0.5f,
+                    size = 12f + random.nextFloat() * 14f,
+                    speed = 0.012f + random.nextFloat() * 0.022f,
+                    wobble = 0.3f + random.nextFloat() * 0.5f,
+                    phase = random.nextFloat() * 6.28f,
+                    flame = random.nextFloat() < 0.4f,
+                    warm = random.nextFloat() < 0.3f,
+                    alpha = 0.10f + random.nextFloat() * 0.10f,
                 )
             }
         }
-    val clock = rememberInfiniteTransition(label = "embers")
+    val plain = remember(palette) { ColorFilter.tint(palette.text) }
+    val warm = remember(palette) { ColorFilter.tint(palette.accent) }
+    val strength = if (palette.dark) 1f else 0.75f
+    val clock = rememberInfiniteTransition(label = "particles")
     val seconds by clock.animateFloat(
         initialValue = 0f,
         targetValue = 600f,
@@ -172,16 +232,23 @@ fun EmberField(count: Int = 22) {
     )
     Canvas(Modifier.fillMaxSize()) {
         val t = seconds
-        embers.forEach { e ->
-            val y = ((e.y - t * e.speed) % 1f + 1f) % 1f
-            val x = e.x + sin(t * 0.7f + e.sway) * 0.018f
-            // Brightest low down, fading out as they rise.
-            val fade = (y * 1.3f).coerceIn(0f, 1f)
-            drawCircle(
-                color = lerp(WrappedColors.Amber, WrappedColors.Deep, e.warmth).copy(alpha = e.alpha * fade),
-                radius = e.radius.dp.toPx(),
-                center = Offset(x * size.width, y * size.height),
-            )
+        particles.forEach { p ->
+            val y = ((p.y - t * p.speed) % 1f + 1f) % 1f
+            val x = p.x + sin(t * p.wobble + p.phase) * 0.02f
+            // Fade in at the bottom edge and out at the top, so nothing pops.
+            val edge = minOf(y / 0.12f, (1f - y) / 0.12f, 1f).coerceIn(0f, 1f)
+            val s = p.size.dp.toPx()
+            translate(x * size.width - s / 2f, y * size.height - s / 2f) {
+                rotate(degrees = sin(t * p.wobble * 0.8f + p.phase) * 16f, pivot = Offset(s / 2f, s / 2f)) {
+                    with(if (p.flame) flame else note) {
+                        draw(
+                            size = Size(s, s),
+                            alpha = (p.alpha * (if (p.warm) 1.7f else 1f) * edge * strength).coerceAtMost(1f),
+                            colorFilter = if (p.warm) warm else plain,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -196,8 +263,8 @@ fun Reveal(
     AnimatedVisibility(
         visible = visible,
         enter =
-            fadeIn(tween(700, delayMillis = delay)) +
-                slideInVertically(tween(700, delayMillis = delay, easing = FastOutSlowInEasing)) { it / 3 },
+            fadeIn(tween(560, delayMillis = delay)) +
+                slideInVertically(tween(640, delayMillis = delay, easing = CubicBezierEasing(0.2f, 0.9f, 0.2f, 1f))) { it / 4 },
     ) {
         content()
     }
@@ -235,40 +302,168 @@ fun WrappedSubline(
     )
 }
 
+private class ScoreCell(
+    val x: Float,
+    val width: Float,
+    val digit: Int,
+    // For a digit: the ten glyphs of its own script, 0 to 9. Otherwise the one fixed glyph.
+    val glyphs: List<TextLayoutResult>,
+)
+
+private class ScoreLayout(
+    val cells: List<ScoreCell>,
+    val width: Float,
+    val height: Float,
+    val slant: Float,
+)
+
+private fun layoutScore(
+    measurer: TextMeasurer,
+    text: String,
+    style: TextStyle,
+): ScoreLayout {
+    val byZero = HashMap<Char, List<TextLayoutResult>>()
+    var x = 0f
+    var height = 0f
+    val cells =
+        text.map { c ->
+            if (Character.isDigit(c)) {
+                val value = Character.getNumericValue(c)
+                val zero = c - value
+                val glyphs = byZero.getOrPut(zero) { (0..9).map { measurer.measure((zero + it).toString(), style) } }
+                val w = glyphs.maxOf { it.size.width }.toFloat()
+                height = maxOf(height, glyphs.maxOf { it.size.height }.toFloat())
+                ScoreCell(x, w, value, glyphs).also { x += w }
+            } else {
+                val glyph = measurer.measure(c.toString(), style)
+                height = maxOf(height, glyph.size.height.toFloat())
+                ScoreCell(x, glyph.size.width.toFloat(), -1, listOf(glyph)).also { x += glyph.size.width }
+            }
+        }
+    return ScoreLayout(cells, x, height, style.fontSize.value)
+}
+
+private val SettleEasing = CubicBezierEasing(0.12f, 0f, 0f, 1f)
+
 /**
- * A big count in the Blaze gradient. It is sized once for its final value so the counting
- * up never makes it jump in size.
+ * A big number that rolls in like a stadium scoreboard: every digit spins on its own drum, the right
+ * ones faster, and they settle left to right. On landing it punches once and an amber speed stripe
+ * slides in under it. Works in any script's digits. All the motion is read while drawing, so it never
+ * recomposes.
  */
 @Composable
-fun FireNumber(
-    shown: () -> String,
-    finalText: String,
-    maxSize: Int = 120,
+fun ScoreNumber(
+    text: String,
+    play: Boolean,
+    modifier: Modifier = Modifier,
+    maxSize: Int = 128,
+    color: Color = WrappedColors.Text,
+    stripe: Boolean = true,
+    durationMillis: Int = 2100,
 ) {
+    val palette = LocalWrappedPalette.current
     val measurer = rememberTextMeasurer()
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
-        val base =
-            TextStyle(
-                brush = WrappedColors.Fire,
-                fontWeight = FontWeight.Black,
-                letterSpacing = (-2).sp,
-                textAlign = TextAlign.Center,
-            )
-        val style =
-            remember(finalText, constraints.maxWidth) {
-                var s = base.copy(fontSize = maxSize.sp)
-                while (measurer.measure(finalText, s).size.width > constraints.maxWidth && s.fontSize.value > 24f) {
-                    s = s.copy(fontSize = s.fontSize * 0.92f)
+    val roll = remember(text) { Animatable(0f) }
+    val land = remember(text) { Animatable(0f) }
+    LaunchedEffect(play, text) {
+        if (play && roll.value < 1f) {
+            roll.animateTo(1f, tween(durationMillis, easing = LinearEasing))
+            land.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 420f))
+        }
+    }
+    BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
+        val maxWidth = constraints.maxWidth.toFloat()
+        val layout =
+            remember(text, maxWidth) {
+                var fontSize = maxSize.toFloat()
+                fun build() = layoutScore(measurer, text, TextStyle(fontFamily = SportFamily, fontSize = fontSize.sp, letterSpacing = 0.sp))
+                var l = build()
+                while (l.width > maxWidth * 0.94f && fontSize > 28f) {
+                    fontSize *= 0.92f
+                    l = build()
                 }
-                s.copy(lineHeight = s.fontSize * 1.05f)
+                l
             }
-        Text(text = shown(), style = style, maxLines = 1)
+        val density = LocalDensity.current
+        val stripeHeight = with(density) { 7.dp.toPx() }
+        val stripeGap = with(density) { 2.dp.toPx() }
+        val overhang = layout.height * 0.12f
+        val digits = layout.cells.count { it.digit >= 0 }
+        Canvas(
+            modifier =
+                Modifier
+                    .size(
+                        width = with(density) { (layout.width + overhang * 2).toDp() },
+                        height = with(density) { (layout.height + stripeGap + stripeHeight).toDp() },
+                    ).graphicsLayer {
+                        val punch = sin(PI.toFloat() * land.value.coerceIn(0f, 1f)) * 0.07f
+                        scaleX = 1f + punch
+                        scaleY = 1f + punch
+                    },
+        ) {
+            val p = roll.value
+            var k = 0
+            layout.cells.forEach { cell ->
+                val left = overhang + cell.x
+                if (cell.digit < 0) {
+                    val g = cell.glyphs[0]
+                    drawText(g, color, topLeft = Offset(left, 0f), alpha = p.coerceIn(0f, 1f))
+                    return@forEach
+                }
+                // Digits settle left to right: the first lands at 72% of the roll, the last at 100%.
+                val end = if (digits > 1) 0.72f + 0.28f * k / (digits - 1) else 1f
+                val local = SettleEasing.transform((p / end).coerceIn(0f, 1f))
+                val travel = 10f * (2 + k) + cell.digit
+                val pos = local * travel
+                val whole = floor(pos).toInt()
+                val frac = pos - whole
+                val a = cell.glyphs[whole % 10]
+                val b = cell.glyphs[(whole + 1) % 10]
+                clipRect(left = left - overhang, top = 0f, right = left + cell.width + overhang, bottom = layout.height) {
+                    // The leaving digit fades as the arriving one firms up, so a spinning drum reads as a
+                    // soft blur instead of sliced glyphs.
+                    drawText(a, color, topLeft = Offset(left + (cell.width - a.size.width) / 2f, -frac * layout.height * 0.6f), alpha = 1f - frac)
+                    if (frac > 0.001f) {
+                        drawText(b, color, topLeft = Offset(left + (cell.width - b.size.width) / 2f, (1f - frac) * layout.height * 0.6f), alpha = frac)
+                    }
+                }
+                k++
+            }
+            if (stripe) {
+                val grow = land.value.coerceIn(0f, 1f)
+                if (grow > 0f) {
+                    val top = layout.height + stripeGap
+                    val slant = stripeHeight * 1.1f
+                    fun bar(
+                        from: Float,
+                        width: Float,
+                        alpha: Float,
+                    ) {
+                        val path =
+                            Path().apply {
+                                moveTo(from + slant, top)
+                                lineTo(from + slant + width, top)
+                                lineTo(from + width, top + stripeHeight)
+                                lineTo(from, top + stripeHeight)
+                                close()
+                            }
+                        drawPath(path, palette.accent.copy(alpha = alpha))
+                    }
+                    val full = layout.width
+                    val main = full * 0.42f * grow
+                    val start = overhang + (full - full * 0.62f) / 2f
+                    bar(start, main, 1f)
+                    bar(start + full * 0.42f + stripeHeight * 1.4f, full * 0.12f * grow, 0.55f)
+                    bar(start + full * 0.54f + stripeHeight * 2.8f, full * 0.05f * grow, 0.3f)
+                }
+            }
+        }
     }
 }
 
 /**
- * Artwork with a Blaze ring. Under the picture sits a gradient tile with an icon, so a
- * missing or failed picture still looks deliberate instead of empty.
+ * Artwork with a quiet tile underneath, so a missing or failed picture still looks deliberate. No
+ * ring on small pictures; [ring] draws a thin amber one on the big ones.
  */
 @Composable
 fun WrappedArt(
@@ -277,26 +472,23 @@ fun WrappedArt(
     circle: Boolean,
     contentDescription: String?,
     modifier: Modifier = Modifier,
-    ring: Dp = 2.dp,
+    ring: Dp = 0.dp,
 ) {
-    val shape: Shape = if (circle) CircleShape else RoundedCornerShape(size * 0.1f)
-    val inner: Shape = if (circle) CircleShape else RoundedCornerShape(size * 0.1f - 3.dp)
+    val palette = LocalWrappedPalette.current
+    val shape: Shape = if (circle) CircleShape else RoundedCornerShape(size * 0.08f)
     Box(
         modifier =
             modifier
                 .size(size)
-                .border(ring, WrappedColors.Fire, shape)
-                .padding(ring + 3.dp)
-                .clip(inner)
-                .background(
-                    Brush.linearGradient(listOf(WrappedColors.Amber.copy(alpha = 0.35f), WrappedColors.Deep.copy(alpha = 0.25f))),
-                ),
+                .then(if (ring > 0.dp) Modifier.border(ring, palette.accent, shape).padding(ring + 4.dp) else Modifier)
+                .clip(shape)
+                .background(palette.card),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(if (circle) R.drawable.person else R.drawable.music_note),
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.55f),
+            tint = palette.soft,
             modifier = Modifier.size(size * 0.34f),
         )
         if (!url.isNullOrBlank()) {
@@ -310,32 +502,109 @@ fun WrappedArt(
     }
 }
 
-/** A hero picture with a warm glow behind it. */
+/** Thin amber rings breathing out from behind a circle, like sound leaving a speaker. */
+private fun Modifier.soundRings(
+    t: () -> Float,
+    accent: Color,
+    baseRadius: () -> Float,
+    strength: () -> Float = { 1f },
+): Modifier =
+    drawBehind {
+        val r0 = baseRadius()
+        val s = strength()
+        for (k in 0 until 3) {
+            val p = (t() + k / 3f) % 1f
+            drawCircle(
+                color = accent.copy(alpha = 0.30f * (1f - p) * s),
+                radius = r0 * (1f + p * 0.85f),
+                style = Stroke(width = (0.6f + 1.4f * (1f - p)).dp.toPx()),
+            )
+        }
+    }
+
+/**
+ * The hero picture of a "your top …" page. A song or an album slides a vinyl record out from behind
+ * its cover, spinning; an artist's photo gets sound rings.
+ */
 @Composable
-fun GlowingArt(
+fun HeroArt(
     url: String?,
     size: Dp,
     circle: Boolean,
     contentDescription: String?,
+    play: Boolean,
 ) {
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size + 40.dp)) {
+    val palette = LocalWrappedPalette.current
+    val clock = rememberInfiniteTransition(label = "hero")
+    val turn by clock.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(if (circle) 2400 else 3600, easing = LinearEasing), RepeatMode.Restart),
+        label = "turn",
+    )
+    val out = remember { Animatable(0f) }
+    LaunchedEffect(play) { if (play) out.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 120f)) }
+
+    if (circle) {
+        val density = LocalDensity.current
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .size(size * 1.5f)
+                    .soundRings(
+                        t = { turn },
+                        accent = palette.accent,
+                        baseRadius = { with(density) { (size / 2).toPx() } },
+                        strength = { out.value.coerceIn(0f, 1f) },
+                    ),
+        ) {
+            WrappedArt(url = url, size = size, circle = true, contentDescription = contentDescription, ring = 2.dp)
+        }
+        return
+    }
+
+    val flame = painterResource(R.drawable.small_icon)
+    val labelTint = remember(palette) { ColorFilter.tint(palette.onAccent) }
+    val disc = size * 0.92f
+    val slide = size * 0.36f
+    Box(modifier = Modifier.size(width = size + slide, height = size)) {
+        Canvas(
+            modifier =
+                Modifier
+                    .align(Alignment.CenterStart)
+                    .offset(x = (size - disc) / 2)
+                    .size(disc)
+                    .graphicsLayer {
+                        translationX = slide.toPx() * out.value
+                        rotationZ = turn * 360f
+                    },
+        ) {
+            val r = this.size.minDimension / 2f
+            drawCircle(palette.vinyl, radius = r)
+            for (i in 0 until 9) {
+                drawCircle(Color.White.copy(alpha = 0.075f), radius = r * (0.40f + i * 0.066f), style = Stroke(1.dp.toPx()))
+            }
+            drawCircle(Color.White.copy(alpha = if (palette.dark) 0.12f else 0f), radius = r - 0.5.dp.toPx(), style = Stroke(1.dp.toPx()))
+            drawCircle(palette.accent, radius = r * 0.30f)
+            val g = r * 0.26f
+            translate(center.x - g / 2f, center.y - r * 0.22f - g / 2f) {
+                with(flame) { draw(Size(g, g), colorFilter = labelTint) }
+            }
+            drawCircle(palette.vinyl, radius = r * 0.045f)
+        }
         Box(
             Modifier
-                .size(size + 40.dp)
-                .drawBehind {
-                    drawCircle(
-                        Brush.radialGradient(
-                            listOf(WrappedColors.Ember.copy(alpha = 0.45f), Color.Transparent),
-                            radius = this.size.minDimension / 2f,
-                        ),
-                    )
-                },
-        )
-        WrappedArt(url = url, size = size, circle = circle, contentDescription = contentDescription, ring = 3.dp)
+                .align(Alignment.CenterStart)
+                .size(size)
+                .shadow(if (palette.dark) 0.dp else 14.dp, RoundedCornerShape(size * 0.08f)),
+        ) {
+            WrappedArt(url = url, size = size, circle = false, contentDescription = contentDescription)
+        }
     }
 }
 
-/** One row of a top-five list; the first gets a warm card under it. */
+/** One row of a top-five list; the first sits on a card. */
 @Composable
 fun RankRow(
     rank: Int,
@@ -344,46 +613,46 @@ fun RankRow(
     subtitle: String,
     circle: Boolean,
 ) {
+    val palette = LocalWrappedPalette.current
     val first = rank == 1
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(if (first) WrappedColors.Amber.copy(alpha = 0.14f) else Color.Transparent)
+                .clip(RoundedCornerShape(18.dp))
+                .background(if (first) palette.card else Color.Transparent)
                 .padding(horizontal = 12.dp, vertical = if (first) 12.dp else 8.dp),
     ) {
         Text(
             text = rank.toString(),
-            style = TextStyle(brush = WrappedColors.Fire, fontWeight = FontWeight.Black, fontSize = if (first) 34.sp else 28.sp),
+            color = if (first) palette.accent else palette.soft,
+            fontFamily = SportFamily,
+            fontSize = if (first) 36.sp else 30.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.width(40.dp),
         )
         Spacer(Modifier.width(12.dp))
-        WrappedArt(url = imageUrl, size = if (first) 64.dp else 54.dp, circle = circle, contentDescription = null, ring = 1.5.dp)
+        WrappedArt(url = imageUrl, size = if (first) 62.dp else 52.dp, circle = circle, contentDescription = null)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = WrappedColors.Text,
+                color = palette.text,
                 fontWeight = FontWeight.Bold,
                 fontSize = if (first) 18.sp else 16.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(text = subtitle, color = WrappedColors.Soft, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = subtitle, color = palette.soft, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
 /** A page laid out as a centred column over [WrappedPage]. */
 @Composable
-fun WrappedColumn(
-    glow: Glow = Glow(0.5f, 0.35f),
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    WrappedPage(glow = glow) {
+fun WrappedColumn(content: @Composable ColumnScope.() -> Unit) {
+    WrappedPage {
         Column(
             modifier = Modifier.fillMaxSize().padding(vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -393,40 +662,79 @@ fun WrappedColumn(
     }
 }
 
-/** A gently swaying logo, for the first and last pages. */
+/**
+ * The flame logo, alive: it springs in with a twist, then beats like a kick drum while thin amber
+ * sound rings leave it. No glow behind it.
+ */
 @Composable
-fun FloatingLogo(size: Dp) {
-    val float = rememberInfiniteTransition(label = "logo")
-    val lift by float.animateFloat(
-        initialValue = -6f,
-        targetValue = 6f,
-        animationSpec = infiniteRepeatable(tween(2600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "lift",
+fun PulseLogo(size: Dp) {
+    val palette = LocalWrappedPalette.current
+    val enter = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { enter.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 200f)) }
+    val clock = rememberInfiniteTransition(label = "beat")
+    val t by clock.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1500, easing = LinearEasing), RepeatMode.Restart),
+        label = "t",
     )
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size * 1.7f)) {
-        Box(
+    val density = LocalDensity.current
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
             Modifier
-                .size(size * 1.7f)
-                .drawBehind {
-                    drawCircle(
-                        Brush.radialGradient(
-                            listOf(WrappedColors.Amber.copy(alpha = 0.5f), Color.Transparent),
-                            radius = this.size.minDimension / 2f,
-                        ),
-                    )
-                },
-        )
-        androidx.compose.foundation.Image(
+                .size(size * 1.9f)
+                .soundRings(
+                    t = { t },
+                    accent = palette.accent,
+                    baseRadius = { with(density) { (size * 0.48f).toPx() } },
+                    strength = { enter.value.coerceIn(0f, 1f) },
+                ),
+    ) {
+        Image(
             painter = painterResource(R.drawable.blaze_logo),
             contentDescription = null,
-            modifier = Modifier.size(size).graphicsLayer { translationY = lift.dp.toPx() },
+            modifier =
+                Modifier.size(size).graphicsLayer {
+                    val e = enter.value
+                    val beat = if (t < 0.1f) t / 0.1f else exp(-(t - 0.1f) * 10f)
+                    val scale = (0.4f + 0.6f * e) * (1f + 0.06f * beat * e.coerceIn(0f, 1f))
+                    scaleX = scale
+                    scaleY = scale
+                    rotationZ = (1f - e) * -28f
+                    alpha = e.coerceIn(0f, 1f)
+                },
         )
     }
 }
 
+/** A small up-arrow that nudges upward, telling people the next page is a swipe away. */
+@Composable
+fun SwipeHint(modifier: Modifier = Modifier) {
+    val palette = LocalWrappedPalette.current
+    val clock = rememberInfiniteTransition(label = "hint")
+    val t by clock.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Restart),
+        label = "t",
+    )
+    Icon(
+        painter = painterResource(R.drawable.expand_less),
+        contentDescription = null,
+        tint = palette.soft,
+        modifier =
+            modifier.size(30.dp).graphicsLayer {
+                val up = if (t < 0.5f) t * 2f else 2f - t * 2f
+                translationY = -8.dp.toPx() * up
+                alpha = 0.35f + 0.5f * up
+            },
+    )
+}
+
 /**
- * The cover of the year's playlist, drawn here rather than shipped as a picture: the Blaze
- * gradient, rings like the Together orbit, the glyph, BLAZIFY / WRAPPED and the year.
+ * The cover of the year's playlist, drawn here rather than shipped as a picture: black, faint rings,
+ * the amber glyph, BLAZIFY / WRAPPED and the year in amber.
  */
 object WrappedCover {
     fun render(
@@ -437,30 +745,27 @@ object WrappedCover {
         val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = android.graphics.Canvas(bitmap)
         val s = size.toFloat()
+        val amber = 0xFFFFA726.toInt()
 
-        val bg = Paint(Paint.ANTI_ALIAS_FLAG)
-        bg.shader = LinearGradient(0f, 0f, s, s, intArrayOf(0xFFFFB74D.toInt(), 0xFFFF7043.toInt(), 0xFFD84315.toInt()), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
-        canvas.drawRect(0f, 0f, s, s, bg)
+        canvas.drawColor(0xFF0B0B0B.toInt())
 
         val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             color = android.graphics.Color.WHITE
+            strokeWidth = s * 0.004f
         }
-        val cx = s * 0.78f
-        val cy = s * 0.26f
-        listOf(0.16f to 0.55f, 0.27f to 0.35f, 0.40f to 0.22f, 0.55f to 0.12f).forEach { (r, a) ->
+        val cx = s * 0.80f
+        val cy = s * 0.24f
+        listOf(0.14f to 0.16f, 0.25f to 0.11f, 0.38f to 0.07f, 0.53f to 0.04f).forEach { (r, a) ->
             ring.alpha = (a * 255).toInt()
-            ring.strokeWidth = s * 0.006f
             canvas.drawCircle(cx, cy, s * r, ring)
         }
-        val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
-        canvas.drawCircle(cx - s * 0.27f * 0.71f, cy + s * 0.27f * 0.71f, s * 0.022f, dot)
-        dot.alpha = 170
-        canvas.drawCircle(cx + s * 0.40f, cy + s * 0.04f, s * 0.016f, dot)
+        val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = amber }
+        canvas.drawCircle(cx - s * 0.25f * 0.71f, cy + s * 0.25f * 0.71f, s * 0.018f, dot)
 
         BitmapFactory.decodeResource(context.resources, R.drawable.small_icon)?.let { glyph ->
             val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
-                colorFilter = PorterDuffColorFilter(android.graphics.Color.WHITE, PorterDuff.Mode.SRC_IN)
+                colorFilter = PorterDuffColorFilter(amber, PorterDuff.Mode.SRC_IN)
             }
             val g = s * 0.11f
             canvas.drawBitmap(glyph, null, RectF(s * 0.07f, s * 0.07f, s * 0.07f + g, s * 0.07f + g), p)
@@ -468,7 +773,8 @@ object WrappedCover {
 
         val brand = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = android.graphics.Color.WHITE
-            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+            alpha = 190
+            typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD)
             textSize = s * 0.05f
             letterSpacing = 0.32f
         }
@@ -476,101 +782,101 @@ object WrappedCover {
 
         val word = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = android.graphics.Color.WHITE
-            typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
+            typeface = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.BOLD)
             textSize = s * 0.15f
             letterSpacing = -0.01f
         }
         canvas.drawText("WRAPPED", s * 0.065f, s * 0.70f, word)
 
         val yearPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xFF2A0E00.toInt()
-            typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
-            textSize = s * 0.27f
-            letterSpacing = -0.03f
+            color = amber
+            typeface = android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.BOLD_ITALIC)
+            textSize = s * 0.30f
         }
-        canvas.drawText(year.toString(), s * 0.055f, s * 0.93f, yearPaint)
+        canvas.drawText(year.toString(), s * 0.055f, s * 0.94f, yearPaint)
         return bitmap
     }
 }
 
-/** The Home card that offers Wrapped: the Blaze gradient, rings, the year and an Open pill. */
+/**
+ * The Home card that offers Wrapped. It sits on the app's own card colour, so it is dark in dark mode
+ * and light in light mode, with amber only on the year, the glyph and the Open button.
+ */
 @Composable
 fun WrappedHomeCard(
     ready: Boolean,
     onOpen: () -> Unit,
 ) {
-    val year = com.blazify.music.ui.screens.wrapped.WrappedConstants.year()
-    Box(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFFFFA726), Color(0xFFFF7043), Color(0xFFD84315))))
-                .drawBehind {
-                    val c = Offset(size.width * 0.86f, size.height * 0.22f)
-                    listOf(0.30f to 0.35f, 0.52f to 0.22f, 0.76f to 0.12f).forEach { (r, a) ->
-                        drawCircle(
-                            Color.White.copy(alpha = a),
-                            radius = size.height * r,
-                            center = c,
-                            style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()),
-                        )
-                    }
-                },
-    ) {
-        Text(
-            text = year.toString(),
-            color = Color(0xFF2A0E00).copy(alpha = 0.22f),
-            fontSize = 84.sp,
-            fontWeight = FontWeight.Black,
-            letterSpacing = (-3).sp,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 12.dp),
-        )
-        Column(modifier = Modifier.padding(20.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(painterResource(R.drawable.small_icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
+    WrappedTheme {
+        val palette = LocalWrappedPalette.current
+        val year = com.blazify.music.ui.screens.wrapped.WrappedConstants.year()
+        val container = MaterialTheme.colorScheme.surfaceContainer
+        val onContainer = MaterialTheme.colorScheme.onSurface
+        val ringColor = onContainer.copy(alpha = 0.07f)
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(container)
+                    .drawBehind {
+                        val c = Offset(size.width * 0.88f, size.height * 0.2f)
+                        listOf(0.28f, 0.50f, 0.74f).forEach { r ->
+                            drawCircle(ringColor, radius = size.height * r, center = c, style = Stroke(1.dp.toPx()))
+                        }
+                    },
+        ) {
+            Text(
+                text = year.toString(),
+                color = palette.accent.copy(alpha = 0.16f),
+                fontFamily = SportFamily,
+                fontSize = 92.sp,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 14.dp),
+            )
+            Column(modifier = Modifier.padding(20.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.small_icon), contentDescription = null, tint = palette.accent, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = "BLAZIFY · " + stringResource(R.string.wrapped_group_title).uppercase() + " $year",
+                        color = onContainer.copy(alpha = 0.7f),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 2.sp,
+                    )
+                }
+                Spacer(Modifier.size(12.dp))
                 Text(
-                    text = "BLAZIFY · " + androidx.compose.ui.res.stringResource(R.string.wrapped_group_title).uppercase() + " $year",
-                    color = Color.White,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 2.sp,
+                    text = stringResource(R.string.wrapped_ready_title),
+                    color = onContainer,
+                    fontSize = 24.sp,
+                    lineHeight = 28.sp,
+                    fontWeight = FontWeight.Black,
                 )
-            }
-            Spacer(Modifier.size(12.dp))
-            Text(
-                text = androidx.compose.ui.res.stringResource(R.string.wrapped_ready_title),
-                color = Color.White,
-                fontSize = 24.sp,
-                lineHeight = 28.sp,
-                fontWeight = FontWeight.Black,
-            )
-            Spacer(Modifier.size(4.dp))
-            Text(
-                text = androidx.compose.ui.res.stringResource(R.string.wrapped_ready_subtitle),
-                color = Color.White.copy(alpha = 0.85f),
-                fontSize = 14.sp,
-            )
-            Spacer(Modifier.size(16.dp))
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(if (ready) Color(0xFF1A0A00) else Color(0xFF1A0A00).copy(alpha = 0.5f))
-                        .then(if (ready) Modifier.clickableNoRipple(onOpen) else Modifier)
-                        .padding(horizontal = 26.dp, vertical = 11.dp),
-            ) {
-                if (ready) {
-                    Text(androidx.compose.ui.res.stringResource(R.string.open), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                } else {
-                    com.blazify.music.ui.component.BlazeLoader(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = Color.White)
+                Spacer(Modifier.size(4.dp))
+                Text(
+                    text = stringResource(R.string.wrapped_ready_subtitle),
+                    color = onContainer.copy(alpha = 0.65f),
+                    fontSize = 14.sp,
+                )
+                Spacer(Modifier.size(16.dp))
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(if (ready) palette.accent else palette.accent.copy(alpha = 0.4f))
+                            .then(if (ready) Modifier.clickable(onClick = onOpen) else Modifier)
+                            .padding(horizontal = 26.dp, vertical = 11.dp),
+                ) {
+                    if (ready) {
+                        Text(stringResource(R.string.open), color = palette.onAccent, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    } else {
+                        com.blazify.music.ui.component.BlazeLoader(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = palette.onAccent)
+                    }
                 }
             }
         }
     }
 }
-
-private fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier = this.then(Modifier.clickable(onClick = onClick))

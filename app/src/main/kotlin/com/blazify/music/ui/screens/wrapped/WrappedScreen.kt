@@ -35,6 +35,10 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -200,17 +204,19 @@ fun WrappedScreenContent() {
         }
     }
 
+    com.blazify.music.ui.screens.wrapped.components.WrappedTheme {
+    val palette = com.blazify.music.ui.screens.wrapped.components.LocalWrappedPalette.current
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     // The Blaze stamp on every page: glyph, BLAZIFY WRAPPED and the year.
                     androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        Icon(painterResource(R.drawable.small_icon), null, tint = com.blazify.music.ui.screens.wrapped.components.WrappedColors.Amber, modifier = androidx.compose.ui.Modifier.size(18.dp))
+                        Icon(painterResource(R.drawable.small_icon), null, tint = palette.accent, modifier = androidx.compose.ui.Modifier.size(18.dp))
                         androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.width(8.dp))
                         Text(
                             text = "BLAZIFY " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year(),
-                            color = Color.White,
+                            color = palette.text,
                             fontSize = 13.sp,
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             letterSpacing = 2.sp,
@@ -219,27 +225,57 @@ fun WrappedScreenContent() {
                 },
                 navigationIcon = {
                     IconButton(onClick = onClose) {
-                        Icon(painterResource(R.drawable.arrow_back), stringResource(R.string.back_button_desc), tint = Color.White)
+                        Icon(painterResource(R.drawable.arrow_back), stringResource(R.string.back_button_desc), tint = palette.text)
                     }
                 },
                 actions = {
                     IconButton(onClick = { audioService.toggleMute() }) {
                         val icon = if (isMuted) R.drawable.volume_off else R.drawable.volume_up
-                        Icon(painterResource(icon), "Mute", tint = Color.White)
+                        Icon(painterResource(icon), "Mute", tint = palette.text)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
-        containerColor = Color.Black,
+        containerColor = palette.background,
     ) { paddingValues ->
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().padding(paddingValues)) {
         VerticalPager(
             state = pagerState,
-            modifier =
+            beyondViewportPageCount = 1,
+            flingBehavior =
+                androidx.compose.foundation.pager.PagerDefaults.flingBehavior(
+                    state = pagerState,
+                    snapAnimationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.9f, stiffness = 240f),
+                ),
+            modifier = Modifier.fillMaxSize(),
+        ) { page ->
+            // A page leaving upward sinks back: it shrinks, dims, rounds its corners and moves at half
+            // speed, while the next one slides over it. Read only in the layer, so it never recomposes.
+            androidx.compose.foundation.layout.Box(
                 Modifier
                     .fillMaxSize()
-                    .padding(paddingValues),
-        ) { page ->
+                    .graphicsLayer {
+                        val offset = (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
+                        if (offset > 0f) {
+                            val o = offset.coerceAtMost(1f)
+                            translationY = size.height * o * 0.55f
+                            val scale = 1f - 0.10f * o
+                            scaleX = scale
+                            scaleY = scale
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape((28f * o).dp)
+                            clip = true
+                        } else if (offset < 0f) {
+                            val o = (-offset).coerceAtMost(1f)
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = (28f * o).dp, topEnd = (28f * o).dp)
+                            clip = true
+                        }
+                    }.drawWithContent {
+                        drawContent()
+                        val offset = (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
+                        if (offset > 0f) drawRect(Color.Black.copy(alpha = (if (palette.dark) 0.7f else 0.35f) * offset.coerceAtMost(1f)))
+                    },
+            ) {
             when (screens[page]) {
                 is WrappedScreenType.Welcome -> {
                     WrappedIntro { scope.launch { pagerState.animateScrollToPage(page = 1) } }
@@ -250,6 +286,7 @@ fun WrappedScreenContent() {
                         messagePair = messagePair,
                         onNavigateForward = { scope.launch { pagerState.animateScrollToPage(page = 2) } },
                         isDataReady = state.isDataReady,
+                        isVisible = pagerState.currentPage == page,
                     )
                 }
 
@@ -325,12 +362,66 @@ fun WrappedScreenContent() {
                 }
 
                 is WrappedScreenType.Playlist -> {
-                    PlaylistPage()
+                    PlaylistPage(isVisible = pagerState.currentPage == page)
                 }
 
                 is WrappedScreenType.Conclusion -> {
-                    ConclusionPage(onClose = onClose)
+                    ConclusionPage(isVisible = pagerState.currentPage == page, onClose = onClose)
                 }
+            }
+            }
+        }
+        WrappedProgress(
+            count = screens.size,
+            current = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
+            modifier = Modifier.align(androidx.compose.ui.Alignment.CenterEnd),
+        )
+        val showHint = pagerState.currentPage in 2 until screens.size - 1
+        androidx.compose.animation.AnimatedVisibility(
+            visible = showHint,
+            enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(600, delayMillis = 1800)),
+            exit = androidx.compose.animation.fadeOut(),
+            modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(bottom = 18.dp),
+        ) {
+            com.blazify.music.ui.screens.wrapped.components.SwipeHint()
+        }
+        }
+    }
+    }
+}
+
+/**
+ * Reels-style page counter: a thin vertical line of segments on the right edge. Pages already seen and
+ * the current one are amber, the one swiping in fills as you drag, the rest are faint.
+ */
+@Composable
+private fun WrappedProgress(
+    count: Int,
+    current: () -> Float,
+    modifier: Modifier = Modifier,
+) {
+    val palette = com.blazify.music.ui.screens.wrapped.components.LocalWrappedPalette.current
+    androidx.compose.foundation.Canvas(
+        modifier
+            .padding(end = 7.dp)
+            .width(3.dp)
+            .height((count * 22).dp),
+    ) {
+        val gap = 5.dp.toPx()
+        val h = (size.height - gap * (count - 1)) / count
+        val c = current()
+        val radius = androidx.compose.ui.geometry.CornerRadius(size.width / 2f)
+        for (i in 0 until count) {
+            val y = i * (h + gap)
+            drawRoundRect(palette.faint, topLeft = androidx.compose.ui.geometry.Offset(0f, y), size = androidx.compose.ui.geometry.Size(size.width, h), cornerRadius = radius)
+            val fill = (c + 1f - i).coerceIn(0f, 1f)
+            if (fill > 0f) {
+                drawRoundRect(
+                    if (i <= c.toInt()) palette.accent else palette.soft,
+                    topLeft = androidx.compose.ui.geometry.Offset(0f, y),
+                    size = androidx.compose.ui.geometry.Size(size.width, h * fill),
+                    cornerRadius = radius,
+                )
             }
         }
     }

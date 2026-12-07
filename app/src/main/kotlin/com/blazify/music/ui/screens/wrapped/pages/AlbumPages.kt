@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.blazify.music.R
 import com.blazify.music.db.entities.Album
-import com.blazify.music.ui.screens.wrapped.components.Glow
 
 @Composable
 fun WrappedTotalAlbumsScreen(
@@ -21,7 +20,6 @@ fun WrappedTotalAlbumsScreen(
         count = uniqueAlbumCount.toLong(),
         subtitle = stringResource(R.string.wrapped_total_albums_subtitle),
         isVisible = isVisible,
-        glow = Glow(0.15f, 0.75f),
     )
 }
 
@@ -39,7 +37,6 @@ fun WrappedTopAlbumScreen(
         minutesLine = stringResource(R.string.wrapped_album_listening_time, (topAlbum?.timeListened ?: 0L) / 60000),
         imageDescription = stringResource(R.string.album_art_for, topAlbum?.title ?: ""),
         isVisible = isVisible,
-        glow = Glow(0.5f, 0.36f),
     )
 }
 
@@ -53,7 +50,6 @@ fun WrappedTop5AlbumsScreen(
         title = stringResource(R.string.wrapped_top_5_albums_title),
         items = topAlbums,
         isVisible = isVisible,
-        glow = Glow(0.85f, 0.85f),
         circle = false,
     ) { album ->
         Triple(album.thumbnailUrl, album.title, minutes.format((album.timeListened ?: 0L) / 60000))

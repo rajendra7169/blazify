@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.blazify.music.R
 import com.blazify.music.db.entities.Artist
-import com.blazify.music.ui.screens.wrapped.components.Glow
 
 @Composable
 fun WrappedTop5ArtistsScreen(
@@ -21,7 +20,6 @@ fun WrappedTop5ArtistsScreen(
         title = stringResource(R.string.wrapped_top_5_artists_title),
         items = topArtists,
         isVisible = isVisible,
-        glow = Glow(0.8f, 0.2f),
         circle = true,
     ) { artist ->
         Triple(artist.artist.thumbnailUrl, artist.artist.name, minutes.format((artist.timeListened ?: 0) / 60000))

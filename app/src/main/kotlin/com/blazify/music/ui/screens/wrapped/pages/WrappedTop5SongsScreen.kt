@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.blazify.music.R
 import com.blazify.music.db.entities.SongWithStats
-import com.blazify.music.ui.screens.wrapped.components.Glow
 
 @Composable
 fun WrappedTop5SongsScreen(
@@ -21,7 +20,6 @@ fun WrappedTop5SongsScreen(
         title = stringResource(R.string.wrapped_top_5_songs_title),
         items = topSongs,
         isVisible = isVisible,
-        glow = Glow(0.2f, 0.15f),
         circle = false,
     ) { song ->
         val sub = listOfNotNull(song.artistName?.takeIf { it.isNotBlank() }, minutes.format((song.timeListened ?: 0L) / 60000)).joinToString(" · ")

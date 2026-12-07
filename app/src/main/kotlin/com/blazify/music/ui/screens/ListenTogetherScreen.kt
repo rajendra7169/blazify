@@ -29,6 +29,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,8 +84,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -551,7 +552,7 @@ private fun TogetherHero() {
                 val inner = outer * 0.68f
                 drawCircle(ring.copy(alpha = 0.55f), radius = outer, center = c, style = Stroke(1.dp.toPx()))
                 drawCircle(ring.copy(alpha = 0.85f), radius = inner, center = c, style = Stroke(1.dp.toPx()))
-                drawCircle(primary.copy(alpha = 0.10f), radius = inner * 0.86f, center = c)
+                drawCircle(primary.copy(alpha = 0.05f), radius = inner * 0.86f, center = c)
                 val a = angle * 2f * PI.toFloat()
                 fun dot(radius: Float, phase: Float, dotRadius: Float, color: Color) {
                     val t = a + phase
@@ -567,13 +568,14 @@ private fun TogetherHero() {
                     Modifier
                         .size(84.dp)
                         .clip(CircleShape)
-                        .background(Brush.linearGradient(listOf(primary, tertiary))),
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .border(1.5.dp, primary.copy(alpha = 0.7f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     painter = painterResource(R.drawable.group),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimary,
+                    tint = primary,
                     modifier = Modifier.size(40.dp),
                 )
             }
@@ -702,13 +704,13 @@ private fun ModeSwitch(
                 .width(half)
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(20.dp))
-                .background(MaterialTheme.colorScheme.primary),
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
         )
         Row(Modifier.fillMaxSize()) {
             listOf(false to R.string.host_label, true to R.string.join_room).forEach { (isJoin, label) ->
                 val selected = isJoin == joinMode
                 val color by animateColorAsState(
-                    if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     label = "segment",
                 )
                 Box(
@@ -747,8 +749,9 @@ private fun StartOrJoinCard(
     val context = LocalContext.current
     val fieldColors =
         OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+            // An inset pill: no outline (and no label notch cut into one) until the field is in use.
+            focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+            unfocusedBorderColor = Color.Transparent,
             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
             unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         )
@@ -773,7 +776,7 @@ private fun StartOrJoinCard(
             OutlinedTextField(
                 value = usernameInput,
                 onValueChange = onUsernameChange,
-                label = { Text(stringResource(R.string.together_your_name)) },
+                placeholder = { Text(stringResource(R.string.together_your_name)) },
                 supportingText = { Text(stringResource(R.string.together_name_hint)) },
                 leadingIcon = { Icon(painterResource(R.drawable.person), null, tint = MaterialTheme.colorScheme.primary) },
                 trailingIcon = {
@@ -784,7 +787,7 @@ private fun StartOrJoinCard(
                     }
                 },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(28.dp),
                 colors = fieldColors,
                 modifier = Modifier.fillMaxWidth().onFocusChanged { if (it.isFocused) onFieldFocused() },
             )
@@ -797,7 +800,6 @@ private fun StartOrJoinCard(
                         val code = if (text.length > 8) roomCodeIn(text) else text.uppercase()
                         if (code != null && code.length <= 8) onRoomCodeChange(code.filter { it.isLetterOrDigit() })
                     },
-                    label = { Text(stringResource(R.string.room_code)) },
                     placeholder = { Text(stringResource(R.string.together_code_hint)) },
                     leadingIcon = { Icon(painterResource(R.drawable.group), null, tint = MaterialTheme.colorScheme.primary) },
                     trailingIcon = {
@@ -822,7 +824,7 @@ private fun StartOrJoinCard(
                     },
                     textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace, letterSpacing = 3.sp),
                     singleLine = true,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(28.dp),
                     colors = fieldColors,
                     modifier =
                         Modifier
@@ -853,15 +855,26 @@ private fun StartOrJoinCard(
             val hasUsername = usernameInput.trim().isNotBlank() || savedUsername.isNotBlank()
             val busy = if (joinMode) isJoiningRoom else isCreatingRoom
             val ready = hasUsername && !busy && (!joinMode || roomCodeInput.length == 8)
+            // Dark themes give a pale primary, so a filled button becomes a bright slab there; in dark mode
+            // it is a deep tinted button with the colour in the text and edge instead.
+            val darkUi = MaterialTheme.colorScheme.background.luminance() < 0.5f
+            val primary = MaterialTheme.colorScheme.primary
+            val buttonContent = if (darkUi) primary else MaterialTheme.colorScheme.onPrimary
             Button(
                 onClick = if (joinMode) onJoin else onStart,
                 enabled = ready,
                 modifier = Modifier.fillMaxWidth().height(54.dp),
                 shape = RoundedCornerShape(27.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+                border = if (darkUi && ready) BorderStroke(1.dp, primary.copy(alpha = 0.45f)) else null,
+                colors =
+                    if (darkUi) {
+                        ButtonDefaults.buttonColors(containerColor = primary.copy(alpha = 0.16f), contentColor = primary)
+                    } else {
+                        ButtonDefaults.buttonColors(containerColor = primary)
+                    },
             ) {
                 if (busy) {
-                    BlazeLoader(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
+                    BlazeLoader(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = buttonContent)
                 } else {
                     Icon(
                         painter = painterResource(if (joinMode) R.drawable.login else R.drawable.add),
@@ -964,35 +977,37 @@ private fun RoomCard(
     onShare: () -> Unit,
     onQr: () -> Unit,
 ) {
-    val onGradient = MaterialTheme.colorScheme.onPrimary
+    val accent = MaterialTheme.colorScheme.primary
+    val softText = MaterialTheme.colorScheme.onSurfaceVariant
     Box(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary))),
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f), RoundedCornerShape(24.dp)),
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = stringResource(R.string.room_code),
                     style = MaterialTheme.typography.labelLarge,
-                    color = onGradient.copy(alpha = 0.85f),
+                    color = softText,
                     modifier = Modifier.weight(1f),
                 )
-                Surface(shape = RoundedCornerShape(50), color = onGradient.copy(alpha = 0.18f)) {
+                Surface(shape = RoundedCornerShape(50), color = accent.copy(alpha = 0.14f)) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) {
                         Icon(
                             painterResource(if (isHost) R.drawable.crown else R.drawable.person),
                             contentDescription = null,
-                            tint = onGradient,
+                            tint = accent,
                             modifier = Modifier.size(14.dp),
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
                             text = stringResource(if (isHost) R.string.listen_together_you_are_host else R.string.listen_together_you_are_guest),
                             style = MaterialTheme.typography.labelMedium,
-                            color = onGradient,
+                            color = accent,
                         )
                     }
                 }
@@ -1005,12 +1020,12 @@ private fun RoomCard(
                                 .weight(1f)
                                 .aspectRatio(0.78f)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(onGradient.copy(alpha = 0.16f)),
+                                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             text = letter.toString(),
-                            color = onGradient,
+                            color = accent,
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
                             fontSize = 22.sp,
@@ -1021,7 +1036,7 @@ private fun RoomCard(
             Text(
                 text = stringResource(R.string.together_listeners, listenerCount),
                 style = MaterialTheme.typography.bodyMedium,
-                color = onGradient.copy(alpha = 0.85f),
+                color = softText,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 GlassAction(R.drawable.content_copy, R.string.copy_code, onCopyCode, Modifier.weight(1f))
@@ -1039,17 +1054,16 @@ private fun GlassAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val onGradient = MaterialTheme.colorScheme.onPrimary
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        color = onGradient.copy(alpha = 0.18f),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = modifier,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 10.dp)) {
-            Icon(painterResource(icon), contentDescription = null, tint = onGradient, modifier = Modifier.size(20.dp))
+            Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
             Spacer(Modifier.height(4.dp))
-            Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = onGradient, maxLines = 1)
+            Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
         }
     }
 }

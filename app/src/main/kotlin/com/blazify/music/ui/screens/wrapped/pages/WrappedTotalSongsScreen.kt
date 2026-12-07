@@ -8,7 +8,6 @@ package com.blazify.music.ui.screens.wrapped.pages
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.blazify.music.R
-import com.blazify.music.ui.screens.wrapped.components.Glow
 
 @Composable
 fun WrappedTotalSongsScreen(
@@ -20,6 +19,5 @@ fun WrappedTotalSongsScreen(
         count = uniqueSongCount.toLong(),
         subtitle = stringResource(R.string.wrapped_total_songs_subtitle),
         isVisible = isVisible,
-        glow = Glow(0.15f, 0.25f),
     )
 }

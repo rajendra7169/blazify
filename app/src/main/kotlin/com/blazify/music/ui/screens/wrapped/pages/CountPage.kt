@@ -5,20 +5,15 @@
 
 package com.blazify.music.ui.screens.wrapped.pages
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,19 +25,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.blazify.music.R
-import com.blazify.music.ui.screens.wrapped.components.FireNumber
-import com.blazify.music.ui.screens.wrapped.components.Glow
-import com.blazify.music.ui.screens.wrapped.components.GlowingArt
+import com.blazify.music.ui.screens.wrapped.components.HeroArt
 import com.blazify.music.ui.screens.wrapped.components.RankRow
 import com.blazify.music.ui.screens.wrapped.components.Reveal
+import com.blazify.music.ui.screens.wrapped.components.ScoreNumber
 import com.blazify.music.ui.screens.wrapped.components.WrappedColors
 import com.blazify.music.ui.screens.wrapped.components.WrappedColumn
 import com.blazify.music.ui.screens.wrapped.components.WrappedHeadline
@@ -56,30 +52,25 @@ internal fun rememberShown(isVisible: Boolean): Boolean {
     return shown
 }
 
-/** "You've listened to / 1,234 / unique songs!": a count rising in the Blaze gradient. */
+/** "You've listened to / 1,234 / unique songs!": the count rolls in on a scoreboard. */
 @Composable
 internal fun CountPage(
     title: String,
     count: Long,
     subtitle: String,
     isVisible: Boolean,
-    glow: Glow,
     above: (@Composable () -> Unit)? = null,
     below: (@Composable () -> Unit)? = null,
 ) {
     val shown = rememberShown(isVisible)
-    val counter = remember { Animatable(0f) }
-    LaunchedEffect(isVisible, count) {
-        if (isVisible && count > 0) counter.animateTo(count.toFloat(), tween(1600, easing = FastOutSlowInEasing))
-    }
-    WrappedColumn(glow = glow) {
+    WrappedColumn {
         Reveal(shown, 100) { above?.invoke() ?: WrappedHeadline(title) }
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(18.dp))
         Reveal(shown, 250) {
-            FireNumber(shown = { "%,d".format(counter.value.toLong()) }, finalText = "%,d".format(count))
+            ScoreNumber(text = "%,d".format(count), play = shown && count > 0)
         }
-        Spacer(Modifier.height(12.dp))
-        Reveal(shown, 600) { below?.invoke() ?: WrappedSubline(subtitle) }
+        Spacer(Modifier.height(14.dp))
+        Reveal(shown, 700) { below?.invoke() ?: WrappedSubline(subtitle) }
     }
 }
 
@@ -94,14 +85,15 @@ internal fun HeroPage(
     minutesLine: String,
     imageDescription: String,
     isVisible: Boolean,
-    glow: Glow,
 ) {
     val shown = rememberShown(isVisible)
-    WrappedColumn(glow = glow) {
+    WrappedColumn {
         Reveal(shown, 100) { WrappedHeadline(title) }
-        Spacer(Modifier.height(4.dp))
-        Reveal(shown, 300) { GlowingArt(url = imageUrl, size = 200.dp, circle = circle, contentDescription = imageDescription) }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(if (circle) 6.dp else 22.dp))
+        Reveal(shown, 300) {
+            HeroArt(url = imageUrl, size = if (circle) 196.dp else 210.dp, circle = circle, contentDescription = imageDescription, play = shown)
+        }
+        Spacer(Modifier.height(if (circle) 6.dp else 22.dp))
         Reveal(shown, 550) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 28.dp)) {
                 Text(
@@ -122,14 +114,28 @@ internal fun HeroPage(
         }
         Spacer(Modifier.height(18.dp))
         Reveal(shown, 850) {
-            Box(
-                Modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(WrappedColors.Amber.copy(alpha = 0.16f))
-                    .padding(horizontal = 18.dp, vertical = 8.dp),
-            ) {
-                Text(text = minutesLine, color = WrappedColors.Amber, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center)
-            }
+            // Plain text, no capsule: only the number stands out, in bold amber.
+            val accent = WrappedColors.Accent
+            val line =
+                remember(minutesLine, accent) {
+                    buildAnnotatedString {
+                        var last = 0
+                        Regex("[\\d.,]*\\d").findAll(minutesLine).forEach { m ->
+                            append(minutesLine.substring(last, m.range.first))
+                            withStyle(SpanStyle(color = accent, fontWeight = FontWeight.Black)) { append(m.value) }
+                            last = m.range.last + 1
+                        }
+                        append(minutesLine.substring(last))
+                    }
+                }
+            Text(
+                text = line,
+                color = WrappedColors.Soft,
+                fontSize = 17.sp,
+                lineHeight = 23.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 28.dp),
+            )
         }
     }
 }
@@ -140,12 +146,11 @@ internal fun <T> TopFivePage(
     title: String,
     items: List<T>,
     isVisible: Boolean,
-    glow: Glow,
     circle: Boolean,
     row: (T) -> Triple<String?, String, String>,
 ) {
     val shown = rememberShown(isVisible)
-    WrappedColumn(glow = glow) {
+    WrappedColumn {
         Reveal(shown, 100) {
             Text(
                 text = title,
@@ -168,7 +173,7 @@ internal fun <T> TopFivePage(
         ) {
             items.take(5).forEachIndexed { index, item ->
                 val (image, name, sub) = row(item)
-                Reveal(shown, 350 + index * 170) {
+                Reveal(shown, 350 + index * 140) {
                     RankRow(rank = index + 1, imageUrl = image, title = name, subtitle = sub, circle = circle)
                 }
             }
@@ -176,9 +181,9 @@ internal fun <T> TopFivePage(
     }
 }
 
-/** The bold call-to-action pill, in the Blaze gradient. */
+/** The one call-to-action on a page: a solid amber pill. */
 @Composable
-internal fun FirePill(
+internal fun AccentPill(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -190,14 +195,14 @@ internal fun FirePill(
             modifier
                 .height(54.dp)
                 .clip(RoundedCornerShape(27.dp))
-                .background(WrappedColors.Fire)
+                .background(WrappedColors.Accent)
                 .clickable(onClick = onClick)
                 .padding(horizontal = 36.dp),
     ) {
         if (content != null) {
             content()
         } else {
-            Text(text = text, color = Color(0xFF2A0E00), fontWeight = FontWeight.Black, fontSize = 17.sp)
+            Text(text = text, color = WrappedColors.OnAccent, fontWeight = FontWeight.Black, fontSize = 17.sp)
         }
     }
 }

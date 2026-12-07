@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.blazify.music.R
 import com.blazify.music.db.entities.Artist
-import com.blazify.music.ui.screens.wrapped.components.Glow
 
 @Composable
 fun WrappedTopArtistScreen(
@@ -25,6 +24,5 @@ fun WrappedTopArtistScreen(
         minutesLine = stringResource(R.string.wrapped_top_artist_listening_time, (topArtist?.timeListened ?: 0) / 60000),
         imageDescription = stringResource(R.string.wrapped_top_artist_image_content_description),
         isVisible = isVisible,
-        glow = Glow(0.5f, 0.4f),
     )
 }

@@ -18,9 +18,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -34,7 +33,7 @@ import com.blazify.music.ui.component.BlazeLoader
 import com.blazify.music.ui.screens.wrapped.LocalWrappedManager
 import com.blazify.music.ui.screens.wrapped.PlaylistCreationState
 import com.blazify.music.ui.screens.wrapped.WrappedConstants
-import com.blazify.music.ui.screens.wrapped.components.Glow
+import com.blazify.music.ui.screens.wrapped.components.LocalWrappedPalette
 import com.blazify.music.ui.screens.wrapped.components.Reveal
 import com.blazify.music.ui.screens.wrapped.components.WrappedColors
 import com.blazify.music.ui.screens.wrapped.components.WrappedColumn
@@ -45,7 +44,7 @@ import kotlinx.coroutines.withContext
 
 /** The year's songs as a playlist, under a cover drawn for it. */
 @Composable
-fun PlaylistPage() {
+fun PlaylistPage(isVisible: Boolean) {
     val manager = LocalWrappedManager.current
     val state by manager.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -53,24 +52,23 @@ fun PlaylistPage() {
     val cover by produceState<ImageBitmap?>(null, year) {
         value = withContext(Dispatchers.Default) { WrappedCover.render(context, year, 720).asImageBitmap() }
     }
-    val shown = rememberShown(true)
+    val shown = rememberShown(isVisible)
 
-    WrappedColumn(glow = Glow(0.5f, 0.45f)) {
+    WrappedColumn {
         Reveal(shown, 100) { WrappedHeadline(stringResource(R.string.wrapped_playlist_ready)) }
         Spacer(Modifier.height(20.dp))
         Reveal(shown, 300) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier.size(320.dp).drawBehind {
-                        drawCircle(Brush.radialGradient(listOf(WrappedColors.Ember.copy(alpha = 0.5f), Color.Transparent), radius = size.minDimension / 2f))
-                    },
-            ) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(292.dp)) {
                 cover?.let {
                     Image(
                         bitmap = it,
                         contentDescription = stringResource(R.string.album_cover_desc),
-                        modifier = Modifier.size(248.dp).clip(RoundedCornerShape(24.dp)),
+                        modifier =
+                            Modifier
+                                .size(248.dp)
+                                .shadow(if (LocalWrappedPalette.current.dark) 0.dp else 18.dp, RoundedCornerShape(24.dp))
+                                .border(1.dp, WrappedColors.Faint, RoundedCornerShape(24.dp))
+                                .clip(RoundedCornerShape(24.dp)),
                     )
                 }
             }
@@ -86,7 +84,7 @@ fun PlaylistPage() {
         Spacer(Modifier.height(32.dp))
         Reveal(shown, 800) {
             val creation = state.playlistCreationState
-            FirePill(
+            AccentPill(
                 text =
                     stringResource(
                         if (creation is PlaylistCreationState.Success) R.string.wrapped_playlist_saved else R.string.wrapped_create_playlist,
@@ -94,7 +92,7 @@ fun PlaylistPage() {
                 onClick = { if (creation == PlaylistCreationState.Idle) manager.createPlaylist() },
                 content =
                     if (creation is PlaylistCreationState.Creating) {
-                        { BlazeLoader(modifier = Modifier.size(24.dp), color = Color(0xFF2A0E00), strokeWidth = 2.dp) }
+                        { BlazeLoader(modifier = Modifier.size(24.dp), color = WrappedColors.OnAccent, strokeWidth = 2.dp) }
                     } else {
                         null
                     },

@@ -18,7 +18,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.blazify.music.ui.screens.wrapped.MessagePair
-import com.blazify.music.ui.screens.wrapped.components.Glow
 import com.blazify.music.ui.screens.wrapped.components.WrappedColors
 
 @Composable
@@ -32,7 +31,6 @@ fun WrappedMinutesScreen(
         count = totalMinutes,
         subtitle = "",
         isVisible = isVisible,
-        glow = Glow(0.5f, 0.55f),
         above = {
             FormattedText(
                 text = messagePair?.tease ?: "",
@@ -65,7 +63,7 @@ fun FormattedText(
                 if (part == "**") {
                     bold = !bold
                 } else if (bold) {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Black, color = WrappedColors.Amber)) { append(part) }
+                    withStyle(SpanStyle(fontWeight = FontWeight.Black, color = WrappedColors.Accent)) { append(part) }
                 } else {
                     append(part)
                 }

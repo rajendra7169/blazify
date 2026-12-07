@@ -27,9 +27,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.blazify.music.R
 import com.blazify.music.ui.screens.wrapped.WrappedConstants
-import com.blazify.music.ui.screens.wrapped.components.FireNumber
-import com.blazify.music.ui.screens.wrapped.components.FloatingLogo
-import com.blazify.music.ui.screens.wrapped.components.Glow
+import com.blazify.music.ui.screens.wrapped.components.ScoreNumber
+import com.blazify.music.ui.screens.wrapped.components.PulseLogo
 import com.blazify.music.ui.screens.wrapped.components.Reveal
 import com.blazify.music.ui.screens.wrapped.components.WrappedColors
 import com.blazify.music.ui.screens.wrapped.components.WrappedPage
@@ -46,13 +45,13 @@ fun WrappedIntro(onNext: () -> Unit) {
     }
     val year = WrappedConstants.year().toString()
 
-    WrappedPage(glow = Glow(0.5f, 0.42f), embers = 34) {
+    WrappedPage(particles = 18) {
         Column(
             modifier = Modifier.fillMaxSize().padding(bottom = 96.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
         ) {
-            Reveal(visible, 0) { FloatingLogo(size = 96.dp) }
+            Reveal(visible, 0) { PulseLogo(size = 96.dp) }
             Reveal(visible, 250) {
                 Text(
                     text = stringResource(R.string.wrapped_intro_title).uppercase(),
@@ -62,7 +61,7 @@ fun WrappedIntro(onNext: () -> Unit) {
                     letterSpacing = 9.sp,
                 )
             }
-            Reveal(visible, 450) { FireNumber(shown = { year }, finalText = year, maxSize = 132) }
+            Reveal(visible, 450) { ScoreNumber(text = year, play = visible, maxSize = 132, color = WrappedColors.Accent, stripe = false, durationMillis = 1800) }
             Reveal(visible, 650) {
                 Text(
                     text = stringResource(R.string.wrapped_group_title).uppercase(),
@@ -77,7 +76,7 @@ fun WrappedIntro(onNext: () -> Unit) {
             Reveal(visible, 850) { WrappedSubline(stringResource(R.string.wrapped_intro_subtitle)) }
         }
         Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 64.dp)) {
-            Reveal(visible, 1100) { FirePill(text = stringResource(R.string.wrapped_intro_button), onClick = onNext) }
+            Reveal(visible, 1100) { AccentPill(text = stringResource(R.string.wrapped_intro_button), onClick = onNext) }
         }
     }
 }
