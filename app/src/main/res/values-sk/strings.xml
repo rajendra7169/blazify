@@ -294,4 +294,10 @@
     <string name="new_version_available">Nová verzia je dostupná</string>
     <string name="translation_models">Prekladové modely</string>
     <string name="clear_translation_models">Jasné modely prekladu</string>
+    <string name="pause">Pozastaviť</string>
+    <string name="theme_desc">Prispôsobte si tému aplikácie</string>
+    <string name="theme_colors">Téma a farby</string>
+    <string name="theme_mode">Režim témy</string>
+    <string name="color_palette">Farebná paleta</string>
+    <string name="use_system_colors">Použiť systémové farby</string>
 </resources>
