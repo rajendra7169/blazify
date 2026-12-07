@@ -1450,4 +1450,37 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Une <annotation type="accent">radio vintage</annotation> joue vos titres</string>
     <string name="whats_new_radio_player_desc">Un nouveau design de lecteur : la pochette dans sa fenêtre, une aiguille de cadran qui suit le titre, un bouton pour lire et mettre en pause et un autre pour le volume.</string>
+    <string name="together_tagline">Écoutez le même titre au même moment que vos amis, où qu\'ils soient.</string>
+    <string name="together_your_name">Votre nom</string>
+    <string name="together_name_hint">Vos amis verront ce nom dans la salle</string>
+    <string name="together_start_room">Créer une salle</string>
+    <string name="together_code_hint">Code à 8 lettres de l\'hôte</string>
+    <string name="together_host_hint">Vous choisissez la musique. Vous obtenez un code, un lien et un code QR à partager.</string>
+    <string name="together_join_hint">Demandez son code à l\'hôte, ou ouvrez le lien d\'invitation qu\'il vous a envoyé.</string>
+    <string name="together_paste">Coller</string>
+    <string name="together_how_title">Fonctionnement des salles</string>
+    <string name="together_how_sync_title">Toujours synchronisés</string>
+    <string name="together_how_sync_desc">Tout le monde entend la même seconde du même titre. Lecture, pause et sauts suivent l\'hôte.</string>
+    <string name="together_how_invite_title">Invitez à votre façon</string>
+    <string name="together_how_invite_desc">Partagez le code, un lien ou un code QR. L\'hôte accepte chaque invité, ou laisse entrer tout le monde automatiquement depuis les paramètres.</string>
+    <string name="together_how_suggest_title">Tout le monde ajoute des titres</string>
+    <string name="together_how_suggest_desc">Les invités suggèrent des titres depuis le menu de n\'importe quel titre, et l\'hôte choisit ce qui va dans la file d\'attente.</string>
+    <string name="together_how_free_title">Gratuit, sans compte</string>
+    <string name="together_how_free_desc">Choisissez simplement un nom. Aucune connexion, rien à payer.</string>
+    <string name="together_listeners">Auditeurs · %d</string>
+    <string name="together_away">Absent</string>
+    <string name="together_manage_hint">Touchez un auditeur pour le gérer</string>
+    <string name="together_now_playing">En cours de lecture</string>
+    <string name="together_playing">Lecture</string>
+    <string name="together_paused">En pause</string>
+    <string name="together_nothing_playing">Rien en lecture pour l\'instant</string>
+    <string name="together_nothing_playing_host">Lancez un titre et toute la salle l\'entendra.</string>
+    <string name="together_nothing_playing_guest">L\'hôte n\'a pas encore choisi de titre.</string>
+    <string name="together_up_next">%d à suivre</string>
+    <string name="together_suggested_by">Suggéré par %s</string>
+    <string name="together_share_invite">Partager</string>
+    <string name="together_invite_text">Écoutez avec moi sur Blazify. Salle %1$s : %2$s</string>
+    <string name="together_qr">Code QR</string>
+    <string name="together_scan_to_join">Scannez pour rejoindre</string>
+    <string name="together_scan_desc">Pointez l\'appareil photo d\'un téléphone vers ce code pour ouvrir l\'invitation.</string>
 </resources>
