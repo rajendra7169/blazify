@@ -1426,4 +1426,37 @@
     <string name="player_design_radio">收音機</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">復古收音機</annotation>為你播放歌曲</string>
     <string name="whats_new_radio_player_desc">全新播放器樣式：封面嵌在視窗中，調頻指針隨歌曲移動，一個旋鈕用來播放和暫停，另一個用來調整音量。</string>
+    <string name="together_tagline">無論朋友身在何處，都能和他們在同一刻聽同一首歌。</string>
+    <string name="together_your_name">您的名稱</string>
+    <string name="together_name_hint">朋友會在房間中看到這個名稱</string>
+    <string name="together_start_room">建立房間</string>
+    <string name="together_code_hint">主持人提供的 8 字元代碼</string>
+    <string name="together_host_hint">由您選擇音樂。您會取得可分享的代碼、連結和 QR 碼。</string>
+    <string name="together_join_hint">向主持人索取代碼，或開啟對方傳來的邀請連結。</string>
+    <string name="together_paste">貼上</string>
+    <string name="together_how_title">房間如何運作</string>
+    <string name="together_how_sync_title">永遠同步</string>
+    <string name="together_how_sync_desc">所有人聽到的都是同一首歌的同一秒。播放、暫停和跳過都跟隨主持人。</string>
+    <string name="together_how_invite_title">隨心邀請</string>
+    <string name="together_how_invite_desc">分享代碼、連結或 QR 碼。主持人可逐一讓訪客加入，也可在設定中讓所有人自動加入。</string>
+    <string name="together_how_suggest_title">人人都能加歌</string>
+    <string name="together_how_suggest_desc">訪客可從任何歌曲的選單推薦歌曲，由主持人決定哪些加入播放佇列。</string>
+    <string name="together_how_free_title">免費，不需帳號</string>
+    <string name="together_how_free_desc">只要取個名稱。不需登入，也不用付費。</string>
+    <string name="together_listeners">聽眾 · %d</string>
+    <string name="together_away">離開</string>
+    <string name="together_manage_hint">輕觸聽眾即可管理</string>
+    <string name="together_now_playing">現在播放</string>
+    <string name="together_playing">播放中</string>
+    <string name="together_paused">已暫停</string>
+    <string name="together_nothing_playing">尚未播放任何歌曲</string>
+    <string name="together_nothing_playing_host">播放任何歌曲，房間裡的所有人都會聽到。</string>
+    <string name="together_nothing_playing_guest">主持人尚未選歌。</string>
+    <string name="together_up_next">接下來 %d 首</string>
+    <string name="together_suggested_by">%s 推薦</string>
+    <string name="together_share_invite">分享</string>
+    <string name="together_invite_text">來 Blazify 和我一起聽。房間 %1$s：%2$s</string>
+    <string name="together_qr">QR 碼</string>
+    <string name="together_scan_to_join">掃描加入</string>
+    <string name="together_scan_desc">將手機相機對準此代碼即可開啟邀請。</string>
 </resources>
