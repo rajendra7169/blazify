@@ -1426,4 +1426,37 @@
     <string name="player_design_radio">라디오</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">빈티지 라디오</annotation>로 노래를 들어요</string>
     <string name="whats_new_radio_player_desc">새 플레이어 디자인: 창 안에 커버가 보이고, 다이얼 바늘이 노래를 따라 움직여요. 노브 하나로 재생과 일시정지를, 다른 하나로 음량을 조절해요.</string>
+    <string name="together_tagline">친구가 어디에 있든 같은 노래를 같은 순간에 함께 들으세요.</string>
+    <string name="together_your_name">내 이름</string>
+    <string name="together_name_hint">방에서 친구들에게 이 이름이 표시됩니다</string>
+    <string name="together_start_room">방 만들기</string>
+    <string name="together_code_hint">호스트에게 받은 8자리 코드</string>
+    <string name="together_host_hint">음악은 내가 고릅니다. 공유할 코드, 링크, QR 코드를 받게 됩니다.</string>
+    <string name="together_join_hint">호스트에게 코드를 받거나, 호스트가 보낸 초대 링크를 여세요.</string>
+    <string name="together_paste">붙여넣기</string>
+    <string name="together_how_title">방 사용 방법</string>
+    <string name="together_how_sync_title">언제나 함께</string>
+    <string name="together_how_sync_desc">모두가 같은 노래의 같은 초를 듣습니다. 재생, 일시정지, 건너뛰기는 호스트를 따릅니다.</string>
+    <string name="together_how_invite_title">원하는 방법으로 초대</string>
+    <string name="together_how_invite_desc">코드, 링크 또는 QR 코드를 공유하세요. 호스트가 게스트를 한 명씩 들여보내거나, 설정에서 모두 자동으로 들어오게 할 수 있습니다.</string>
+    <string name="together_how_suggest_title">모두가 곡 추가</string>
+    <string name="together_how_suggest_desc">게스트는 어느 곡 메뉴에서든 곡을 추천하고, 대기열에 넣을 곡은 호스트가 정합니다.</string>
+    <string name="together_how_free_title">무료, 계정 불필요</string>
+    <string name="together_how_free_desc">이름만 정하세요. 로그인도 결제도 필요 없습니다.</string>
+    <string name="together_listeners">청취자 · %d</string>
+    <string name="together_away">자리 비움</string>
+    <string name="together_manage_hint">청취자를 탭하여 관리하세요</string>
+    <string name="together_now_playing">재생 중</string>
+    <string name="together_playing">재생 중</string>
+    <string name="together_paused">일시정지됨</string>
+    <string name="together_nothing_playing">아직 재생 중인 곡이 없습니다</string>
+    <string name="together_nothing_playing_host">아무 곡이나 재생하면 방의 모든 사람이 듣게 됩니다.</string>
+    <string name="together_nothing_playing_guest">호스트가 아직 곡을 고르지 않았습니다.</string>
+    <string name="together_up_next">다음 곡 %d개</string>
+    <string name="together_suggested_by">%s 님의 추천</string>
+    <string name="together_share_invite">공유</string>
+    <string name="together_invite_text">Blazify에서 함께 들어요. 방 %1$s: %2$s</string>
+    <string name="together_qr">QR 코드</string>
+    <string name="together_scan_to_join">스캔하여 참여</string>
+    <string name="together_scan_desc">휴대폰 카메라를 이 코드에 비추면 초대가 열립니다.</string>
 </resources>
