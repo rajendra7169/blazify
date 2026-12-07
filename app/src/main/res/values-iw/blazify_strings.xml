@@ -1450,4 +1450,37 @@
     <string name="player_design_radio">רדיו</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">רדיו ישן</annotation> מנגן את השירים שלך</string>
     <string name="whats_new_radio_player_desc">עיצוב נגן חדש: העטיפה בחלון שלה, מחוג סקאלה שעוקב אחרי השיר, כפתור סיבובי אחד להפעלה ולהשהיה ואחד לעוצמת השמע.</string>
+    <string name="together_tagline">שומעים את אותו שיר באותו רגע עם החברים, איפה שהם לא יהיו.</string>
+    <string name="together_your_name">השם שלך</string>
+    <string name="together_name_hint">החברים יראו את השם הזה בחדר</string>
+    <string name="together_start_room">יצירת חדר</string>
+    <string name="together_code_hint">קוד בן 8 אותיות מהמארח</string>
+    <string name="together_host_hint">אתם בוחרים את המוזיקה. תקבלו קוד, קישור וקוד QR לשיתוף.</string>
+    <string name="together_join_hint">בקשו מהמארח את הקוד, או פתחו את קישור ההזמנה שנשלח אליכם.</string>
+    <string name="together_paste">הדבקה</string>
+    <string name="together_how_title">איך חדרים עובדים</string>
+    <string name="together_how_sync_title">תמיד מסונכרנים</string>
+    <string name="together_how_sync_desc">כולם שומעים את אותה שנייה של אותו שיר. ניגון, השהיה ודילוגים נקבעים על ידי המארח.</string>
+    <string name="together_how_invite_title">מזמינים איך שנוח</string>
+    <string name="together_how_invite_desc">שתפו את הקוד, קישור או קוד QR. המארח מאשר כל אורח, או מכניס את כולם אוטומטית דרך ההגדרות.</string>
+    <string name="together_how_suggest_title">כולם מוסיפים שירים</string>
+    <string name="together_how_suggest_desc">אורחים מציעים שירים מהתפריט של כל שיר, והמארח בוחר מה נכנס לתור.</string>
+    <string name="together_how_free_title">חינם, בלי חשבון</string>
+    <string name="together_how_free_desc">רק בוחרים שם. בלי התחברות ובלי תשלום.</string>
+    <string name="together_listeners">מאזינים · %d</string>
+    <string name="together_away">לא פעיל</string>
+    <string name="together_manage_hint">הקישו על מאזין כדי לנהל אותו</string>
+    <string name="together_now_playing">מתנגן כעת</string>
+    <string name="together_playing">מתנגן</string>
+    <string name="together_paused">מושהה</string>
+    <string name="together_nothing_playing">עדיין לא מתנגן כלום</string>
+    <string name="together_nothing_playing_host">נגנו שיר כלשהו וכל מי שבחדר ישמע אותו.</string>
+    <string name="together_nothing_playing_guest">המארח עדיין לא בחר שיר.</string>
+    <string name="together_up_next">%d הבאים בתור</string>
+    <string name="together_suggested_by">הוצע על ידי %s</string>
+    <string name="together_share_invite">שיתוף</string>
+    <string name="together_invite_text">האזינו איתי ב-Blazify. חדר %1$s: %2$s</string>
+    <string name="together_qr">קוד QR</string>
+    <string name="together_scan_to_join">סרקו כדי להצטרף</string>
+    <string name="together_scan_desc">כוונו מצלמת טלפון לקוד הזה כדי לפתוח את ההזמנה.</string>
 </resources>
