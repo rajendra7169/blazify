@@ -1426,4 +1426,37 @@
     <string name="player_design_radio">ラジオ</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">レトロなラジオ</annotation>で曲を再生</string>
     <string name="whats_new_radio_player_desc">新しいプレーヤーデザイン。窓の中にカバーが映り、ダイヤルの針が曲に合わせて動きます。ノブの一つで再生と一時停止、もう一つで音量を操作できます。</string>
+    <string name="together_tagline">友達がどこにいても、同じ曲を同じ瞬間に聴けます。</string>
+    <string name="together_your_name">あなたの名前</string>
+    <string name="together_name_hint">ルームで友達に表示される名前です</string>
+    <string name="together_start_room">ルームを作成</string>
+    <string name="together_code_hint">ホストから届いた8文字のコード</string>
+    <string name="together_host_hint">音楽を選ぶのはあなたです。共有用のコード、リンク、QRコードが発行されます。</string>
+    <string name="together_join_hint">ホストにコードを聞くか、送られてきた招待リンクを開いてください。</string>
+    <string name="together_paste">貼り付け</string>
+    <string name="together_how_title">ルームのしくみ</string>
+    <string name="together_how_sync_title">いつもぴったり同期</string>
+    <string name="together_how_sync_desc">全員が同じ曲の同じ秒を聴きます。再生・一時停止・スキップはホストに合わせて動きます。</string>
+    <string name="together_how_invite_title">好きな方法で招待</string>
+    <string name="together_how_invite_desc">コード、リンク、QRコードで共有できます。ホストはゲストを一人ずつ承認するか、設定で全員を自動的に参加させられます。</string>
+    <string name="together_how_suggest_title">みんなで曲を追加</string>
+    <string name="together_how_suggest_desc">ゲストはどの曲のメニューからでも曲を提案でき、再生キューに入れる曲はホストが決めます。</string>
+    <string name="together_how_free_title">無料・アカウント不要</string>
+    <string name="together_how_free_desc">名前を決めるだけ。ログインも支払いも不要です。</string>
+    <string name="together_listeners">リスナー · %d</string>
+    <string name="together_away">離席中</string>
+    <string name="together_manage_hint">リスナーをタップして管理</string>
+    <string name="together_now_playing">再生中</string>
+    <string name="together_playing">再生中</string>
+    <string name="together_paused">一時停止中</string>
+    <string name="together_nothing_playing">まだ何も再生されていません</string>
+    <string name="together_nothing_playing_host">曲を再生すると、ルームの全員に聞こえます。</string>
+    <string name="together_nothing_playing_guest">ホストはまだ曲を選んでいません。</string>
+    <string name="together_up_next">次に%d曲</string>
+    <string name="together_suggested_by">%sさんが提案</string>
+    <string name="together_share_invite">共有</string>
+    <string name="together_invite_text">Blazifyで一緒に聴こう。ルーム %1$s: %2$s</string>
+    <string name="together_qr">QRコード</string>
+    <string name="together_scan_to_join">スキャンして参加</string>
+    <string name="together_scan_desc">スマホのカメラをこのコードに向けると招待が開きます。</string>
 </resources>
