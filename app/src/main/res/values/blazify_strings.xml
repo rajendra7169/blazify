@@ -1637,4 +1637,47 @@
     <string name="whats_new_core_video_art_desc">The song\'s own video plays behind the player, muted and in step.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Cast</annotation> to your TV</string>
     <string name="whats_new_core_cast_desc">Send the music to a Chromecast or Google TV from the player.</string>
+    <!-- Wrapped: the line before the minutes count, and the one after it. **…** is shown bold in amber; %d is the minutes. -->
+    <string name="wrapped_msg_1_tease">I really hope you are not disappointed...</string>
+    <string name="wrapped_msg_1_reveal">That\'s **%d minutes**. Just warming up?</string>
+    <string name="wrapped_msg_2_tease">Testing the waters, are we?</string>
+    <string name="wrapped_msg_2_reveal">**%d minutes** is a quick dip in the musical ocean.</string>
+    <string name="wrapped_msg_3_tease">Busy schedule this year?</string>
+    <string name="wrapped_msg_3_reveal">**%d minutes** is short, sweet, and to the point.</string>
+    <string name="wrapped_msg_4_tease">Silence is golden, they say...</string>
+    <string name="wrapped_msg_4_reveal">But you preferred **%d minutes** of noise.</string>
+    <string name="wrapped_msg_5_tease">It seems like you found Blazify recently...</string>
+    <string name="wrapped_msg_5_reveal">And you dedicated **%d minutes** to the tunes.</string>
+    <string name="wrapped_msg_6_tease">You have a life outside of music.</string>
+    <string name="wrapped_msg_6_reveal">**%d minutes** is a healthy balance. We respect that.</string>
+    <string name="wrapped_msg_7_tease">Not too quiet, not too loud.</string>
+    <string name="wrapped_msg_7_reveal">Just the right amount of vibes for **%d minutes**.</string>
+    <string name="wrapped_msg_8_tease">A casual stop on your journey.</string>
+    <string name="wrapped_msg_8_reveal">Thanks for dropping by for **%d minutes**.</string>
+    <string name="wrapped_msg_9_tease">Music is definitely your thing.</string>
+    <string name="wrapped_msg_9_reveal">**%d minutes** is a solid soundtrack for your year.</string>
+    <string name="wrapped_msg_10_tease">We saw you here quite a bit.</string>
+    <string name="wrapped_msg_10_reveal">Always setting the mood for **%d minutes**.</string>
+    <string name="wrapped_msg_11_tease">Your commute must be fun.</string>
+    <string name="wrapped_msg_11_reveal">**%d minutes** of melodies.</string>
+    <string name="wrapped_msg_12_tease">Consistent. Reliable. Rhythmic.</string>
+    <string name="wrapped_msg_12_reveal">You know what you like, for **%d minutes**.</string>
+    <string name="wrapped_msg_13_tease">Do you ever take your headphones off?</string>
+    <string name="wrapped_msg_13_reveal">**%d minutes** suggests music is your oxygen.</string>
+    <string name="wrapped_msg_14_tease">Your battery is begging for mercy.</string>
+    <string name="wrapped_msg_14_reveal">But your ears absolutely love those **%d minutes**.</string>
+    <string name="wrapped_msg_15_tease">Main Character Energy detected.</string>
+    <string name="wrapped_msg_15_reveal">Your life was a movie for **%d minutes**.</string>
+    <string name="wrapped_msg_16_tease">Walking, working, sleeping...</string>
+    <string name="wrapped_msg_16_reveal">There was always a song playing during those **%d minutes**.</string>
+    <string name="wrapped_msg_17_tease">Are you... okay?</string>
+    <string name="wrapped_msg_17_reveal">You literally lived here for **%d minutes**.</string>
+    <string name="wrapped_msg_18_tease">We are worried about your eardrums.</string>
+    <string name="wrapped_msg_18_reveal">Top 1%% behavior. **%d minutes** is legendary.</string>
+    <string name="wrapped_msg_19_tease">Silence scares you, doesn\'t it?</string>
+    <string name="wrapped_msg_19_reveal">A wall of sound, all year long, for **%d minutes**.</string>
+    <string name="wrapped_msg_20_tease">Certified Stress Tester.</string>
+    <string name="wrapped_msg_20_reveal">You made those extractors work overtime for **%d minutes**.</string>
+    <string name="wrapped_msg_fallback_tease">Looks like we lost count!</string>
+    <string name="wrapped_msg_fallback_reveal">But you definitely listened to **%d minutes** of music.</string>
 </resources>

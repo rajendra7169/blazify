@@ -6,46 +6,45 @@
 
 package com.blazify.music.ui.screens.wrapped
 
-data class MessagePair(val range: LongRange, val tease: String, val reveal: String)
+import androidx.annotation.StringRes
+import com.blazify.music.R
+
+/**
+ * The two lines around the year's minutes: [tease] before the number, [reveal] after it. Both are
+ * string resources so they follow the app language; [reveal] takes the minutes as its %d.
+ */
+data class MessagePair(
+    val range: LongRange,
+    @StringRes val tease: Int,
+    @StringRes val reveal: Int,
+)
 
 object WrappedRepository {
-    private val messages = listOf(
-        MessagePair(0L..999L, "I really hope you are not dissapointed...", "That's **%d minutes**. Just warming up?"),
-        MessagePair(0L..999L, "Testing the waters, are we?", "**%d minutes** is a quick dip in the musical ocean."),
-        MessagePair(0L..999L, "Busy schedule this year?", "**%d minutes** is short, sweet, and to the point."),
-        MessagePair(0L..999L, "Silence is golden, they say...", "But you preferred **%d minutes** of noise."),
-
-        MessagePair(1000L..4999L, "It seems like you found Blazify recently...", "And you dedicated **%d minutes** to the tunes."),
-        MessagePair(1000L..4999L, "You have a life outside of music.", "**%d minutes** is a healthy balance. We respect that."),
-        MessagePair(1000L..4999L, "Not too quiet, not too loud.", "Just the right amount of vibes for **%d minutes**."),
-        MessagePair(1000L..4999L, "A casual stop on your journey.", "Thanks for dropping by for **%d minutes**."),
-
-        MessagePair(5000L..14999L, "Music is definitely your thing.", "**%d minutes** is a solid soundtrack for your year."),
-        MessagePair(5000L..14999L, "We saw you here quite a bit.", "Always setting the mood for **%d minutes**."),
-        MessagePair(5000L..14999L, "Your commute must be fun.", "**%d minutes** of melodies."),
-        MessagePair(5000L..14999L, "Consistent. Reliable. Rhythmic.", "You know what you like, for **%d minutes**."),
-
-        MessagePair(15000L..39999L, "Do you ever take your headphones off?", "**%d minutes** suggests music is your oxygen."),
-        MessagePair(15000L..39999L, "Your battery is begging for mercy.", "But your ears absolutely love those **%d minutes**."),
-        MessagePair(15000L..39999L, "Main Character Energy detected.", "Your life was a movie for **%d minutes**."),
-        MessagePair(15000L..39999L, "Walking, working, sleeping...", "There was always a song playing during those **%d minutes**."),
-
-        MessagePair(40000L..Long.MAX_VALUE, "Are you... okay?", "You literally lived here for **%d minutes**."),
-        MessagePair(40000L..Long.MAX_VALUE, "We are worried about your eardrums.", "Top 1% behavior. **%d minutes** is legendary."),
-        MessagePair(40000L..Long.MAX_VALUE, "Silence scares you, doesn't it?", "A wall of sound, all year long, for **%d minutes**."),
-        MessagePair(40000L..Long.MAX_VALUE, "Certified Stress Tester.", "You made those extractors work overtime for **%d minutes**.")
-    )
-
-    fun getMessage(minutes: Long): MessagePair {
-        val possibleMessages = messages.filter { minutes in it.range }
-        val chosenMessage = if (possibleMessages.isNotEmpty()) {
-            possibleMessages.random()
-        } else {
-            // Fallback for safety
-            MessagePair(0L..Long.MAX_VALUE, "Looks like we lost count!", "But you definitely listened to **%d minutes** of music.")
-        }
-        return chosenMessage.copy(
-            reveal = chosenMessage.reveal.format(minutes)
+    private val messages =
+        listOf(
+            MessagePair(0L..999L, R.string.wrapped_msg_1_tease, R.string.wrapped_msg_1_reveal),
+            MessagePair(0L..999L, R.string.wrapped_msg_2_tease, R.string.wrapped_msg_2_reveal),
+            MessagePair(0L..999L, R.string.wrapped_msg_3_tease, R.string.wrapped_msg_3_reveal),
+            MessagePair(0L..999L, R.string.wrapped_msg_4_tease, R.string.wrapped_msg_4_reveal),
+            MessagePair(1000L..4999L, R.string.wrapped_msg_5_tease, R.string.wrapped_msg_5_reveal),
+            MessagePair(1000L..4999L, R.string.wrapped_msg_6_tease, R.string.wrapped_msg_6_reveal),
+            MessagePair(1000L..4999L, R.string.wrapped_msg_7_tease, R.string.wrapped_msg_7_reveal),
+            MessagePair(1000L..4999L, R.string.wrapped_msg_8_tease, R.string.wrapped_msg_8_reveal),
+            MessagePair(5000L..14999L, R.string.wrapped_msg_9_tease, R.string.wrapped_msg_9_reveal),
+            MessagePair(5000L..14999L, R.string.wrapped_msg_10_tease, R.string.wrapped_msg_10_reveal),
+            MessagePair(5000L..14999L, R.string.wrapped_msg_11_tease, R.string.wrapped_msg_11_reveal),
+            MessagePair(5000L..14999L, R.string.wrapped_msg_12_tease, R.string.wrapped_msg_12_reveal),
+            MessagePair(15000L..39999L, R.string.wrapped_msg_13_tease, R.string.wrapped_msg_13_reveal),
+            MessagePair(15000L..39999L, R.string.wrapped_msg_14_tease, R.string.wrapped_msg_14_reveal),
+            MessagePair(15000L..39999L, R.string.wrapped_msg_15_tease, R.string.wrapped_msg_15_reveal),
+            MessagePair(15000L..39999L, R.string.wrapped_msg_16_tease, R.string.wrapped_msg_16_reveal),
+            MessagePair(40000L..Long.MAX_VALUE, R.string.wrapped_msg_17_tease, R.string.wrapped_msg_17_reveal),
+            MessagePair(40000L..Long.MAX_VALUE, R.string.wrapped_msg_18_tease, R.string.wrapped_msg_18_reveal),
+            MessagePair(40000L..Long.MAX_VALUE, R.string.wrapped_msg_19_tease, R.string.wrapped_msg_19_reveal),
+            MessagePair(40000L..Long.MAX_VALUE, R.string.wrapped_msg_20_tease, R.string.wrapped_msg_20_reveal),
         )
-    }
+
+    private val fallback = MessagePair(0L..Long.MAX_VALUE, R.string.wrapped_msg_fallback_tease, R.string.wrapped_msg_fallback_reveal)
+
+    fun getMessage(minutes: Long): MessagePair = messages.filter { minutes in it.range }.randomOrNull() ?: fallback
 }

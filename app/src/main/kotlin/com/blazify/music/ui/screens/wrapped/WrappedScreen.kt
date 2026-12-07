@@ -125,8 +125,8 @@ fun WrappedScreenContent() {
             restore = {
                 MessagePair(
                     range = (it[0] as Long)..(it[1] as Long),
-                    tease = it[2] as String,
-                    reveal = it[3] as String,
+                    tease = it[2] as Int,
+                    reveal = it[3] as Int,
                 )
             },
         )
@@ -231,7 +231,7 @@ fun WrappedScreenContent() {
                 actions = {
                     IconButton(onClick = { audioService.toggleMute() }) {
                         val icon = if (isMuted) R.drawable.volume_off else R.drawable.volume_up
-                        Icon(painterResource(icon), "Mute", tint = palette.text)
+                        Icon(painterResource(icon), stringResource(if (isMuted) R.string.unmute else R.string.mute), tint = palette.text)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),

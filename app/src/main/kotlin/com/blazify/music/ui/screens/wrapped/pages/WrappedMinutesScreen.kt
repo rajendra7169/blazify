@@ -5,6 +5,7 @@
 
 package com.blazify.music.ui.screens.wrapped.pages
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,14 +34,14 @@ fun WrappedMinutesScreen(
         isVisible = isVisible,
         above = {
             FormattedText(
-                text = messagePair?.tease ?: "",
+                text = messagePair?.let { stringResource(it.tease) } ?: "",
                 modifier = Modifier.padding(horizontal = 28.dp),
                 style = TextStyle(color = WrappedColors.Text, fontSize = 22.sp, lineHeight = 28.sp, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold),
             )
         },
         below = {
             FormattedText(
-                text = messagePair?.reveal ?: "",
+                text = messagePair?.let { stringResource(it.reveal, totalMinutes) } ?: "",
                 modifier = Modifier.padding(horizontal = 28.dp),
                 style = TextStyle(color = WrappedColors.Soft, fontSize = 17.sp, lineHeight = 23.sp, textAlign = TextAlign.Center),
             )

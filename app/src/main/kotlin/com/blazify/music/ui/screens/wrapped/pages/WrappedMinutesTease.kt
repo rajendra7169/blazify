@@ -5,6 +5,7 @@
 
 package com.blazify.music.ui.screens.wrapped.pages
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -47,7 +48,7 @@ fun WrappedMinutesTease(
                 enter = fadeIn(tween(1000)) + scaleIn(initialScale = 0.9f, animationSpec = tween(1000)),
             ) {
                 Text(
-                    text = messagePair?.tease ?: "",
+                    text = messagePair?.let { stringResource(it.tease) } ?: "",
                     modifier = Modifier.padding(horizontal = 32.dp),
                     color = WrappedColors.Text,
                     fontSize = 32.sp,
