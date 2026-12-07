@@ -1438,4 +1438,37 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Een <annotation type="accent">ouderwetse radio</annotation> speelt je nummers</string>
     <string name="whats_new_radio_player_desc">Een nieuw spelerontwerp: de hoes in het venster, een afstemnaald die het nummer volgt, één knop voor afspelen en pauzeren en één voor het volume.</string>
+    <string name="together_tagline">Hoor hetzelfde nummer op hetzelfde moment als je vrienden, waar ze ook zijn.</string>
+    <string name="together_your_name">Je naam</string>
+    <string name="together_name_hint">Vrienden zien deze naam in de kamer</string>
+    <string name="together_start_room">Kamer maken</string>
+    <string name="together_code_hint">Code van 8 letters van de host</string>
+    <string name="together_host_hint">Jij kiest de muziek. Je krijgt een code, een link en een QR-code om te delen.</string>
+    <string name="together_join_hint">Vraag de host om de code, of open de uitnodigingslink die je hebt gekregen.</string>
+    <string name="together_paste">Plakken</string>
+    <string name="together_how_title">Zo werken kamers</string>
+    <string name="together_how_sync_title">Altijd gelijk</string>
+    <string name="together_how_sync_desc">Iedereen hoort dezelfde seconde van hetzelfde nummer. Afspelen, pauzeren en overslaan volgen de host.</string>
+    <string name="together_how_invite_title">Nodig uit zoals je wilt</string>
+    <string name="together_how_invite_desc">Deel de code, een link of een QR-code. De host laat elke gast binnen, of iedereen automatisch via de instellingen.</string>
+    <string name="together_how_suggest_title">Iedereen voegt nummers toe</string>
+    <string name="together_how_suggest_desc">Gasten stellen nummers voor via het menu van elk nummer, en de host kiest wat in de wachtrij komt.</string>
+    <string name="together_how_free_title">Gratis, geen account</string>
+    <string name="together_how_free_desc">Kies gewoon een naam. Niet inloggen en niets betalen.</string>
+    <string name="together_listeners">Luisteraars · %d</string>
+    <string name="together_away">Afwezig</string>
+    <string name="together_manage_hint">Tik op een luisteraar om die te beheren</string>
+    <string name="together_now_playing">Speelt nu</string>
+    <string name="together_playing">Speelt</string>
+    <string name="together_paused">Gepauzeerd</string>
+    <string name="together_nothing_playing">Er speelt nog niets</string>
+    <string name="together_nothing_playing_host">Speel een nummer af en iedereen in de kamer hoort het.</string>
+    <string name="together_nothing_playing_guest">De host heeft nog geen nummer gekozen.</string>
+    <string name="together_up_next">%d hierna</string>
+    <string name="together_suggested_by">Voorgesteld door %s</string>
+    <string name="together_share_invite">Delen</string>
+    <string name="together_invite_text">Luister met me mee op Blazify. Kamer %1$s: %2$s</string>
+    <string name="together_qr">QR-code</string>
+    <string name="together_scan_to_join">Scan om mee te doen</string>
+    <string name="together_scan_desc">Richt de camera van een telefoon op deze code om de uitnodiging te openen.</string>
 </resources>
