@@ -113,7 +113,6 @@ data class WrappedPalette(
     val card: Color,
     val accent: Color,
     val onAccent: Color,
-    val vinyl: Color,
 )
 
 private val DarkWrapped =
@@ -126,7 +125,6 @@ private val DarkWrapped =
         card = Color(0xFF141414),
         accent = Color(0xFFFFA726),
         onAccent = Color(0xFF1A0E00),
-        vinyl = Color(0xFF242424),
     )
 
 private val LightWrapped =
@@ -139,7 +137,6 @@ private val LightWrapped =
         card = Color(0xFFEFEFEF),
         accent = Color(0xFFEF6C00),
         onAccent = Color.White,
-        vinyl = Color(0xFF161616),
     )
 
 val LocalWrappedPalette = staticCompositionLocalOf { DarkWrapped }
@@ -523,8 +520,8 @@ private fun Modifier.soundRings(
     }
 
 /**
- * The hero picture of a "your top …" page. A song or an album slides a vinyl record out from behind
- * its cover, spinning; an artist's photo gets sound rings.
+ * The hero picture of a "your top …" page. A song or an album slides a CD out from behind its cover,
+ * spinning; an artist's photo gets sound rings.
  */
 @Composable
 fun HeroArt(
@@ -565,33 +562,40 @@ fun HeroArt(
     }
 
     val flame = painterResource(R.drawable.small_icon)
-    val labelTint = remember(palette) { ColorFilter.tint(palette.onAccent) }
+    val glyphTint = remember { ColorFilter.tint(Color(0xFF5E6672)) }
     val disc = size * 0.92f
-    val slide = size * 0.36f
+    val slide = size * 0.48f
     Box(modifier = Modifier.size(width = size + slide, height = size)) {
-        Canvas(
+        Box(
             modifier =
                 Modifier
                     .align(Alignment.CenterStart)
                     .offset(x = (size - disc) / 2)
                     .size(disc)
-                    .graphicsLayer {
-                        translationX = slide.toPx() * out.value
-                        rotationZ = turn * 360f
-                    },
+                    .graphicsLayer { translationX = slide.toPx() * out.value },
         ) {
-            val r = this.size.minDimension / 2f
-            drawCircle(palette.vinyl, radius = r)
-            for (i in 0 until 9) {
-                drawCircle(Color.White.copy(alpha = 0.075f), radius = r * (0.40f + i * 0.066f), style = Stroke(1.dp.toPx()))
+            // The silver face and its rainbow and light reflections stay still, as on a real disc
+            // under a lamp; only the printing on the hub turns.
+            // Turned half round so the sweep's seam sits under the cover.
+            Canvas(Modifier.fillMaxSize()) { rotate(180f) { drawCompactDisc(palette) } }
+            Canvas(Modifier.fillMaxSize().graphicsLayer { rotationZ = turn * 360f }) {
+                val r = this.size.minDimension / 2f
+                val g = r * 0.13f
+                translate(center.x - g / 2f, center.y - r * 0.255f - g / 2f) {
+                    with(flame) { draw(Size(g, g), colorFilter = glyphTint) }
+                }
+                // Moulded marks round the hub, like a disc's matrix ring.
+                for (i in 0 until 14) {
+                    val a = (i / 14f) * 2f * PI.toFloat() + 0.6f
+                    if (i % 7 == 0) continue
+                    val d = r * 0.27f
+                    drawCircle(
+                        Color(0xFF5E6672).copy(alpha = 0.55f),
+                        radius = if (i % 3 == 0) r * 0.014f else r * 0.009f,
+                        center = Offset(center.x + d * kotlin.math.cos(a), center.y + d * sin(a)),
+                    )
+                }
             }
-            drawCircle(Color.White.copy(alpha = if (palette.dark) 0.12f else 0f), radius = r - 0.5.dp.toPx(), style = Stroke(1.dp.toPx()))
-            drawCircle(palette.accent, radius = r * 0.30f)
-            val g = r * 0.26f
-            translate(center.x - g / 2f, center.y - r * 0.22f - g / 2f) {
-                with(flame) { draw(Size(g, g), colorFilter = labelTint) }
-            }
-            drawCircle(palette.vinyl, radius = r * 0.045f)
         }
         Box(
             Modifier
@@ -602,6 +606,76 @@ fun HeroArt(
             WrappedArt(url = url, size = size, circle = false, contentDescription = contentDescription)
         }
     }
+}
+
+/**
+ * A compact disc, data side up: a silver face with a soft rainbow sheen, fine track rings, the mirror
+ * band and clear plastic hub, a see-through centre hole and two fixed glints of light.
+ */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCompactDisc(palette: WrappedPalette) {
+    val r = size.minDimension / 2f
+    val c = center
+    val silver = Color(0xFFD5D9DF)
+    // The rainbow a disc throws back, twice round and pale, over silver.
+    drawCircle(
+        brush =
+            androidx.compose.ui.graphics.Brush.sweepGradient(
+                listOf(
+                    silver, Color(0xFFBFE4EE), Color(0xFFD8CCF2), Color(0xFFF1CFE0), Color(0xFFF3EBC8), silver,
+                    Color(0xFFBFE4EE), Color(0xFFD8CCF2), Color(0xFFF1CFE0), Color(0xFFF3EBC8), silver,
+                ),
+                center = c,
+            ),
+        radius = r,
+    )
+    // Depth: a touch darker towards the rim.
+    drawCircle(
+        brush = androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.16f)), center = c, radius = r),
+        radius = r,
+    )
+    // Fine track rings across the data area.
+    var t = r * 0.40f
+    var k = 0
+    while (t < r * 0.96f) {
+        drawCircle(
+            (if (k % 2 == 0) Color.White else Color.Black).copy(alpha = 0.05f),
+            radius = t,
+            center = c,
+            style = Stroke(0.6f),
+        )
+        t += r * 0.022f
+        k++
+    }
+    // Two glints of light opposite each other, the cross every disc shows.
+    drawCircle(
+        brush =
+            androidx.compose.ui.graphics.Brush.sweepGradient(
+                // Drawn turned half round: these land upper right and lower left on screen.
+                0.00f to Color.White.copy(alpha = 0f),
+                0.36f to Color.White.copy(alpha = 0f),
+                0.42f to Color.White.copy(alpha = 0.6f),
+                0.47f to Color.White.copy(alpha = 0f),
+                0.86f to Color.White.copy(alpha = 0f),
+                0.92f to Color.White.copy(alpha = 0.45f),
+                0.97f to Color.White.copy(alpha = 0f),
+                1.00f to Color.White.copy(alpha = 0f),
+                center = c,
+            ),
+        radius = r,
+    )
+    // Outer edge.
+    drawCircle(Color(0xFF9AA1AB), radius = r - 0.6f, center = c, style = Stroke(1.2f))
+    // Mirror band inside the data area, then the clear plastic hub.
+    drawCircle(Color(0xFFE9ECF0), radius = r * 0.36f, center = c)
+    drawCircle(Color(0xFFB9C0C9), radius = r * 0.36f, center = c, style = Stroke(1f))
+    drawCircle(palette.background.copy(alpha = 0.55f), radius = r * 0.22f, center = c)
+    drawCircle(Color.White.copy(alpha = 0.35f), radius = r * 0.22f, center = c, style = Stroke(1.2f))
+    drawCircle(Color.White.copy(alpha = 0.18f), radius = r * 0.16f, center = c, style = Stroke(1f))
+    // The hole shows what is behind the disc.
+    drawCircle(palette.background, radius = r * 0.075f, center = c)
+    drawCircle(Color.Black.copy(alpha = 0.18f), radius = r * 0.075f, center = c, style = Stroke(1f))
+    // In dark mode the bright disc is dimmed a little so it sits in the black page.
+    if (palette.dark) drawCircle(Color.Black.copy(alpha = 0.14f), radius = r, center = c)
 }
 
 /** One row of a top-five list; the first sits on a card. */
