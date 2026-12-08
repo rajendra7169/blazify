@@ -5,6 +5,7 @@
 
 package com.blazify.music.ui.screens.wrapped.share
 
+import android.media.AudioFormat
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
@@ -23,7 +24,10 @@ import java.io.File
 import java.nio.ByteOrder
 import kotlin.coroutines.coroutineContext
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.floor
+import kotlin.math.sign
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.math.tanh
@@ -41,6 +45,51 @@ internal class YearVideoAudio(
         const val RATE = 48_000
         private const val MAX_BYTES = 60L * 1024 * 1024
         private const val FADE = .15f // half of the 300 ms crossfade
+
+        /**
+         * Writes [frames] stereo frames at 48 kHz into [out], reading [src] (stereo, [count] frames
+         * at [rate]) from source frame [from] on. Same rate: a straight copy from the nearest frame.
+         * Other rates: Catmull-Rom interpolation, smooth enough not to add the grit that repeating
+         * samples does.
+         */
+        fun place(
+            src: FloatArray,
+            count: Int,
+            rate: Int,
+            from: Double,
+            out: FloatArray,
+            frames: Int,
+        ) {
+            fun at(i: Int, c: Int) = if (i in 0 until count) src[i * 2 + c] else 0f
+            if (rate == RATE) {
+                val o = Math.round(from).toInt()
+                for (q in 0 until frames) {
+                    out[q * 2] = at(o + q, 0)
+                    out[q * 2 + 1] = at(o + q, 1)
+                }
+                return
+            }
+            val step = rate.toDouble() / RATE
+            for (q in 0 until frames) {
+                val p = from + q * step
+                val i = floor(p).toInt()
+                val t = (p - i).toFloat()
+                for (c in 0..1) {
+                    val p0 = at(i - 1, c)
+                    val p1 = at(i, c)
+                    val p2 = at(i + 1, c)
+                    val p3 = at(i + 2, c)
+                    out[q * 2 + c] = .5f * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t)
+                }
+            }
+        }
+
+        /** Leaves everything below 0.8 untouched and rounds off only the peaks above it. */
+        fun limit(x: Float): Float {
+            val a = abs(x)
+            if (a <= .8f) return x
+            return sign(x) * (.8f + .2f * tanh((a - .8f) / .2f))
+        }
     }
 
     /** Returns the mixed PCM (interleaved stereo) and how many songs could not be fetched. */
@@ -117,8 +166,15 @@ internal class YearVideoAudio(
         codec.start()
         var rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
         var ch = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+        var isFloat = false
         val info = MediaCodec.BufferInfo()
         var inDone = false
+        // Decoded audio, counted sample by sample from the first buffer's time. Working out each
+        // sample's slot from rounded timestamps instead dropped and doubled samples thousands of
+        // times a second, which sounded like hiss over the songs.
+        var anchorUs = -1L
+        var pcm = FloatArray(RATE * 2 * 8)
+        var count = 0
         try {
             loop@ while (true) {
                 coroutineContext.ensureActive()
@@ -138,34 +194,41 @@ internal class YearVideoAudio(
                 val o = codec.dequeueOutputBuffer(info, 5_000)
                 when {
                     o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
-                        rate = codec.outputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-                        ch = codec.outputFormat.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                        val f = codec.outputFormat
+                        rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                        ch = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                        isFloat = f.containsKey(MediaFormat.KEY_PCM_ENCODING) &&
+                            f.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
                     }
                     o >= 0 -> {
                         if (info.size > 0) {
-                            val sb = codec.getOutputBuffer(o)!!.order(ByteOrder.LITTLE_ENDIAN)
-                            sb.position(info.offset)
-                            sb.limit(info.offset + info.size)
-                            val shorts = sb.asShortBuffer()
-                            val n = shorts.remaining() / ch
-                            // Each decoded frame lands where it belongs on the clip's 48 kHz grid.
-                            for (j in 0 until n) {
-                                val us = info.presentationTimeUs + j * 1_000_000L / rate
-                                val idx = ((us - startUs) * RATE / 1_000_000L).toInt()
-                                if (idx < 0) continue
-                                if (idx >= frames) break
-                                val l = shorts.get(j * ch) / 32768f
-                                val r = if (ch > 1) shorts.get(j * ch + 1) / 32768f else l
-                                // Fill up to the next frame's slot (upsampling) without gaps.
-                                val next = (((us + 1_000_000L / rate) - startUs) * RATE / 1_000_000L).toInt().coerceAtMost(frames)
-                                for (q in idx until maxOf(idx + 1, next)) {
-                                    out[q * 2] = l
-                                    out[q * 2 + 1] = r
+                            if (anchorUs < 0) anchorUs = info.presentationTimeUs
+                            val bb = codec.getOutputBuffer(o)!!.order(ByteOrder.LITTLE_ENDIAN)
+                            bb.position(info.offset)
+                            bb.limit(info.offset + info.size)
+                            val n = if (isFloat) bb.remaining() / 4 / ch else bb.remaining() / 2 / ch
+                            if ((count + n) * 2 > pcm.size) pcm = pcm.copyOf(maxOf(pcm.size * 2, (count + n) * 2))
+                            if (isFloat) {
+                                val fb = bb.asFloatBuffer()
+                                for (j in 0 until n) {
+                                    val l = fb.get(j * ch)
+                                    pcm[(count + j) * 2] = l
+                                    pcm[(count + j) * 2 + 1] = if (ch > 1) fb.get(j * ch + 1) else l
+                                }
+                            } else {
+                                val sb = bb.asShortBuffer()
+                                for (j in 0 until n) {
+                                    val l = sb.get(j * ch) / 32768f
+                                    pcm[(count + j) * 2] = l
+                                    pcm[(count + j) * 2 + 1] = if (ch > 1) sb.get(j * ch + 1) / 32768f else l
                                 }
                             }
+                            count += n
                         }
                         codec.releaseOutputBuffer(o, false)
                         if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break@loop
+                        // Enough decoded past the end of the clip.
+                        if (anchorUs >= 0 && anchorUs + count * 1_000_000L / rate > endUs + 50_000) break@loop
                     }
                 }
             }
@@ -174,6 +237,7 @@ internal class YearVideoAudio(
             codec.release()
             ex.release()
         }
+        if (anchorUs >= 0) place(pcm, count, rate, (startUs - anchorUs) * rate / 1_000_000.0, out, frames)
         level(out)
         return out
     }
@@ -216,8 +280,7 @@ internal class YearVideoAudio(
             // Dip 6 dB under the finale, fade out over the last 0.9 s.
             val g = lerp(1f, .5f, seg(t, Timeline.COLLECT, Timeline.COLLECT + .5f)) * (1f - seg(t, 29.1f, Timeline.TOTAL))
             for (c in 0..1) {
-                val v = tanh((mix[i * 2 + c] * g).toDouble()).toFloat() // gentle limiter
-                out[i * 2 + c] = (v * 32767f).toInt().toShort()
+                out[i * 2 + c] = (limit(mix[i * 2 + c] * g) * 32767f).toInt().toShort()
             }
         }
         return out
