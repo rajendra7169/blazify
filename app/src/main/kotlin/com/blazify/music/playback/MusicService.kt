@@ -4093,7 +4093,7 @@ class MusicService :
             // fetch the song fresh once instead of giving up on a song that plays fine.
             isMalformedCopyError(error) && mediaId != null && damagedCopyRetried.add(mediaId) -> {
                 Timber.tag(TAG).d("Damaged copy of $mediaId (${error.errorCodeName}), fetching it fresh")
-                handleFileNotFoundError(mediaId)
+                handleFileNotFoundError(mediaId, reason = "a damaged copy")
                 return
             }
 
@@ -4365,7 +4365,7 @@ class MusicService :
      * instead of attempting another cache read for a file that no longer
      * exists on disk.
      */
-    private fun handleFileNotFoundError(mediaId: String?) {
+    private fun handleFileNotFoundError(mediaId: String?, reason: String = "IO_FILE_NOT_FOUND") {
         if (mediaId == null) {
             handleFinalFailure()
             return
@@ -4386,7 +4386,7 @@ class MusicService :
                 player.seekTo(currentIndex, currentPosition)
                 player.prepare()
 
-                Timber.tag(TAG).d("Retrying playback for $mediaId after IO_FILE_NOT_FOUND")
+                Timber.tag(TAG).d("Retrying playback for $mediaId after $reason")
             }
     }
 
