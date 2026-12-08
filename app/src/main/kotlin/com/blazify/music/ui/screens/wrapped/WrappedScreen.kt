@@ -38,6 +38,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.foundation.background
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -184,6 +188,10 @@ fun WrappedScreenContent() {
             )
         }
     val pagerState = rememberPagerState(pageCount = { screens.size })
+    // Each page records what it draws, so the share button can turn the current card into a picture.
+    val pageLayers = remember { arrayOfNulls<androidx.compose.ui.graphics.layer.GraphicsLayer>(screens.size) }
+    var showVideo by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    val context = LocalContext.current
     val state by manager.state.collectAsStateWithLifecycle()
     val isMuted by audioService.isMuted.collectAsStateWithLifecycle()
     val messagePair =
@@ -229,6 +237,24 @@ fun WrappedScreenContent() {
                     }
                 },
                 actions = {
+                    val stamp = "BLAZIFY " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year()
+                    IconButton(onClick = {
+                        val layer = pageLayers[pagerState.currentPage] ?: return@IconButton
+                        scope.launch {
+                            runCatching {
+                                com.blazify.music.ui.screens.wrapped.share.WrappedCardShare.share(
+                                    context,
+                                    layer.toImageBitmap().asAndroidBitmap(),
+                                    palette.dark,
+                                    stamp,
+                                )
+                            }.onFailure {
+                                android.widget.Toast.makeText(context, R.string.wrapped_share_card_failed, android.widget.Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }) {
+                        Icon(painterResource(R.drawable.share), stringResource(R.string.wrapped_share_card), tint = palette.text)
+                    }
                     IconButton(onClick = { audioService.toggleMute() }) {
                         val icon = if (isMuted) R.drawable.volume_off else R.drawable.volume_up
                         Icon(painterResource(icon), stringResource(if (isMuted) R.string.unmute else R.string.mute), tint = palette.text)
@@ -274,6 +300,20 @@ fun WrappedScreenContent() {
                         drawContent()
                         val offset = (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
                         if (offset > 0f) drawRect(Color.Black.copy(alpha = (if (palette.dark) 0.7f else 0.35f) * offset.coerceAtMost(1f)))
+                    },
+            ) {
+            val layer = androidx.compose.ui.graphics.rememberGraphicsLayer()
+            DisposableEffect(layer) {
+                pageLayers[page] = layer
+                onDispose { if (pageLayers[page] === layer) pageLayers[page] = null }
+            }
+            androidx.compose.foundation.layout.Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(palette.background)
+                    .drawWithContent {
+                        layer.record { this@drawWithContent.drawContent() }
+                        drawLayer(layer)
                     },
             ) {
             when (screens[page]) {
@@ -366,8 +406,16 @@ fun WrappedScreenContent() {
                 }
 
                 is WrappedScreenType.Conclusion -> {
-                    ConclusionPage(isVisible = pagerState.currentPage == page, onClose = onClose)
+                    ConclusionPage(
+                        isVisible = pagerState.currentPage == page,
+                        onClose = onClose,
+                        onMakeVideo = {
+                            audioService.pause()
+                            showVideo = true
+                        },
+                    )
                 }
+            }
             }
             }
         }
@@ -384,6 +432,15 @@ fun WrappedScreenContent() {
             modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(bottom = 18.dp),
         ) {
             com.blazify.music.ui.screens.wrapped.components.SwipeHint()
+        }
+        if (showVideo) {
+            com.blazify.music.ui.screens.wrapped.share.YearVideoDialog(
+                state = state,
+                onDismiss = {
+                    showVideo = false
+                    audioService.resume()
+                },
+            )
         }
         }
     }

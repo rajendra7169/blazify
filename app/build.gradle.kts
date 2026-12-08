@@ -275,6 +275,11 @@ android {
         resValues = true
     }
 
+    // Robolectric tests read the app's assets (the Year in Music video draws with its bundled fonts).
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false

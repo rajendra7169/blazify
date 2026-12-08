@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -33,6 +34,7 @@ import com.blazify.music.ui.screens.wrapped.components.WrappedSubline
 fun ConclusionPage(
     isVisible: Boolean,
     onClose: () -> Unit,
+    onMakeVideo: () -> Unit = {},
 ) {
     val shown = rememberShown(isVisible)
     WrappedColumn {
@@ -60,8 +62,20 @@ fun ConclusionPage(
                 letterSpacing = 3.sp,
             )
         }
-        Spacer(Modifier.height(40.dp))
-        Reveal(shown, 800) {
+        Spacer(Modifier.height(36.dp))
+        Reveal(shown, 750) {
+            // The year as a 30-second video with the real songs, ready for Stories.
+            Button(
+                onClick = onMakeVideo,
+                shape = RoundedCornerShape(26.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = WrappedColors.Accent, contentColor = WrappedColors.OnAccent),
+                modifier = Modifier.height(54.dp),
+            ) {
+                Text(stringResource(R.string.year_video_make), fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 18.dp))
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        Reveal(shown, 850) {
             OutlinedButton(
                 onClick = onClose,
                 shape = RoundedCornerShape(26.dp),

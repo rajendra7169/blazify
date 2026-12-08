@@ -200,6 +200,19 @@ constructor(
             dataSpec.withUri(streamUrl.toUri())
         }
 
+    /**
+     * Reads a song's audio the way a download does: the downloaded copy first, then what the
+     * player kept, and only then YouTube. The Year in Music video takes its chorus clips from here,
+     * so songs listened to a lot usually need no network at all. Open it with the song id as both
+     * the uri and the key.
+     */
+    fun songReader(): CacheDataSource.Factory =
+        CacheDataSource
+            .Factory()
+            .setCache(downloadCache)
+            .setUpstreamDataSourceFactory(dataSourceFactory)
+            .setCacheWriteDataSinkFactory(null)
+
     val downloadNotificationHelper =
         DownloadNotificationHelper(context, ExoDownloadService.CHANNEL_ID)
 

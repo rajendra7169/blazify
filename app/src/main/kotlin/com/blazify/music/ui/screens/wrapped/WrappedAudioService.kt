@@ -13,7 +13,6 @@ import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
-import com.blazify.music.R
 import com.blazify.music.constants.AudioQuality
 import com.blazify.music.utils.YTPlayerUtils
 import com.blazify.music.utils.dataStore
@@ -57,9 +56,10 @@ class WrappedAudioService(
         player?.volume = if (_isMuted.value) 0f else 1f
     }
 
-    suspend fun prepareTrack(songId: String?) {
+    /** False when there is nothing to play: no song for the page, or its address could not be found. */
+    suspend fun prepareTrack(songId: String?): Boolean {
         initPlayer()
-        val songUri = getSongUri(songId)
+        val songUri = getSongUri(songId) ?: return false
         withContext(Dispatchers.Main) {
             val mediaItem = MediaItem.Builder()
                 .setUri(songUri)
@@ -68,6 +68,7 @@ class WrappedAudioService(
             player?.setMediaItem(mediaItem)
             player?.prepare()
         }
+        return true
     }
 
     fun playTrack(songId: String?) {
@@ -80,7 +81,10 @@ class WrappedAudioService(
 
         playbackJob = scope.launch {
             try {
-                prepareTrack(songId)
+                if (!prepareTrack(songId)) {
+                    withContext(Dispatchers.Main) { player?.pause() }
+                    return@launch
+                }
                 withContext(Dispatchers.Main) {
                     if (songId != null && songId != "2-p9DM2Xvsc") {
                         player?.seekTo(30_000)
@@ -96,11 +100,12 @@ class WrappedAudioService(
         }
     }
 
-    private suspend fun getSongUri(songId: String?): Uri {
-        val fallbackUri = "android.resource://${context.packageName}/${R.raw.wrapped_theme}".toUri()
+    // There used to be a fallback theme here, but its file was empty (0 bytes) and only ever made
+    // the player fail. A page without a song now simply stays quiet.
+    private suspend fun getSongUri(songId: String?): Uri? {
         if (songId == null) {
-            Timber.tag("WrappedAudio").i("No song ID provided, using fallback audio.")
-            return fallbackUri
+            Timber.tag("WrappedAudio").i("No song ID provided, staying quiet.")
+            return null
         }
 
         return try {
@@ -118,14 +123,14 @@ class WrappedAudioService(
             val streamUrl = playbackData?.streamUrl
             if (streamUrl.isNullOrBlank()) {
                 Timber.tag("WrappedAudio")
-                    .w("Resolved URL for $songId is null or blank. Using fallback.")
-                fallbackUri
+                    .w("Resolved URL for $songId is null or blank. Staying quiet.")
+                null
             } else {
                 streamUrl.toUri()
             }
         } catch (e: Exception) {
-            Timber.tag("WrappedAudio").e(e, "Failed to resolve URL for $songId. Using fallback.")
-            fallbackUri
+            Timber.tag("WrappedAudio").e(e, "Failed to resolve URL for $songId. Staying quiet.")
+            null
         }
     }
 
