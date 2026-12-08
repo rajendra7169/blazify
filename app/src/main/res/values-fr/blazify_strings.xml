@@ -1525,4 +1525,8 @@
     <string name="wrapped_msg_20_reveal">Vous avez fait faire des heures sup\' à nos serveurs pendant **%d minutes**.</string>
     <string name="wrapped_msg_fallback_tease">On dirait qu\'on a perdu le compte !</string>
     <string name="wrapped_msg_fallback_reveal">Mais vous avez forcément écouté **%d minutes** de musique.</string>
+    <string name="spatial_sound_hint_off">Stéréo normale, tel que le morceau a été enregistré</string>
+    <string name="spatial_sound_hint_surround">Des haut-parleurs tout autour de vous, avec l\'espace sonore du morceau derrière vous</string>
+    <string name="spatial_sound_hint_orbit">Le morceau tourne lentement en boucle dans votre tête</string>
+    <string name="spatial_sound_headphones">À écouter de préférence avec un casque</string>
 </resources>
