@@ -473,5 +473,18 @@
  "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "音訊引擎已內建在應用程式中，不需要先另外安裝播放器。三種套件都在上方連結的 Blazify 頁面上，那裡提供目前的桌面版本 1.4.1。",
  "9.20.0, Dec 2026": "9.20.0，2026 年 12 月",
  "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "查核日期：2026 年 12 月 2 日。版本號更新得很快，最新版本請以各專案自己的頁面為準。",
- "Version 9.20.0 · 15 MB · Android 8+": "版本 9.20.0 · 15 MB · Android 8+"
+ "Version 9.20.0 · 15 MB · Android 8+": "版本 9.20.0 · 15 MB · Android 8+",
+ "<span><b>More than one account</b><small>One tap switches between them</small></span>": "<span><b>多個帳號</b><small>輕點一下即可切換</small></span>",
+ "<span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span>": "<span><b>不再上鎖的佇列</b><small>拖曳排序，右滑下一首播放，左滑移除</small></span>",
+ "<span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span>": "<span><b>3D 音效</b><small>環繞四周的 Surround，或繞著頭部旋轉的 8D</small></span>",
+ "<span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span>": "<span><b>全新收音機播放器</b><small>復古收音機，拖動刻度盤即可調整進度</small></span>",
+ "<span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span>": "<span><b>離線也能搜尋</b><small>找到已下載和手機裡的歌曲</small></span>",
+ "<span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span>": "<span><b>藍牙喇叭持續播放</b><small>不再幾秒後就沒聲音</small></span>",
+ "<span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span>": "<span><b>接下來的歌合你心情</b><small>更多同語言、同風格的歌曲</small></span>",
+ "<span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span>": "<span><b>節日標誌</b><small>提哈爾節、排燈節、聖誕節、新年等</small></span>",
+ "<span><b>What's new cards</b><small>One card per new feature after each update</small></span>": "<span><b>新功能卡片</b><small>每次更新後，每個新功能一張卡片</small></span>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Recently released<small>9.19 and 9.20</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>近期發布<small>9.19 和 9.20</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planned<small>2 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>已排定<small>2 個點子</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Considering<small>6 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>考慮中<small>6 個點子</small>",
+ "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggest a feature</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Full roadmap</a>": "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">提出功能建議</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">完整開發藍圖</a>"
 }

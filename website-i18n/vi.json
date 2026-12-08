@@ -473,5 +473,18 @@
  "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "Bộ máy âm thanh được tích hợp sẵn trong ứng dụng, nên bạn không phải cài một trình phát riêng trước. Cả ba gói đều có trên trang Blazify được liên kết ở trên, nơi có phiên bản máy tính mới nhất, 1.4.1.",
  "9.20.0, Dec 2026": "9.20.0, 12/2026",
  "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "Kiểm tra ngày 2 tháng 12 năm 2026. Số phiên bản thay đổi nhanh, nên hãy xem trang riêng của từng dự án để biết bản mới nhất.",
- "Version 9.20.0 · 15 MB · Android 8+": "Phiên bản 9.20.0 · 15 MB · Android 8+"
+ "Version 9.20.0 · 15 MB · Android 8+": "Phiên bản 9.20.0 · 15 MB · Android 8+",
+ "<span><b>More than one account</b><small>One tap switches between them</small></span>": "<span><b>Nhiều tài khoản</b><small>Một chạm để chuyển đổi</small></span>",
+ "<span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span>": "<span><b>Hàng đợi không khóa</b><small>Kéo, vuốt phải để phát tiếp theo, vuốt trái để xóa</small></span>",
+ "<span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span>": "<span><b>Âm thanh 3D</b><small>Surround quanh bạn, hoặc 8D xoay quanh đầu bạn</small></span>",
+ "<span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span>": "<span><b>Trình phát Radio mới</b><small>Chiếc radio cổ với mặt số kéo để tua</small></span>",
+ "<span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span>": "<span><b>Tìm kiếm khi ngoại tuyến</b><small>Tìm bài đã tải và bài có trên máy</small></span>",
+ "<span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span>": "<span><b>Loa Bluetooth phát liên tục</b><small>Không còn im lặng sau vài giây</small></span>",
+ "<span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span>": "<span><b>Bài tiếp theo hợp tâm trạng</b><small>Thêm bài cùng ngôn ngữ và phong cách</small></span>",
+ "<span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span>": "<span><b>Logo ngày lễ</b><small>Tihar, Diwali, Giáng sinh, Năm mới và hơn nữa</small></span>",
+ "<span><b>What's new cards</b><small>One card per new feature after each update</small></span>": "<span><b>Thẻ tính năng mới</b><small>Mỗi tính năng mới một thẻ sau mỗi lần cập nhật</small></span>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Recently released<small>9.19 and 9.20</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Vừa phát hành<small>9.19 và 9.20</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planned<small>2 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Đã lên kế hoạch<small>2 ý tưởng</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Considering<small>6 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Đang cân nhắc<small>6 ý tưởng</small>",
+ "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggest a feature</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Full roadmap</a>": "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Đề xuất tính năng</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Lộ trình đầy đủ</a>"
 }

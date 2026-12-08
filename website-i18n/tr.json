@@ -473,5 +473,18 @@
  "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "Ses motoru uygulamanın içinde gelir; önce ayrı bir oynatıcı kurmanız gerekmez. Üç paketin üçü de güncel masaüstü sürümünü (1.4.1) sunan yukarıdaki Blazify sayfasında.",
  "9.20.0, Dec 2026": "9.20.0, Aralık 2026",
  "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "2 Aralık 2026'da kontrol edildi. Sürüm numaraları hızla değişir; en yenisi için her projenin kendi sayfasına bakın.",
- "Version 9.20.0 · 15 MB · Android 8+": "Sürüm 9.20.0 · 15 MB · Android 8+"
+ "Version 9.20.0 · 15 MB · Android 8+": "Sürüm 9.20.0 · 15 MB · Android 8+",
+ "<span><b>More than one account</b><small>One tap switches between them</small></span>": "<span><b>Birden fazla hesap</b><small>Tek dokunuşla aralarında geçiş</small></span>",
+ "<span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span>": "<span><b>Kilitsiz bir sıra</b><small>Sürükle, sağa kaydır sıradaki olsun, sola kaydır kaldır</small></span>",
+ "<span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span>": "<span><b>3D ses</b><small>Etrafınızda Surround ya da başınızın çevresinde dönen 8D</small></span>",
+ "<span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span>": "<span><b>Yeni Radyo oynatıcı</b><small>Sarmak için kaydırdığınız kadranlı eski bir radyo</small></span>",
+ "<span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span>": "<span><b>Arama çevrimdışı çalışır</b><small>İndirilen ve cihazdaki şarkılarınızı bulur</small></span>",
+ "<span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span>": "<span><b>Bluetooth hoparlörler çalmaya devam eder</b><small>Birkaç saniye sonra sessizlik yok</small></span>",
+ "<span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span>": "<span><b>Sıradaki, ruh halinize uyar</b><small>Aynı dilde ve tarzda daha çok şarkı</small></span>",
+ "<span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span>": "<span><b>Bayram logoları</b><small>Tihar, Diwali, Noel, Yılbaşı ve daha fazlası</small></span>",
+ "<span><b>What's new cards</b><small>One card per new feature after each update</small></span>": "<span><b>Yenilik kartları</b><small>Her güncellemeden sonra her yeni özellik için bir kart</small></span>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Recently released<small>9.19 and 9.20</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Son çıkanlar<small>9.19 ve 9.20</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planned<small>2 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planlandı<small>2 fikir</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Considering<small>6 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Değerlendiriliyor<small>6 fikir</small>",
+ "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggest a feature</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Full roadmap</a>": "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Özellik önerin</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Tüm yol haritası</a>"
 }

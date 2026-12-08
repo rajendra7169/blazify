@@ -473,5 +473,18 @@
  "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "오디오 엔진이 앱에 내장되어 있어 별도의 플레이어를 먼저 설치할 필요가 없습니다. 세 가지 패키지 모두 위에 링크된 Blazify 페이지에 있으며, 현재 데스크톱 버전은 1.4.1입니다.",
  "9.20.0, Dec 2026": "9.20.0, 2026년 12월",
  "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "2026년 12월 2일 기준. 릴리스 번호는 금방 바뀌니, 최신 버전은 각 프로젝트의 페이지에서 확인하세요.",
- "Version 9.20.0 · 15 MB · Android 8+": "버전 9.20.0 · 15 MB · Android 8+"
+ "Version 9.20.0 · 15 MB · Android 8+": "버전 9.20.0 · 15 MB · Android 8+",
+ "<span><b>More than one account</b><small>One tap switches between them</small></span>": "<span><b>여러 계정</b><small>탭 한 번으로 전환</small></span>",
+ "<span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span>": "<span><b>잠금 없는 대기열</b><small>드래그, 오른쪽으로 밀면 다음 재생, 왼쪽으로 밀면 삭제</small></span>",
+ "<span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span>": "<span><b>3D 사운드</b><small>주변을 감싸는 Surround, 머리 주위를 도는 8D</small></span>",
+ "<span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span>": "<span><b>새 라디오 플레이어</b><small>다이얼을 끌어 탐색하는 빈티지 라디오</small></span>",
+ "<span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span>": "<span><b>오프라인에서도 검색</b><small>다운로드한 곡과 기기 속 곡을 찾아요</small></span>",
+ "<span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span>": "<span><b>블루투스 스피커가 계속 재생</b><small>몇 초 뒤 소리가 끊기는 일은 이제 없어요</small></span>",
+ "<span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span>": "<span><b>다음 곡은 기분에 맞게</b><small>같은 언어와 스타일의 곡을 더</small></span>",
+ "<span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span>": "<span><b>기념일 로고</b><small>티하르, 디왈리, 크리스마스, 새해 등</small></span>",
+ "<span><b>What's new cards</b><small>One card per new feature after each update</small></span>": "<span><b>새 기능 카드</b><small>업데이트마다 새 기능별 카드 한 장</small></span>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Recently released<small>9.19 and 9.20</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>최근 출시<small>9.19 및 9.20</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planned<small>2 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>예정<small>아이디어 2개</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Considering<small>6 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>검토 중<small>아이디어 6개</small>",
+ "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggest a feature</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Full roadmap</a>": "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">기능 제안하기</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">전체 로드맵</a>"
 }

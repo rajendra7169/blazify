@@ -473,5 +473,18 @@
  "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "Mesin audionya sudah terpasang di dalam aplikasi, jadi Anda tidak perlu menyiapkan pemutar terpisah lebih dulu. Ketiga paket ada di halaman Blazify yang ditautkan di atas, yang memuat versi desktop terbaru, 1.4.1.",
  "9.20.0, Dec 2026": "9.20.0, Des 2026",
  "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "Diperiksa pada 2 Desember 2026. Nomor rilis cepat berubah, jadi lihat halaman masing-masing proyek untuk versi terbarunya.",
- "Version 9.20.0 · 15 MB · Android 8+": "Versi 9.20.0 · 15 MB · Android 8+"
+ "Version 9.20.0 · 15 MB · Android 8+": "Versi 9.20.0 · 15 MB · Android 8+",
+ "<span><b>More than one account</b><small>One tap switches between them</small></span>": "<span><b>Lebih dari satu akun</b><small>Satu ketukan untuk berpindah</small></span>",
+ "<span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span>": "<span><b>Antrean tanpa kunci</b><small>Seret, geser ke kanan untuk diputar berikutnya, ke kiri untuk menghapus</small></span>",
+ "<span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span>": "<span><b>Suara 3D</b><small>Surround di sekeliling Anda, atau 8D yang berputar di kepala</small></span>",
+ "<span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span>": "<span><b>Pemutar Radio baru</b><small>Radio antik dengan kenop yang digeser untuk memajukan lagu</small></span>",
+ "<span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span>": "<span><b>Pencarian bisa offline</b><small>Menemukan lagu yang diunduh dan yang ada di perangkat</small></span>",
+ "<span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span>": "<span><b>Speaker Bluetooth tetap berbunyi</b><small>Tidak ada lagi senyap setelah beberapa detik</small></span>",
+ "<span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span>": "<span><b>Berikutnya sesuai suasana hati</b><small>Lebih banyak lagu dalam bahasa dan gaya yang sama</small></span>",
+ "<span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span>": "<span><b>Logo hari raya</b><small>Tihar, Diwali, Natal, Tahun Baru, dan lainnya</small></span>",
+ "<span><b>What's new cards</b><small>One card per new feature after each update</small></span>": "<span><b>Kartu yang baru</b><small>Satu kartu untuk tiap fitur baru setelah setiap pembaruan</small></span>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Recently released<small>9.19 and 9.20</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Baru dirilis<small>9.19 dan 9.20</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planned<small>2 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Direncanakan<small>2 ide</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Considering<small>6 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Dipertimbangkan<small>6 ide</small>",
+ "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggest a feature</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Full roadmap</a>": "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Usulkan fitur</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Peta jalan lengkap</a>"
 }

@@ -473,5 +473,18 @@
  "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "محرك الصوت مدمج في التطبيق، فلا حاجة لإعداد مشغّل منفصل أولًا. والحزم الثلاث كلها على صفحة Blazify المذكورة أعلاه، والتي تحمل الإصدار الحالي لسطح المكتب، 1.4.1.",
  "9.20.0, Dec 2026": "9.20.0، ديسمبر 2026",
  "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "تم التحقق في 2 ديسمبر 2026. أرقام الإصدارات تتغيّر بسرعة، لذا راجع صفحة كل مشروع لمعرفة أحدثها.",
- "Version 9.20.0 · 15 MB · Android 8+": "الإصدار 9.20.0 · 15 MB · Android 8+"
+ "Version 9.20.0 · 15 MB · Android 8+": "الإصدار 9.20.0 · 15 MB · Android 8+",
+ "<span><b>More than one account</b><small>One tap switches between them</small></span>": "<span><b>أكثر من حساب</b><small>لمسة واحدة للتبديل بينها</small></span>",
+ "<span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span>": "<span><b>قائمة انتظار بلا قفل</b><small>اسحب، مرّر يمينًا للتالي ويسارًا للإزالة</small></span>",
+ "<span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span>": "<span><b>صوت ثلاثي الأبعاد</b><small>Surround من حولك، أو 8D يدور حول رأسك</small></span>",
+ "<span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span>": "<span><b>مشغّل راديو جديد</b><small>راديو قديم بمؤشر تسحبه للتقديم</small></span>",
+ "<span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span>": "<span><b>البحث يعمل دون اتصال</b><small>يجد أغانيك المنزّلة والموجودة على الجهاز</small></span>",
+ "<span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span>": "<span><b>سماعات البلوتوث تواصل التشغيل</b><small>لا مزيد من الصمت بعد بضع ثوانٍ</small></span>",
+ "<span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span>": "<span><b>التالي يناسب مزاجك</b><small>المزيد من الأغاني باللغة والأسلوب نفسيهما</small></span>",
+ "<span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span>": "<span><b>شعارات المناسبات</b><small>تيهار وديوالي وعيد الميلاد ورأس السنة وغيرها</small></span>",
+ "<span><b>What's new cards</b><small>One card per new feature after each update</small></span>": "<span><b>بطاقات الجديد</b><small>بطاقة لكل ميزة جديدة بعد كل تحديث</small></span>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Recently released<small>9.19 and 9.20</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>صدر مؤخرًا<small>9.19 و9.20</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planned<small>2 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>مخطّط لها<small>فكرتان</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Considering<small>6 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>قيد الدراسة<small>6 أفكار</small>",
+ "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggest a feature</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Full roadmap</a>": "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">اقترح ميزة</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">خارطة الطريق كاملة</a>"
 }

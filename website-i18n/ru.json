@@ -473,5 +473,18 @@
  "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "Аудиодвижок встроен в приложение, так что заранее настраивать отдельный плеер не нужно. Все три пакета есть на странице Blazify по ссылке выше, где лежит текущая версия для компьютера, 1.4.1.",
  "9.20.0, Dec 2026": "9.20.0, дек. 2026",
  "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "Проверено 2 декабря 2026 г. Номера версий быстро меняются, поэтому самую свежую смотрите на странице каждого проекта.",
- "Version 9.20.0 · 15 MB · Android 8+": "Версия 9.20.0 · 15 МБ · Android 8+"
+ "Version 9.20.0 · 15 MB · Android 8+": "Версия 9.20.0 · 15 МБ · Android 8+",
+ "<span><b>More than one account</b><small>One tap switches between them</small></span>": "<span><b>Несколько аккаунтов</b><small>Переключение одним касанием</small></span>",
+ "<span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span>": "<span><b>Очередь без замка</b><small>Перетаскивайте, смахните вправо — следующей, влево — удалить</small></span>",
+ "<span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span>": "<span><b>3D-звук</b><small>Surround вокруг вас или 8D, кружащий вокруг головы</small></span>",
+ "<span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span>": "<span><b>Новый плеер «Радио»</b><small>Старинный радиоприёмник со шкалой для перемотки</small></span>",
+ "<span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span>": "<span><b>Поиск работает офлайн</b><small>Находит скачанные песни и песни на телефоне</small></span>",
+ "<span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span>": "<span><b>Bluetooth-колонки не замолкают</b><small>Больше никакой тишины через пару секунд</small></span>",
+ "<span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span>": "<span><b>Далее — под ваше настроение</b><small>Больше песен на том же языке и в том же стиле</small></span>",
+ "<span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span>": "<span><b>Праздничные логотипы</b><small>Тихар, Дивали, Рождество, Новый год и другие</small></span>",
+ "<span><b>What's new cards</b><small>One card per new feature after each update</small></span>": "<span><b>Карточки «Что нового»</b><small>По карточке на каждую новую функцию после обновления</small></span>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Recently released<small>9.19 and 9.20</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Недавние выпуски<small>9.19 и 9.20</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planned<small>2 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>В планах<small>2 идеи</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Considering<small>6 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>На рассмотрении<small>6 идей</small>",
+ "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggest a feature</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Full roadmap</a>": "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Предложить функцию</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Все планы</a>"
 }

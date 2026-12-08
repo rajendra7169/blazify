@@ -473,5 +473,18 @@
  "The audio engine is built into the app, so you do not have to set up a separate player first. All three packages are on the Blazify page linked above, which carries the current desktop version, 1.4.1.": "Il motore audio è integrato nell'app, quindi non devi configurare prima un lettore separato. Tutti e tre i pacchetti sono sulla pagina di Blazify linkata sopra, che offre la versione desktop attuale, la 1.4.1.",
  "9.20.0, Dec 2026": "9.20.0, dic 2026",
  "Checked on 2 December 2026. Release numbers move quickly, so look at each project's own page for the newest one.": "Verificato il 2 dicembre 2026. I numeri di versione cambiano in fretta, quindi controlla la pagina di ciascun progetto per quella più recente.",
- "Version 9.20.0 · 15 MB · Android 8+": "Versione 9.20.0 · 15 MB · Android 8+"
+ "Version 9.20.0 · 15 MB · Android 8+": "Versione 9.20.0 · 15 MB · Android 8+",
+ "<span><b>More than one account</b><small>One tap switches between them</small></span>": "<span><b>Più di un account</b><small>Un tocco per passare dall’uno all’altro</small></span>",
+ "<span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span>": "<span><b>Una coda senza lucchetto</b><small>Trascina, scorri a destra per riprodurre dopo, a sinistra per togliere</small></span>",
+ "<span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span>": "<span><b>Suono 3D</b><small>Surround intorno a te, o 8D che gira intorno alla testa</small></span>",
+ "<span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span>": "<span><b>Un nuovo player Radio</b><small>Una radio d’epoca con una manopola da trascinare per spostarti</small></span>",
+ "<span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span>": "<span><b>La ricerca funziona offline</b><small>Trova i brani scaricati e quelli sul telefono</small></span>",
+ "<span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span>": "<span><b>Gli altoparlanti Bluetooth continuano a suonare</b><small>Niente più silenzio dopo pochi secondi</small></span>",
+ "<span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span>": "<span><b>Il prossimo segue il tuo umore</b><small>Più brani nella stessa lingua e stile</small></span>",
+ "<span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span>": "<span><b>Loghi delle feste</b><small>Tihar, Diwali, Natale, Capodanno e altro</small></span>",
+ "<span><b>What's new cards</b><small>One card per new feature after each update</small></span>": "<span><b>Schede delle novità</b><small>Una scheda per ogni novità dopo ogni aggiornamento</small></span>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Recently released<small>9.19 and 9.20</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Uscite recenti<small>9.19 e 9.20</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Planned<small>2 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>In programma<small>2 idee</small>",
+ "<span class=\"rm-dot\" aria-hidden=\"true\"></span>Considering<small>6 ideas</small>": "<span class=\"rm-dot\" aria-hidden=\"true\"></span>In valutazione<small>6 idee</small>",
+ "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggest a feature</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Full roadmap</a>": "<a href=\"https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml\" rel=\"noopener\">Suggerisci una funzione</a> <a href=\"https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md\" rel=\"noopener\">Roadmap completa</a>"
 }
