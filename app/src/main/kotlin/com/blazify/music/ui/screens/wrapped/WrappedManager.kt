@@ -108,8 +108,9 @@ class WrappedManager(
         withContext(Dispatchers.IO) {
             val playlistMap = mutableMapOf<WrappedScreenType, String>()
 
-            // Intro Part: Random song from top 6-30
-            val introSongPool = topSongs.subList(5, topSongs.size)
+            // Intro Part: Random song from top 6-30. With fewer than six songs in the year
+            // there is no such pool (subList used to throw here and crash Wrapped).
+            val introSongPool = topSongs.drop(5)
             val introSong = introSongPool.randomOrNull()?.id ?: topSongs.last().id
             playlistMap[WrappedScreenType.Welcome] = introSong
             playlistMap[WrappedScreenType.MinutesTease] = introSong
@@ -164,8 +165,8 @@ class WrappedManager(
             playlistMap[WrappedScreenType.Top5Artists] = artistSong
 
             // End Part
-            val endSongPool = topSongs.subList(2, 5)
-            val endSong = endSongPool.randomOrNull()?.id ?: topSongs[2].id
+            val endSongPool = topSongs.drop(2).take(3)
+            val endSong = endSongPool.randomOrNull()?.id ?: topSongs.last().id
             playlistMap[WrappedScreenType.Playlist] = endSong
             // The last page closes on the year's own number one.
             playlistMap[WrappedScreenType.Conclusion] = topSong.id
