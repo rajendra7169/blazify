@@ -1714,12 +1714,25 @@
     <string name="yv_name_year">%1$s\'s %2$d</string>
     <string name="yv_in_music">in music.</string>
     <string name="yv_minutes_label">Minutes listened</string>
-    <string name="yv_days">That\'s %1$d days of sound.</string>
+    <plurals name="yv_days">
+        <item quantity="one">That\'s %1$d day of sound.</item>
+        <item quantity="other">That\'s %1$d days of sound.</item>
+    </plurals>
+    <plurals name="yv_hours">
+        <item quantity="one">That\'s %1$d hour of sound.</item>
+        <item quantity="other">That\'s %1$d hours of sound.</item>
+    </plurals>
     <string name="yv_songs_played">songs played</string>
     <string name="yv_artists">artists</string>
     <string name="yv_top_song">Your top song</string>
-    <string name="yv_plays">%1$d plays this year</string>
-    <string name="yv_plays_short">%1$d plays</string>
+    <plurals name="yv_plays">
+        <item quantity="one">%1$d play this year</item>
+        <item quantity="other">%1$d plays this year</item>
+    </plurals>
+    <plurals name="yv_plays_short">
+        <item quantity="one">%1$d play</item>
+        <item quantity="other">%1$d plays</item>
+    </plurals>
     <string name="yv_artist_of_year">Artist of the year</string>
     <string name="yv_artist_of_year_line">%1$s was your artist of the year</string>
     <string name="yv_folio">BLAZIFY — YEAR IN MUSIC</string>
@@ -1728,6 +1741,9 @@
     <string name="yv_number">NO. %1$s</string>
     <string name="yv_in_this_issue">In this issue</string>
     <string name="yv_issue_for">Five songs, one year.</string>
-    <string name="yv_no_lyrics">No synced lyrics for this one. It played %1$d times anyway.</string>
+    <plurals name="yv_no_lyrics">
+        <item quantity="one">No synced lyrics for this one. It played %1$d time anyway.</item>
+        <item quantity="other">No synced lyrics for this one. It played %1$d times anyway.</item>
+    </plurals>
     <string name="yv_recap">%1$s minutes · %2$s songs · %3$s artists</string>
 </resources>

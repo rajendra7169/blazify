@@ -82,12 +82,12 @@ internal class YearVideoEncoder(
     /** 1080×1920 where the phone's encoder can do it, 720×1280 where it cannot. */
     private fun videoFormat(): MediaFormat {
         val list = MediaCodecList(MediaCodecList.REGULAR_CODECS)
-        for ((w, h, rate) in listOf(Triple(1080, 1920, 12_000_000), Triple(720, 1280, 6_000_000))) {
+        for ((w, h, rate) in listOf(Triple(1080, 1920, 8_000_000), Triple(720, 1280, 4_000_000))) {
             val f = MediaFormat.createVideoFormat(MIME_VIDEO, w, h).apply {
                 setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
                 setInteger(MediaFormat.KEY_BIT_RATE, rate)
                 setInteger(MediaFormat.KEY_FRAME_RATE, Timeline.FPS)
-                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
+                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2)
             }
             if (list.findEncoderForFormat(f) != null) return f
         }

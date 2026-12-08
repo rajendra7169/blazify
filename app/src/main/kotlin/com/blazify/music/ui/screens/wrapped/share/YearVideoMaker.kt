@@ -116,12 +116,17 @@ internal class YearVideoMaker(
                     introYour = r.getString(R.string.yv_your_year, year),
                     introInMusic = r.getString(R.string.yv_in_music),
                     minutesLabel = r.getString(R.string.yv_minutes_label),
-                    days = r.getString(R.string.yv_days, (minutes / 1440).toInt()),
+                    days =
+                        when {
+                            minutes >= 1440 -> (minutes / 1440).toInt().let { r.getQuantityString(R.plurals.yv_days, it, it) }
+                            minutes >= 60 -> (minutes / 60).toInt().let { r.getQuantityString(R.plurals.yv_hours, it, it) }
+                            else -> ""
+                        },
                     songsPlayed = r.getString(R.string.yv_songs_played),
                     artists = r.getString(R.string.yv_artists),
                     topSong = r.getString(R.string.yv_top_song),
-                    plays = { r.getString(R.string.yv_plays, it) },
-                    playsShort = { r.getString(R.string.yv_plays_short, it) },
+                    plays = { r.getQuantityString(R.plurals.yv_plays, it, it) },
+                    playsShort = { r.getQuantityString(R.plurals.yv_plays_short, it, it) },
                     artistOfYear = r.getString(R.string.yv_artist_of_year),
                     artistOfYearLine = { r.getString(R.string.yv_artist_of_year_line, it) },
                     title = if (name != null) r.getString(R.string.yv_name_year, name, year) else r.getString(R.string.yv_your_year, year),
@@ -131,7 +136,7 @@ internal class YearVideoMaker(
                     number = { r.getString(R.string.yv_number, it) },
                     inThisIssue = r.getString(R.string.yv_in_this_issue),
                     issueFor = r.getString(R.string.yv_issue_for),
-                    noLyrics = { r.getString(R.string.yv_no_lyrics, it) },
+                    noLyrics = { r.getQuantityString(R.plurals.yv_no_lyrics, it, it) },
                     recap = r.getString(R.string.yv_recap, fmt(minutes), fmt(state.uniqueSongCount.toLong()), fmt(state.uniqueArtistCount.toLong())),
                 )
             YearVideoData(
