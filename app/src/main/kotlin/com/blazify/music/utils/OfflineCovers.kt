@@ -78,7 +78,15 @@ object OfflineCovers {
      */
     class Serve(private val context: Context) : Interceptor {
         override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
-            val url = chain.request.data as? String ?: return chain.proceed()
+            // Screens ask with the address as text; the lock screen and the notification ask
+            // with a Uri. Read as text only, those went to the network and came back with no
+            // cover whenever the phone was offline.
+            val url =
+                when (val data = chain.request.data) {
+                    is String -> data
+                    is android.net.Uri, is coil3.Uri -> data.toString()
+                    else -> return chain.proceed()
+                }
             if (!url.startsWith("http")) return chain.proceed()
             val saved = fileFor(context, url) ?: return chain.proceed()
             return chain.withRequest(chain.request.newBuilder().data(saved).build()).proceed()
