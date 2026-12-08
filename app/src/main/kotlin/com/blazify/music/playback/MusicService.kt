@@ -29,6 +29,8 @@ import com.blazify.music.constants.EnableBetterLyricsKey
 import com.blazify.music.constants.AddToPlaylistAtTopKey
 import com.blazify.music.playback.audio.VolumeNormalizationAudioProcessor
 import com.blazify.music.utils.safeDataStoreEdit
+import com.blazify.music.utils.BugReport
+import com.blazify.music.utils.ProblemLog
 import android.net.ConnectivityManager
 import android.os.Binder
 import android.os.Build
@@ -285,6 +287,7 @@ import java.time.LocalDateTime
 import javax.inject.Inject
 import kotlin.random.Random
 import java.util.Collections
+import java.util.Locale
 import kotlinx.coroutines.CoroutineExceptionHandler
 
 private const val INSTANT_SILENCE_SKIP_STEP_MS = 15_000L
@@ -740,6 +743,9 @@ class MusicService :
         object : AudioDeviceCallback() {
             override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>?) {
                 super.onAudioDevicesAdded(addedDevices)
+                addedDevices?.filter { it.isSink }?.takeIf { it.isNotEmpty() }?.let { list ->
+                    ProblemLog.note("Sound", "output connected: " + list.joinToString { BugReport.describe(it) })
+                }
                 val hasBluetooth =
                     addedDevices?.any {
                         it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
@@ -753,6 +759,13 @@ class MusicService :
                             player.play()
                         }
                     }
+                }
+            }
+
+            override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
+                super.onAudioDevicesRemoved(removedDevices)
+                removedDevices?.filter { it.isSink }?.takeIf { it.isNotEmpty() }?.let { list ->
+                    ProblemLog.note("Sound", "output gone: " + list.joinToString { BugReport.describe(it) })
                 }
             }
         }
@@ -1712,6 +1725,8 @@ class MusicService :
             }
         }
         player.addAnalyticsListener(PlaybackStatsListener(false, this@MusicService))
+        player.addAnalyticsListener(BugReport.SoundListener)
+        BugReport.playerState = ::problemSnapshot
 
         // Cleanup handled manually in onDestroy/release
         _playerFlow.value = player
@@ -1735,6 +1750,7 @@ class MusicService :
     }
 
     private fun handleAudioFocusChange(focusChange: Int) {
+        ProblemLog.note("Sound", "audio focus ${BugReport.focusName(focusChange)} (playing=${player.isPlaying})")
         when (focusChange) {
             AudioManager.AUDIOFOCUS_GAIN,
             AudioManager.AUDIOFOCUS_GAIN_TRANSIENT,
@@ -3501,6 +3517,7 @@ class MusicService :
     override fun onPlaybackStateChanged(
         @Player.State playbackState: Int,
     ) {
+        ProblemLog.note("Player", "state " + BugReport.stateName(playbackState) + " (" + player.currentMediaItem?.mediaId + ")")
         watchForInitialStall(playbackState)
 
         if (playbackState == Player.STATE_ENDED) {
@@ -3572,6 +3589,7 @@ class MusicService :
         playWhenReady: Boolean,
         reason: Int,
     ) {
+        ProblemLog.note("Player", (if (playWhenReady) "play" else "pause") + " because " + BugReport.playReason(reason))
         // Safety net: if local player tries to start while casting, immediately pause it
         if (playWhenReady && castConnectionHandler?.isCasting?.value == true) {
             player.pause()
@@ -5793,7 +5811,40 @@ class MusicService :
             false
         }
 
+    /**
+     * The player as it is right now, for a problem report: whether it means to play, why it
+     * might be held back, and every layer of volume between the song and the ear.
+     */
+    private fun problemSnapshot(): String =
+        buildString {
+            if (!::player.isInitialized) {
+                append("Player: not built")
+                return@buildString
+            }
+            appendLine(
+                "Player: ${BugReport.stateName(player.playbackState)}, wants to play ${player.playWhenReady}, " +
+                    "playing ${player.isPlaying}, held back ${BugReport.suppressionName(player.playbackSuppressionReason)}",
+            )
+            appendLine(
+                "Song: ${player.currentMediaItem?.mediaId} at ${player.currentPosition / 1000}s of " +
+                    "${player.duration.coerceAtLeast(0) / 1000}s, loaded to ${player.bufferedPosition / 1000}s",
+            )
+            appendLine(
+                "App volume: ${"%.2f".format(Locale.US, player.volume)} (slider ${"%.2f".format(Locale.US, playerVolume.value)}, " +
+                    "muted ${isMuted.value}, focus x${audioFocusVolumeMultiplier.value}, sleep timer x${sleepTimerVolumeMultiplier.value})",
+            )
+            appendLine("Audio focus: ${if (hasAudioFocus) "held" else "not held"}, last ${BugReport.focusName(lastAudioFocusState)}")
+            player.audioFormat?.let { appendLine("Song sound: ${it.sampleMimeType} ${it.sampleRate} Hz, ${it.channelCount} ch") }
+            appendLine(
+                "Speed ${player.playbackParameters.speed}, pitch ${player.playbackParameters.pitch}, " +
+                    "skip silence ${player.skipSilenceEnabled}, offload ${player.trackSelectionParameters.audioOffloadPreferences.audioOffloadMode == androidx.media3.common.TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_ENABLED}, " +
+                    "crossfade $crossfadeEnabled, casting ${castConnectionHandler?.isCasting?.value == true}",
+            )
+            player.playerError?.let { append("Player error: ${it.errorCodeName}: ${it.message}") }
+        }.trimEnd()
+
     override fun onDestroy() {
+        BugReport.playerState = null
         isRunning = false
 
         if (!::player.isInitialized) {

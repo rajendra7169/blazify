@@ -125,6 +125,8 @@ class App :
         // Plant logging BEFORE cipher init so the synchronous config-store load
         // (bundled asset + cached overlay) is captured, not just the async remote refresh.
         Timber.plant(Timber.DebugTree())
+        // Keeps the recent log on the phone too, so a problem report can say what happened.
+        com.blazify.music.utils.ProblemLog.install(this)
 
         // Read the settings straight away and keep the copy current, so the first screen is
         // built with them rather than with defaults and then built again.

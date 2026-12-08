@@ -12,6 +12,9 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -295,45 +298,7 @@ fun SettingsScreen(
     }
 
     if (showBugReport) {
-        AlertDialog(
-            onDismissRequest = { showBugReport = false },
-            icon = { Icon(painterResource(R.drawable.bug_report), null) },
-            title = { Text(stringResource(R.string.report_problem)) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.report_problem_body))
-                    Spacer(Modifier.height(14.dp))
-                    // Shown rather than merely attached. Nothing about someone's
-                    // device should leave without them having seen it first.
-                    Text(
-                        text = BugReport.details(),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(18.dp))
-                    // Email first: it is the only one of the three that asks
-                    // nothing of somebody who just wants to say it is broken.
-                    ReportChoice(stringResource(R.string.report_problem_email)) {
-                        showBugReport = false
-                        BugReport.email(context)
-                    }
-                    ReportChoice(stringResource(R.string.report_problem_open)) {
-                        showBugReport = false
-                        uriHandler.openUri(BugReport.issueUrl())
-                    }
-                    ReportChoice(stringResource(R.string.report_problem_copy)) {
-                        showBugReport = false
-                        BugReport.copyDetails(context)
-                    }
-                }
-            },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { showBugReport = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
-        )
+        BugReportDialog(onDismiss = { showBugReport = false })
     }
 
     TopAppBar(
@@ -555,6 +520,90 @@ private fun openDefaultLinksSettings(context: Context) {
     }
 }
 
+
+/**
+ * Report a problem: one tap says what is wrong, and the report carries the rest (the sound setup
+ * right now, the player, settings and the app's recent log), so even an empty message is useful.
+ * Everything that would be sent can be read here first.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BugReportDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    var kind by rememberSaveable { mutableStateOf<BugReport.Kind?>(null) }
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(painterResource(R.drawable.bug_report), null) },
+        title = { Text(stringResource(R.string.report_problem)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.report_problem_what))
+                Spacer(Modifier.height(8.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BugReport.Kind.entries.forEach { k ->
+                        FilterChip(
+                            selected = kind == k,
+                            onClick = { kind = if (kind == k) null else k },
+                            label = { Text(stringResource(k.label)) },
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = stringResource(R.string.report_problem_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                // Shown rather than merely attached. Nothing about someone's
+                // device should leave without them having seen it first.
+                TextButton(onClick = { showAll = !showAll }, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                    Text(stringResource(if (showAll) R.string.report_problem_hide else R.string.report_problem_show))
+                }
+                if (showAll) {
+                    val text = remember(kind) { BugReport.report(context, kind) }
+                    Text(
+                        text = text,
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 13.sp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    Text(
+                        text = BugReport.details(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.height(14.dp))
+                // Email first: it is the only one of the three that asks
+                // nothing of somebody who just wants to say it is broken.
+                ReportChoice(stringResource(R.string.report_problem_email)) {
+                    onDismiss()
+                    BugReport.email(context, kind)
+                }
+                ReportChoice(stringResource(R.string.report_problem_copy)) {
+                    onDismiss()
+                    BugReport.copyDetails(context, kind)
+                    Toast.makeText(context, R.string.report_problem_copied, Toast.LENGTH_LONG).show()
+                }
+                ReportChoice(stringResource(R.string.report_problem_open)) {
+                    onDismiss()
+                    // The form cannot take the whole log in its link; it is on the clipboard to paste.
+                    BugReport.copyDetails(context, kind)
+                    Toast.makeText(context, R.string.report_problem_paste_in_issue, Toast.LENGTH_LONG).show()
+                    uriHandler.openUri(BugReport.issueUrl())
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(android.R.string.cancel))
+            }
+        },
+    )
+}
 
 @Composable
 private fun ReportChoice(

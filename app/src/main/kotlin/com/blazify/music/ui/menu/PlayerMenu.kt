@@ -237,6 +237,8 @@ fun PlayerMenu(
                 // ExoPlayer routes to this device until it disappears, at which
                 // point the platform falls back on its own.
                 playerConnection.player.setPreferredAudioDevice(device)
+                com.blazify.music.utils.BugReport.chosenOutput = device?.let { com.blazify.music.utils.BugReport.describe(it) }
+                com.blazify.music.utils.ProblemLog.note("Sound", "output picked in Blazify: " + (device?.let { com.blazify.music.utils.BugReport.describe(it) } ?: "automatic"))
                 selectedOutputId = device?.id
                 currentOutputName = device?.let { AudioOutput.nameFor(context, it) }
                     ?: AudioOutput.currentDeviceName(context)

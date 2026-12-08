@@ -127,6 +127,9 @@ constructor(
         intent: Intent,
     ): Boolean {
         val event = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
+        if (event != null && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+            com.blazify.music.utils.ProblemLog.note("Button", "${KeyEvent.keyCodeToString(event.keyCode)} from ${controllerInfo.packageName}")
+        }
         if (event?.keyCode != KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
             return super.onMediaButtonEvent(session, controllerInfo, intent)
         }
