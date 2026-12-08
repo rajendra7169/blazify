@@ -605,8 +605,8 @@
     <string name="speed_dial">Accès Rapide</string>
     <string name="pin_to_speed_dial">Épingler à l\'Accès Rapide</string>
     <string name="unpin_from_speed_dial">Détacher de l\'Accès Rapide</string>
-    <string name="randomize_home_order">Ordre aléatoire de l\'écran d\'accueil</string>
-    <string name="randomize_home_order_desc">Réorganisez aléatoirement les sections de l\'écran d\'accueil en fonction de priorités pondérées</string>
+    <string name="randomize_home_order">Mélanger l\'ordre des éléments de l\'écran d\'accueil</string>
+    <string name="randomize_home_order_desc">Réorganiser aléatoirement les sections de l\'écran d\'accueil en fonction de priorités pondérées</string>
     <string name="daily_discover_sounds_like">Cela ressemble à %1$s</string>
     <string name="daily_discover_because_you_listen_to">Parce que vous écoutez %1$s</string>
     <string name="daily_discover_similar_to">Similaire à %1$s</string>
@@ -639,7 +639,7 @@
     <string name="subscribe_to_podcast">Enregistrer le podcast dans la bibliothèque</string>
     <string name="importing_playlist">Importation de la playlist…</string>
     <string name="widget_recognizer_name">Reconnaissance Musicale</string>
-    <string name="widget_recognizer_description">Identifiez les titres diffusés autour de vous directement depuis votre écran d\'accueil</string>
+    <string name="widget_recognizer_description">Identifiez les morceaux qui passent autour de vous directement depuis votre écran d\'accueil</string>
     <string name="widget_recognizer_tap_to_search">Appuyez pour identifier un titre</string>
     <string name="widget_recognizer_listening">En cours d\'écoute…</string>
     <string name="widget_recognizer_processing">Identification…</string>
@@ -994,8 +994,8 @@
     <string name="enable_landscape_scaling">Mise à l\'échelle en paysage</string>
     <string name="enable_landscape_scaling_desc">Adapter l\'interface en mode paysage pour les grands écrans</string>
     <string name="dynamic_theme">Thème dynamique</string>
-    <string name="speed_dial_pin_hint">Le garde dans la grille en haut de l\'Accueil</string>
-    <string name="speed_dial_unpin_hint">Le retire de la grille en haut de l\'Accueil</string>
+    <string name="speed_dial_pin_hint">Le maintient dans la grille en haut de la page d\'accueil</string>
+    <string name="speed_dial_unpin_hint">Le retire de la grille en haut de la page d\'accueil</string>
     <string name="dont_play_this_song">Ne pas lire ce titre</string>
     <string name="dont_play_this_song_hint">Il n\'apparaîtra plus dans les suggestions, la radio ni la lecture automatique</string>
     <string name="play_this_song_again">Lire de nouveau ce titre</string>
@@ -1046,7 +1046,7 @@
     <string name="search_settings">Rechercher dans les paramètres</string>
     <string name="hint_appearance">Apparence du lecteur, gestes, affichage, cartes de la bibliothèque</string>
     <string name="look_and_feel">Apparence</string>
-    <string name="look_and_feel_desc">Thème, lecteur, mini-lecteur, paroles et Accueil, avec aperçu en direct</string>
+    <string name="look_and_feel_desc">Thème, lecteur, mini-lecteur, paroles et Accueil, avec un aperçu en direct</string>
     <string name="stop_music_on_task_clear_desc">Arrêter la lecture quand l\'application est retirée des applis récentes</string>
     <string name="pause_on_mute_desc">Mettre en pause quand le volume multimédia est coupé</string>
     <string name="resume_on_bluetooth_desc">Reprendre la lecture quand un appareil Bluetooth se connecte</string>
@@ -1059,7 +1059,7 @@
     <string name="show_artist_subscriber_desc">Afficher le nombre d\'abonnés sur les pages d\'artiste</string>
     <string name="show_monthly_listeners_desc">Afficher les auditeurs mensuels sur les pages d\'artiste</string>
     <string name="proxy_enabled_desc">Faire passer le trafic de l\'application par votre propre serveur proxy</string>
-    <string name="show_wrapped_card_desc">Afficher la carte Wrapped sur l\'écran d\'accueil</string>
+    <string name="show_wrapped_card_desc">Afficher la carte « Wrapped » sur l\'écran d\'accueil</string>
     <string name="wrapped_group_title">Wrapped</string>
     <string name="language_group_title">Langue</string>
     <string name="app_language_desc">Choisir la langue de l\'application dans les paramètres du système</string>
@@ -1137,9 +1137,9 @@
     <string name="nav_style_underline">Soulignement</string>
     <string name="nav_style_outlined">Cadre à bordure</string>
     <string name="show_home_greeting">Afficher la carte de bienvenue</string>
-    <string name="show_home_greeting_desc">La carte de bienvenue avec votre nom et l\'image principale sur l\'Accueil</string>
-    <string name="show_home_search_bar">Afficher la barre de recherche sur l\'Accueil</string>
-    <string name="show_home_search_bar_desc">Vous pouvez toujours chercher depuis l\'onglet Recherche</string>
+    <string name="show_home_greeting_desc">La carte de bienvenue avec votre nom et l\'image principale sur la page d\'accueil</string>
+    <string name="show_home_search_bar">Afficher la barre de recherche sur la page d\'accueil</string>
+    <string name="show_home_search_bar_desc">Vous pouvez toujours effectuer une recherche à partir de l\'onglet « Recherche »</string>
     <string name="lyrics_sources_group">Sources et traduction</string>
     <string name="lyrics_display_group">Affichage</string>
     <string name="hint_lyrics_home">Sources, synchronisation, traduction, affichage</string>
@@ -1195,10 +1195,10 @@
     <string name="cast">Caster</string>
     <string name="beta_updates">Recevoir les versions bêta</string>
     <string name="beta_updates_desc">Essayez les nouvelles versions avant tout le monde. Les bêtas peuvent contenir des bugs ; désactivez pour attendre la prochaine version stable.</string>
-    <string name="home_greeting_morning">Bonne\nmatinée 🌅</string>
-    <string name="home_greeting_afternoon">Bon\naprès-midi ☀️</string>
-    <string name="home_greeting_evening">Bonne\nsoirée 🌆</string>
-    <string name="home_greeting_night">Bonne\nnuit 🌙</string>
+    <string name="home_greeting_morning">Bonjour 🌅</string>
+    <string name="home_greeting_afternoon">Bonjour ☀️</string>
+    <string name="home_greeting_evening">Bonsoir 🌆</string>
+    <string name="home_greeting_night">Bonsoir 🌙</string>
     <string name="home_enjoy_music">Profitez de la musique 🎵</string>
     <string name="home_search_hint">Rechercher des titres, albums, artistes…</string>
     <string name="reconnect">Se reconnecter</string>
@@ -1278,7 +1278,7 @@
     <string name="song_not_found_hint">Rapprochez votre téléphone de la musique, attendez un passage chanté ou une mélodie nette, puis réessayez.</string>
     <string name="finding_the_song">Recherche du titre…</string>
     <string name="block_artist">Bloquer %1$s</string>
-    <string name="block_artist_hint">Ses titres n\'apparaîtront plus dans les suggestions, la radio, l\'Accueil ni la recherche</string>
+    <string name="block_artist_hint">Leurs chansons n\'apparaîtront pas dans les sélections, à la radio, sur la page d\'accueil ou dans les résultats de recherche</string>
     <string name="unblock_artist">Débloquer %1$s</string>
     <string name="unblock_artist_hint">Ses titres pourront de nouveau apparaître</string>
     <string name="artist_blocked">Vous n\'entendrez %1$s que si vous le choisissez vous-même</string>
@@ -1368,7 +1368,7 @@
     <string name="festival_greeting_eid">Aïd Moubarak</string>
     <string name="festival_turn_off">Désactiver le mode festif</string>
     <string name="festival_wish_joy">Joie, amour et musique à vous et à vos proches</string>
-    <string name="festival_turned_off">Le mode festif est désactivé. Réactivez-le dans Apparence › Accueil.</string>
+    <string name="festival_turned_off">Le mode festif est désactivé. Réactivez-le dans « Apparence » › « Accueil ».</string>
     <string name="artist_latest_release">Dernière sortie</string>
     <string name="artist_you_and">Vous et %1$s</string>
     <string name="star_prompt_title_short">Vous aimez Blazify ?</string>
@@ -1389,8 +1389,8 @@
     <string name="search_offline">Rechercher des titres sur ce téléphone…</string>
     <string name="search_offline_notice">Pas de connexion. Affichage des titres lisibles hors ligne : téléchargés, en cache et sur cet appareil.</string>
     <string name="offline_home_group">Accueil sans connexion</string>
-    <string name="offline_home_cached">Titres en cache</string>
-    <string name="offline_home_cached_desc">Titres conservés en entier dans le cache après leur écoute</string>
+    <string name="offline_home_cached">Titres mis en cache</string>
+    <string name="offline_home_cached_desc">Les morceaux restent intacts dans le cache après leur lecture</string>
     <string name="offline_home_downloaded">Titres téléchargés</string>
     <string name="offline_home_downloaded_desc">Les titres que vous avez téléchargés</string>
     <string name="offline_home_device">Titres sur cet appareil</string>
@@ -1409,12 +1409,12 @@
     <string name="whats_new_kind_improved">Amélioré</string>
     <string name="whats_new_kind_fixed">Corrigé</string>
     <string name="whats_new_card_position">%1$d sur %2$d</string>
-    <string name="whats_new_spatial_sound_title">Le <annotation type="accent">son 3D</annotation> fait bouger le titre autour de vous</string>
+    <string name="whats_new_spatial_sound_title">Le <annotation type="accent">son 3D</annotation> vous plonge au cœur du morceau</string>
     <string name="whats_new_spatial_sound_desc">Surround le place sur des enceintes autour de vous, 8D tourne autour de votre tête. À retrouver dans les paramètres du lecteur.</string>
     <string name="whats_new_offline_search_title">La <annotation type="accent">recherche</annotation> fonctionne sans connexion</string>
     <string name="whats_new_offline_search_desc">Elle trouve vos titres téléchargés, en cache et locaux par titre, artiste ou album.</string>
     <string name="whats_new_trending_title">Les <annotation type="accent">tendances</annotation> suivent votre pays</string>
-    <string name="whats_new_trending_desc">Les classements et une nouvelle section sur l\'Accueil montrent ce qui est populaire là où vous vivez.</string>
+    <string name="whats_new_trending_desc">Les classements et une nouvelle section sur la page d\'accueil vous indiquent les contenus les plus populaires dans votre région.</string>
     <string name="whats_new_keeps_playing_title">La suite <annotation type="accent">s\'accorde à votre humeur</annotation></string>
     <string name="whats_new_keeps_playing_desc">Un titre lancé depuis l\'Accueil est suivi d\'autres dans sa langue et son style, et la musique continue quand une liste se termine.</string>
     <string name="whats_new_video_art_finder_title"><annotation type="accent">Pochette vidéo</annotation> trouve le vrai clip</string>
@@ -1431,7 +1431,7 @@
     <string name="whats_new_core_lyrics_desc">Avec traduction et romanisation, depuis les sources de votre choix.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Sept designs de lecteur</annotation> au choix</string>
     <string name="whats_new_core_player_designs_desc">Classique, Anneau, Pochette pleine, Vinyle, Cassette, Radio et Pochette vidéo, aux couleurs du titre.</string>
-    <string name="whats_new_core_equalizer_title">Un <annotation type="accent">égaliseur 10 bandes</annotation> avec préréglages</string>
+    <string name="whats_new_core_equalizer_title">Un <annotation type="accent">égaliseur à 10 bandes</annotation> avec des préréglages</string>
     <string name="whats_new_core_equalizer_desc">Faites glisser chaque bande, choisissez un préréglage ou importez un profil AutoEQ pour votre casque.</string>
     <string name="whats_new_core_sleep_timer_title">La <annotation type="accent">minuterie de sommeil</annotation> arrête la musique pour vous</string>
     <string name="whats_new_core_sleep_timer_desc">Touchez la lune dans le lecteur et choisissez les minutes, ou arrêtez à la fin du titre.</string>
@@ -1442,7 +1442,7 @@
     <string name="whats_new_core_local_music_title"><annotation type="accent">Votre propre musique</annotation> à côté du streaming</string>
     <string name="whats_new_core_local_music_desc">Les fichiers musicaux de votre téléphone partagent la même bibliothèque, file d\'attente et lecteur.</string>
     <string name="whats_new_core_look_and_feel_title"><annotation type="accent">Apparence</annotation> relooke l\'application</string>
-    <string name="whats_new_core_look_and_feel_desc">Thème, lecteur, mini-lecteur, paroles et Accueil, avec un aperçu en direct au fil des réglages.</string>
+    <string name="whats_new_core_look_and_feel_desc">Thème, lecteur, mini-lecteur, paroles et Accueil, avec un aperçu en temps réel au fur et à mesure.</string>
     <string name="whats_new_core_video_art_title"><annotation type="accent">Pochette vidéo</annotation> lit le clip</string>
     <string name="whats_new_core_video_art_desc">Le clip du titre défile derrière le lecteur, en sourdine et en rythme.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Castez</annotation> sur votre TV</string>
