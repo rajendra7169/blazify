@@ -1,0 +1,22 @@
+<!-- 3D sound off: plain stereo, a speaker either side of the head. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:pathData="M10.8,15a5.2,5.2 0,1 0,10.4 0a5.2,5.2 0,1 0,-10.4 0"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFFFF" />
+    <path
+        android:pathData="M10.5,26c1.4,-3 3.3,-4.4 5.5,-4.4s4.1,1.4 5.5,4.4"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3.2,12h1.6a1.2,1.2 0,0 1,1.2 1.2v3.6a1.2,1.2 0,0 1,-1.2 1.2h-1.6a1.2,1.2 0,0 1,-1.2 -1.2v-3.6a1.2,1.2 0,0 1,1.2 -1.2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27.2,12h1.6a1.2,1.2 0,0 1,1.2 1.2v3.6a1.2,1.2 0,0 1,-1.2 1.2h-1.6a1.2,1.2 0,0 1,-1.2 -1.2v-3.6a1.2,1.2 0,0 1,1.2 -1.2z" />
+</vector>

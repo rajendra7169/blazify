@@ -6,6 +6,12 @@
 
 package com.blazify.music.ui.menu
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import android.content.Context
 import android.content.Intent
 import android.media.audiofx.AudioEffect
@@ -287,33 +293,11 @@ fun PlayerMenu(
         }
     }
 
-    // 3D sound, last in this menu: the same choice as Settings › Player, a tap away while listening.
+    // 3D sound, last in this menu: the same choice as Settings › Player, one tap away while listening.
     val (spatialSound, onSpatialSoundChange) = com.blazify.music.utils.rememberEnumPreference(
         com.blazify.music.constants.SpatialSoundKey,
         defaultValue = com.blazify.music.eq.audio.SpatialSound.OFF,
     )
-    var showSpatialSoundDialog by rememberSaveable { mutableStateOf(false) }
-    if (showSpatialSoundDialog) {
-        com.blazify.music.ui.component.EnumDialog(
-            onDismiss = { showSpatialSoundDialog = false },
-            onSelect = {
-                onSpatialSoundChange(it)
-                showSpatialSoundDialog = false
-            },
-            title = stringResource(R.string.spatial_sound),
-            current = spatialSound,
-            values = com.blazify.music.eq.audio.SpatialSound.entries.toList(),
-            valueText = {
-                stringResource(
-                    when (it) {
-                        com.blazify.music.eq.audio.SpatialSound.OFF -> R.string.spatial_sound_off
-                        com.blazify.music.eq.audio.SpatialSound.SURROUND -> R.string.spatial_sound_surround
-                        com.blazify.music.eq.audio.SpatialSound.ORBIT -> R.string.spatial_sound_orbit
-                    },
-                )
-            },
-        )
-    }
 
     var showPitchTempoDialog by rememberSaveable {
         mutableStateOf(false)
@@ -970,36 +954,138 @@ fun PlayerMenu(
                                     },
                                 ),
                             )
-                            add(
-                                Material3MenuItemData(
-                                    title = { Text(text = stringResource(R.string.spatial_sound)) },
-                                    description = {
-                                        Text(
-                                            text = stringResource(
-                                                when (spatialSound) {
-                                                    com.blazify.music.eq.audio.SpatialSound.OFF -> R.string.spatial_sound_off
-                                                    com.blazify.music.eq.audio.SpatialSound.SURROUND -> R.string.spatial_sound_surround
-                                                    com.blazify.music.eq.audio.SpatialSound.ORBIT -> R.string.spatial_sound_orbit
-                                                },
-                                            ),
-                                        )
-                                    },
-                                    icon = {
-                                        Icon(
-                                            painter = painterResource(R.drawable.sound_wave),
-                                            contentDescription = null,
-                                            modifier = Modifier.size(24.dp),
-                                        )
-                                    },
-                                    onClick = { showSpatialSoundDialog = true },
-                                ),
-                            )
                         }
                     },
             )
         }
+
+        // Last, as few people use it: switched right here, one tap, with no list to open.
+        if (isQueueTrigger != true) {
+            item { Spacer(modifier = Modifier.height(12.dp)) }
+            item {
+                SpatialSoundSwitch(
+                    current = spatialSound,
+                    onChange = onSpatialSoundChange,
+                )
+            }
+        }
     }
 }
+
+/**
+ * 3D sound's three modes side by side, each with its own picture: a speaker either side of the
+ * head (off), speakers all round it (surround), the song travelling round it (8D). The line below
+ * says what the chosen one does.
+ */
+@Composable
+private fun SpatialSoundSwitch(
+    current: com.blazify.music.eq.audio.SpatialSound,
+    onChange: (com.blazify.music.eq.audio.SpatialSound) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    androidx.compose.material3.Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+        colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = colors.surfaceVariant.copy(alpha = 0.3f)),
+        elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.spatial_sound),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Icon(
+                    painter = painterResource(R.drawable.headphones_small),
+                    contentDescription = null,
+                    tint = colors.onSurfaceVariant,
+                    modifier = Modifier.size(14.dp),
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = stringResource(R.string.spatial_sound_headphones),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+                        .background(colors.surfaceVariant.copy(alpha = 0.5f))
+                        .padding(5.dp)
+                        .selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                com.blazify.music.eq.audio.SpatialSound.entries.forEach { sound ->
+                    val selected = sound == current
+                    val fill by animateColorAsState(if (selected) colors.primary else Color.Transparent, label = "spatialFill")
+                    val ink by animateColorAsState(if (selected) colors.onPrimary else colors.onSurfaceVariant, label = "spatialInk")
+                    Column(
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .height(64.dp)
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                                .background(fill)
+                                .selectable(selected = selected, role = Role.RadioButton, onClick = { onChange(sound) }),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Icon(
+                            painter = painterResource(spatialSoundIcon(sound)),
+                            contentDescription = null,
+                            tint = ink,
+                            modifier = Modifier.size(26.dp),
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(spatialSoundLabel(sound)),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = ink,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text =
+                    stringResource(
+                        when (current) {
+                            com.blazify.music.eq.audio.SpatialSound.OFF -> R.string.spatial_sound_hint_off
+                            com.blazify.music.eq.audio.SpatialSound.SURROUND -> R.string.spatial_sound_hint_surround
+                            com.blazify.music.eq.audio.SpatialSound.ORBIT -> R.string.spatial_sound_hint_orbit
+                        },
+                    ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 6.dp),
+            )
+        }
+    }
+}
+
+private fun spatialSoundIcon(sound: com.blazify.music.eq.audio.SpatialSound) =
+    when (sound) {
+        com.blazify.music.eq.audio.SpatialSound.OFF -> R.drawable.spatial_off
+        com.blazify.music.eq.audio.SpatialSound.SURROUND -> R.drawable.spatial_surround
+        com.blazify.music.eq.audio.SpatialSound.ORBIT -> R.drawable.spatial_orbit
+    }
+
+private fun spatialSoundLabel(sound: com.blazify.music.eq.audio.SpatialSound) =
+    when (sound) {
+        com.blazify.music.eq.audio.SpatialSound.OFF -> R.string.spatial_sound_off
+        com.blazify.music.eq.audio.SpatialSound.SURROUND -> R.string.spatial_sound_surround
+        com.blazify.music.eq.audio.SpatialSound.ORBIT -> R.string.spatial_sound_orbit
+    }
 
 @Composable
 fun TempoPitchDialog(onDismiss: () -> Unit) {
