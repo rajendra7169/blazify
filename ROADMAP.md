@@ -6,7 +6,7 @@ shaped by the people who use it, so your votes and ideas really do change the or
 
 **Jump to:** [Have your say](#️-have-your-say) ·
 [Next release](#-coming-in-the-next-release) · [Planned](#-planned) ·
-[Considering](#-considering) · [Not planned](#-not-planned) ·
+[Considering](#-considering) ·
 [Every version so far](#-every-version-so-far)
 
 ---
@@ -83,18 +83,6 @@ Not decided yet. Enough votes move an idea up to Planned.
 | **A new player theme** | Another player design to choose from | [Vote](https://github.com/rajendra7169/blazify/discussions/55) |
 | **Your own music server** | Play from Jellyfin, Navidrome or any Subsonic server | [Vote](https://github.com/rajendra7169/blazify/discussions/6) |
 | **Android TV layout** | Big-screen, remote-friendly Blazify | [Vote](https://github.com/rajendra7169/blazify/discussions/7) |
-
----
-
-## 🚫 Not planned
-
-- **Google Play release.** Apps that stream audio from YouTube are removed from
-  it. This is a rule about distribution, not something that can be worked around.
-- **Playing from Spotify, Deezer, Tidal or Apple Music.** Their music is locked to
-  their own apps, and unlocking it breaks their rules and the law. Playlists from
-  Spotify can still be imported.
-- **Advertising, analytics or any tracking library.** Not now and not later.
-- **A paid tier.** There is nothing to sell and nothing planned to sell.
 
 ---
 
