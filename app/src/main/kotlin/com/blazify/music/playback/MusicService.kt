@@ -3942,6 +3942,18 @@ class MusicService :
     private fun isRemotePlaybackError(error: PlaybackException): Boolean =
         error.errorCode == PlaybackException.ERROR_CODE_REMOTE_ERROR
 
+    /**
+     * The song's data could not be read as audio. Seen when a copy saved in the song cache was
+     * cut short or damaged: every later play read the same broken copy and failed the same way,
+     * though the song itself was fine (reported on 9.20.0 for a song that played everywhere else).
+     */
+    private fun isMalformedCopyError(error: PlaybackException): Boolean =
+        error.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED ||
+            (error.cause as? PlaybackException)?.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED
+
+    /** Songs given a fresh fetch after a damaged copy, so a song that is truly broken is tried once only. */
+    private val damagedCopyRetried = java.util.Collections.synchronizedSet(mutableSetOf<String>())
+
     override fun onPlayerError(error: PlaybackException) {
         super.onPlayerError(error)
 
@@ -4073,6 +4085,14 @@ class MusicService :
 
             isFileNotFoundError(error) -> {
                 Timber.tag(TAG).d("Cache file missing (ENOENT) detected, refreshing stream")
+                handleFileNotFoundError(mediaId)
+                return
+            }
+
+            // The saved copy of the song is damaged: it was already thrown away just above, so
+            // fetch the song fresh once instead of giving up on a song that plays fine.
+            isMalformedCopyError(error) && mediaId != null && damagedCopyRetried.add(mediaId) -> {
+                Timber.tag(TAG).d("Damaged copy of $mediaId (${error.errorCodeName}), fetching it fresh")
                 handleFileNotFoundError(mediaId)
                 return
             }
