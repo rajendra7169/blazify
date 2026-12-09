@@ -1565,4 +1565,12 @@
     <string name="year_video_create">Créer une vidéo</string>
     <string name="year_video_getting_ready">Préparation de vos morceaux…</string>
     <string name="year_video_fetching">Récupération des morceaux</string>
+    <string name="year_video_drawing">Création de votre vidéo</string>
+    <string name="year_video_keep_open">Laissez Blazify ouvert jusqu\'à ce que l\'opération soit terminée.</string>
+    <string name="lyric_video_share">Partager sous forme de vidéo</string>
+    <string name="lyric_video_title">Paroles sous forme de vidéo</string>
+    <string name="lyric_video_eyebrow">Paroles</string>
+    <string name="lyric_video_meta">%1$s · %2$d s</string>
+    <string name="lyric_video_look_cover">Pochette</string>
+    <string name="lyric_video_look_poster">Affiche</string>
 </resources>
