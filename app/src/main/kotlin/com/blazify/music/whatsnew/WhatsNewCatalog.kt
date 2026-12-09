@@ -81,6 +81,57 @@ object WhatsNewCatalog {
     val releases: List<WhatsNewRelease> =
         listOf(
             WhatsNewRelease(
+                version = "9.21.0",
+                entries =
+                    listOf(
+                        FeatureEntry(
+                            id = "wrapped",
+                            heading = R.string.whats_new_wrapped_title,
+                            description = R.string.whats_new_wrapped_desc,
+                            demo = DemoId.TAP_ICON,
+                            icon = R.drawable.celebration,
+                        ),
+                        FeatureEntry(
+                            id = "year_video",
+                            heading = R.string.whats_new_year_video_title,
+                            description = R.string.whats_new_year_video_desc,
+                            demo = DemoId.TAP_ICON,
+                            icon = R.drawable.slow_motion_video,
+                        ),
+                        FeatureEntry(
+                            id = "together_page",
+                            heading = R.string.whats_new_together_page_title,
+                            description = R.string.whats_new_together_page_desc,
+                            demo = DemoId.TOGETHER,
+                            icon = R.drawable.group,
+                            kind = FeatureKind.IMPROVED,
+                        ),
+                        FeatureEntry(
+                            id = "languages",
+                            heading = R.string.whats_new_languages_title,
+                            description = R.string.whats_new_languages_desc,
+                            demo = DemoId.TAP_ICON,
+                            icon = R.drawable.translate,
+                        ),
+                        FeatureEntry(
+                            id = "report_problem",
+                            heading = R.string.whats_new_report_title,
+                            description = R.string.whats_new_report_desc,
+                            demo = DemoId.TAP_ICON,
+                            icon = R.drawable.bug_report,
+                            kind = FeatureKind.IMPROVED,
+                        ),
+                        FeatureEntry(
+                            id = "fewer_stops",
+                            heading = R.string.whats_new_fewer_stops_title,
+                            description = R.string.whats_new_fewer_stops_desc,
+                            demo = DemoId.KEEPS_PLAYING,
+                            icon = R.drawable.queue_music,
+                            kind = FeatureKind.FIXED,
+                        ),
+                    ),
+            ),
+            WhatsNewRelease(
                 version = "9.20.0",
                 entries =
                     listOf(
