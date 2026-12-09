@@ -817,6 +817,22 @@ interface DatabaseDao {
     @Query("DELETE FROM song WHERE id = :id AND isLocal = 1")
     fun deleteLocalSong(id: String)
 
+    /** A file whose album turned out to be only its folder's name loses that album link. */
+    @Transaction
+    fun clearLocalSongAlbum(id: String) {
+        deleteLocalSongAlbumMap(id)
+        clearLocalSongAlbumId(id)
+    }
+
+    @Query("DELETE FROM song_album_map WHERE songId = :id AND albumId LIKE 'local-album:%'")
+    fun deleteLocalSongAlbumMap(id: String)
+
+    @Query("UPDATE song SET albumId = NULL WHERE id = :id AND isLocal = 1 AND albumId LIKE 'local-album:%'")
+    fun clearLocalSongAlbumId(id: String)
+
+    @Query("DELETE FROM album WHERE id LIKE 'local-album:%' AND id NOT IN (SELECT albumId FROM song_album_map)")
+    fun deleteEmptyLocalAlbums()
+
     @Query(
         """
         UPDATE song

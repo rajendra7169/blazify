@@ -188,7 +188,16 @@ class WrappedManager(
             val accountInfoDeferred = async { YouTube.accountInfo().getOrNull() }
             val topSongsDeferred = async { databaseDao.mostPlayedSongsStats(fromTimestamp, toTimeStamp = toTimestamp, limit = 30).first() }
             val topArtistsDeferred = async { databaseDao.mostPlayedArtists(fromTimestamp, toTimeStamp = toTimestamp, limit = 5).first() }
-            val topAlbumsDeferred = async { databaseDao.mostPlayedAlbums(fromTimestamp, toTimeStamp = toTimestamp, limit = 5).first() }
+            // A folder that Android filed untagged files under ("Download") is not an album, even
+            // if the library has not been scanned again since that was fixed.
+            val topAlbumsDeferred =
+                async {
+                    databaseDao
+                        .mostPlayedAlbums(fromTimestamp, toTimeStamp = toTimestamp, limit = 10)
+                        .first()
+                        .filterNot { com.blazify.music.utils.LocalMusic.isFolderAlbum(it.album.id, it.album.title) }
+                        .take(5)
+                }
             val uniqueSongCountDeferred = async { databaseDao.getUniqueSongCountInRange(fromTimestamp, toTimestamp).first() }
             val uniqueArtistCountDeferred = async { databaseDao.getUniqueArtistCountInRange(fromTimestamp, toTimestamp).first() }
             val uniqueAlbumCountDeferred = async { databaseDao.getUniqueAlbumCountInRange(fromTimestamp, toTimestamp).first() }

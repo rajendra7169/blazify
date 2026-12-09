@@ -67,6 +67,26 @@ constructor(
         const val ARTIST_PREFIX = "local-artist:"
         const val ALBUM_PREFIX = "local-album:"
 
+        /**
+         * Folders, not records. A file with no album tag is filed by Android under the name of the
+         * folder it sits in, so a phone's untagged downloads became one big album called
+         * "Download" and topped Wrapped's albums. Lower case, matched whole.
+         */
+        val NOT_ALBUMS =
+            setOf(
+                "download", "downloads", "music", "audio", "audios", "songs", "my music", "media",
+                "recordings", "recorder", "sound recorder", "voice recorder", "call recordings",
+                "ringtones", "notifications", "alarms", "podcasts", "audiobooks", "documents",
+                "bluetooth", "sounds", "whatsapp audio", "telegram audio", "telegram", "snaptube",
+                "vidmate", "sdcard", "0", "emulated", "storage", "internal storage",
+            )
+
+        /** True when a local album is really just the name of a folder (see [NOT_ALBUMS]). */
+        fun isFolderAlbum(
+            id: String,
+            title: String,
+        ) = id.startsWith(ALBUM_PREFIX) && title.trim().lowercase() in NOT_ALBUMS
+
         /** Loose enough for a re-encode, tight enough to reject a different song. */
         private const val DURATION_TOLERANCE_SECONDS = 5
 
@@ -227,8 +247,10 @@ constructor(
                 track.album?.let {
                     database.insert(it)
                     database.insert(SongAlbumMap(songId = track.song.id, albumId = it.id, index = 0))
-                }
+                } ?: database.clearLocalSongAlbum(track.song.id)
             }
+            // Folder "albums" left with no songs (see NOT_ALBUMS) go from the library too.
+            runCatching { database.deleteEmptyLocalAlbums() }
 
             // The loop above rewrote every row from what the file says, which
             // is the whole point of a rescan and also how a correction someone
@@ -456,6 +478,8 @@ constructor(
 
         val tracks = mutableListOf<Track>()
         var skipped = 0
+        // Albums whose name is just the folder the file sits in, checked once all files are read.
+        val folderNamed = HashSet<String>()
 
         context.contentResolver
             .query(
@@ -552,6 +576,10 @@ constructor(
                         cursor.getString(artistCol)?.takeIf { it.isNotBlank() && it != "<unknown>" }
                     val artistName = taggedArtist ?: artistFromFileName(path)
                     val albumName = cursor.getString(albumCol)?.takeIf { it.isNotBlank() && it != "<unknown>" }
+                    val folder = path?.let { File(it).parentFile?.name }
+                    if (albumName != null && folder != null && albumName.equals(folder, ignoreCase = true)) {
+                        folderNamed += ALBUM_PREFIX + albumId
+                    }
 
                     tracks +=
                         Track(
@@ -604,6 +632,20 @@ constructor(
                         )
                 }
             }
+
+        // An "album" named after its folder is a folder when the name is a known one (Download,
+        // Music…) or its songs are by three or more different artists: a real album rarely is.
+        val notAlbums =
+            folderNamed.filterTo(HashSet()) { id ->
+                val group = tracks.filter { it.album?.id == id }
+                val title = group.firstOrNull()?.album?.title ?: return@filterTo false
+                isFolderAlbum(id, title) || group.mapNotNull { it.artist?.id }.distinct().size >= 3
+            }
+        if (notAlbums.isNotEmpty()) {
+            tracks.replaceAll { t ->
+                if (t.album?.id in notAlbums) t.copy(song = t.song.copy(albumId = null, albumName = null), album = null) else t
+            }
+        }
 
         if (skipped > 0) {
             Timber.tag("LocalMusic").i("skipped $skipped files the player has no decoder for")
