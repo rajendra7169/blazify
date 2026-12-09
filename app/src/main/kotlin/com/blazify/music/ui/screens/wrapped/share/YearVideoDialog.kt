@@ -145,15 +145,23 @@ fun YearVideoDialog(
         withContext(Dispatchers.IO) { YearVideoTheme.entries.filter { maker.ready(d, it) != null } }.forEach { made[it] = true }
         previewsDone = true
     }
+    // Looks made in the background are marked Ready as they finish, and each card shows its
+    // own bar while it is being made.
+    val active by YearVideoRenders.active.collectAsState()
+    LaunchedEffect(Unit) { YearVideoRenders.finished.collect { made[it] = true } }
     // The look picked starts being made while the picker is still open, once it has been the
-    // choice for a moment, so pressing Create usually finds it well under way or done.
+    // choice for a moment, and the other looks after it, so pressing Make usually finds the
+    // video done and trying another look needs no wait either.
     LaunchedEffect(theme, previewsDone, stage is Stage.Pick) {
         val d = data ?: return@LaunchedEffect
-        if (!previewsDone || stage !is Stage.Pick || made[theme] == true) return@LaunchedEffect
-        delay(1200)
-        YearVideoRenders.stopBackground(except = theme)
-        val r = YearVideoRenders.request(maker, d, theme, background = true)
-        if (runCatching { r.result.await() }.isSuccess) made[theme] = true
+        if (!previewsDone || stage !is Stage.Pick) return@LaunchedEffect
+        if (made[theme] != true) {
+            delay(1200)
+            YearVideoRenders.stopBackground(except = theme)
+            val r = YearVideoRenders.request(maker, d, theme, background = true)
+            if (runCatching { r.result.await() }.isFailure) return@LaunchedEffect
+        }
+        YearVideoRenders.makeOthers(maker, d, theme)
     }
     DisposableEffect(Unit) {
         onDispose {
@@ -250,7 +258,7 @@ fun YearVideoDialog(
                                 Spacer(Modifier.height(28.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                                     YearVideoTheme.entries.forEach { th ->
-                                        ThemeCard(th, previews[th], th == theme, made[th] == true, Modifier.weight(1f)) { theme = th }
+                                        ThemeCard(th, previews[th], th == theme, made[th] == true, active[th], Modifier.weight(1f)) { theme = th }
                                     }
                                 }
                                 Spacer(Modifier.weight(1f))
@@ -397,6 +405,7 @@ private fun ThemeCard(
     preview: android.graphics.Bitmap?,
     selected: Boolean,
     ready: Boolean,
+    render: YearVideoRenders.Render?,
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
@@ -442,6 +451,22 @@ private fun ThemeCard(
         }
         Spacer(Modifier.height(8.dp))
         Text(name, color = if (selected) Amber else Color.White, fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+        // While this look is being made: a thin bar, gone once it is Ready. The space stays, so
+        // the row never jumps.
+        Spacer(Modifier.height(8.dp))
+        Box(Modifier.fillMaxWidth(.7f).height(4.dp)) {
+            if (render != null && !ready) {
+                val p by render.progress.collectAsState()
+                LinearProgressIndicator(
+                    progress = { p },
+                    color = Amber,
+                    trackColor = Color.White.copy(alpha = .14f),
+                    drawStopIndicator = {},
+                    gapSize = 0.dp,
+                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(2.dp)),
+                )
+            }
+        }
     }
 }
 

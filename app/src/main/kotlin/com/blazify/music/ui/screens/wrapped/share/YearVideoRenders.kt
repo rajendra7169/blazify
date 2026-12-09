@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.io.File
@@ -45,6 +46,16 @@ internal object YearVideoRenders {
 
     private val running = HashMap<YearVideoTheme, Render>()
     private var others: Job? = null
+
+    /** The renders under way, by look, for the picker to show a bar under each. */
+    val active = MutableStateFlow<Map<YearVideoTheme, Render>>(emptyMap())
+
+    /** Each look as it finishes, for the picker to mark it Ready. */
+    val finished = MutableSharedFlow<YearVideoTheme>(extraBufferCapacity = 8)
+
+    private fun publish() {
+        active.value = running.filterValues { it.result.isActive }.toMap()
+    }
 
     /**
      * The render of [theme]: finished at once when that video is already made, the one already
@@ -87,7 +98,14 @@ internal object YearVideoRenders {
                 )
             }
         running[theme] = r
-        r.result.invokeOnCompletion { if (running[theme] === r) running.remove(theme) }
+        publish()
+        r.result.invokeOnCompletion { cause ->
+            scope.launch {
+                if (running[theme] === r) running.remove(theme)
+                publish()
+                if (cause == null) finished.tryEmit(theme)
+            }
+        }
         return r
     }
 
@@ -111,13 +129,17 @@ internal object YearVideoRenders {
             }
     }
 
-    /** Stops what nobody is waiting on, keeping [except]. */
+    /**
+     * Stops what nobody is waiting on, keeping [except] and any look already well past halfway:
+     * it is done in seconds, and stopping it would throw that work away.
+     */
     fun stopBackground(except: YearVideoTheme? = null) {
         others?.cancel()
-        running.values.toList().filter { it.background && it.theme != except }.forEach {
+        running.values.toList().filter { it.background && it.theme != except && it.progress.value < .6f }.forEach {
             it.result.cancel()
             running.remove(it.theme)
         }
+        publish()
     }
 
     /** Stops everything, waited on or not; videos already finished stay. */
@@ -125,5 +147,6 @@ internal object YearVideoRenders {
         others?.cancel()
         running.values.toList().forEach { it.result.cancel() }
         running.clear()
+        publish()
     }
 }

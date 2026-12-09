@@ -220,7 +220,8 @@ internal class YearVideoMaker(
     ): String {
         val text =
             buildString {
-                append(theme).append('|').append(height).append('|').append(data.year).append('|').append(data.minutes).append('|')
+                // The 2 is the file's own version: raised when the way a video is made changes.
+                append(2).append('|').append(theme).append('|').append(height).append('|').append(data.year).append('|').append(data.minutes).append('|')
                 append(data.songsPlayed).append('|').append(data.artistCount).append('|').append(data.topArtist).append('|')
                 append(BuildConfig.VERSION_CODE).append('|').append(java.util.Locale.getDefault().toLanguageTag()).append('|')
                 append(data.strings.recap).append('|')
