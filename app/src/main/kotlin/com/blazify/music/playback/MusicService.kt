@@ -2196,6 +2196,13 @@ class MusicService :
                         .filterHidden(dataStore.get(HiddenSongIdsKey, emptySet()))
                             .filterBlockedArtists(dataStore.get(BlockedArtistsKey, emptySet()))
                 }
+            // A slow answer for an earlier tap must not touch the player once another song has
+            // been tapped: a playlist's late reply replaced the newer song, which looked like a
+            // tap that did nothing.
+            if (currentQueue !== queue) {
+                Timber.tag(TAG).w("Queue for ${queue.preloadItem?.id ?: "an earlier tap"} answered after a newer one — dropped")
+                return@launch
+            }
             if (queue.preloadItem != null && player.playbackState == STATE_IDLE) return@launch
             if (initialStatus.title != null) {
                 queueTitle = initialStatus.title
