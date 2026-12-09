@@ -150,7 +150,30 @@ internal class LyricVideoMaker(
     fun scene(
         data: LyricVideoData,
         spec: LyricSpec,
-    ): YearScene = lyricScene(spec, data, fonts)
+    ): YearScene = lyricScene(spec, data, fonts, beats(data))
+
+    /** The beats of this clip if its sound is in hand already, else none yet. */
+    fun beats(data: LyricVideoData): List<Beat> = beatCache?.takeIf { it.first == clipKey(data) }?.second.orEmpty()
+
+    /**
+     * Gets the song's sound and finds its beats while the person is still choosing, so the
+     * previews change photos on the beat and Make has the sound waiting.
+     */
+    suspend fun prepare(data: LyricVideoData): List<Beat> = YearVideoMaker.encoding.withLock { beatsOf(data, sound(data)) }
+
+    private fun beatsOf(
+        data: LyricVideoData,
+        pcm: ShortArray,
+    ): List<Beat> {
+        val k = clipKey(data)
+        beatCache?.takeIf { it.first == k }?.let { return it.second }
+        val b = LyricBeats.find(pcm)
+        YearVideoTimes.note("lyric beats: ${b.size} in ${data.seconds} s")
+        beatCache = k to b
+        return b
+    }
+
+    private fun clipKey(data: LyricVideoData) = "${data.id}@${data.songStartMs}-${data.songEndMs}"
 
     /**
      * The person's photos, each cropped to fill the video's frame at the size it is made, so a
@@ -208,12 +231,13 @@ internal class LyricVideoMaker(
             val started = System.nanoTime()
             val pcm = sound(data)
             YearVideoTimes.note("lyric video sound ${YearVideoTimes.ms(started)} ms")
+            val beats = beatsOf(data, pcm)
             progress(Phase.SONG, 1f)
             val out = file(data, spec)
             val part = File(dir, out.name + ".part")
             withContext(Dispatchers.Default) {
                 YearVideoEncoder(part).encode(
-                    newScene = { scene(data, spec) },
+                    newScene = { lyricScene(spec, data, fonts, beats) },
                     pcm = pcm,
                     workers = VideoDevice.workers(context),
                     height = VideoDevice.height(context),
@@ -239,7 +263,7 @@ internal class LyricVideoMaker(
 
     /** The song's sound for this clip, fetched once and kept for the other looks. */
     private suspend fun sound(data: LyricVideoData): ShortArray {
-        val k = "${data.id}@${data.songStartMs}-${data.songEndMs}"
+        val k = clipKey(data)
         last?.takeIf { it.first == k }?.let { return it.second }
         val pcm = YearVideoAudio(ep.downloadUtil().songReader(), File(dir, "audio")).range(data.id, data.songStartMs, data.songEndMs)
         last = k to pcm
@@ -261,7 +285,7 @@ internal class LyricVideoMaker(
         spec: LyricSpec,
     ): String =
         buildString {
-            append(4).append('|').append(spec.id).append('|').append(VideoDevice.height(context)).append('|')
+            append(5).append('|').append(spec.id).append('|').append(VideoDevice.height(context)).append('|')
             append(BuildConfig.VERSION_CODE).append('|').append(data.id).append('|')
             append(data.songStartMs).append('-').append(data.songEndMs).append('|').append(data.title).append('|').append(data.artist).append('|')
             data.lines.forEach { append(it.text).append('@').append(it.start).append(';') }
@@ -319,6 +343,7 @@ internal class LyricVideoMaker(
     /** Drops the kept sound; the finished videos stay. */
     fun cleanUp() {
         last = null
+        beatCache = null
         YearVideoEncoder.forgetAudio()
     }
 
@@ -393,5 +418,7 @@ internal class LyricVideoMaker(
 
     private companion object {
         @Volatile var last: Pair<String, ShortArray>? = null
+
+        @Volatile var beatCache: Pair<String, List<Beat>>? = null
     }
 }

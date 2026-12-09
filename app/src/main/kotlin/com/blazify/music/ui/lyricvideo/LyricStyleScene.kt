@@ -36,6 +36,8 @@ import com.blazify.music.ui.screens.wrapped.share.rounded
 import com.blazify.music.ui.screens.wrapped.share.seg
 import com.blazify.music.ui.screens.wrapped.share.withAlpha
 import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.exp
 import kotlin.math.ceil
 import kotlin.math.sin
 
@@ -45,21 +47,35 @@ enum class LyricTextStyle { KARAOKE, POP, TYPEWRITER, BLUR, RISE, NEON, ONE_WORD
 private const val W = Timeline.W
 private const val H = Timeline.H
 
-/** Where the middle of the lyric sits. */
+/** Where the middle of the lyric sits unless moved, and how wide its lines may run. */
 private const val TEXT_Y = 1120f
 private const val TEXT_W = 920
 
+/** How close moved words may come to the sides, and to Blazify's mark and the song's name. */
+private const val SIDE = 70f
+private const val TOP = 210f
+private const val BOTTOM = 340f
+
+/** How long one photo takes to fade into the next, the beat landing near its end. */
+private const val FADE_S = .32f
+
 /**
- * Your style: the person's own photos (or the song's cover when there are none), each held a
- * moment with a slow push or pan and cut on the lines with a quick zoom and flash, and the words
- * moving in the way picked.
+ * Your style: the person's own photos (or the song's cover when there are none), each drifting
+ * in a slow, steady push or pan and fading into the next on a beat, the picture breathing a
+ * little with the kick; and the words moving in the way picked, where and as big as placed.
  */
 internal class StyleLyricScene(
     private val d: LyricVideoData,
     private val photos: List<Bitmap>,
     private val style: LyricTextStyle,
     fonts: VideoFonts,
+    private val beats: List<Beat> = emptyList(),
+    place: TextPlace = TextPlace(),
 ) : YearScene {
+    /** Where the words sit; the live preview moves them without making the scene again. */
+    @Volatile var place: TextPlace = place
+    private val size = place.scale.coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
+
     private val white = 0xffffffff.toInt()
     private val accent = bright(d.color)
     private val photoPaint = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -79,7 +95,7 @@ internal class StyleLyricScene(
     private val pick: IntArray
 
     init {
-        val (c, p) = schedule(d.lines, d.seconds, photos.size)
+        val (c, p) = schedule(d.lines, d.seconds, photos.size, beats)
         cuts = c
         pick = p
     }
@@ -94,13 +110,13 @@ internal class StyleLyricScene(
 
     private val textP: TextPaint =
         when (style) {
-            LyricTextStyle.KARAOKE -> paint(fonts.dmSans, 86f, white, 800)
-            LyricTextStyle.POP -> paint(fonts.bigShoulders, 132f, white, 800)
-            LyricTextStyle.TYPEWRITER -> paint(fonts.mono, 80f, white)
-            LyricTextStyle.BLUR -> paint(fonts.serif, 104f, white)
-            LyricTextStyle.RISE -> paint(fonts.dmSans, 90f, white, 800)
-            LyricTextStyle.NEON -> paint(fonts.dmSans, 90f, white, 700)
-            LyricTextStyle.ONE_WORD -> paint(fonts.bigShoulders, 230f, white, 800)
+            LyricTextStyle.KARAOKE -> paint(fonts.dmSans, 86f * size, white, 800)
+            LyricTextStyle.POP -> paint(fonts.bigShoulders, 132f * size, white, 800)
+            LyricTextStyle.TYPEWRITER -> paint(fonts.mono, 80f * size, white)
+            LyricTextStyle.BLUR -> paint(fonts.serif, 104f * size, white)
+            LyricTextStyle.RISE -> paint(fonts.dmSans, 90f * size, white, 800)
+            LyricTextStyle.NEON -> paint(fonts.dmSans, 90f * size, white, 700)
+            LyricTextStyle.ONE_WORD -> paint(fonts.bigShoulders, 230f * size, white, 800)
         }
     private val upper = style == LyricTextStyle.POP || style == LyricTextStyle.ONE_WORD
     private val texts = d.lines.map { l -> if (upper) l.text.uppercase().let { if (it.length == l.text.length) it else l.text } else l.text }
@@ -114,6 +130,7 @@ internal class StyleLyricScene(
         val layout: StaticLayout = layout(text, textP, TEXT_W, Layout.Alignment.ALIGN_CENTER, 1.06f, maxLines = 4)
         val rects: List<List<RectF>> = line.words.map { w -> wordRects(layout, w.from, w.to) }
         val rtl = text.isNotEmpty() && layout.isRtlCharAt(0)
+        val inkWidth: Float = (0 until layout.lineCount).maxOfOrNull { layout.getLineWidth(it) } ?: 0f
         val pad = 48f
         val blurred: Bitmap? = if (style == LyricTextStyle.BLUR) bake { p -> p.maskFilter = BlurMaskFilter(20f, BlurMaskFilter.Blur.NORMAL) } else null
         val glow: Bitmap? =
@@ -160,7 +177,8 @@ internal class StyleLyricScene(
                     val w = line.words[k]
                     val s = text.substring(w.from.coerceAtMost(text.length), w.to.coerceAtMost(text.length))
                     val width = textP.measureText(s).coerceAtLeast(1f)
-                    (230f * 940f / width).coerceAtMost(230f).coerceAtLeast(60f)
+                    val base = textP.textSize
+                    (base * (W - SIDE * 2) / width).coerceAtMost(base).coerceAtLeast(40f)
                 }
             } else {
                 null
@@ -193,7 +211,9 @@ internal class StyleLyricScene(
     ) {
         if (photos.isEmpty()) drawCover(c, t) else drawPhotos(c, t)
         c.drawRect(0f, 0f, W, H, dim)
-        c.drawRect(0f, TEXT_Y - 560f, W, TEXT_Y + 560f, band)
+        // The shade behind the words follows them.
+        val by = (place.y * H).coerceIn(TOP, H - BOTTOM)
+        c.withTranslation(0f, by - TEXT_Y) { drawRect(0f, TEXT_Y - 560f, W, TEXT_Y + 560f, band) }
         c.drawRect(0f, 0f, W, 340f, head)
         c.drawRect(0f, H - 560f, W, H, foot)
 
@@ -207,7 +227,9 @@ internal class StyleLyricScene(
                 return@forEachIndexed
             }
             val dy = (1f - an(t, tin, .3f, Ease.decel)) * 30f - an(t, tout, OUT_S, Ease.accel) * 30f
-            c.withTranslation((W - TEXT_W) / 2f, TEXT_Y - l.layout.height / 2f + dy) {
+            val cx = centreX(l.inkWidth)
+            val cy = centreY(l.layout.height.toFloat())
+            c.withTranslation(cx - TEXT_W / 2f, cy - l.layout.height / 2f + dy) {
                 when (style) {
                     LyricTextStyle.KARAOKE -> karaoke(this, l, t, a)
                     LyricTextStyle.POP -> pop(this, l, t, a)
@@ -232,31 +254,75 @@ internal class StyleLyricScene(
         mark.draw(c, 80f, 140f, .92f * fi)
     }
 
+    /** Where the words' middle goes, as placed, kept clear of the sides. */
+    private fun centreX(w: Float): Float = if (w >= W - SIDE * 2) W / 2f else (place.x * W).coerceIn(SIDE + w / 2f, W - SIDE - w / 2f)
+
+    /** The same up and down, clear of Blazify's mark and the song's name. */
+    private fun centreY(h: Float): Float = if (h >= H - TOP - BOTTOM) (TOP + H - BOTTOM) / 2f else (place.y * H).coerceIn(TOP + h / 2f, H - BOTTOM - h / 2f)
+
+    /** When photo [k] starts fading in: the beat lands three quarters of the way through. */
+    private fun fadeStart(k: Int) = if (k == 0) 0f else cuts[k] - FADE_S * .75f
+
+    /** The picture swelling a touch on each strong beat: a soft rise, a slow fall. */
+    private fun pulse(t: Float): Float {
+        var b: Beat? = null
+        for (x in beats) if (x.t <= t) b = x else break
+        val beat = b ?: return 0f
+        if (beat.strength < .45f) return 0f
+        val age = t - beat.t
+        val env = if (age < .06f) Ease.sine(age / .06f) else exp(-(age - .06f) / .24f)
+        return .02f * beat.strength * env
+    }
+
     private fun drawPhotos(
         c: Canvas,
         t: Float,
     ) {
         var i = 0
-        while (i < cuts.size - 2 && t >= cuts[i + 1]) i++
-        val start = cuts[i]
-        val u = seg(t, start, cuts[i + 1])
+        while (i < cuts.size - 2 && t >= fadeStart(i + 1)) i++
+        val swell = 1f + pulse(t)
+        val fs = fadeStart(i)
+        if (i > 0 && t < fs + FADE_S) {
+            // The last photo keeps moving under the new one as it fades in.
+            drawPhoto(c, i - 1, t, 1f, swell)
+            val f = Ease.sine(seg(t, fs, fs + FADE_S))
+            drawPhoto(c, i, t, f, swell)
+        } else {
+            drawPhoto(c, i, t, 1f, swell)
+        }
+    }
+
+    /**
+     * Photo [k] at [t]: a steady push in, pan, pull out or rise (no easing, so it never stops
+     * and starts), settling in from a little closer as it arrives.
+     */
+    private fun drawPhoto(
+        c: Canvas,
+        k: Int,
+        t: Float,
+        alpha: Float,
+        swell: Float,
+    ) {
+        val from = fadeStart(k)
+        val to = if (k + 1 < cuts.size - 1) fadeStart(k + 1) + FADE_S else cuts.last()
+        val u = ((t - from) / (to - from).coerceAtLeast(.1f)).coerceIn(0f, 1f)
         var z: Float
         var dx = 0f
         var dy = 0f
-        when (i % 4) {
-            0 -> z = lerp(1.04f, 1.14f, Ease.sine(u))
+        when (k % 4) {
+            0 -> z = 1.05f + .09f * u
             1 -> {
                 z = 1.12f
-                dx = lerp(-1f, 1f, Ease.sine(u))
+                dx = -1f + 2f * u
             }
-            2 -> z = lerp(1.14f, 1.04f, Ease.sine(u))
+            2 -> z = 1.14f - .09f * u
             else -> {
                 z = 1.12f
-                dy = lerp(1f, -1f, Ease.sine(u))
+                dy = 1f - 2f * u
             }
         }
-        // A cut lands with a quick zoom settling back, and a flash.
-        if (i > 0) z *= 1f + .12f * (1f - an(t, start, .4f, Ease.expo))
+        if (k > 0) z *= 1f + .05f * (1f - Ease.decel(seg(t, from, from + FADE_S + .3f)))
+        z *= swell
         val w = W * z
         val h = H * z
         val sx = (w - W) / 2f
@@ -264,21 +330,16 @@ internal class StyleLyricScene(
         val left = -sx + dx * sx * .8f
         val top = -sy + dy * sy * .8f
         dst.set(left, top, left + w, top + h)
-        c.drawBitmap(photos[pick[i]], null, dst, photoPaint)
-        if (i > 0) {
-            val f = 1f - seg(t, start, start + .16f)
-            if (f > 0f) {
-                flash.alpha = (f * .42f * 255).toInt()
-                c.drawRect(0f, 0f, W, H, flash)
-            }
-        }
+        photoPaint.alpha = (clamp01(alpha) * 255).toInt()
+        c.drawBitmap(photos[pick[k]], null, dst, photoPaint)
+        photoPaint.alpha = 255
     }
 
     private fun drawCover(
         c: Canvas,
         t: Float,
     ) {
-        val z = 1f + .08f * seg(t, 0f, d.seconds)
+        val z = (1f + .08f * seg(t, 0f, d.seconds)) * (1f + pulse(t))
         c.withScale(z, z, W / 2f, H / 2f) {
             dst.set(0f, 0f, W, H)
             drawBitmap(d.backdrop, null, dst, photoPaint)
@@ -490,7 +551,9 @@ internal class StyleLyricScene(
         textP.textSize = sizes[k]
         textP.textAlign = Paint.Align.CENTER
         textP.alpha = (clamp01(a * p * 2f) * 255).toInt()
-        c.withScale(s, s, W / 2f, TEXT_Y) { drawText(l.words[k], W / 2f, TEXT_Y + sizes[k] * .34f, textP) }
+        val cx = centreX(textP.measureText(l.words[k]))
+        val cy = centreY(sizes[k] * 1.1f)
+        c.withScale(s, s, cx, cy) { drawText(l.words[k], cx, cy + sizes[k] * .34f, textP) }
         textP.alpha = 255
         textP.textAlign = Paint.Align.LEFT
         textP.textSize = old
@@ -531,37 +594,34 @@ private fun bright(color: Int): Int {
 }
 
 /**
- * When each picture starts and which photo it shows: a cut on every line, longer stretches
- * split so every photo gets a turn and none stays longer than 4.5 s, the photos taken in turn.
+ * When each photo starts and which it is: about one photo per stretch of the clip (1.3 to 3.2 s
+ * each), every change on a beat when the song gives one, best a beat that is also a line's
+ * start, the photos taken in turn. One photo, or none, never changes.
  */
 internal fun schedule(
     lines: List<VideoLine>,
     seconds: Float,
     count: Int,
+    beats: List<Beat> = emptyList(),
 ): Pair<FloatArray, IntArray> {
-    val b = ArrayList<Float>()
-    b += 0f
-    lines.forEach { l ->
-        val s = l.start - .02f
-        if (s - b.last() >= .9f && seconds - s >= .9f) b += s
+    if (count <= 1) return floatArrayOf(0f, seconds) to intArrayOf(0)
+    val gap = (seconds / count).coerceIn(1.3f, 3.2f)
+    val starts = lines.map { it.start }
+    val cuts = arrayListOf(0f)
+    while (true) {
+        val last = cuts.last()
+        val lo = last + gap * .7f
+        val hi = last + gap * 1.45f
+        if (lo >= seconds - .8f) break
+        val want = last + gap
+        val inReach = beats.filter { it.t in lo..hi }
+        val onLine = inReach.filter { b -> starts.any { abs(it - b.t) < .22f } }.maxByOrNull { it.strength }
+        val strong = inReach.maxByOrNull { it.strength - abs(it.t - want) * .35f }
+        val line = starts.filter { it in lo..hi }.minByOrNull { abs(it - want) }
+        val cut = onLine?.t ?: strong?.t ?: line ?: want
+        if (cut >= seconds - .8f) break
+        cuts += cut
     }
-    b += seconds
-
-    fun longest() = (0 until b.size - 1).maxBy { b[it + 1] - b[it] }
-
-    fun split(i: Int) = b.add(i + 1, b[i] + (b[i + 1] - b[i]) / 2f)
-    while (count > 1 && b.size - 1 < count) {
-        val i = longest()
-        if (b[i + 1] - b[i] < 1.8f) break
-        split(i)
-    }
-    if (count > 0) {
-        while (true) {
-            val i = longest()
-            if (b[i + 1] - b[i] <= 4.5f) break
-            split(i)
-        }
-    }
-    val n = b.size - 1
-    return b.toFloatArray() to IntArray(n) { if (count == 0) 0 else it % count }
+    cuts += seconds
+    return cuts.toFloatArray() to IntArray(cuts.size - 1) { it % count }
 }

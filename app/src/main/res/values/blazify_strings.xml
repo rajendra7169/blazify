@@ -1744,6 +1744,10 @@
     <string name="lyric_video_photos_hint">Add up to %d. A new one comes with every line.</string>
     <string name="lyric_video_photos_add">Add photos</string>
     <string name="lyric_video_photo_remove">Remove photo</string>
+    <string name="lyric_video_text_hint">Drag the words to move them. Pinch or use A− and A+ to resize.</string>
+    <string name="lyric_video_smaller">Smaller words</string>
+    <string name="lyric_video_bigger">Bigger words</string>
+    <string name="lyric_video_reset">Reset</string>
     <string name="lyric_style_karaoke">Karaoke</string>
     <string name="lyric_style_pop">Pop</string>
     <string name="lyric_style_typewriter">Typewriter</string>

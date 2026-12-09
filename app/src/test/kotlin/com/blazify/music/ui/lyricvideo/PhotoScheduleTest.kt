@@ -9,37 +9,66 @@ import com.blazify.music.ui.screens.wrapped.share.VideoLine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.exp
+import kotlin.math.sin
 
 class PhotoScheduleTest {
     private fun line(start: Float) = VideoLine("la la", start, start + 2f, emptyList())
 
     private val lines = listOf(line(.7f), line(3.2f), line(6.1f), line(9.4f))
 
+    // A beat every half second, the ones on the bar stronger.
+    private val beats = (1 until 24).map { Beat(it * .5f, if (it % 4 == 0) 1f else .5f) }
+
     @Test
-    fun `cuts land on the lines`() {
+    fun `every change lands on a beat`() {
+        val (cuts, _) = schedule(lines, 12f, 5, beats)
+        for (c in cuts.drop(1).dropLast(1)) assertTrue("cut at $c", beats.any { abs(it.t - c) < .001f })
+    }
+
+    @Test
+    fun `without beats changes fall on lines where they can`() {
         val (cuts, _) = schedule(lines, 12f, 4)
-        assertEquals(0f, cuts.first())
-        assertEquals(12f, cuts.last())
-        listOf(3.2f, 6.1f, 9.4f).forEach { s -> assertTrue("cut at $s", cuts.any { kotlin.math.abs(it - (s - .02f)) < .001f }) }
+        assertTrue(cuts.any { abs(it - 3.2f) < .001f } || cuts.any { abs(it - 6.1f) < .001f })
     }
 
     @Test
     fun `every photo gets a turn and no two in a row are the same`() {
-        val (_, pick) = schedule(lines, 12f, 7)
-        assertEquals((0 until 7).toSet(), pick.toSet())
+        val (_, pick) = schedule(lines, 12f, 6, beats)
+        assertEquals((0 until 6).toSet(), pick.toSet())
         for (i in 1 until pick.size) assertTrue(pick[i] != pick[i - 1])
     }
 
     @Test
-    fun `no picture is held longer than four and a half seconds`() {
-        val (cuts, _) = schedule(listOf(line(.7f)), 30f, 2)
-        for (i in 1 until cuts.size) assertTrue(cuts[i] - cuts[i - 1] <= 4.5f)
+    fun `no photo is held much longer than three seconds`() {
+        val (cuts, _) = schedule(listOf(line(.7f)), 30f, 3, beats)
+        for (i in 1 until cuts.size) assertTrue("${cuts[i - 1]}..${cuts[i]}", cuts[i] - cuts[i - 1] <= 3.2f * 1.45f + .01f)
     }
 
     @Test
-    fun `without photos the cover stays the whole time`() {
-        val (cuts, pick) = schedule(lines, 12f, 0)
-        assertTrue(pick.all { it == 0 })
-        assertEquals(12f, cuts.last())
+    fun `one photo or none never changes`() {
+        assertEquals(2, schedule(lines, 12f, 1, beats).first.size)
+        assertEquals(2, schedule(lines, 12f, 0, beats).first.size)
+    }
+
+    @Test
+    fun `finds the kicks of a simple drum loop`() {
+        val rate = 48_000
+        val seconds = 6
+        val pcm = ShortArray(rate * seconds * 2)
+        val kicks = (0 until 12).map { .25f + it * .5f }
+        for (k in kicks) {
+            val at = (k * rate).toInt()
+            for (i in 0 until rate / 8) {
+                val v = (sin(2 * PI * 60 * i / rate) * exp(-i / (rate * .04)) * 20_000).toInt().toShort()
+                pcm[(at + i) * 2] = v
+                pcm[(at + i) * 2 + 1] = v
+            }
+        }
+        val found = LyricBeats.find(pcm, rate)
+        val hit = kicks.drop(1).count { k -> found.any { abs(it.t - k) < .06f } }
+        assertTrue("found ${found.map { it.t }}", hit >= 9)
     }
 }

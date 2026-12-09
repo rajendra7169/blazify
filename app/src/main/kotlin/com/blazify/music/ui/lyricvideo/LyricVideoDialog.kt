@@ -26,6 +26,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,11 +59,13 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,6 +73,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -99,6 +103,7 @@ import com.blazify.music.ui.screens.wrapped.share.Soft
 import com.blazify.music.ui.screens.wrapped.share.saveVideo
 import com.blazify.music.ui.screens.wrapped.share.shareVideo
 import com.blazify.music.ui.screens.wrapped.share.Timeline
+import com.blazify.music.ui.screens.wrapped.share.YearScene
 import com.blazify.music.ui.screens.wrapped.share.still
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -156,6 +161,9 @@ fun LyricVideoDialog(
     var look by remember { mutableStateOf(LyricVideoLook.COVER) }
     var style by remember { mutableStateOf(LyricTextStyle.KARAOKE) }
     var photos by remember { mutableStateOf(PhotoSet.NONE) }
+    var place by remember { mutableStateOf(TextPlace()) }
+    // True once the song's sound is in and its beats found: previews then change on the beat.
+    var beatsReady by remember { mutableStateOf(false) }
     var addingPhotos by remember { mutableStateOf(false) }
     var withSound by remember { mutableStateOf(true) }
     // Keyed by the video's id, so each style and set of photos has its own still and file.
@@ -165,7 +173,7 @@ fun LyricVideoDialog(
     // Its own scope, so a look that fails never takes the screen's other work down with it.
     val renderScope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
 
-    fun specOf(l: LyricVideoLook) = if (l == LyricVideoLook.CUSTOM) LyricSpec(l, style, photos) else LyricSpec(l)
+    fun specOf(l: LyricVideoLook) = if (l == LyricVideoLook.CUSTOM) LyricSpec(l, style, photos, place) else LyricSpec(l)
     val spec = specOf(look)
 
     fun stillTime(d: LyricVideoData): Float {
@@ -224,10 +232,14 @@ fun LyricVideoDialog(
             specs.forEach { sp -> previews[sp.id] = maker.scene(d, sp).still(t, 432) }
         }
         withContext(Dispatchers.IO) { specs.filter { maker.ready(d, it) != null } }.forEach { made[it.id] = true }
+        runCatching { maker.prepare(d) }.onFailure { Timber.tag("LyricVideo").w(it, "No beats") }
+        previews.keys.filter { it.startsWith("custom") }.forEach { previews.remove(it) }
+        beatsReady = true
     }
-    // Your style's still follows its text animation and photos.
-    LaunchedEffect(data, style, photos) {
+    // Your style's still follows its text animation, photos and text place.
+    LaunchedEffect(data, style, photos, place, beatsReady) {
         val d = data ?: return@LaunchedEffect
+        delay(250)
         val sp = specOf(LyricVideoLook.CUSTOM)
         if (previews[sp.id] == null) previews[sp.id] = withContext(Dispatchers.Default) { maker.scene(d, sp).still(stillTime(d), 432) }
         if (made[sp.id] == null) made[sp.id] = withContext(Dispatchers.IO) { maker.ready(d, sp) != null }
@@ -324,6 +336,9 @@ fun LyricVideoDialog(
                                 withSound = withSound,
                                 style = style,
                                 photos = photos,
+                                place = place,
+                                beatsReady = beatsReady,
+                                onPlace = { place = it },
                                 addingPhotos = addingPhotos,
                                 onLook = { look = it },
                                 onSound = { withSound = it },
@@ -362,6 +377,9 @@ private fun Pick(
     withSound: Boolean,
     style: LyricTextStyle,
     photos: PhotoSet,
+    place: TextPlace,
+    beatsReady: Boolean,
+    onPlace: (TextPlace) -> Unit,
     addingPhotos: Boolean,
     onLook: (LyricVideoLook) -> Unit,
     onSound: (Boolean) -> Unit,
@@ -420,6 +438,9 @@ private fun Pick(
                     still = previews[specOf(LyricVideoLook.CUSTOM).id],
                     style = style,
                     onStyle = onStyle,
+                    place = place,
+                    beatsReady = beatsReady,
+                    onPlace = onPlace,
                 )
                 Spacer(Modifier.height(20.dp))
                 PhotoRow(photos = photos, adding = addingPhotos, onAdd = onAddPhotos, onRemove = onRemovePhoto)
@@ -459,10 +480,22 @@ private fun StylePanel(
     still: Bitmap?,
     style: LyricTextStyle,
     onStyle: (LyricTextStyle) -> Unit,
+    place: TextPlace,
+    beatsReady: Boolean,
+    onPlace: (TextPlace) -> Unit,
 ) {
     Row(Modifier.fillMaxWidth()) {
-        LivePreview(data, maker, spec, still, Modifier.height(300.dp).aspectRatio(9f / 16f).clip(RoundedCornerShape(16.dp)))
-        Spacer(Modifier.width(14.dp))
+        LivePreview(
+            data,
+            maker,
+            spec,
+            still,
+            beatsReady,
+            place,
+            onPlace,
+            Modifier.height(340.dp).aspectRatio(9f / 16f).clip(RoundedCornerShape(16.dp)),
+        )
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 stringResource(R.string.lyric_video_text_style).uppercase(),
@@ -490,14 +523,54 @@ private fun StylePanel(
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                 )
             }
+            Spacer(Modifier.height(4.dp))
+            // Size, for those who would rather tap than pinch.
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                SizeButton("A−", stringResource(R.string.lyric_video_smaller), Modifier.weight(1f)) {
+                    onPlace(place.copy(scale = sized(place.scale - .1f)))
+                }
+                SizeButton("A+", stringResource(R.string.lyric_video_bigger), Modifier.weight(1f)) {
+                    onPlace(place.copy(scale = sized(place.scale + .1f)))
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(8.dp))
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.lyric_video_text_hint), color = Soft, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.weight(1f))
+        if (place != TextPlace()) {
+            TextButton(onClick = { onPlace(TextPlace()) }) { Text(stringResource(R.string.lyric_video_reset), color = Amber) }
         }
     }
 }
 
+@Composable
+private fun SizeButton(
+    label: String,
+    description: String,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier
+            .height(34.dp)
+            .clip(RoundedCornerShape(50))
+            .background(Color.White.copy(alpha = .08f))
+            .clickable(onClickLabel = description, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Sizes in steps of 0.05 between the smallest and biggest allowed, so each makes one video. */
+private fun sized(x: Float) = (Math.round(x * 20f) / 20f).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
+
 /**
- * The video playing in small, drawn as it plays so a new animation shows at once. Frames go
- * straight to the draw step (no recomposition), about 15 a second; phones that keep motion down
- * get the still.
+ * The video playing in small, drawn as it plays so a new animation shows at once; drag the words
+ * to move them and pinch to size them. Frames go straight to the draw step (no recomposition),
+ * about 25 a second; a move only shifts the words, a new size makes the scene again. Phones that
+ * keep motion down get the still, and can still move the words.
  */
 @Composable
 private fun LivePreview(
@@ -505,19 +578,33 @@ private fun LivePreview(
     maker: LyricVideoMaker,
     spec: LyricSpec,
     still: Bitmap?,
+    beatsReady: Boolean,
+    place: TextPlace,
+    onPlace: (TextPlace) -> Unit,
     modifier: Modifier,
 ) {
     val calm = rememberCalmMotion()
     val holder = remember { arrayOfNulls<Bitmap>(1) }
+    val sceneRef = remember { arrayOfNulls<YearScene>(1) }
     val tick = remember { mutableIntStateOf(0) }
     val paint = remember { Paint(Paint.FILTER_BITMAP_FLAG) }
-    LaunchedEffect(spec.id, calm) {
+    val current by rememberUpdatedState(place)
+    val latestOnPlace by rememberUpdatedState(onPlace)
+    // Pinches add up here, so many small steps still reach the next size.
+    val rawScale = remember { mutableFloatStateOf(place.scale) }
+    LaunchedEffect(place.scale) { if (sized(rawScale.floatValue) != place.scale) rawScale.floatValue = place.scale }
+
+    // The scene, made again only when what is baked into it changes.
+    LaunchedEffect(spec.style, spec.photos.key, place.scale, beatsReady, calm) {
+        if (calm) return@LaunchedEffect
+        sceneRef[0] = withContext(Dispatchers.Default) { maker.scene(data, spec) }
+    }
+    LaunchedEffect(calm) {
         holder[0] = null
         if (calm) return@LaunchedEffect
-        val scene = withContext(Dispatchers.Default) { maker.scene(data, spec) }
         val first = data.lines.firstOrNull() ?: return@LaunchedEffect
         val from = (first.start - .4f).coerceAtLeast(0f)
-        val to = minOf(data.seconds, (data.lines.getOrNull(1)?.end ?: first.end) + .4f, from + 7f)
+        val to = minOf(data.seconds, (data.lines.getOrNull(2)?.end ?: data.lines.getOrNull(1)?.end ?: first.end) + .4f, from + 9f)
         if (to - from < .5f) return@LaunchedEffect
         val w = 270
         val h = 480
@@ -526,22 +613,39 @@ private fun LivePreview(
             val t0 = System.nanoTime()
             var i = 0
             while (isActive) {
-                val el = ((System.nanoTime() - t0) / 1e9f) % (to - from)
-                val b = bufs[i % 3]
-                val c = Canvas(b)
-                c.scale(w / Timeline.W, h / Timeline.H)
-                scene.draw(c, from + el)
-                holder[0] = b
-                tick.intValue++
-                i++
-                delay(66)
+                val began = System.nanoTime()
+                val scene = sceneRef[0]
+                if (scene != null) {
+                    (scene as? StyleLyricScene)?.place = current
+                    val el = ((began - t0) / 1e9f) % (to - from)
+                    val b = bufs[i % 3]
+                    val c = Canvas(b)
+                    c.scale(w / Timeline.W, h / Timeline.H)
+                    scene.draw(c, from + el)
+                    holder[0] = b
+                    tick.intValue++
+                    i++
+                }
+                delay((40 - (System.nanoTime() - began) / 1_000_000).coerceAtLeast(8))
             }
         }
     }
     Box(
         modifier
             .background(Color.White.copy(alpha = .06f))
-            .drawBehind {
+            .pointerInput(Unit) {
+                detectTransformGestures { _, pan, zoom, _ ->
+                    val p = current
+                    rawScale.floatValue = (rawScale.floatValue * zoom).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
+                    latestOnPlace(
+                        p.copy(
+                            x = (p.x + pan.x / size.width).coerceIn(0f, 1f),
+                            y = (p.y + pan.y / size.height).coerceIn(0f, 1f),
+                            scale = sized(rawScale.floatValue),
+                        ),
+                    )
+                }
+            }.drawBehind {
                 tick.intValue
                 val b = holder[0] ?: still ?: return@drawBehind
                 drawIntoCanvas { it.nativeCanvas.drawBitmap(b, null, RectF(0f, 0f, size.width, size.height), paint) }

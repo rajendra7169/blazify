@@ -50,13 +50,31 @@ internal class PhotoSet(
     }
 }
 
-/** One video to make: a look, and for Your style its text animation and photos. */
+/**
+ * Where Your style's words sit and how big: the middle of the lyric as a share of the frame's
+ * width and height, and its size against the style's own. The scene keeps it off the edges.
+ */
+internal data class TextPlace(
+    val x: Float = .5f,
+    val y: Float = .583f,
+    val scale: Float = 1f,
+) {
+    val key: String get() = String.format(java.util.Locale.US, "%.3f-%.3f-%.2f", x, y, scale)
+
+    companion object {
+        const val MIN_SCALE = .6f
+        const val MAX_SCALE = 1.5f
+    }
+}
+
+/** One video to make: a look, and for Your style its text animation, photos and text place. */
 internal class LyricSpec(
     val look: LyricVideoLook,
     val style: LyricTextStyle = LyricTextStyle.KARAOKE,
     val photos: PhotoSet = PhotoSet.NONE,
+    val place: TextPlace = TextPlace(),
 ) {
-    val id: String = if (look == LyricVideoLook.CUSTOM) "custom-${style.name.lowercase()}-${photos.key}" else look.name.lowercase()
+    val id: String = if (look == LyricVideoLook.CUSTOM) "custom-${style.name.lowercase()}-${photos.key}-${place.key}" else look.name.lowercase()
 
     override fun equals(other: Any?) = other is LyricSpec && other.id == id
 
@@ -90,12 +108,13 @@ internal fun lyricScene(
     spec: LyricSpec,
     data: LyricVideoData,
     fonts: VideoFonts,
+    beats: List<Beat> = emptyList(),
 ): YearScene =
     when (spec.look) {
         LyricVideoLook.COVER -> CoverLyricScene(data, fonts)
         LyricVideoLook.POSTER -> PosterLyricScene(data, fonts)
         LyricVideoLook.PAPER -> PaperLyricScene(data, fonts)
-        LyricVideoLook.CUSTOM -> StyleLyricScene(data, spec.photos.bitmaps, spec.style, fonts)
+        LyricVideoLook.CUSTOM -> StyleLyricScene(data, spec.photos.bitmaps, spec.style, fonts, beats, spec.place)
     }
 
 private const val W = Timeline.W
