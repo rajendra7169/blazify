@@ -712,6 +712,15 @@ fun HomeScreen(
     val shouldShowWrappedCard by viewModel.showWrappedCard.collectAsStateWithLifecycle()
     val wrappedState by viewModel.wrappedManager.state.collectAsStateWithLifecycle()
     val isWrappedDataReady = wrappedState.isDataReady
+    // The greeting card's year-video button opens the video maker right here, over Home.
+    val showWrappedVideoButton by viewModel.showWrappedVideoButton.collectAsStateWithLifecycle()
+    var showYearVideo by rememberSaveable { mutableStateOf(false) }
+    if (showYearVideo) {
+        com.blazify.music.ui.screens.wrapped.share.YearVideoDialog(
+            state = wrappedState,
+            onDismiss = { showYearVideo = false },
+        )
+    }
 
     val isLoggedIn =
         remember(innerTubeCookie) {
@@ -1391,6 +1400,11 @@ fun HomeScreen(
                             } else {
                                 null
                             },
+                        onWrappedVideoClick = if (showWrappedVideoButton) {
+                            { showYearVideo = true }
+                        } else {
+                            null
+                        },
                     )
                 }
 

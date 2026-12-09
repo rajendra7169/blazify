@@ -24,6 +24,13 @@ object WrappedConstants {
     fun isSeason(today: LocalDate = LocalDate.now()): Boolean =
         today.month == Month.DECEMBER || today.month == Month.JANUARY
 
+    /**
+     * When Home's greeting card offers the year video: all of December and the first two days of
+     * January, whether or not the Wrapped card was closed.
+     */
+    fun isVideoSeason(today: LocalDate = LocalDate.now()): Boolean =
+        today.month == Month.DECEMBER || (today.month == Month.JANUARY && today.dayOfMonth <= 2)
+
     fun playlistName(year: Int): String = "Blazify $year"
 
     fun start(year: Int): LocalDateTime = LocalDateTime.of(year, 1, 1, 0, 0, 0)

@@ -113,6 +113,8 @@ fun BlazeHomeHeader(
     forYouArt: String? = null,
     onSpeedDialClick: (() -> Unit)? = null,
     speedDialArt: String? = null,
+    // The year video, in the card's bottom-right corner while it is offered. Null hides it.
+    onWrappedVideoClick: (() -> Unit)? = null,
 ) {
     val darkMode by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
     val isDark = if (darkMode == DarkMode.AUTO) isSystemInDarkTheme() else darkMode == DarkMode.ON
@@ -293,6 +295,27 @@ fun BlazeHomeHeader(
                     onSpeedDialClick?.let {
                         CardButton(speedDialArt, R.drawable.grid_view, stringResource(R.string.speed_dial), onCard, buttonFill, it, showLabel = false)
                     }
+                }
+            }
+
+            // In front of her, in the card's corner, filled like the other card buttons.
+            onWrappedVideoClick?.let { onClick ->
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(10.dp)
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(buttonFill)
+                        .clickable(role = Role.Button, onClick = onClick),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.share),
+                        contentDescription = stringResource(R.string.wrapped_share_video),
+                        tint = onCard,
+                        modifier = Modifier.size(20.dp),
+                    )
                 }
             }
         }

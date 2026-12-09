@@ -390,6 +390,11 @@ class HomeViewModel @Inject constructor(
         WrappedConstants.isSeason() && (!seen || showWrappedPref)
     }.stateIn(viewModelScope, SharingStarted.Lazily, false)
 
+    // The greeting card's year-video button: its own season, and only with five songs to show.
+    val showWrappedVideoButton: StateFlow<Boolean> = wrappedManager.state.map { state ->
+        WrappedConstants.isVideoSeason() && state.isDataReady && state.topSongs.size >= 5
+    }.stateIn(viewModelScope, SharingStarted.Lazily, false)
+
     val wrappedSeen: StateFlow<Boolean> = context.dataStore.data.map { prefs ->
         prefs[WrappedSeenYearKey] == WrappedConstants.year()
     }.stateIn(viewModelScope, SharingStarted.Lazily, false)
@@ -1009,7 +1014,9 @@ class HomeViewModel @Inject constructor(
 
         // Prepare wrapped data in background
         viewModelScope.launch(Dispatchers.IO) {
-            showWrappedCard.collect { shouldShow ->
+            // The card needs the data, and so does the greeting card's video button, which stays
+            // when the Wrapped card is closed.
+            showWrappedCard.map { it || WrappedConstants.isVideoSeason() }.distinctUntilChanged().collect { shouldShow ->
                 if (shouldShow && !wrappedManager.state.value.isDataReady) {
                     try {
                         wrappedManager.prepare()
