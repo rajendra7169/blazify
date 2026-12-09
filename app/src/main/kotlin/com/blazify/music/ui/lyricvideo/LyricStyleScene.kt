@@ -70,6 +70,10 @@ internal class StyleLyricScene(
     private val look: TextLook,
     fonts: VideoFonts,
     private val beats: List<Beat> = emptyList(),
+    /** Photos: only the words on the pictures, no cover or song name. */
+    private val bare: Boolean = false,
+    /** Photos: the time shared equally between the photos, each shown once. */
+    even: Boolean = false,
 ) : YearScene {
     /** Where the words sit; the live preview moves them without making the scene again. */
     @Volatile var place: TextPlace = look.place
@@ -83,7 +87,7 @@ internal class StyleLyricScene(
     private val markY = if (tall) 140f else 64f
     private val top = markY + 70f
     private val footY = fh - if (tall) 300f else 176f
-    private val bottom = fh - footY + 40f
+    private val bottom = if (bare) 150f else fh - footY + 40f
 
     private val white = 0xffffffff.toInt()
     private val ink = look.color or 0xff000000.toInt()
@@ -137,15 +141,15 @@ internal class StyleLyricScene(
     private val pick: IntArray
 
     init {
-        val (c, p) = schedule(d.lines, d.seconds, photos.size, beats)
+        val (c, p) = if (even) evenSchedule(d.lines, d.seconds, photos.size, beats) else schedule(d.lines, d.seconds, photos.size, beats)
         cuts = c
         pick = p
     }
 
     private val coverSize = if (tall) 460 else if (look.shape == VideoShape.PORTRAIT) 360 else 280
     private val coverY = if (tall) 300f else if (look.shape == VideoShape.PORTRAIT) 170f else 120f
-    private val coverArt = if (photos.isEmpty()) d.cover.rounded(coverSize, coverSize, 28f) else null
-    private val footArt = d.cover.rounded(116, 116, 14f)
+    private val coverArt = if (photos.isEmpty() && !bare) d.cover.rounded(coverSize, coverSize, 28f) else null
+    private val footArt = if (bare) null else d.cover.rounded(116, 116, 14f)
     private val titleP = paint(fonts.dmSans, 40f, white, 800)
     private val artistP = paint(fonts.dmSans, 32f, withAlpha(white, .75f), 500)
     private val title = layout(d.title, titleP, 700, maxLines = 1)
@@ -308,7 +312,7 @@ internal class StyleLyricScene(
         val by = (place.y * fh).coerceIn(top, fh - bottom)
         c.withTranslation(0f, by) { drawRect(0f, -bandH, W, bandH, band) }
         c.drawRect(0f, 0f, W, headH, head)
-        c.drawRect(0f, footY - 260f, W, fh, foot)
+        if (!bare) c.drawRect(0f, footY - 260f, W, fh, foot)
 
         lines.forEachIndexed { j, l ->
             val tin = inAt(d.lines, j)
@@ -338,13 +342,15 @@ internal class StyleLyricScene(
 
         // The song's name at the foot, Blazify at the top.
         val fi = an(t, .1f, .5f, Ease.decel)
-        bmpPaint.alpha = (fi * 255).toInt()
-        c.drawBitmap(footArt, 80f, footY, bmpPaint)
-        bmpPaint.alpha = 255
-        val tx = 80f + 116f + 30f
-        val ty = footY + (116f - title.height - 6f - artist.height) / 2f
-        c.drawLayout(title, tx, ty, fi)
-        c.drawLayout(artist, tx, ty + title.height + 6f, fi)
+        if (footArt != null) {
+            bmpPaint.alpha = (fi * 255).toInt()
+            c.drawBitmap(footArt, 80f, footY, bmpPaint)
+            bmpPaint.alpha = 255
+            val tx = 80f + 116f + 30f
+            val ty = footY + (116f - title.height - 6f - artist.height) / 2f
+            c.drawLayout(title, tx, ty, fi)
+            c.drawLayout(artist, tx, ty + title.height + 6f, fi)
+        }
         mark.draw(c, 80f, markY, .92f * fi)
     }
 
@@ -789,4 +795,33 @@ internal fun schedule(
     }
     cuts += seconds
     return cuts.toFloatArray() to IntArray(cuts.size - 1) { it % count }
+}
+
+/**
+ * Photos: the clip shared equally, each photo shown once in the order picked. A change moves to
+ * a beat (best one on a line's start) or a line's start when one is close, so it still lands on
+ * the music. One photo, or none, never changes.
+ */
+internal fun evenSchedule(
+    lines: List<VideoLine>,
+    seconds: Float,
+    count: Int,
+    beats: List<Beat> = emptyList(),
+): Pair<FloatArray, IntArray> {
+    if (count <= 1) return floatArrayOf(0f, seconds) to intArrayOf(0)
+    val each = seconds / count
+    val reach = minOf(.6f, each * .25f)
+    val starts = lines.map { it.start }
+    val cuts = arrayListOf(0f)
+    for (k in 1 until count) {
+        val want = each * k
+        val near = beats.filter { abs(it.t - want) <= reach }
+        val onLine = near.filter { b -> starts.any { abs(it - b.t) < .22f } }.maxByOrNull { it.strength }
+        val strong = near.maxByOrNull { it.strength - abs(it.t - want) }
+        val line = starts.filter { abs(it - want) <= reach }.minByOrNull { abs(it - want) }
+        val cut = onLine?.t ?: strong?.t ?: line ?: want
+        cuts += if (cut > cuts.last() + .1f && cut < seconds - .1f) cut else want
+    }
+    cuts += seconds
+    return cuts.toFloatArray() to IntArray(count) { it }
 }

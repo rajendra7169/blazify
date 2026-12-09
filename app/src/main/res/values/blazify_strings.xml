@@ -1739,6 +1739,8 @@
     <string name="lyric_video_step_line">Drawing line %1$d of %2$d</string>
     <string name="lyric_video_no_timing">These lyrics have no timing, so a video can\'t follow them. Try lyrics from another source in the lyrics menu.</string>
     <string name="lyric_video_look_custom">Your style</string>
+    <string name="lyric_video_look_photos">Photos</string>
+    <string name="lyric_photos_even_hint">Add up to %d. Each one gets an equal share of the video, with just the words on top.</string>
     <string name="lyric_video_text_style">Text animation</string>
     <string name="lyric_video_photos">Your photos</string>
     <string name="lyric_video_photos_hint">Add up to %d. They change on the song\'s beat.</string>

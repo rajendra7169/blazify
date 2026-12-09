@@ -71,4 +71,36 @@ class PhotoScheduleTest {
         val hit = kicks.drop(1).count { k -> found.any { abs(it.t - k) < .06f } }
         assertTrue("found ${found.map { it.t }}", hit >= 9)
     }
+
+    @Test
+    fun `photos share the time equally, each once and in order`() {
+        val (cuts, pick) = evenSchedule(lines, 30f, 3)
+        assertEquals(listOf(0, 1, 2), pick.toList())
+        assertEquals(4, cuts.size)
+        assertEquals(30f, cuts.last())
+        // Without beats or lines close by, each gets exactly a third.
+        assertEquals(10f, cuts[1], .61f)
+        assertEquals(20f, cuts[2], .61f)
+    }
+
+    @Test
+    fun `an equal share moves onto a beat close by`() {
+        val (cuts, _) = evenSchedule(lines, 11.8f, 2, beats)
+        // Half of 11.8 s is 5.9 s; the strong beat at 6 s is in reach.
+        assertEquals(6f, cuts[1], .001f)
+    }
+
+    @Test
+    fun `one photo stays the whole time`() {
+        val (cuts, pick) = evenSchedule(lines, 12f, 1, beats)
+        assertEquals(listOf(0f, 12f), cuts.toList())
+        assertEquals(listOf(0), pick.toList())
+    }
+
+    @Test
+    fun `many photos in a short clip still each get a turn in order`() {
+        val (cuts, pick) = evenSchedule(lines, 6f, 10, beats)
+        assertEquals((0 until 10).toList(), pick.toList())
+        for (i in 1 until cuts.size) assertTrue(cuts[i] > cuts[i - 1])
+    }
 }

@@ -134,6 +134,7 @@ import java.io.File
 /** The last Your style made, so the next video starts from it, and the last look picked. */
 private val LyricStyleKey = stringPreferencesKey("lyricVideoStyle")
 private val LyricLookKey = stringPreferencesKey("lyricVideoLook")
+private val LyricSimpleKey = stringPreferencesKey("lyricVideoSimple")
 
 private sealed interface Step {
     data object Loading : Step
@@ -200,7 +201,12 @@ fun LyricVideoDialog(
     // Its own scope, so a look that fails never takes the screen's other work down with it.
     val renderScope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
 
-    fun specOf(l: LyricVideoLook) = if (l == LyricVideoLook.CUSTOM) LyricSpec(l, ed.text, ed.photos) else LyricSpec(l)
+    fun specOf(l: LyricVideoLook) =
+        when (l) {
+            LyricVideoLook.CUSTOM -> LyricSpec(l, ed.text, ed.photos)
+            LyricVideoLook.PHOTOS -> LyricSpec(l, photoText(ed.simple, ed.text), ed.photos)
+            else -> LyricSpec(l)
+        }
     val spec = specOf(look)
 
     fun stillTime(d: LyricVideoData): Float {
@@ -245,7 +251,7 @@ fun LyricVideoDialog(
                 val set = runCatching { maker.photos(all, have) }.onFailure { Timber.tag("LyricVideo").e(it) }.getOrDefault(have)
                 ed.change(photos = set)
                 addingPhotos = false
-                look = LyricVideoLook.CUSTOM
+                if (look != LyricVideoLook.PHOTOS) look = LyricVideoLook.CUSTOM
                 tool = LyricTool.PHOTOS
             }
         }
@@ -253,7 +259,10 @@ fun LyricVideoDialog(
     // The style kept from last time, and the fonts this phone has.
     LaunchedEffect(Unit) {
         val prefs = runCatching { context.dataStore.data.first() }.getOrNull()
-        TextLook.decode(prefs?.get(LyricStyleKey))?.let { ed.restore(it) }
+        ed.restore(
+            TextLook.decode(prefs?.get(LyricStyleKey)),
+            prefs?.get(LyricSimpleKey)?.let { n -> SIMPLE_STYLES.firstOrNull { it.name == n } },
+        )
         prefs?.get(LyricLookKey)?.let { n -> LyricVideoLook.entries.firstOrNull { it.name == n } }?.let { look = it }
         fonts =
             withContext(Dispatchers.Default) {
@@ -290,17 +299,18 @@ fun LyricVideoDialog(
         withContext(Dispatchers.IO) { specs.filter { maker.ready(d, it) != null } }.forEach { made[it.id] = true }
         if (moved) {
             runCatching { maker.prepare(d) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it else Timber.tag("LyricVideo").w(it, "No beats") }
-            previews.keys.filter { it.startsWith("custom") }.forEach { previews.remove(it) }
+            previews.keys.filter { it.startsWith("custom") || it.startsWith("photos") }.forEach { previews.remove(it) }
             beatsReady = true
         }
     }
-    // Your style's still follows every choice.
-    LaunchedEffect(data, specOf(LyricVideoLook.CUSTOM).id, beatsReady) {
+    // Your style's and Photos' stills follow every choice.
+    LaunchedEffect(data, specOf(LyricVideoLook.CUSTOM).id, specOf(LyricVideoLook.PHOTOS).id, beatsReady) {
         val d = data ?: return@LaunchedEffect
         delay(250)
-        val sp = specOf(LyricVideoLook.CUSTOM)
-        if (previews[sp.id] == null) previews[sp.id] = withContext(Dispatchers.Default) { stillOf(d, sp) }
-        if (made[sp.id] == null) made[sp.id] = withContext(Dispatchers.IO) { maker.ready(d, sp) != null }
+        for (sp in listOf(specOf(LyricVideoLook.CUSTOM), specOf(LyricVideoLook.PHOTOS))) {
+            if (previews[sp.id] == null) previews[sp.id] = withContext(Dispatchers.Default) { stillOf(d, sp) }
+            if (made[sp.id] == null) made[sp.id] = withContext(Dispatchers.IO) { maker.ready(d, sp) != null }
+        }
     }
     LaunchedEffect(data?.cover, ed.photos.key) {
         val d = data ?: return@LaunchedEffect
@@ -333,11 +343,13 @@ fun LyricVideoDialog(
         val sp = spec
         val chosen = look
         val text = ed.text
+        val simple = ed.simple
         scope.launch(Dispatchers.IO) {
             runCatching {
                 context.dataStore.edit {
                     it[LyricLookKey] = chosen.name
                     if (chosen == LyricVideoLook.CUSTOM) it[LyricStyleKey] = text.encode()
+                    if (chosen == LyricVideoLook.PHOTOS) it[LyricSimpleKey] = simple.name
                 }
             }
         }
@@ -426,7 +438,13 @@ fun LyricVideoDialog(
                                     data = d,
                                     maker = maker,
                                     look = look,
-                                    onLook = { look = it },
+                                    onLook = {
+                                        look = it
+                                        // Photos with none yet: straight to choosing them.
+                                        if (it == LyricVideoLook.PHOTOS && ed.photos.uris.isEmpty() && !addingPhotos) {
+                                            picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        }
+                                    },
                                     ed = ed,
                                     tool = tool,
                                     onTool = { tool = it },
@@ -496,8 +514,11 @@ private fun Pick(
 ) {
     val cs = MaterialTheme.colorScheme
     val custom = look == LyricVideoLook.CUSTOM
+    val photo = look == LyricVideoLook.PHOTOS
+    val styled = custom || photo
+    val tools = LyricTool.of(look)
     // Your style's own tools only show for it; the others fall back to Length.
-    val shown = if (!custom && tool.custom) LyricTool.LENGTH else tool
+    val shown = if (tool in tools) tool else LyricTool.LENGTH
     val spec = specOf(look)
 
     @Composable
@@ -512,8 +533,8 @@ private fun Pick(
 
     @Composable
     fun Preview(modifier: Modifier) {
-        if (custom) {
-            LivePreview(data, maker, spec, previews[spec.id], beatsReady, ed.text.place, { ed.change(text = ed.text.copy(place = it)) }, modifier)
+        if (styled) {
+            LivePreview(data, maker, spec, previews[spec.id], beatsReady, spec.text.place, { if (custom) ed.change(text = ed.text.copy(place = it)) }, modifier, movable = custom)
         } else {
             Box(modifier.clip(RoundedCornerShape(16.dp)).background(cs.surfaceVariant), contentAlignment = Alignment.Center) {
                 val b = previews[spec.id]
@@ -524,9 +545,9 @@ private fun Pick(
 
     @Composable
     fun ColumnScope.Tools() {
-        ToolBar(custom, shown, onTool)
+        ToolBar(tools, shown, onTool)
         Spacer(Modifier.height(14.dp))
-        ToolPanel(shown, ed, request, data, maker, fonts, colours, addingPhotos, onAddPhotos)
+        ToolPanel(shown, photo, ed, request, data, maker, fonts, colours, addingPhotos, onAddPhotos)
         Spacer(Modifier.height(18.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { onSound(!withSound) }) {
             Column(Modifier.weight(1f)) {
@@ -581,14 +602,15 @@ private fun Pick(
             val scroll = rememberScrollState()
             val gap = with(LocalDensity.current) { 8.dp.roundToPx() }
             var previewTop by remember { mutableIntStateOf(0) }
-            // Picking Your style scrolls its preview up into view, whole.
+            // Picking Your style or Photos scrolls its preview up into view, whole.
             LaunchedEffect(look) {
-                if (custom) {
+                if (styled) {
                     delay(80)
                     scroll.animateScrollTo((previewTop - gap).coerceIn(0, scroll.maxValue))
                 }
             }
-            val cardW = ((maxWidth - 24.dp) / 4).coerceAtMost(110.dp)
+            // Four and a half cards across, so the last one peeking says the row scrolls.
+            val cardW = ((maxWidth - 32.dp) / 4.5f).coerceAtMost(110.dp)
             val (pw, ph) = fit(maxWidth, min(maxHeight * .58f, 520.dp), spec.frameH)
             Column(Modifier.fillMaxSize()) {
                 Column(Modifier.weight(1f).verticalScroll(scroll)) {
@@ -601,11 +623,11 @@ private fun Pick(
                     )
                     Spacer(Modifier.height(12.dp))
                     Cards(cardW)
-                    if (custom) {
+                    if (styled) {
                         Spacer(Modifier.height(16.dp).onGloballyPositioned { previewTop = it.positionInParent().y.toInt() + it.size.height })
                         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             Preview(Modifier.size(pw, ph))
-                            SizeRow(ed)
+                            if (custom) SizeRow(ed)
                         }
                     }
                     Spacer(Modifier.height(16.dp))
@@ -659,6 +681,7 @@ private fun LivePreview(
     place: TextPlace,
     onPlace: (TextPlace) -> Unit,
     modifier: Modifier,
+    movable: Boolean = true,
 ) {
     val cs = MaterialTheme.colorScheme
     val calm = rememberCalmMotion()
@@ -674,7 +697,7 @@ private fun LivePreview(
     val frameH = spec.frameH
 
     // The scene, made again only when what is baked into it changes.
-    LaunchedEffect(spec.text.bakedKey, spec.photos.key, beatsReady, calm, data) {
+    LaunchedEffect(spec.look, spec.text.bakedKey, spec.photos.key, beatsReady, calm, data) {
         if (calm) return@LaunchedEffect
         sceneRef[0] = withContext(Dispatchers.Default) { maker.scene(data, spec) }
     }
@@ -713,7 +736,8 @@ private fun LivePreview(
         modifier
             .clip(RoundedCornerShape(16.dp))
             .background(cs.surfaceVariant)
-            .pointerInput(Unit) {
+            .pointerInput(movable) {
+                if (!movable) return@pointerInput
                 detectTransformGestures { _, pan, zoom, _ ->
                     val p = current
                     rawScale.floatValue = (rawScale.floatValue * zoom).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
@@ -751,6 +775,7 @@ private fun LookCard(
                 LyricVideoLook.POSTER -> R.string.lyric_video_look_poster
                 LyricVideoLook.PAPER -> R.string.year_video_theme_paper
                 LyricVideoLook.CUSTOM -> R.string.lyric_video_look_custom
+                LyricVideoLook.PHOTOS -> R.string.lyric_video_look_photos
             },
         )
     Column(modifier.clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {

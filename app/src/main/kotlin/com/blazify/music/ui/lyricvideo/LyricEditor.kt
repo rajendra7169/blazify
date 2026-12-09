@@ -67,18 +67,53 @@ import coil3.compose.AsyncImage
 import com.blazify.music.R
 import kotlin.math.roundToInt
 
-/** The tools under the preview. The first six belong to Your style; the rest to every look. */
-internal enum class LyricTool(val icon: Int, val label: Int, val custom: Boolean) {
-    ANIMATION(R.drawable.slow_motion_video, R.string.lyric_tool_animation, true),
+/**
+ * The tools under the preview. The first six belong to Your style, and Photos has Animation and
+ * Photos of them; the rest are for every look.
+ */
+internal enum class LyricTool(val icon: Int, val label: Int, val custom: Boolean, val photo: Boolean = false) {
+    ANIMATION(R.drawable.slow_motion_video, R.string.lyric_tool_animation, true, photo = true),
     FONT(R.drawable.lyric_font, R.string.lyric_tool_font, true),
     COLOUR(R.drawable.palette, R.string.lyric_tool_colour, true),
     EFFECT(R.drawable.lyric_effect, R.string.lyric_tool_effect, true),
-    PHOTOS(R.drawable.insert_photo, R.string.lyric_tool_photos, true),
+    PHOTOS(R.drawable.insert_photo, R.string.lyric_tool_photos, true, photo = true),
     SHAPE(R.drawable.crop, R.string.lyric_tool_shape, true),
     LENGTH(R.drawable.timer, R.string.lyric_tool_length, false),
     TIMING(R.drawable.sync, R.string.lyric_tool_timing, false),
     WORDS(R.drawable.edit, R.string.lyric_tool_words, false),
+    ;
+
+    companion object {
+        /** The tools a look has. */
+        fun of(look: LyricVideoLook) =
+            entries.filter {
+                when (look) {
+                    LyricVideoLook.CUSTOM -> true
+                    LyricVideoLook.PHOTOS -> !it.custom || it.photo
+                    else -> !it.custom
+                }
+            }
+    }
 }
+
+/** The few plain text animations Photos offers. */
+internal val SIMPLE_STYLES = listOf(LyricTextStyle.KARAOKE, LyricTextStyle.BLUR, LyricTextStyle.RISE, LyricTextStyle.TYPEWRITER)
+
+/**
+ * Photos' words: plain white with a soft shadow so they read on any picture, in the middle, a
+ * little smaller than Your style's; the photo filter, dark edges and grain are shared with it.
+ */
+internal fun photoText(
+    style: LyricTextStyle,
+    base: TextLook,
+) = TextLook(
+    style = style,
+    effect = TextEffect.SHADOW,
+    place = TextPlace(y = .5f, scale = .85f),
+    filter = base.filter,
+    vignette = base.vignette,
+    grain = base.grain,
+)
 
 /**
  * What the person has chosen, with Undo: each change keeps the one before, except changes that
@@ -90,6 +125,7 @@ internal class LyricEditorState {
         val text: TextLook,
         val edits: ClipEdits,
         val photos: PhotoSet,
+        val simple: LyricTextStyle,
     )
 
     var text by mutableStateOf(TextLook())
@@ -98,6 +134,10 @@ internal class LyricEditorState {
         private set
     var photos by mutableStateOf(PhotoSet.NONE)
         private set
+
+    /** The text animation for Photos. */
+    var simple by mutableStateOf(LyricTextStyle.KARAOKE)
+        private set
     val history = mutableStateListOf<Snap>()
     private var lastChange = 0L
 
@@ -105,22 +145,28 @@ internal class LyricEditorState {
         text: TextLook = this.text,
         edits: ClipEdits = this.edits,
         photos: PhotoSet = this.photos,
+        simple: LyricTextStyle = this.simple,
     ) {
-        if (text == this.text && edits == this.edits && photos === this.photos) return
+        if (text == this.text && edits == this.edits && photos === this.photos && simple == this.simple) return
         val now = SystemClock.uptimeMillis()
         if (now - lastChange > 700) {
-            history += Snap(this.text, this.edits, this.photos)
+            history += Snap(this.text, this.edits, this.photos, this.simple)
             if (history.size > 40) history.removeAt(0)
         }
         lastChange = now
         this.text = text
         this.edits = edits
         this.photos = photos
+        this.simple = simple
     }
 
     /** Starts from a kept style, without anything to undo. */
-    fun restore(text: TextLook) {
-        this.text = text
+    fun restore(
+        text: TextLook?,
+        simple: LyricTextStyle?,
+    ) {
+        if (text != null) this.text = text
+        if (simple != null) this.simple = simple
     }
 
     /** Starts on a part of the song, without anything to undo. */
@@ -134,13 +180,14 @@ internal class LyricEditorState {
         text = s.text
         edits = s.edits
         photos = s.photos
+        simple = s.simple
     }
 }
 
 /** The row of tools, each an icon over its name; the one open is filled. */
 @Composable
 internal fun ToolBar(
-    custom: Boolean,
+    tools: List<LyricTool>,
     tool: LyricTool,
     onTool: (LyricTool) -> Unit,
 ) {
@@ -149,7 +196,7 @@ internal fun ToolBar(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
     ) {
-        LyricTool.entries.filter { custom || !it.custom }.forEach { t ->
+        tools.forEach { t ->
             val on = t == tool
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -232,6 +279,7 @@ private fun Chips(content: @Composable () -> Unit) {
 @Composable
 internal fun ToolPanel(
     tool: LyricTool,
+    photo: Boolean,
     ed: LyricEditorState,
     request: LyricVideoRequest,
     data: LyricVideoData,
@@ -244,7 +292,14 @@ internal fun ToolPanel(
     val text = ed.text
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         when (tool) {
-            LyricTool.ANIMATION -> {
+            LyricTool.ANIMATION ->
+                if (photo) {
+                    Chips {
+                        SIMPLE_STYLES.forEach { s ->
+                            Choice(stringResource(styleName(s)), s == ed.simple) { ed.change(simple = s) }
+                        }
+                    }
+                } else {
                 Chips {
                     LyricTextStyle.entries.forEach { s ->
                         Choice(stringResource(styleName(s)), s == text.style) { ed.change(text = text.copy(style = s)) }
@@ -262,7 +317,7 @@ internal fun ToolPanel(
                         Choice(stringResource(name), p == text.pace) { ed.change(text = text.copy(pace = p)) }
                     }
                 }
-            }
+                }
             LyricTool.FONT -> {
                 // Each font shows the song's own words, so the choice is what the video will say.
                 val sample = data.lines.firstOrNull()?.text?.take(18)?.trim()?.ifEmpty { null } ?: "Blazify"
@@ -300,7 +355,7 @@ internal fun ToolPanel(
                 Hint(stringResource(R.string.lyric_effect_hint))
             }
             LyricTool.PHOTOS -> {
-                Hint(stringResource(R.string.lyric_video_photos_hint, MAX_PHOTOS))
+                Hint(if (photo) stringResource(R.string.lyric_photos_even_hint, MAX_PHOTOS) else stringResource(R.string.lyric_video_photos_hint, MAX_PHOTOS))
                 PhotoStrip(ed.photos, addingPhotos, onAddPhotos, onChange = { ed.change(photos = it) })
                 if (ed.photos.uris.size > 1) Hint(stringResource(R.string.lyric_photos_order))
                 Label(stringResource(R.string.lyric_filter))

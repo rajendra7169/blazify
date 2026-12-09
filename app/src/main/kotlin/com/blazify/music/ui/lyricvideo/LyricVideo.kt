@@ -32,11 +32,12 @@ import com.blazify.music.ui.screens.wrapped.share.lerp
 import com.blazify.music.ui.screens.wrapped.share.mixColor
 import com.blazify.music.ui.screens.wrapped.share.paint
 import com.blazify.music.ui.screens.wrapped.share.rounded
+import com.blazify.music.ui.screens.wrapped.share.scaledCrop
 import com.blazify.music.ui.screens.wrapped.share.seg
 import com.blazify.music.ui.screens.wrapped.share.withAlpha
 
 /** The looks a lyric video can take; Your style is the person's photos and text animation. */
-enum class LyricVideoLook { COVER, POSTER, PAPER, CUSTOM }
+enum class LyricVideoLook { COVER, PHOTOS, POSTER, PAPER, CUSTOM }
 
 /** The person's photos, baked to the video's size; the same photos make the same key. */
 internal class PhotoSet(
@@ -75,15 +76,18 @@ internal class LyricSpec(
 ) {
     val custom get() = look == LyricVideoLook.CUSTOM
 
+    /** Drawn from the person's choices: Your style and Photos. */
+    val styled get() = look == LyricVideoLook.CUSTOM || look == LyricVideoLook.PHOTOS
+
     val id: String =
-        if (custom) {
-            "custom-${text.style.name.lowercase()}-" + sha(text.encode() + "|" + photos.key).take(12)
+        if (styled) {
+            "${look.name.lowercase()}-${text.style.name.lowercase()}-" + sha(text.encode() + "|" + photos.key).take(12)
         } else {
             look.name.lowercase()
         }
 
     /** The frame's height on the 1080-wide drawing. */
-    val frameH: Float get() = if (custom) text.shape.h else Timeline.H
+    val frameH: Float get() = if (styled) text.shape.h else Timeline.H
 
     override fun equals(other: Any?) = other is LyricSpec && other.id == id
 
@@ -115,7 +119,10 @@ class LyricVideoData(
     val logoWhite: Bitmap,
     /** Which lyric each line is, for fixing its words. */
     val entryIndex: List<Int> = emptyList(),
-)
+) {
+    /** The cover filling a tall frame, for Photos before any photo is added. */
+    val coverFill: Bitmap by lazy { cover.scaledCrop(540, 960) }
+}
 
 internal fun lyricScene(
     spec: LyricSpec,
@@ -128,6 +135,7 @@ internal fun lyricScene(
         LyricVideoLook.POSTER -> PosterLyricScene(data, fonts)
         LyricVideoLook.PAPER -> PaperLyricScene(data, fonts)
         LyricVideoLook.CUSTOM -> StyleLyricScene(data, spec.photos.bitmaps, spec.text, fonts, beats)
+        LyricVideoLook.PHOTOS -> StyleLyricScene(data, spec.photos.bitmaps.ifEmpty { listOf(data.coverFill) }, spec.text, fonts, beats, bare = true, even = true)
     }
 
 private const val W = Timeline.W
