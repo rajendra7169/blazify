@@ -46,6 +46,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -69,20 +70,16 @@ import com.blazify.music.R
 import kotlin.math.roundToInt
 
 /**
- * The tools in the bar at the foot, CapCut style: Looks first, then the six that belong to Your
- * style (Photos has Animation and Photos of them), then the ones every look has, Sound last.
+ * The tools in the bar at the foot, CapCut style, kept few so nothing scrolls: Looks first, then
+ * Text, Photos and Shape (Your style; Photos has Text and Photos), then the ones every look has.
  */
 internal enum class LyricTool(val icon: Int, val label: Int, val custom: Boolean, val photo: Boolean = false) {
     LOOK(R.drawable.grid_view, R.string.lyric_tool_look, false),
-    ANIMATION(R.drawable.slow_motion_video, R.string.lyric_tool_animation, true, photo = true),
-    FONT(R.drawable.lyric_font, R.string.lyric_tool_font, true),
-    COLOUR(R.drawable.palette, R.string.lyric_tool_colour, true),
-    EFFECT(R.drawable.lyric_effect, R.string.lyric_tool_effect, true),
+    TEXT(R.drawable.lyric_font, R.string.lyric_tool_text, true, photo = true),
     PHOTOS(R.drawable.insert_photo, R.string.lyric_tool_photos, true, photo = true),
     SHAPE(R.drawable.crop, R.string.lyric_tool_shape, true),
     LENGTH(R.drawable.timer, R.string.lyric_tool_length, false),
-    TIMING(R.drawable.sync, R.string.lyric_tool_timing, false),
-    WORDS(R.drawable.edit, R.string.lyric_tool_words, false),
+    FIX(R.drawable.edit, R.string.lyric_tool_fix, false),
     SOUND(R.drawable.volume_up, R.string.lyric_tool_sound, false),
     ;
 
@@ -98,6 +95,21 @@ internal enum class LyricTool(val icon: Int, val label: Int, val custom: Boolean
             }
     }
 }
+
+/** What a panel shows; Text has the first four as tabs, Fix lyrics the last two one above the other. */
+private enum class Part(val label: Int) {
+    ANIMATION(R.string.lyric_tool_animation),
+    FONT(R.string.lyric_tool_font),
+    COLOUR(R.string.lyric_tool_colour),
+    EFFECT(R.string.lyric_tool_effect),
+    PHOTOS(R.string.lyric_tool_photos),
+    SHAPE(R.string.lyric_tool_shape),
+    LENGTH(R.string.lyric_tool_length),
+    TIMING(R.string.lyric_tool_timing),
+    WORDS(R.string.lyric_tool_words),
+}
+
+private val TEXT_TABS = listOf(Part.ANIMATION, Part.FONT, Part.COLOUR, Part.EFFECT)
 
 /** The few plain text animations Photos offers. */
 internal val SIMPLE_STYLES = listOf(LyricTextStyle.KARAOKE, LyricTextStyle.BLUR, LyricTextStyle.RISE, LyricTextStyle.TYPEWRITER)
@@ -297,8 +309,10 @@ private fun Chips(content: @Composable () -> Unit) {
     }
 }
 
-/** The open tool's choices. */
-@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+/**
+ * The open tool's choices. Text keeps its four parts in tabs (Photos has only Animation, so no
+ * tabs); Fix lyrics has the timing above the lines.
+ */
 @Composable
 internal fun ToolPanel(
     tool: LyricTool,
@@ -312,10 +326,86 @@ internal fun ToolPanel(
     addingPhotos: Boolean,
     onAddPhotos: () -> Unit,
 ) {
+    @Composable
+    fun Show(part: Part) = PartPanel(part, photo, ed, request, data, maker, fonts, colours, addingPhotos, onAddPhotos)
+    var tab by rememberSaveable { mutableStateOf(Part.ANIMATION) }
+    when (tool) {
+        LyricTool.TEXT ->
+            if (photo) {
+                Show(Part.ANIMATION)
+            } else {
+                Column {
+                    Tabs(TEXT_TABS, tab) { tab = it }
+                    Spacer(Modifier.height(14.dp))
+                    Show(tab)
+                }
+            }
+        LyricTool.PHOTOS -> Show(Part.PHOTOS)
+        LyricTool.SHAPE -> Show(Part.SHAPE)
+        LyricTool.LENGTH -> Show(Part.LENGTH)
+        LyricTool.FIX ->
+            Column {
+                Label(stringResource(R.string.lyric_tool_timing))
+                Spacer(Modifier.height(10.dp))
+                Show(Part.TIMING)
+                Spacer(Modifier.height(18.dp))
+                Label(stringResource(R.string.lyric_tool_words))
+                Spacer(Modifier.height(10.dp))
+                Show(Part.WORDS)
+            }
+        // Looks and Sound are laid out by the screen.
+        LyricTool.LOOK, LyricTool.SOUND -> Unit
+    }
+}
+
+/** Tabs across the panel: the open one in the theme colour with a bar under it. */
+@Composable
+private fun Tabs(
+    tabs: List<Part>,
+    on: Part,
+    onTab: (Part) -> Unit,
+) {
+    val cs = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth()) {
+        tabs.forEach { p ->
+            val sel = p == on
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable { onTab(p) }.padding(top = 6.dp),
+            ) {
+                Text(
+                    stringResource(p.label),
+                    color = if (sel) cs.primary else cs.onSurfaceVariant,
+                    fontSize = 14.sp,
+                    fontWeight = if (sel) FontWeight.Bold else FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(6.dp))
+                Box(Modifier.width(28.dp).height(3.dp).clip(RoundedCornerShape(50)).background(if (sel) cs.primary else Color.Transparent))
+            }
+        }
+    }
+}
+
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+@Composable
+private fun PartPanel(
+    tool: Part,
+    photo: Boolean,
+    ed: LyricEditorState,
+    request: LyricVideoRequest,
+    data: LyricVideoData,
+    maker: LyricVideoMaker,
+    fonts: List<Pair<LyricFont, FontFamily?>>,
+    colours: List<Int>,
+    addingPhotos: Boolean,
+    onAddPhotos: () -> Unit,
+) {
     val text = ed.text
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         when (tool) {
-            LyricTool.ANIMATION ->
+            Part.ANIMATION ->
                 if (photo) {
                     Chips {
                         SIMPLE_STYLES.forEach { s ->
@@ -341,7 +431,7 @@ internal fun ToolPanel(
                     }
                 }
                 }
-            LyricTool.FONT -> {
+            Part.FONT -> {
                 // Each font shows the song's own words, so the choice is what the video will say.
                 val sample = data.lines.firstOrNull()?.text?.take(18)?.trim()?.ifEmpty { null } ?: "Blazify"
                 Label(stringResource(R.string.lyric_tool_size))
@@ -357,7 +447,7 @@ internal fun ToolPanel(
                 }
                 Hint(stringResource(R.string.lyric_font_hint))
             }
-            LyricTool.COLOUR -> {
+            Part.COLOUR -> {
                 Label(stringResource(R.string.lyric_colour_words))
                 Dots(listOf(0xffffffff.toInt(), 0xff111111.toInt()) + colours + 0xffffa726.toInt(), text.color) { ed.change(text = text.copy(color = it)) }
                 Label(stringResource(R.string.lyric_colour_highlight))
@@ -365,7 +455,7 @@ internal fun ToolPanel(
                     ed.change(text = text.copy(highlight = it))
                 }
             }
-            LyricTool.EFFECT -> {
+            Part.EFFECT -> {
                 Chips {
                     TextEffect.entries.forEach { e ->
                         val name =
@@ -381,7 +471,7 @@ internal fun ToolPanel(
                 }
                 Hint(stringResource(R.string.lyric_effect_hint))
             }
-            LyricTool.PHOTOS -> {
+            Part.PHOTOS -> {
                 Hint(if (photo) stringResource(R.string.lyric_photos_even_hint, MAX_PHOTOS) else stringResource(R.string.lyric_video_photos_hint, MAX_PHOTOS))
                 PhotoStrip(ed.photos, addingPhotos, onAddPhotos, onChange = { ed.change(photos = it) })
                 if (ed.photos.uris.size > 1) Hint(stringResource(R.string.lyric_photos_order))
@@ -405,16 +495,17 @@ internal fun ToolPanel(
                     Choice(stringResource(R.string.lyric_grain), text.grain) { ed.change(text = text.copy(grain = !text.grain)) }
                 }
             }
-            LyricTool.SHAPE -> {
+            Part.SHAPE -> {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     VideoShape.entries.forEach { s ->
                         ShapeCard(s, s == text.shape, Modifier.weight(1f)) { ed.change(text = text.copy(shape = s)) }
                     }
                 }
             }
-            LyricTool.LENGTH -> {
+            Part.LENGTH -> {
                 Chips {
-                    ClipLength.entries.forEach { l ->
+                    // Opened from the lyrics screen's button there are no picked lines to offer.
+                    ClipLength.entries.filter { !(request.direct && it == ClipLength.PICKED) }.forEach { l ->
                         val name =
                             when (l) {
                                 ClipLength.PICKED -> stringResource(R.string.lyric_length_picked)
@@ -441,7 +532,7 @@ internal fun ToolPanel(
                     Hint(stringResource(R.string.lyric_length_hint))
                 }
             }
-            LyricTool.TIMING -> {
+            Part.TIMING -> {
                 val shift = ed.edits.shiftMs
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton(onClick = { ed.change(edits = ed.edits.copy(shiftMs = (shift + ClipEdits.SHIFT_STEP).coerceAtMost(ClipEdits.SHIFT_MAX))) }) {
@@ -464,9 +555,7 @@ internal fun ToolPanel(
                     }
                 }
             }
-            LyricTool.WORDS -> WordsPanel(ed, data)
-            // Looks and Sound are laid out by the screen.
-            LyricTool.LOOK, LyricTool.SOUND -> Unit
+            Part.WORDS -> WordsPanel(ed, data)
         }
     }
 }

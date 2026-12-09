@@ -458,8 +458,6 @@ fun LyricVideoDialog(
                                     onTool = { tool = it },
                                     specOf = ::specOf,
                                     previews = previews,
-                                    made = made,
-                                    renders = renders,
                                     withSound = withSound,
                                     onSound = { withSound = it },
                                     beatsReady = beatsReady,
@@ -514,8 +512,6 @@ private fun Pick(
     onTool: (LyricTool?) -> Unit,
     specOf: (LyricVideoLook) -> LyricSpec,
     previews: Map<String, Bitmap>,
-    made: Map<String, Boolean>,
-    renders: Map<String, LyricRender>,
     withSound: Boolean,
     onSound: (Boolean) -> Unit,
     beatsReady: Boolean,
@@ -537,7 +533,7 @@ private fun Pick(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
             LyricVideoLook.entries.forEach { l ->
                 val sp = specOf(l)
-                LookCard(l, previews[sp.id], l == look, made[sp.id] == true, renders[sp.id], Modifier.width(cardW)) { onLook(l) }
+                LookCard(l, previews[sp.id], l == look, Modifier.width(cardW)) { onLook(l) }
             }
         }
     }
@@ -787,8 +783,6 @@ private fun LookCard(
     look: LyricVideoLook,
     preview: Bitmap?,
     selected: Boolean,
-    ready: Boolean,
-    render: LyricRender?,
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
@@ -818,38 +812,9 @@ private fun LookCard(
             } else {
                 CircularProgressIndicator(color = cs.primary, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
             }
-            if (ready) {
-                Text(
-                    stringResource(R.string.year_video_ready),
-                    color = cs.onPrimary,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier =
-                        Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(5.dp)
-                            .clip(RoundedCornerShape(50))
-                            .background(cs.primary)
-                            .padding(horizontal = 7.dp, vertical = 2.dp),
-                )
-            }
         }
         Spacer(Modifier.height(6.dp))
         Text(name, color = if (selected) cs.primary else cs.onSurface, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
-        Spacer(Modifier.height(6.dp))
-        Box(Modifier.fillMaxWidth(.7f).height(4.dp)) {
-            if (render != null && !ready && render.result.isActive) {
-                val p by render.progress.collectAsState()
-                LinearProgressIndicator(
-                    progress = { p },
-                    color = cs.primary,
-                    trackColor = cs.surfaceVariant,
-                    drawStopIndicator = {},
-                    gapSize = 0.dp,
-                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(2.dp)),
-                )
-            }
-        }
     }
 }
 
