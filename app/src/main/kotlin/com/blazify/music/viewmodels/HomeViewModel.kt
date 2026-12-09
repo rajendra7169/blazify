@@ -406,10 +406,15 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun markWrappedAsSeen() {
+    /**
+     * The card's ✕: the card goes for this year and Settings › Content › Show Wrapped card reads
+     * off, so the switch and the card always agree and the switch brings it back.
+     */
+    fun hideWrappedCard() {
         viewModelScope.launch(Dispatchers.IO) {
             context.safeDataStoreEdit {
                 it[WrappedSeenYearKey] = WrappedConstants.year()
+                it[ShowWrappedCardKey] = false
             }
         }
     }
@@ -1009,11 +1014,9 @@ class HomeViewModel @Inject constructor(
                     try {
                         wrappedManager.prepare()
                         val state = wrappedManager.state.first { it.isDataReady }
-                        val trackMap = state.trackMap
-                        if (trackMap.isNotEmpty()) {
-                            val firstTrackId = trackMap.entries.first().value
-                            wrappedAudioService.prepareTrack(firstTrackId)
-                        }
+                        // Only the first songs' streams and chorus points are looked up here, no
+                        // audio, so Wrapped's music starts the moment it opens.
+                        wrappedAudioService.warm(state.trackMap.values.filterNotNull().distinct().take(2))
                     } catch (e: Exception) {
                         reportException(e)
                     }

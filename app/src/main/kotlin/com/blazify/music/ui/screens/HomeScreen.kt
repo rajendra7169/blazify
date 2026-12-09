@@ -1607,7 +1607,7 @@ fun HomeScreen(
                                 onOpen = { navController.navigate("wrapped") },
                                 onVideo = { navController.navigate("wrapped?video=true") },
                                 onHide = {
-                                    viewModel.markWrappedAsSeen()
+                                    viewModel.hideWrappedCard()
                                     scope.launch { snackbarHostState.showSnackbar(foundInSettings) }
                                 },
                             )

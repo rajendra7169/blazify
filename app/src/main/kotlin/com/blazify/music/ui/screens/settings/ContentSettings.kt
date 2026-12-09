@@ -126,7 +126,15 @@ fun ContentSettings(
     val (proxyPassword, onProxyPasswordChange) = rememberPreference(key = ProxyPasswordKey, defaultValue = "password")
     val (lengthTop, onLengthTopChange) = rememberPreference(key = TopSize, defaultValue = "50")
     val (quickPicks, onQuickPicksChange) = rememberEnumPreference(key = QuickPicksKey, defaultValue = QuickPicks.QUICK_PICKS)
-    val (showWrappedCard, onShowWrappedCardChange) = rememberPreference(key = ShowWrappedCardKey, defaultValue = false)
+    // The switch reads what Home shows: on while the card is up (not hidden this year, or asked
+    // for), off once its ✕ was tapped. Turning it off hides the card for the year, as the ✕ does.
+    val (showWrappedPref, onShowWrappedPrefChange) = rememberPreference(key = ShowWrappedCardKey, defaultValue = false)
+    val (wrappedHiddenYear, onWrappedHiddenYearChange) = rememberPreference(key = com.blazify.music.constants.WrappedSeenYearKey, defaultValue = 0)
+    val showWrappedCard = showWrappedPref || wrappedHiddenYear != com.blazify.music.ui.screens.wrapped.WrappedConstants.year()
+    val onShowWrappedCardChange: (Boolean) -> Unit = { on ->
+        onShowWrappedPrefChange(on)
+        if (!on) onWrappedHiddenYearChange(com.blazify.music.ui.screens.wrapped.WrappedConstants.year())
+    }
     val (addToPlaylistAtTop, onAddToPlaylistAtTopChange) = rememberPreference(key = AddToPlaylistAtTopKey, defaultValue = true)
     val (showMostStatsPlaylists, onShowMostStatsPlaylistsChange) =
         rememberPreference(key = ShowMostStatsPlaylistsKey, defaultValue = true)

@@ -12,7 +12,12 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
+import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -35,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,6 +85,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import java.text.NumberFormat
 import kotlin.math.ceil
+import kotlin.math.cos
+import kotlin.math.sin
 
 /** Tile size, gap, column stagger and tilt of the wall, in dp and degrees. */
 private const val TILE = 92f
@@ -88,6 +96,13 @@ private const val TILT = -9f
 
 /** Where the text ends and the wall begins to show, in dp from the card's left edge. */
 private const val TEXT_ZONE = 220f
+
+/** How far the wall drifts each way along its columns, in dp, and how long one way takes. */
+private const val DRIFT = 18f
+private const val DRIFT_PERIOD_MS = 14_000
+
+/** Extra wall drawn past every edge of the card, so the drift never reaches a bare edge. */
+private const val WALL_MARGIN = 24f
 
 /**
  * The Home card that offers Wrapped: a tilted wall of the person's own most-played covers fading
@@ -130,14 +145,26 @@ fun WrappedHomeCard(
                     .clip(RoundedCornerShape(24.dp))
                     .background(container)
                     .heightIn(min = 186.dp)
+                    // The whole card opens Wrapped; the ✕ and Video keep their own taps.
+                    .clickable(role = Role.Button, onClick = onOpen)
                     .onSizeChanged { size = it },
         ) {
-            wall?.let {
-                Image(
-                    bitmap = it,
-                    contentDescription = null,
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier.matchParentSize().graphicsLayer { alpha = wallAlpha },
+            wall?.let { bitmap ->
+                // The wall drifts slowly along its columns. Only the finished picture moves, on
+                // its own layer: nothing is drawn again and the card is not recomposed per frame.
+                val drift = if (stillWall()) null else rememberDrift()
+                val margin = WALL_MARGIN * density
+                val dx = sin(Math.toRadians(-TILT.toDouble())).toFloat()
+                val dy = cos(Math.toRadians(-TILT.toDouble())).toFloat()
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .graphicsLayer {
+                            alpha = wallAlpha
+                            val t = (drift?.value ?: 0f) * DRIFT * density
+                            translationX = t * dx
+                            translationY = t * dy
+                        }.drawBehind { drawImage(bitmap, topLeft = Offset(-margin, -margin)) },
                 )
             }
             // The wall fades out where the words are: solid behind them, gone at the right.
@@ -312,7 +339,12 @@ private fun rememberWall(
                     }.awaitAll().filterNotNull()
                 }
             }
-        val drawn = withContext(Dispatchers.Default) { drawWall(images, size, density, placeholder.toArgb()) }
+        // Drawn bigger than the card by a margin on every side, so the drift never shows an edge.
+        val margin = (WALL_MARGIN * density).toInt()
+        val drawn =
+            withContext(Dispatchers.Default) {
+                drawWall(images, IntSize(size.width + 2 * margin, size.height + 2 * margin), density, placeholder.toArgb(), margin.toFloat())
+            }
         if (images.isNotEmpty()) lastWall = key to drawn
         wall = drawn
     }
@@ -328,13 +360,14 @@ private fun drawWall(
     size: IntSize,
     density: Float,
     placeholder: Int,
+    margin: Float = 0f,
 ): ImageBitmap {
     val out = Bitmap.createBitmap(size.width, size.height, Bitmap.Config.ARGB_8888)
     val c = Canvas(out)
     val tile = TILE * density
     val step = (TILE + GAP) * density
     val radius = 10f * density
-    val left = (TEXT_ZONE - 110f) * density
+    val left = (TEXT_ZONE - 110f) * density + margin
     // The tilt turns the grid about the card's centre; this much extra on each side keeps it covering.
     val spread = size.height * 0.6f + step
     val cols = ceil((size.width - left + spread) / step).toInt() + 1
@@ -369,4 +402,35 @@ private fun drawWall(
         }
     }
     return out.asImageBitmap()
+}
+
+/** −1…1 and back over [DRIFT_PERIOD_MS], eased at the ends so the turn is never seen. */
+@Composable
+private fun rememberDrift(): State<Float> =
+    rememberInfiniteTransition(label = "wallDrift").animateFloat(
+        initialValue = -1f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(DRIFT_PERIOD_MS, easing = EaseInOutSine), RepeatMode.Reverse),
+        label = "wallDrift",
+    )
+
+/**
+ * The wall keeps still where motion costs more than it gives: phones Android calls low on memory,
+ * under 3 GB or with four cores or fewer, battery saver, and animations turned off.
+ */
+@Composable
+private fun stillWall(): Boolean {
+    val context = LocalContext.current
+    return remember {
+        val am = context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        val mem = android.app.ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
+        val power = context.getSystemService(android.content.Context.POWER_SERVICE) as? android.os.PowerManager
+        val animationsOff =
+            android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        am?.isLowRamDevice == true ||
+            (mem.totalMem in 1 until 3L * 1024 * 1024 * 1024) ||
+            Runtime.getRuntime().availableProcessors() <= 4 ||
+            power?.isPowerSaveMode == true ||
+            animationsOff
+    }
 }

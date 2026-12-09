@@ -139,6 +139,8 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
     val scope = rememberCoroutineScope()
     val manager = LocalWrappedManager.current
     val audioService = remember { WrappedAudioService(view.context) }
+    // Read by the lifecycle observer below, which is set up before the video maker's state.
+    val videoUp = remember { androidx.compose.runtime.mutableStateOf(false) }
     val lifecycleOwner = LocalLifecycleOwner.current
 
     DisposableEffect(Unit) {
@@ -154,7 +156,8 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
                     }
 
                     Lifecycle.Event.ON_RESUME -> {
-                        audioService.resume()
+                        // Not under the video maker, which plays the songs itself.
+                        if (!videoUp.value) audioService.resume()
                     }
 
                     else -> {}
@@ -192,6 +195,7 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
     // Each page records what it draws, so the share button can turn the current card into a picture.
     val pageLayers = remember { arrayOfNulls<androidx.compose.ui.graphics.layer.GraphicsLayer>(screens.size) }
     var showVideo by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.runtime.SideEffect { videoUp.value = showVideo }
     val context = LocalContext.current
     val state by manager.state.collectAsStateWithLifecycle()
     val isMuted by audioService.isMuted.collectAsStateWithLifecycle()
@@ -218,11 +222,20 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
 
     LaunchedEffect(pagerState, state.trackMap) {
         if (state.trackMap.isEmpty()) return@LaunchedEffect
+        // Every song is looked up now, in the order the pages need them, then the rest of the
+        // year's top ten, which carry on when a page is lingered on.
+        audioService.prime(
+            screens.mapNotNull { state.trackMap[it] } + state.topSongs.take(10).map { it.id },
+        )
 
         snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
             val screen = screens.getOrNull(page)
             // The video maker plays the songs itself; nothing should start under it.
-            if (!showVideo) audioService.playTrack(state.trackMap[screen])
+            if (!showVideo) {
+                audioService.playTrack(state.trackMap[screen])
+                // The next page's song waits buffered at its chorus, so the swipe fades straight in.
+                screens.getOrNull(page + 1)?.let { audioService.preload(state.trackMap[it]) }
+            }
         }
     }
 

@@ -198,6 +198,19 @@ internal class YearVideoMaker(
     }
 
     /** Synced lyrics: the ones already saved for the song, else a fresh look-up (8 s at most). */
+    /**
+     * Where a song's chorus starts, in ms: the line sung most often, from its synced lyrics, or 40 %
+     * of the way in when it has none. Wrapped's soundtrack starts each song here.
+     */
+    suspend fun chorusMs(id: String): Long =
+        withContext(Dispatchers.IO) {
+            val song = runCatching { ep.databaseDao().getSongById(id) }.getOrNull()
+            val durationMs = ((song?.song?.duration ?: -1).coerceAtLeast(0) * 1000L)
+            val entries = lyrics(id, song)
+            val chorus = entries?.let { pickChorus(it, durationMs) }
+            chorus?.let { entries[it].time } ?: (if (durationMs > 0) (durationMs * .4).toLong() else 45_000L)
+        }
+
     private suspend fun lyrics(
         id: String,
         song: com.blazify.music.db.entities.Song?,
