@@ -282,6 +282,27 @@ internal fun LyricsLanguageButton(
     }
 }
 
+/** Next to Sources: makes a lyric video straight away, choosing the part of the song there. */
+@Composable
+internal fun LyricsMakeVideoButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FilledTonalButton(
+        onClick = onClick,
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+        colors = ButtonDefaults.filledTonalButtonColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.92f),
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
+    ) {
+        Icon(painterResource(R.drawable.lyric_movie), null, Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(stringResource(R.string.lyric_make_video))
+    }
+}
+
 /**
  * Picker that lists the current song's lyrics from every source at once, each row
  * tagged with its language/script and whether it's synced, so the user can switch

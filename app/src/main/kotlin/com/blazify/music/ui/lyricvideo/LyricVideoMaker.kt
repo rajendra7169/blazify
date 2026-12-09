@@ -46,6 +46,8 @@ class LyricVideoRequest(
     val durationMs: Long,
     val entries: List<LyricsEntry>,
     val selected: List<Int>,
+    /** Opened straight from the lyrics screen: starts on choosing the part of the song. */
+    val direct: Boolean = false,
 )
 
 /** The stretch of the song a lyric video covers and the lines it shows. */
@@ -112,6 +114,36 @@ internal data class LyricClip(
             if (durationMs > 0 && end > durationMs) end = maxOf(durationMs, entries[lines.last()].time + 1_000)
             return LyricClip(start, end, lines)
         }
+
+        /** When line [i] stops being sung: the next line's start, or 4 s on for the last. */
+        fun lineEnd(
+            entries: List<LyricsEntry>,
+            i: Int,
+        ): Long = entries.drop(i + 1).firstOrNull { it.time > entries[i].time }?.time ?: (entries[i].time + 4_000)
+
+        /**
+         * A part of the song the person marked by time, with every line sung in it: a line
+         * already going at the start counts, one starting in the last second does not.
+         * Null when no words fall in it.
+         */
+        fun range(
+            entries: List<LyricsEntry>,
+            fromMs: Long,
+            toMs: Long,
+            durationMs: Long,
+        ): LyricClip? {
+            if (!synced(entries)) return null
+            val start = fromMs.coerceAtLeast(0)
+            val end = if (durationMs > 0) minOf(toMs, durationMs) else toMs
+            if (end - start < 2_000) return null
+            val lines =
+                entries.indices.filter { i ->
+                    val e = entries[i]
+                    usable(e) && (durationMs <= 0 || e.time < durationMs) && e.time < end - 1_000 && lineEnd(entries, i) > start + 500
+                }
+            if (lines.isEmpty()) return null
+            return LyricClip(start, end, lines)
+        }
     }
 }
 
@@ -133,7 +165,14 @@ internal class LyricVideoMaker(
         edits: ClipEdits = ClipEdits(),
     ): LyricVideoData? =
         withContext(Dispatchers.IO) {
-            val clip = LyricClip.of(r.entries, r.selected, r.durationMs, edits.length.ms) ?: return@withContext null
+            val clip =
+                edits.range.let { range ->
+                    if (range != null) {
+                        LyricClip.range(r.entries, range.first, range.second, r.durationMs)
+                    } else {
+                        LyricClip.of(r.entries, r.selected, r.durationMs, edits.length.ms)
+                    }
+                } ?: return@withContext null
             YearVideoTimes.note(
                 "lyric clip ${clip.startMs}-${clip.endMs} ms of ${r.durationMs}, lines ${clip.lines} from picked ${r.selected}, " +
                     "times ${clip.lines.map { r.entries[it].time }}",
@@ -302,6 +341,10 @@ internal class LyricVideoMaker(
         val k = runCatching { keyFile(out).readText() }.getOrNull() ?: return null
         return out.takeIf { it.exists() && it.length() > 0 && k == key(data, spec) }
     }
+
+    /** The clip's sound to listen to: the one in hand, or fetched like Make would. */
+    suspend fun listen(data: LyricVideoData): ShortArray =
+        last?.takeIf { it.first == clipKey(data) }?.second ?: YearVideoMaker.encoding.withLock { sound(data) }
 
     /** The song's sound for this clip, fetched once and kept for the other looks. */
     private suspend fun sound(data: LyricVideoData): ShortArray {

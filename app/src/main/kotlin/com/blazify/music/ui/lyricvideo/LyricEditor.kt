@@ -123,6 +123,11 @@ internal class LyricEditorState {
         this.text = text
     }
 
+    /** Starts on a part of the song, without anything to undo. */
+    fun start(edits: ClipEdits) {
+        this.edits = edits
+    }
+
     fun undo() {
         val s = history.removeLastOrNull() ?: return
         lastChange = 0
@@ -223,11 +228,14 @@ private fun Chips(content: @Composable () -> Unit) {
 }
 
 /** The open tool's choices. */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 internal fun ToolPanel(
     tool: LyricTool,
     ed: LyricEditorState,
+    request: LyricVideoRequest,
     data: LyricVideoData,
+    maker: LyricVideoMaker,
     fonts: List<Pair<LyricFont, FontFamily?>>,
     colours: List<Int>,
     addingPhotos: Boolean,
@@ -325,11 +333,31 @@ internal fun ToolPanel(
             LyricTool.LENGTH -> {
                 Chips {
                     ClipLength.entries.forEach { l ->
-                        val name = if (l == ClipLength.PICKED) stringResource(R.string.lyric_length_picked) else stringResource(R.string.lyric_length_seconds, (l.ms / 1000).toInt())
-                        Choice(name, l == ed.edits.length) { ed.change(edits = ed.edits.copy(length = l)) }
+                        val name =
+                            when (l) {
+                                ClipLength.PICKED -> stringResource(R.string.lyric_length_picked)
+                                ClipLength.CUSTOM -> stringResource(R.string.lyric_length_custom)
+                                else -> stringResource(R.string.lyric_length_seconds, (l.ms / 1000).toInt())
+                            }
+                        Choice(name, l == ed.edits.length) {
+                            // Choose part starts from the part the video has now.
+                            val e = ed.edits
+                            ed.change(
+                                edits =
+                                    if (l == ClipLength.CUSTOM && e.toMs <= e.fromMs) {
+                                        e.copy(length = l, fromMs = data.songStartMs, toMs = data.songEndMs)
+                                    } else {
+                                        e.copy(length = l)
+                                    },
+                            )
+                        }
                     }
                 }
-                Hint(stringResource(R.string.lyric_length_hint))
+                if (ed.edits.length == ClipLength.CUSTOM) {
+                    RangePanel(request, ed, data, maker)
+                } else {
+                    Hint(stringResource(R.string.lyric_length_hint))
+                }
             }
             LyricTool.TIMING -> {
                 val shift = ed.edits.shiftMs

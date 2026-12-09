@@ -171,11 +171,21 @@ fun LyricVideoDialog(
     val view = LocalView.current
     val scope = rememberCoroutineScope()
     val maker = remember { LyricVideoMaker(context) }
-    val ed = remember { LyricEditorState() }
+    // Opened straight from the lyrics screen: start on choosing the part of the song.
+    val ed =
+        remember {
+            LyricEditorState().apply {
+                if (request.direct) {
+                    LyricClip.of(request.entries, request.selected, request.durationMs)?.let { c ->
+                        start(ClipEdits(length = ClipLength.CUSTOM, fromMs = c.startMs, toMs = c.endMs))
+                    }
+                }
+            }
+        }
     var step by remember { mutableStateOf<Step>(Step.Loading) }
     var data by remember { mutableStateOf<LyricVideoData?>(null) }
     var look by remember { mutableStateOf(LyricVideoLook.COVER) }
-    var tool by remember { mutableStateOf(LyricTool.ANIMATION) }
+    var tool by remember { mutableStateOf(if (request.direct) LyricTool.LENGTH else LyricTool.ANIMATION) }
     // True once the song's sound is in and its beats found: previews then change on the beat.
     var beatsReady by remember { mutableStateOf(false) }
     var addingPhotos by remember { mutableStateOf(false) }
@@ -504,7 +514,7 @@ private fun Pick(
     fun ColumnScope.Tools() {
         ToolBar(custom, shown, onTool)
         Spacer(Modifier.height(14.dp))
-        ToolPanel(shown, ed, data, fonts, colours, addingPhotos, onAddPhotos)
+        ToolPanel(shown, ed, request, data, maker, fonts, colours, addingPhotos, onAddPhotos)
         Spacer(Modifier.height(18.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { onSound(!withSound) }) {
             Column(Modifier.weight(1f)) {

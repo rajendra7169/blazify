@@ -945,8 +945,10 @@ fun ExperimentalLyrics(
 
         // The source picker — top-centre of the lyrics pane, and gone in full screen,
         // which is the one place somebody asked for nothing but the words.
+        // Make video sits beside it, only for lyrics that really came with times.
+        val canMakeVideo = isSynced && com.blazify.music.ui.lyricvideo.LyricClip.synced(lines)
         AnimatedVisibility(
-            visible = !isFullScreen && !isSelectionModeActive && !isGuest &&
+            visible = !isFullScreen && !isSelectionModeActive && (!isGuest || canMakeVideo) &&
                 lyrics != null && lyrics != LYRICS_NOT_FOUND && mediaMetadata != null,
             enter = fadeIn() + slideInVertically { -it / 2 } + expandVertically(),
             exit = fadeOut() + slideOutVertically { -it / 2 } + shrinkVertically(),
@@ -955,7 +957,33 @@ fun ExperimentalLyrics(
                 .statusBarsPadding()
                 .padding(top = 8.dp),
         ) {
-            LyricsLanguageButton(onClick = { showSourcePicker = true })
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!isGuest) LyricsLanguageButton(onClick = { showSourcePicker = true })
+                if (canMakeVideo) {
+                    LyricsMakeVideoButton(onClick = {
+                        val meta = mediaMetadata ?: return@LyricsMakeVideoButton
+                        val all = lines.toList()
+                        fun usable(i: Int) = com.blazify.music.ui.lyricvideo.LyricClip.usable(all[i])
+                        // From the line being sung (or the first one) on, about 15 s of the song.
+                        val first = activeLineIndices.filter { it in all.indices && usable(it) }.minOrNull()
+                            ?: all.indices.firstOrNull { usable(it) }
+                            ?: return@LyricsMakeVideoButton
+                        val until = all[first].time + 15_000
+                        val last = all.indices.lastOrNull { it >= first && usable(it) && all[it].time < until } ?: first
+                        lyricVideoRequest = com.blazify.music.ui.lyricvideo.LyricVideoRequest(
+                            id = meta.id,
+                            title = meta.title,
+                            artist = meta.artists.joinToString { it.name },
+                            thumbnailUrl = meta.thumbnailUrl,
+                            durationMs = meta.duration.coerceAtLeast(0) * 1000L,
+                            entries = all,
+                            selected = listOf(first, last).distinct(),
+                            direct = true,
+                        )
+                        showLyricVideo = true
+                    })
+                }
+            }
         }
 
         // Japanese lyrics but no reading dictionary yet: offer the one-time download

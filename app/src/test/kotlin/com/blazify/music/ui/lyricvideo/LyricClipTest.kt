@@ -85,4 +85,32 @@ class LyricClipTest {
         val c = LyricClip.of(song, listOf(27), 130_000, ClipLength.S30.ms)!!
         assertEquals(130_000L, c.endMs)
     }
+
+    @Test
+    fun aChosenPartShowsTheLinesSungInIt() {
+        // 1:32 to 1:55 of the song: lines start every 4 s from 10 s on.
+        val c = LyricClip.range(song, 92_000, 115_000, 200_000)!!
+        assertEquals(92_000L, c.startMs)
+        assertEquals(115_000L, c.endMs)
+        // The line still being sung at 1:32 (started 1:30) counts; one starting at 1:54 does not.
+        assertEquals(song.indices.filter { song[it].time in 90_000L..110_000L }, c.lines)
+    }
+
+    @Test
+    fun aChosenPartWithNoWordsMakesNoClip() {
+        assertNull(LyricClip.range(song, 0, 8_000, 200_000))
+    }
+
+    @Test
+    fun aChosenPartStopsAtTheSongsEnd() {
+        val c = LyricClip.range(song, 120_000, 180_000, 130_000)!!
+        assertEquals(130_000L, c.endMs)
+    }
+
+    @Test
+    fun customLengthOnlyCountsWithBothEnds() {
+        assertNull(ClipEdits(length = ClipLength.CUSTOM).range)
+        assertEquals(1_000L to 9_000L, ClipEdits(length = ClipLength.CUSTOM, fromMs = 1_000, toMs = 9_000).range)
+        assertNull(ClipEdits(length = ClipLength.S30, fromMs = 1_000, toMs = 9_000).range)
+    }
 }

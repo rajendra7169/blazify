@@ -1798,6 +1798,20 @@
     <string name="lyric_length_picked">Lines you picked</string>
     <string name="lyric_length_seconds">%d s</string>
     <string name="lyric_length_hint">Longer videos take a little longer to make.</string>
+    <string name="lyric_length_custom">Choose part</string>
+    <string name="lyric_range_start">Start</string>
+    <string name="lyric_range_end">End</string>
+    <string name="lyric_range_earlier">%s 1 second earlier</string>
+    <string name="lyric_range_later">%s 1 second later</string>
+    <string name="lyric_range_listen">Listen</string>
+    <string name="lyric_range_stop">Stop</string>
+    <string name="lyric_range_no_words">No words in this part. Move it over the lyrics.</string>
+    <string name="lyric_range_hint">Drag the ends, or the middle to move the whole part. Up to 60 s.</string>
+    <plurals name="lyric_range_lines">
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d lines</item>
+    </plurals>
+    <string name="lyric_make_video">Make video</string>
     <string name="lyric_timing_hint">Words coming too early or too late? Move them until they match the song.</string>
     <string name="lyric_timing_earlier">Earlier</string>
     <string name="lyric_timing_later">Later</string>

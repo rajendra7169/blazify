@@ -29,7 +29,8 @@ enum class PhotoFilter { NONE, WARM, COOL, MONO, FADED, VIVID }
 enum class VideoShape(val h: Float) { TALL(1920f), PORTRAIT(1350f), SQUARE(1080f) }
 
 /** How much of the song a video covers: the lines picked, or a set length from the first. */
-enum class ClipLength(val ms: Long) { PICKED(0), S15(15_000), S30(30_000), S60(60_000) }
+/** How long the video runs; CUSTOM is the part the person marked on the song ([ClipEdits.fromMs]–[ClipEdits.toMs]). */
+enum class ClipLength(val ms: Long) { PICKED(0), S15(15_000), S30(30_000), S60(60_000), CUSTOM(0) }
 
 /** Stands for "the colour from the song's cover" in [TextLook.highlight]. */
 internal const val AUTO_COLOR = 0
@@ -106,10 +107,17 @@ internal data class ClipEdits(
     val length: ClipLength = ClipLength.PICKED,
     val shiftMs: Int = 0,
     val texts: Map<Int, String> = emptyMap(),
+    val fromMs: Long = 0,
+    val toMs: Long = 0,
 ) {
+    /** The part of the song the person marked, when they chose one. */
+    val range get() = if (length == ClipLength.CUSTOM && toMs > fromMs) fromMs to toMs else null
+
     companion object {
         const val SHIFT_STEP = 100
         const val SHIFT_MAX = 1500
+        const val RANGE_MIN = 5_000L
+        const val RANGE_MAX = 60_000L
     }
 }
 
