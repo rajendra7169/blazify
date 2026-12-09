@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -132,18 +133,34 @@ internal fun RangePanel(
 
     // Listen: the chosen part on its own, from the sound the video will use.
     var playing by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(false) }
     var head by remember { mutableLongStateOf(-1L) }
     val player = LocalPlayerConnection.current
-    LaunchedEffect(playing, data) {
+    val clip by rememberUpdatedState(data)
+    // A new part stops what is playing; Listen again plays the new one.
+    LaunchedEffect(data.songStartMs, data.songEndMs) { playing = false }
+    LaunchedEffect(playing) {
         head = -1L
         if (!playing) return@LaunchedEffect
-        val pcm = runCatching { maker.listen(data) }.onFailure { Timber.tag("LyricVideo").w(it, "No sound to listen to") }.getOrNull()
+        val d = clip
+        loading = true
+        val pcm =
+            try {
+                maker.listen(d)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                Timber.tag("LyricVideo").w(e, "No sound to listen to")
+                null
+            } finally {
+                loading = false
+            }
         if (pcm == null || pcm.isEmpty()) {
             playing = false
             return@LaunchedEffect
         }
         player?.player?.pause()
-        play(pcm) { head = data.songStartMs + it }
+        play(pcm) { head = d.songStartMs + it }
         head = -1L
         playing = false
     }
@@ -169,7 +186,11 @@ internal fun RangePanel(
                 )
             }
             FilledTonalButton(onClick = { playing = !playing }) {
-                Icon(painterResource(if (playing) R.drawable.lyric_stop else R.drawable.play), null, Modifier.size(18.dp))
+                if (loading) {
+                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = cs.onSecondaryContainer)
+                } else {
+                    Icon(painterResource(if (playing) R.drawable.lyric_stop else R.drawable.play), null, Modifier.size(18.dp))
+                }
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(if (playing) R.string.lyric_range_stop else R.string.lyric_range_listen))
             }

@@ -347,7 +347,9 @@ internal class LyricVideoMaker(
 
     /** The clip's sound to listen to: the one in hand, or fetched like Make would. */
     suspend fun listen(data: LyricVideoData): ShortArray =
-        last?.takeIf { it.first == clipKey(data) }?.second ?: YearVideoMaker.encoding.withLock { sound(data) }
+        // Not behind the video's lock: a look being made in the background must not keep
+        // Listen silent for half a minute.
+        last?.takeIf { it.first == clipKey(data) }?.second ?: withContext(Dispatchers.IO) { sound(data) }
 
     /** The song's sound for this clip, fetched once and kept for the other looks. */
     private suspend fun sound(data: LyricVideoData): ShortArray {
