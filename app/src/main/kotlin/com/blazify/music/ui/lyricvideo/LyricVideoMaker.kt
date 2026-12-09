@@ -1,0 +1,349 @@
+/**
+ * Blazify Project (C) 2026
+ * Licensed under GPL-3.0 | See NOTICE for contributors
+ */
+
+package com.blazify.music.ui.lyricvideo
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import androidx.core.graphics.createBitmap
+import androidx.media3.common.util.UnstableApi
+import androidx.palette.graphics.Palette
+import coil3.imageLoader
+import coil3.request.ImageRequest
+import coil3.request.allowHardware
+import com.blazify.music.BuildConfig
+import com.blazify.music.R
+import com.blazify.music.lyrics.LyricsEntry
+import com.blazify.music.ui.screens.wrapped.share.VideoDevice
+import com.blazify.music.ui.screens.wrapped.share.VideoFonts
+import com.blazify.music.ui.screens.wrapped.share.VideoLine
+import com.blazify.music.ui.screens.wrapped.share.VideoWord
+import com.blazify.music.ui.screens.wrapped.share.YearScene
+import com.blazify.music.ui.screens.wrapped.share.YearVideoAudio
+import com.blazify.music.ui.screens.wrapped.share.YearVideoEncoder
+import com.blazify.music.ui.screens.wrapped.share.YearVideoEntryPoint
+import com.blazify.music.ui.screens.wrapped.share.YearVideoMaker
+import com.blazify.music.ui.screens.wrapped.share.YearVideoTimes
+import com.blazify.music.ui.screens.wrapped.share.scaledCrop
+import com.blazify.music.ui.screens.wrapped.share.softBlur
+import com.blazify.music.utils.loadedBitmap
+import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import java.io.File
+
+/** What the lyrics screen hands over: the song, its lyrics and the lines picked. */
+class LyricVideoRequest(
+    val id: String,
+    val title: String,
+    val artist: String,
+    val thumbnailUrl: String?,
+    val durationMs: Long,
+    val entries: List<LyricsEntry>,
+    val selected: List<Int>,
+)
+
+/** The stretch of the song a lyric video covers and the lines it shows. */
+internal data class LyricClip(
+    val startMs: Long,
+    val endMs: Long,
+    val lines: List<Int>,
+) {
+    val seconds get() = (endMs - startMs) / 1000f
+
+    companion object {
+        /** The video starts this long before the first line, so it lands on a moving picture. */
+        const val LEAD_MS = 700L
+        const val TAIL_MS = 700L
+        const val MIN_MS = 6_000L
+        const val MAX_MS = 30_000L
+
+        fun usable(e: LyricsEntry) = e.text.any { it.isLetterOrDigit() }
+
+        /** True when the lyrics carry times, so a video can follow them. */
+        fun synced(entries: List<LyricsEntry>) = entries.count { it.time > 0 } >= 4
+
+        /**
+         * From the first picked line to the end of the last, with the lines in between, kept to
+         * 6–30 s: a longer pick loses lines from the end, a shorter one runs on into the music.
+         * Null when the lyrics have no times or nothing usable was picked.
+         */
+        fun of(
+            entries: List<LyricsEntry>,
+            selected: List<Int>,
+            durationMs: Long,
+        ): LyricClip? {
+            if (!synced(entries)) return null
+            val picked = selected.filter { it in entries.indices }.sorted()
+            if (picked.isEmpty()) return null
+            val first = picked.first()
+            val last = picked.last()
+            var lines = (first..last).filter { usable(entries[it]) }
+            if (lines.isEmpty()) return null
+            val start = (entries[lines.first()].time - LEAD_MS).coerceAtLeast(0)
+            fun endOf(i: Int): Long {
+                val next = entries.drop(i + 1).firstOrNull { it.time > entries[i].time }?.time
+                return (next ?: (entries[i].time + 4_000)) + TAIL_MS
+            }
+            var end = endOf(lines.last())
+            if (end - start > MAX_MS) {
+                lines = lines.filter { entries[it].time < start + MAX_MS - 1_500 }
+                if (lines.isEmpty()) return null
+                end = minOf(endOf(lines.last()), start + MAX_MS)
+            }
+            if (end - start < MIN_MS) end = start + MIN_MS
+            if (durationMs > 0 && end > durationMs) end = maxOf(durationMs, entries[lines.last()].time + 1_000)
+            return LyricClip(start, end, lines)
+        }
+    }
+}
+
+/** Builds a lyric video: the song's real sound under the lines, drawn and encoded on the phone. */
+@UnstableApi
+internal class LyricVideoMaker(
+    context: Context,
+) {
+    private val context = context.applicationContext
+    private val ep = EntryPointAccessors.fromApplication(this.context, YearVideoEntryPoint::class.java)
+    private val dir = File(this.context.cacheDir, "lyricvideo")
+    val fonts by lazy { VideoFonts(this.context) }
+
+    enum class Phase { SONG, DRAWING }
+
+    suspend fun load(r: LyricVideoRequest): LyricVideoData? =
+        withContext(Dispatchers.IO) {
+            val clip = LyricClip.of(r.entries, r.selected, r.durationMs) ?: return@withContext null
+            val cover = image(r.thumbnailUrl) ?: placeholder()
+            val color =
+                Palette.from(cover).maximumColorCount(16).generate().let { p ->
+                    p.getVibrantColor(p.getDominantColor(0xffffa726.toInt()))
+                }
+            val backdrop = cover.scaledCrop(540, 960).softBlur(18)
+            LyricVideoData(
+                id = r.id,
+                title = r.title,
+                artist = r.artist,
+                cover = cover,
+                backdrop = backdrop,
+                color = color,
+                lines = lines(r.entries, clip),
+                seconds = clip.seconds,
+                songStartMs = clip.startMs,
+                songEndMs = clip.endMs,
+                songDurationMs = r.durationMs,
+                logo = BitmapFactory.decodeResource(context.resources, R.drawable.blaze_logo),
+                logoWhite = BitmapFactory.decodeResource(context.resources, R.drawable.blaze_logo_white),
+            )
+        }
+
+    fun scene(
+        data: LyricVideoData,
+        look: LyricVideoLook,
+    ): YearScene = lyricScene(look, data, fonts)
+
+    /** Makes the MP4, or hands back the one already made from the same lines and look. */
+    suspend fun make(
+        data: LyricVideoData,
+        look: LyricVideoLook,
+        progress: (Phase, Float) -> Unit,
+        preview: (Bitmap) -> Unit = {},
+    ): File =
+        YearVideoMaker.encoding.withLock {
+            ready(data, look)?.let { return@withLock it }
+            dir.mkdirs()
+            progress(Phase.SONG, 0f)
+            val started = System.nanoTime()
+            val pcm = sound(data)
+            YearVideoTimes.note("lyric video sound ${YearVideoTimes.ms(started)} ms")
+            progress(Phase.SONG, 1f)
+            val out = file(data, look)
+            val part = File(dir, out.name + ".part")
+            withContext(Dispatchers.Default) {
+                YearVideoEncoder(part).encode(
+                    newScene = { scene(data, look) },
+                    pcm = pcm,
+                    workers = VideoDevice.workers(context),
+                    height = VideoDevice.height(context),
+                    progress = { progress(Phase.DRAWING, it) },
+                    onFrame = preview,
+                    seconds = data.seconds,
+                )
+            }
+            if (!part.renameTo(out)) error("Could not keep the video")
+            keyFile(out).writeText(key(data, look))
+            tidy()
+            out
+        }
+
+    fun ready(
+        data: LyricVideoData,
+        look: LyricVideoLook,
+    ): File? {
+        val out = file(data, look)
+        val k = runCatching { keyFile(out).readText() }.getOrNull() ?: return null
+        return out.takeIf { it.exists() && it.length() > 0 && k == key(data, look) }
+    }
+
+    /** The song's sound for this clip, fetched once and kept for the other looks. */
+    private suspend fun sound(data: LyricVideoData): ShortArray {
+        val k = "${data.id}@${data.songStartMs}-${data.songEndMs}"
+        last?.takeIf { it.first == k }?.let { return it.second }
+        val pcm = YearVideoAudio(ep.downloadUtil().songReader(), File(dir, "audio")).range(data.id, data.songStartMs, data.songEndMs)
+        last = k to pcm
+        return pcm
+    }
+
+    private fun file(
+        data: LyricVideoData,
+        look: LyricVideoLook,
+    ): File {
+        val safe = data.title.filter { it.isLetterOrDigit() || it == ' ' }.trim().replace(' ', '-').take(40).ifEmpty { "song" }
+        return File(dir, "Blazify-$safe-${look.name.lowercase()}.mp4")
+    }
+
+    private fun keyFile(out: File) = File(dir, out.name + ".key")
+
+    private fun key(
+        data: LyricVideoData,
+        look: LyricVideoLook,
+    ): String =
+        buildString {
+            append(3).append('|').append(look).append('|').append(VideoDevice.height(context)).append('|')
+            append(BuildConfig.VERSION_CODE).append('|').append(data.id).append('|')
+            append(data.songStartMs).append('-').append(data.songEndMs).append('|').append(data.title).append('|').append(data.artist).append('|')
+            data.lines.forEach { append(it.text).append('@').append(it.start).append(';') }
+        }.let { text ->
+            java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
+        }
+
+    /** Keeps the newest few videos and the fetched songs from growing without end. */
+    private fun tidy() {
+        val videos = dir.listFiles { f -> f.name.endsWith(".mp4") }?.sortedByDescending { it.lastModified() } ?: return
+        videos.drop(9).forEach { v ->
+            v.delete()
+            keyFile(v).delete()
+        }
+        File(dir, "audio").listFiles()?.sortedByDescending { it.lastModified() }?.drop(3)?.forEach { it.delete() }
+    }
+
+    /**
+     * The same video with no sound, for posting with the app's own copy of the song (it then
+     * joins that song's page, and is never muted): only the picture is copied, nothing redrawn.
+     */
+    suspend fun withoutSound(video: File): File =
+        withContext(Dispatchers.IO) {
+            val out = File(dir, video.nameWithoutExtension + "-nosound.mp4")
+            if (out.exists() && out.lastModified() >= video.lastModified()) return@withContext out
+            val part = File(dir, out.name + ".part")
+            val ex = android.media.MediaExtractor()
+            val mux = android.media.MediaMuxer(part.absolutePath, android.media.MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+            var started = false
+            try {
+                ex.setDataSource(video.absolutePath)
+                val track = (0 until ex.trackCount).first { ex.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME)?.startsWith("video/") == true }
+                ex.selectTrack(track)
+                val t = mux.addTrack(ex.getTrackFormat(track))
+                mux.start()
+                started = true
+                val buf = java.nio.ByteBuffer.allocate(4 * 1024 * 1024)
+                val info = android.media.MediaCodec.BufferInfo()
+                while (true) {
+                    val n = ex.readSampleData(buf, 0)
+                    if (n < 0) break
+                    info.set(0, n, ex.sampleTime, if ((ex.sampleFlags and android.media.MediaExtractor.SAMPLE_FLAG_SYNC) != 0) android.media.MediaCodec.BUFFER_FLAG_KEY_FRAME else 0)
+                    mux.writeSampleData(t, buf, info)
+                    ex.advance()
+                }
+            } finally {
+                runCatching { if (started) mux.stop() }
+                mux.release()
+                ex.release()
+            }
+            if (!part.renameTo(out)) error("Could not keep the video")
+            out
+        }
+
+    /** Drops the kept sound; the finished videos stay. */
+    fun cleanUp() {
+        last = null
+        YearVideoEncoder.forgetAudio()
+    }
+
+    private suspend fun image(url: String?): Bitmap? {
+        if (url.isNullOrBlank()) return null
+        val big = url.replace(Regex("=w\\d+-h\\d+"), "=w800-h800").replace(Regex("=s\\d+"), "=s800")
+        val req = ImageRequest.Builder(context).data(big).size(800).allowHardware(false).build()
+        val b = runCatching { context.imageLoader.execute(req).loadedBitmap() }.getOrNull() ?: return null
+        return if (b.config == Bitmap.Config.HARDWARE) b.copy(Bitmap.Config.ARGB_8888, false) else b
+    }
+
+    private fun placeholder(): Bitmap {
+        val b = createBitmap(800, 800)
+        Canvas(b).drawColor(0xff2a1a0c.toInt())
+        return b
+    }
+
+    /** The lines on the video's clock, each word with its time (the lyrics' own, or spread by length). */
+    private fun lines(
+        entries: List<LyricsEntry>,
+        clip: LyricClip,
+    ): List<VideoLine> {
+        val base = clip.startMs
+        val len = clip.seconds
+        return clip.lines.map { i ->
+            val e = entries[i]
+            val start = (e.time - base) / 1000f
+            val next = entries.drop(i + 1).firstOrNull { it.time > e.time }?.time
+            val end = minOf(if (next != null) (next - base) / 1000f else start + 4f, len - .2f).coerceAtLeast(start + .4f)
+            val text = e.text.trim()
+            VideoLine(text, start, end, words(text, e, start, end, base))
+        }
+    }
+
+    private fun words(
+        text: String,
+        e: LyricsEntry,
+        start: Float,
+        end: Float,
+        base: Long,
+    ): List<VideoWord> {
+        val timed = e.words
+        if (!timed.isNullOrEmpty()) {
+            var cursor = 0
+            val out = ArrayList<VideoWord>()
+            for (w in timed) {
+                val word = w.text.trim()
+                if (word.isEmpty()) continue
+                val at = text.indexOf(word, cursor)
+                if (at < 0) {
+                    out.clear()
+                    break
+                }
+                val ws = ((w.startTime * 1000).toLong() - base) / 1000f
+                val we = ((w.endTime * 1000).toLong() - base) / 1000f
+                out += VideoWord(at, at + word.length, ws, maxOf(we, ws + .05f))
+                cursor = at + word.length
+            }
+            if (out.isNotEmpty()) return out
+        }
+        // No word timings: the line's time spread over its words by length, sung in 85 % of it.
+        val spans = Regex("\\S+").findAll(text).map { it.range }.toList()
+        val total = spans.sumOf { it.last - it.first + 2 }.coerceAtLeast(1)
+        val sung = ((end - start) * .85f).coerceIn(.4f, 6f)
+        var acc = 0
+        return spans.map { r ->
+            val a = start + sung * acc / total
+            acc += r.last - r.first + 2
+            VideoWord(r.first, r.last + 1, a, start + sung * acc / total)
+        }
+    }
+
+    private companion object {
+        @Volatile var last: Pair<String, ShortArray>? = null
+    }
+}

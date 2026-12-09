@@ -362,6 +362,8 @@ fun ExperimentalLyrics(
     var isSeeking by remember { mutableStateOf(false) }
     var showProgressDialog by remember { mutableStateOf(false) }
     var showShareDialog by remember { mutableStateOf(false) }
+    var lyricVideoRequest by remember { mutableStateOf<com.blazify.music.ui.lyricvideo.LyricVideoRequest?>(null) }
+    var showLyricVideo by remember { mutableStateOf(false) }
     var showColorPickerDialog by remember { mutableStateOf(false) }
     var shareDialogData by remember { mutableStateOf<Triple<String, String, String>?>(null) }
     var isSelectionModeActive by rememberSaveable { mutableStateOf(false) }
@@ -918,6 +920,22 @@ fun ExperimentalLyrics(
                 val text = selectedIndices.sorted().mapNotNull { lines.getOrNull(it)?.text }.joinToString("\n")
                 if (text.isNotBlank()) {
                     shareDialogData = Triple(text, mediaMetadata?.title ?: "", mediaMetadata?.artists?.joinToString { it.name } ?: "")
+                    // The lines themselves, for a lyric video: it needs their times, not just words.
+                    val meta = mediaMetadata
+                    lyricVideoRequest =
+                        if (meta != null && com.blazify.music.ui.lyricvideo.LyricClip.synced(lines)) {
+                            com.blazify.music.ui.lyricvideo.LyricVideoRequest(
+                                id = meta.id,
+                                title = meta.title,
+                                artist = meta.artists.joinToString { it.name },
+                                thumbnailUrl = meta.thumbnailUrl,
+                                durationMs = meta.duration.coerceAtLeast(0) * 1000L,
+                                entries = lines.toList(),
+                                selected = selectedIndices.sorted(),
+                            )
+                        } else {
+                            null
+                        }
                     showShareDialog = true
                 }
                 isSelectionModeActive = false; selectedIndices.clear()
@@ -1030,8 +1048,18 @@ fun ExperimentalLyrics(
             onShareAsImage = {
                 showShareDialog = false
                 showColorPickerDialog = true
-            }
+            },
+            onShareAsVideo = lyricVideoRequest?.let { {
+                showShareDialog = false
+                showLyricVideo = true
+            } },
         )
+    }
+
+    if (showLyricVideo) {
+        lyricVideoRequest?.let { req ->
+            com.blazify.music.ui.lyricvideo.LyricVideoDialog(request = req, onDismiss = { showLyricVideo = false })
+        }
     }
 
     if (showColorPickerDialog && shareDialogData != null) {

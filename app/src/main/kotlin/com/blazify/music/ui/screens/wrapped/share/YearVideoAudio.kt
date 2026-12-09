@@ -157,7 +157,42 @@ internal class YearVideoAudio(
         // Song position at video time T: the chorus line sits exactly on the scene's cut.
         val startUs = (song.chorusMs * 1000 + ((a - Timeline.SONG[k]) * 1_000_000).toLong())
         val endUs = (song.chorusMs * 1000 + ((b - Timeline.SONG[k]) * 1_000_000).toLong())
-        val frames = ((b - a) * RATE).toInt()
+        val out = decode(file, startUs, endUs, ((b - a) * RATE).toInt())
+        level(out)
+        return out
+    }
+
+    /**
+     * One stretch of one song, [startMs] to [endMs], as 48 kHz stereo: faded in over 120 ms and
+     * out over 600 ms, levelled, ready to encode. For the lyric video.
+     */
+    suspend fun range(
+        id: String,
+        startMs: Long,
+        endMs: Long,
+    ): ShortArray =
+        withContext(Dispatchers.IO) {
+            dir.mkdirs()
+            val file = fetch(id)
+            val frames = ((endMs - startMs) * RATE / 1000).toInt()
+            val x = decode(file, startMs * 1000, endMs * 1000, frames)
+            level(x)
+            val fadeIn = RATE * 12 / 100
+            val fadeOut = RATE * 6 / 10
+            ShortArray(x.size) { i ->
+                val q = i / 2
+                val g = minOf(1f, q / fadeIn.toFloat(), (frames - q) / fadeOut.toFloat()).coerceAtLeast(0f)
+                (limit(x[i] * g) * 32767f).toInt().toShort()
+            }
+        }
+
+    /** Decodes [startUs] to [endUs] of [file], resampled to [frames] stereo frames at 48 kHz. */
+    private suspend fun decode(
+        file: File,
+        startUs: Long,
+        endUs: Long,
+        frames: Int,
+    ): FloatArray {
         val out = FloatArray(frames * 2)
 
         val ex = MediaExtractor()
@@ -243,7 +278,6 @@ internal class YearVideoAudio(
             ex.release()
         }
         if (anchorUs >= 0) place(pcm, count, rate, (startUs - anchorUs) * rate / 1_000_000.0, out, frames)
-        level(out)
         return out
     }
 

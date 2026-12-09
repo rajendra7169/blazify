@@ -92,9 +92,9 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
 
-private val Amber = Color(0xFFFFA726)
-private val Ink = Color(0xFF0E0B09)
-private val Soft = Color.White.copy(alpha = .68f)
+internal val Amber = Color(0xFFFFA726)
+internal val Ink = Color(0xFF0E0B09)
+internal val Soft = Color.White.copy(alpha = .68f)
 
 private sealed interface Stage {
     data object Loading : Stage
@@ -352,7 +352,7 @@ private fun Making(
 }
 
 /** Turns like a spark: out, then back in. */
-private val GLYPHS = listOf("·", "✢", "✳", "✶", "✻", "✽", "✻", "✶", "✳", "✢")
+internal val GLYPHS = listOf("·", "✢", "✳", "✶", "✻", "✽", "✻", "✶", "✳", "✢")
 
 @Composable
 private fun Done(
@@ -476,12 +476,12 @@ private fun Centered(content: @Composable androidx.compose.foundation.layout.Col
 }
 
 @Composable
-private fun Note(text: String) {
+internal fun Note(text: String) {
     Text(text, color = Soft, fontSize = 14.sp, lineHeight = 20.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 12.dp))
 }
 
 @Composable
-private fun Pill(
+internal fun Pill(
     text: String,
     primary: Boolean,
     modifier: Modifier = Modifier,
@@ -505,7 +505,7 @@ private fun Pill(
     }
 }
 
-private fun shareVideo(
+internal fun shareVideo(
     context: Context,
     file: File,
 ) {
@@ -519,7 +519,7 @@ private fun shareVideo(
     context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
 
-private fun saveVideo(
+internal fun saveVideo(
     context: Context,
     file: File,
 ) {

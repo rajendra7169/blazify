@@ -251,38 +251,9 @@ internal class YearVideoMaker(
         return pcm to silent
     }
 
-    /**
-     * How tall the video is, from the phone's hardware alone (never battery saver or the like, so
-     * the same phone always makes the same file): 1080p where Android rates the phone as fast
-     * for media, 540p on small phones, 720p otherwise. Status and chat apps shrink a video to
-     * about 720p anyway, and every step down draws in roughly half the time.
-     */
-    private val height: Int by lazy {
-        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
-        val mem = android.app.ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
-        val small = am == null || am.isLowRamDevice || mem.totalMem < 3L * 1024 * 1024 * 1024 ||
-            Runtime.getRuntime().availableProcessors() <= 4
-        val fast = android.os.Build.VERSION.SDK_INT >= 31 &&
-            android.os.Build.VERSION.MEDIA_PERFORMANCE_CLASS >= android.os.Build.VERSION_CODES.S
-        when {
-            small -> 960
-            fast -> 1920
-            else -> 1280
-        }
-    }
+    private val height: Int get() = VideoDevice.height(context)
 
-    /**
-     * How many frames are drawn at once: up to four, leaving two cores for the screen and the
-     * encoder; one on a phone Android calls low on memory. The workers share workers + 2 canvases
-     * (3.7 MB each at 720p, 8 MB at 1080p).
-     */
-    private fun workers(): Int {
-        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
-        if (am == null || am.isLowRamDevice) return 1
-        val byCores = (Runtime.getRuntime().availableProcessors() - 2).coerceIn(1, 4)
-        val byMemory = if (am.memoryClass >= 192) 4 else 2
-        return minOf(byCores, byMemory)
-    }
+    private fun workers(): Int = VideoDevice.workers(context)
 
     /** Drops the fetched songs and the mixed soundtrack; the finished videos stay until the cache is cleared. */
     fun cleanUp() {
@@ -291,10 +262,11 @@ internal class YearVideoMaker(
         File(dir, "audio").deleteRecursively()
     }
 
-    private companion object {
+    internal companion object {
+        /** One video at a time, year or lyric: the phone has one encoder to share. */
         val encoding = Mutex()
 
-        @Volatile var mixed: Triple<String, ShortArray, Int>? = null
+        @Volatile private var mixed: Triple<String, ShortArray, Int>? = null
     }
 
     private suspend fun image(
@@ -425,5 +397,43 @@ internal class YearVideoMaker(
             acc += r.last - r.first + 2
             VideoWord(r.first, r.last + 1, a, start + len * acc / total)
         }
+    }
+}
+
+/** What this phone can make: shared by the year video and the lyric video. */
+internal object VideoDevice {
+    /**
+     * How tall the video is, from the phone's hardware alone (never battery saver or the like, so
+     * the same phone always makes the same file): 1080p where Android rates the phone as fast
+     * for media, 540p on small phones, 720p otherwise. Status and chat apps shrink a video to
+     * about 720p anyway, and every step down draws in roughly half the time.
+     */
+    fun height(context: Context): Int = cached ?: run {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        val mem = android.app.ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
+        val small = am == null || am.isLowRamDevice || mem.totalMem < 3L * 1024 * 1024 * 1024 ||
+            Runtime.getRuntime().availableProcessors() <= 4
+        val fast = android.os.Build.VERSION.SDK_INT >= 31 &&
+            android.os.Build.VERSION.MEDIA_PERFORMANCE_CLASS >= android.os.Build.VERSION_CODES.S
+        when {
+            small -> 960
+            fast -> 1920
+            else -> 1280
+        }.also { cached = it }
+    }
+
+    @Volatile private var cached: Int? = null
+
+    /**
+     * How many frames are drawn at once: up to four, leaving two cores for the screen and the
+     * encoder; one on a phone Android calls low on memory. The workers share workers + 2 canvases
+     * (3.7 MB each at 720p, 8 MB at 1080p).
+     */
+    fun workers(context: Context): Int {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        if (am == null || am.isLowRamDevice) return 1
+        val byCores = (Runtime.getRuntime().availableProcessors() - 2).coerceIn(1, 4)
+        val byMemory = if (am.memoryClass >= 192) 4 else 2
+        return minOf(byCores, byMemory)
     }
 }

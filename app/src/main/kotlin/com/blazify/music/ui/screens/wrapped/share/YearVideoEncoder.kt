@@ -124,6 +124,7 @@ internal class YearVideoEncoder(
         height: Int,
         progress: (Float) -> Unit,
         onFrame: (Bitmap) -> Unit = {},
+        seconds: Float = Timeline.TOTAL,
     ) {
         val started = System.nanoTime()
         // The soundtrack is the same for every look: encoded once, then reused.
@@ -131,7 +132,7 @@ internal class YearVideoEncoder(
         YearVideoTimes.note("audio ready in ${YearVideoTimes.ms(started)} ms")
         val glThread = Executors.newSingleThreadExecutor { r -> Thread(r, "YearVideoGL") }.asCoroutineDispatcher()
         try {
-            withContext(glThread) { encodeFrames(newScene, audio, workers.coerceAtLeast(1), height, progress, onFrame) }
+            withContext(glThread) { encodeFrames(newScene, audio, workers.coerceAtLeast(1), height, progress, onFrame, seconds) }
         } finally {
             glThread.close()
         }
@@ -149,6 +150,7 @@ internal class YearVideoEncoder(
         height: Int,
         progress: (Float) -> Unit,
         onFrame: (Bitmap) -> Unit,
+        seconds: Float,
     ) {
         val vf = videoFormat(height)
         val w = vf.getInteger(MediaFormat.KEY_WIDTH)
@@ -202,7 +204,7 @@ internal class YearVideoEncoder(
         }
 
         try {
-            val frames = (Timeline.TOTAL * Timeline.FPS).toInt()
+            val frames = (seconds * Timeline.FPS).toInt()
             val started = System.nanoTime()
             val drawNanos = java.util.concurrent.atomic.AtomicLong()
             var waitNanos = 0L
