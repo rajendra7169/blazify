@@ -6,10 +6,16 @@
 package com.blazify.music.ui.lyricvideo
 
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import android.widget.VideoView
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -34,6 +40,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -57,6 +67,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -72,8 +85,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.core.graphics.createBitmap
 import androidx.media3.common.util.UnstableApi
+import coil3.compose.AsyncImage
 import com.blazify.music.R
+import com.blazify.music.ui.screens.wrapped.components.rememberCalmMotion
 import com.blazify.music.ui.screens.wrapped.share.Amber
 import com.blazify.music.ui.screens.wrapped.share.GLYPHS
 import com.blazify.music.ui.screens.wrapped.share.Ink
@@ -82,6 +98,7 @@ import com.blazify.music.ui.screens.wrapped.share.Pill
 import com.blazify.music.ui.screens.wrapped.share.Soft
 import com.blazify.music.ui.screens.wrapped.share.saveVideo
 import com.blazify.music.ui.screens.wrapped.share.shareVideo
+import com.blazify.music.ui.screens.wrapped.share.Timeline
 import com.blazify.music.ui.screens.wrapped.share.still
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -92,6 +109,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -111,8 +129,8 @@ private sealed interface Step {
     data object Failed : Step
 }
 
-/** One look being made: its progress, the latest frame, and the file when it is done. */
-internal class LyricRender(val look: LyricVideoLook) {
+/** One video being made: its progress, the latest frame, and the file when it is done. */
+internal class LyricRender(val spec: LyricSpec) {
     val progress = MutableStateFlow(0f)
     val phase = MutableStateFlow(LyricVideoMaker.Phase.SONG)
     val frame = MutableStateFlow<Bitmap?>(null)
@@ -136,21 +154,36 @@ fun LyricVideoDialog(
     var step by remember { mutableStateOf<Step>(Step.Loading) }
     var data by remember { mutableStateOf<LyricVideoData?>(null) }
     var look by remember { mutableStateOf(LyricVideoLook.COVER) }
+    var style by remember { mutableStateOf(LyricTextStyle.KARAOKE) }
+    var photos by remember { mutableStateOf(PhotoSet.NONE) }
+    var addingPhotos by remember { mutableStateOf(false) }
     var withSound by remember { mutableStateOf(true) }
-    val previews = remember { mutableStateMapOf<LyricVideoLook, Bitmap>() }
-    val made = remember { mutableStateMapOf<LyricVideoLook, Boolean>() }
-    val renders = remember { HashMap<LyricVideoLook, LyricRender>() }
+    // Keyed by the video's id, so each style and set of photos has its own still and file.
+    val previews = remember { mutableStateMapOf<String, Bitmap>() }
+    val made = remember { mutableStateMapOf<String, Boolean>() }
+    val renders = remember { HashMap<String, LyricRender>() }
     // Its own scope, so a look that fails never takes the screen's other work down with it.
     val renderScope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
 
-    fun render(d: LyricVideoData, l: LyricVideoLook): LyricRender {
-        renders[l]?.takeIf { it.result.isActive || it.result.isCompleted && !it.result.isCancelled }?.let { return it }
-        val r = LyricRender(l)
+    fun specOf(l: LyricVideoLook) = if (l == LyricVideoLook.CUSTOM) LyricSpec(l, style, photos) else LyricSpec(l)
+    val spec = specOf(look)
+
+    fun stillTime(d: LyricVideoData): Float {
+        val first = d.lines.firstOrNull() ?: return d.seconds / 2f
+        return first.start + (first.end - first.start) * .6f
+    }
+
+    fun render(
+        d: LyricVideoData,
+        sp: LyricSpec,
+    ): LyricRender {
+        renders[sp.id]?.takeIf { it.result.isActive || it.result.isCompleted && !it.result.isCancelled }?.let { return it }
+        val r = LyricRender(sp)
         r.result =
             renderScope.async {
                 maker.make(
                     d,
-                    l,
+                    sp,
                     progress = { ph, p ->
                         r.phase.value = ph
                         r.progress.value = if (ph == LyricVideoMaker.Phase.SONG) p * .15f else .15f + p * .85f
@@ -158,9 +191,23 @@ fun LyricVideoDialog(
                     preview = { r.frame.value = it },
                 )
             }
-        renders[l] = r
+        renders[sp.id] = r
         return r
     }
+
+    val picker =
+        rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PHOTOS)) { picked ->
+            if (picked.isEmpty()) return@rememberLauncherForActivityResult
+            scope.launch {
+                addingPhotos = true
+                val all = (photos.uris + picked).distinct().take(MAX_PHOTOS)
+                photos = runCatching { maker.photos(all, photos) }.onFailure { Timber.tag("LyricVideo").e(it) }.getOrDefault(photos)
+                addingPhotos = false
+                look = LyricVideoLook.CUSTOM
+            }
+        }
+
+    fun pickPhotos() = picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
 
     LaunchedEffect(Unit) {
         val d = runCatching { maker.load(request) }.onFailure { Timber.tag("LyricVideo").e(it) }.getOrNull()
@@ -171,25 +218,33 @@ fun LyricVideoDialog(
         data = d
         step = Step.Pick
         // Each preview is a real frame, partway through the first line.
-        val first = d.lines.firstOrNull()
-        val t = if (first != null) first.start + (first.end - first.start) * .6f else d.seconds / 2f
+        val t = stillTime(d)
+        val specs = LyricVideoLook.entries.map { specOf(it) }
         withContext(Dispatchers.Default) {
-            LyricVideoLook.entries.forEach { l -> previews[l] = maker.scene(d, l).still(t, 432) }
+            specs.forEach { sp -> previews[sp.id] = maker.scene(d, sp).still(t, 432) }
         }
-        withContext(Dispatchers.IO) { LyricVideoLook.entries.filter { maker.ready(d, it) != null } }.forEach { made[it] = true }
+        withContext(Dispatchers.IO) { specs.filter { maker.ready(d, it) != null } }.forEach { made[it.id] = true }
     }
-    // The look picked starts being made a moment after it is picked, so Make usually finds it
-    // done. A look left behind is stopped unless it is nearly done.
-    LaunchedEffect(look, step is Step.Pick, previews.size) {
+    // Your style's still follows its text animation and photos.
+    LaunchedEffect(data, style, photos) {
         val d = data ?: return@LaunchedEffect
-        if (step !is Step.Pick || previews.size < LyricVideoLook.entries.size || made[look] == true) return@LaunchedEffect
+        val sp = specOf(LyricVideoLook.CUSTOM)
+        if (previews[sp.id] == null) previews[sp.id] = withContext(Dispatchers.Default) { maker.scene(d, sp).still(stillTime(d), 432) }
+        if (made[sp.id] == null) made[sp.id] = withContext(Dispatchers.IO) { maker.ready(d, sp) != null }
+    }
+    // The video picked starts being made a moment after it is picked, so Make usually finds it
+    // done. One left behind is stopped unless it is nearly done.
+    LaunchedEffect(spec.id, step is Step.Pick, data) {
+        val d = data ?: return@LaunchedEffect
+        val sp = spec
+        if (step !is Step.Pick || made[sp.id] == true) return@LaunchedEffect
         delay(1200)
-        renders.values.filter { it.look != look && it.result.isActive && it.progress.value < .6f }.forEach {
+        renders.values.filter { it.spec.id != sp.id && it.result.isActive && it.progress.value < .6f }.forEach {
             it.result.cancel()
-            renders.remove(it.look)
+            renders.remove(it.spec.id)
         }
-        val r = render(d, look)
-        if (runCatching { r.result.await() }.isSuccess) made[look] = true else if (renders[look] === r) renders.remove(look)
+        val r = render(d, sp)
+        if (runCatching { r.result.await() }.isSuccess) made[sp.id] = true else if (renders[sp.id] === r) renders.remove(sp.id)
     }
     DisposableEffect(Unit) {
         onDispose {
@@ -201,21 +256,21 @@ fun LyricVideoDialog(
 
     fun start() {
         val d = data ?: return
-        val l = look
+        val sp = spec
         view.keepScreenOn = true
-        val r = render(d, l)
+        val r = render(d, sp)
         step = Step.Making(r)
         scope.launch {
             step =
                 try {
                     val file = r.result.await()
-                    made[l] = true
+                    made[sp.id] = true
                     Step.Done(if (withSound) file else maker.withoutSound(file))
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Throwable) {
                     Timber.tag("LyricVideo").e(e, "Lyric video failed")
-                    renders.remove(l)
+                    renders.remove(sp.id)
                     Step.Failed
                 } finally {
                     view.keepScreenOn = false
@@ -260,13 +315,24 @@ fun LyricVideoDialog(
                             Pick(
                                 request = request,
                                 data = data,
+                                maker = maker,
                                 look = look,
+                                specOf = ::specOf,
                                 previews = previews,
                                 made = made,
                                 renders = renders,
                                 withSound = withSound,
+                                style = style,
+                                photos = photos,
+                                addingPhotos = addingPhotos,
                                 onLook = { look = it },
                                 onSound = { withSound = it },
+                                onStyle = { style = it },
+                                onAddPhotos = { pickPhotos() },
+                                onRemovePhoto = { u ->
+                                    val i = photos.uris.indexOf(u)
+                                    if (i >= 0) photos = PhotoSet(photos.uris.filterIndexed { k, _ -> k != i }, photos.bitmaps.filterIndexed { k, _ -> k != i })
+                                },
                                 onMake = { start() },
                             )
                         is Step.Making -> Making(s.render, data)
@@ -287,70 +353,276 @@ fun LyricVideoDialog(
 private fun Pick(
     request: LyricVideoRequest,
     data: LyricVideoData?,
+    maker: LyricVideoMaker,
     look: LyricVideoLook,
-    previews: Map<LyricVideoLook, Bitmap>,
-    made: Map<LyricVideoLook, Boolean>,
-    renders: Map<LyricVideoLook, LyricRender>,
+    specOf: (LyricVideoLook) -> LyricSpec,
+    previews: Map<String, Bitmap>,
+    made: Map<String, Boolean>,
+    renders: Map<String, LyricRender>,
     withSound: Boolean,
+    style: LyricTextStyle,
+    photos: PhotoSet,
+    addingPhotos: Boolean,
     onLook: (LyricVideoLook) -> Unit,
     onSound: (Boolean) -> Unit,
+    onStyle: (LyricTextStyle) -> Unit,
+    onAddPhotos: () -> Unit,
+    onRemovePhoto: (Uri) -> Unit,
     onMake: () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize()) {
-        Spacer(Modifier.height(12.dp))
-        Text(
-            "BLAZIFY · " + stringResource(R.string.lyric_video_eyebrow).uppercase(),
-            color = Amber,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 2.5.sp,
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            stringResource(R.string.lyric_video_title),
-            color = Color.White,
-            fontSize = 40.sp,
-            lineHeight = 44.sp,
-            fontWeight = FontWeight.ExtraBold,
-        )
-        Spacer(Modifier.height(12.dp))
-        Text(
-            stringResource(R.string.lyric_video_meta, request.title, data?.seconds?.let { Math.round(it) } ?: 0),
-            color = Soft,
-            fontSize = 15.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Spacer(Modifier.height(22.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            LyricVideoLook.entries.forEach { l ->
-                LookCard(l, previews[l], l == look, made[l] == true, renders[l], Modifier.weight(1f)) { onLook(l) }
-            }
+    val scroll = rememberScrollState()
+    // Picking Your style brings its photos and animations into view.
+    LaunchedEffect(look) {
+        if (look == LyricVideoLook.CUSTOM) {
+            delay(60)
+            scroll.animateScrollTo(scroll.maxValue)
         }
-        Spacer(Modifier.height(18.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { onSound(!withSound) }) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.lyric_video_sound), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text(
-                    stringResource(if (withSound) R.string.lyric_video_sound_on else R.string.lyric_video_sound_off),
-                    color = Soft,
-                    fontSize = 13.sp,
-                    lineHeight = 17.sp,
+    }
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.weight(1f).verticalScroll(scroll)) {
+            Spacer(Modifier.height(12.dp))
+            Text(
+                "BLAZIFY · " + stringResource(R.string.lyric_video_eyebrow).uppercase(),
+                color = Amber,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 2.5.sp,
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                stringResource(R.string.lyric_video_title),
+                color = Color.White,
+                fontSize = 40.sp,
+                lineHeight = 44.sp,
+                fontWeight = FontWeight.ExtraBold,
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(
+                stringResource(R.string.lyric_video_meta, request.title, data?.seconds?.let { Math.round(it) } ?: 0),
+                color = Soft,
+                fontSize = 15.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(22.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                LyricVideoLook.entries.forEach { l ->
+                    val sp = specOf(l)
+                    LookCard(l, previews[sp.id], l == look, made[sp.id] == true, renders[sp.id], Modifier.weight(1f)) { onLook(l) }
+                }
+            }
+            if (look == LyricVideoLook.CUSTOM && data != null) {
+                Spacer(Modifier.height(22.dp))
+                StylePanel(
+                    data = data,
+                    maker = maker,
+                    spec = specOf(LyricVideoLook.CUSTOM),
+                    still = previews[specOf(LyricVideoLook.CUSTOM).id],
+                    style = style,
+                    onStyle = onStyle,
+                )
+                Spacer(Modifier.height(20.dp))
+                PhotoRow(photos = photos, adding = addingPhotos, onAdd = onAddPhotos, onRemove = onRemovePhoto)
+            }
+            Spacer(Modifier.height(18.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { onSound(!withSound) }) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.lyric_video_sound), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        stringResource(if (withSound) R.string.lyric_video_sound_on else R.string.lyric_video_sound_off),
+                        color = Soft,
+                        fontSize = 13.sp,
+                        lineHeight = 17.sp,
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Switch(
+                    checked = withSound,
+                    onCheckedChange = onSound,
+                    colors = SwitchDefaults.colors(checkedTrackColor = Amber, checkedThumbColor = Ink),
                 )
             }
-            Spacer(Modifier.width(12.dp))
-            Switch(
-                checked = withSound,
-                onCheckedChange = onSound,
-                colors = SwitchDefaults.colors(checkedTrackColor = Amber, checkedThumbColor = Ink),
-            )
+            Spacer(Modifier.height(16.dp))
         }
-        Spacer(Modifier.weight(1f))
         Text(stringResource(R.string.lyric_video_personal), color = Soft.copy(alpha = .5f), fontSize = 11.sp, lineHeight = 15.sp)
         Spacer(Modifier.height(10.dp))
         Pill(stringResource(R.string.year_video_create), primary = true, modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) { onMake() }
     }
 }
+
+/** Your style: the video moving in the text animation picked, and the animations to pick from. */
+@Composable
+private fun StylePanel(
+    data: LyricVideoData,
+    maker: LyricVideoMaker,
+    spec: LyricSpec,
+    still: Bitmap?,
+    style: LyricTextStyle,
+    onStyle: (LyricTextStyle) -> Unit,
+) {
+    Row(Modifier.fillMaxWidth()) {
+        LivePreview(data, maker, spec, still, Modifier.height(300.dp).aspectRatio(9f / 16f).clip(RoundedCornerShape(16.dp)))
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                stringResource(R.string.lyric_video_text_style).uppercase(),
+                color = Amber,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.5.sp,
+            )
+            Spacer(Modifier.height(2.dp))
+            LyricTextStyle.entries.forEach { s ->
+                val on = s == style
+                Text(
+                    stringResource(styleName(s)),
+                    color = if (on) Ink else Color.White,
+                    fontSize = 14.sp,
+                    fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(50))
+                            .background(if (on) Amber else Color.White.copy(alpha = .08f))
+                            .clickable { onStyle(s) }
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The video playing in small, drawn as it plays so a new animation shows at once. Frames go
+ * straight to the draw step (no recomposition), about 15 a second; phones that keep motion down
+ * get the still.
+ */
+@Composable
+private fun LivePreview(
+    data: LyricVideoData,
+    maker: LyricVideoMaker,
+    spec: LyricSpec,
+    still: Bitmap?,
+    modifier: Modifier,
+) {
+    val calm = rememberCalmMotion()
+    val holder = remember { arrayOfNulls<Bitmap>(1) }
+    val tick = remember { mutableIntStateOf(0) }
+    val paint = remember { Paint(Paint.FILTER_BITMAP_FLAG) }
+    LaunchedEffect(spec.id, calm) {
+        holder[0] = null
+        if (calm) return@LaunchedEffect
+        val scene = withContext(Dispatchers.Default) { maker.scene(data, spec) }
+        val first = data.lines.firstOrNull() ?: return@LaunchedEffect
+        val from = (first.start - .4f).coerceAtLeast(0f)
+        val to = minOf(data.seconds, (data.lines.getOrNull(1)?.end ?: first.end) + .4f, from + 7f)
+        if (to - from < .5f) return@LaunchedEffect
+        val w = 270
+        val h = 480
+        val bufs = Array(3) { createBitmap(w, h) }
+        withContext(Dispatchers.Default) {
+            val t0 = System.nanoTime()
+            var i = 0
+            while (isActive) {
+                val el = ((System.nanoTime() - t0) / 1e9f) % (to - from)
+                val b = bufs[i % 3]
+                val c = Canvas(b)
+                c.scale(w / Timeline.W, h / Timeline.H)
+                scene.draw(c, from + el)
+                holder[0] = b
+                tick.intValue++
+                i++
+                delay(66)
+            }
+        }
+    }
+    Box(
+        modifier
+            .background(Color.White.copy(alpha = .06f))
+            .drawBehind {
+                tick.intValue
+                val b = holder[0] ?: still ?: return@drawBehind
+                drawIntoCanvas { it.nativeCanvas.drawBitmap(b, null, RectF(0f, 0f, size.width, size.height), paint) }
+            },
+    )
+}
+
+@Composable
+private fun PhotoRow(
+    photos: PhotoSet,
+    adding: Boolean,
+    onAdd: () -> Unit,
+    onRemove: (Uri) -> Unit,
+) {
+    Text(
+        stringResource(R.string.lyric_video_photos).uppercase(),
+        color = Amber,
+        fontSize = 11.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 1.5.sp,
+    )
+    Spacer(Modifier.height(4.dp))
+    Text(stringResource(R.string.lyric_video_photos_hint, MAX_PHOTOS), color = Soft, fontSize = 13.sp, lineHeight = 17.sp)
+    Spacer(Modifier.height(10.dp))
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (photos.uris.size < MAX_PHOTOS) {
+            item {
+                Box(
+                    Modifier
+                        .size(width = 64.dp, height = 96.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color.White.copy(alpha = .08f))
+                        .border(1.dp, Color.White.copy(alpha = .18f), RoundedCornerShape(12.dp))
+                        .clickable(enabled = !adding, onClick = onAdd),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (adding) {
+                        CircularProgressIndicator(color = Amber, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                    } else {
+                        Icon(painterResource(R.drawable.add), stringResource(R.string.lyric_video_photos_add), tint = Color.White)
+                    }
+                }
+            }
+        }
+        items(photos.uris, key = { it.toString() }) { u ->
+            Box(Modifier.size(width = 64.dp, height = 96.dp)) {
+                AsyncImage(
+                    model = u,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
+                )
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(4.dp)
+                        .size(22.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.Black.copy(alpha = .6f))
+                        .clickable { onRemove(u) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(painterResource(R.drawable.close), stringResource(R.string.lyric_video_photo_remove), tint = Color.White, modifier = Modifier.size(14.dp))
+                }
+            }
+        }
+    }
+}
+
+private fun styleName(s: LyricTextStyle) =
+    when (s) {
+        LyricTextStyle.KARAOKE -> R.string.lyric_style_karaoke
+        LyricTextStyle.POP -> R.string.lyric_style_pop
+        LyricTextStyle.TYPEWRITER -> R.string.lyric_style_typewriter
+        LyricTextStyle.BLUR -> R.string.lyric_style_blur
+        LyricTextStyle.RISE -> R.string.lyric_style_rise
+        LyricTextStyle.NEON -> R.string.lyric_style_neon
+        LyricTextStyle.ONE_WORD -> R.string.lyric_style_one_word
+    }
+
+private const val MAX_PHOTOS = 10
 
 @Composable
 private fun LookCard(
@@ -368,6 +640,7 @@ private fun LookCard(
                 LyricVideoLook.COVER -> R.string.lyric_video_look_cover
                 LyricVideoLook.POSTER -> R.string.lyric_video_look_poster
                 LyricVideoLook.PAPER -> R.string.year_video_theme_paper
+                LyricVideoLook.CUSTOM -> R.string.lyric_video_look_custom
             },
         )
     Column(modifier.clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -402,7 +675,7 @@ private fun LookCard(
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text(name, color = if (selected) Amber else Color.White, fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+        Text(name, color = if (selected) Amber else Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth(.7f).height(4.dp)) {
             if (render != null && !ready && render.result.isActive) {

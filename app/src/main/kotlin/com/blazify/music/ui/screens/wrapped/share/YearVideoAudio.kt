@@ -176,6 +176,7 @@ internal class YearVideoAudio(
             val file = fetch(id)
             val frames = ((endMs - startMs) * RATE / 1000).toInt()
             val x = decode(file, startMs * 1000, endMs * 1000, frames)
+            YearVideoTimes.note("lyric sound: ${file.length() / 1024} KB file, peak ${x.maxOfOrNull { kotlin.math.abs(it) } ?: 0f}")
             level(x)
             val fadeIn = RATE * 12 / 100
             val fadeOut = RATE * 6 / 10

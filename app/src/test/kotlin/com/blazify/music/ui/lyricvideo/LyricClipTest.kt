@@ -56,6 +56,13 @@ class LyricClipTest {
     }
 
     @Test
+    fun standInTimesPastTheSongMakeNoClip() {
+        // Plain lyrics carry times like these: past a six-minute song's end.
+        val plain = (0 until 10).map { LyricsEntry(1_000_000L + it, "plain $it") }
+        assertNull(LyricClip.of(plain, listOf(4, 5), 362_000))
+    }
+
+    @Test
     fun blankLinesAreLeftOut() {
         val withGap = song.toMutableList().also { it[4] = LyricsEntry(it[4].time, "♪") }
         val c = LyricClip.of(withGap, listOf(3, 5), 200_000)!!

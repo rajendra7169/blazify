@@ -35,8 +35,33 @@ import com.blazify.music.ui.screens.wrapped.share.rounded
 import com.blazify.music.ui.screens.wrapped.share.seg
 import com.blazify.music.ui.screens.wrapped.share.withAlpha
 
-/** The three looks a lyric video can take. */
-enum class LyricVideoLook { COVER, POSTER, PAPER }
+/** The looks a lyric video can take; Your style is the person's photos and text animation. */
+enum class LyricVideoLook { COVER, POSTER, PAPER, CUSTOM }
+
+/** The person's photos, baked to the video's size; the same photos make the same key. */
+internal class PhotoSet(
+    val uris: List<android.net.Uri>,
+    val bitmaps: List<Bitmap>,
+) {
+    val key: String = if (uris.isEmpty()) "none" else Integer.toHexString(uris.joinToString("|").hashCode())
+
+    companion object {
+        val NONE = PhotoSet(emptyList(), emptyList())
+    }
+}
+
+/** One video to make: a look, and for Your style its text animation and photos. */
+internal class LyricSpec(
+    val look: LyricVideoLook,
+    val style: LyricTextStyle = LyricTextStyle.KARAOKE,
+    val photos: PhotoSet = PhotoSet.NONE,
+) {
+    val id: String = if (look == LyricVideoLook.CUSTOM) "custom-${style.name.lowercase()}-${photos.key}" else look.name.lowercase()
+
+    override fun equals(other: Any?) = other is LyricSpec && other.id == id
+
+    override fun hashCode() = id.hashCode()
+}
 
 /**
  * Everything one lyric video shows. Times are on the video's clock: 0 is the first frame,
@@ -62,14 +87,15 @@ class LyricVideoData(
 )
 
 internal fun lyricScene(
-    look: LyricVideoLook,
+    spec: LyricSpec,
     data: LyricVideoData,
     fonts: VideoFonts,
 ): YearScene =
-    when (look) {
+    when (spec.look) {
         LyricVideoLook.COVER -> CoverLyricScene(data, fonts)
         LyricVideoLook.POSTER -> PosterLyricScene(data, fonts)
         LyricVideoLook.PAPER -> PaperLyricScene(data, fonts)
+        LyricVideoLook.CUSTOM -> StyleLyricScene(data, spec.photos.bitmaps, spec.style, fonts)
     }
 
 private const val W = Timeline.W
@@ -79,15 +105,15 @@ private const val H = Timeline.H
  * When line [j] comes in and goes out. A line leaves (taking [OUT_S]) before the next one
  * comes in, so two lines never sit half-faded on top of each other.
  */
-private fun inAt(lines: List<VideoLine>, j: Int) = maxOf(if (j == 0) .15f else 0f, lines[j].start - .12f)
+internal fun inAt(lines: List<VideoLine>, j: Int) = maxOf(if (j == 0) .15f else 0f, lines[j].start - .12f)
 
-private fun outAt(lines: List<VideoLine>, j: Int, seconds: Float) =
+internal fun outAt(lines: List<VideoLine>, j: Int, seconds: Float) =
     if (j < lines.lastIndex) lines[j + 1].start - .12f - OUT_S else seconds - .3f
 
-private const val OUT_S = .2f
+internal const val OUT_S = .2f
 
 /** The Blazify flame and name, small, in a corner the looks leave free. */
-private class Mark(
+internal class Mark(
     private val logo: Bitmap,
     fonts: VideoFonts,
     color: Int,

@@ -923,7 +923,8 @@ fun ExperimentalLyrics(
                     // The lines themselves, for a lyric video: it needs their times, not just words.
                     val meta = mediaMetadata
                     lyricVideoRequest =
-                        if (meta != null && com.blazify.music.ui.lyricvideo.LyricClip.synced(lines)) {
+                        // Only lyrics that really came with times: plain ones carry stand-in times past the song's end.
+                        if (meta != null && isSynced && com.blazify.music.ui.lyricvideo.LyricClip.synced(lines)) {
                             com.blazify.music.ui.lyricvideo.LyricVideoRequest(
                                 id = meta.id,
                                 title = meta.title,

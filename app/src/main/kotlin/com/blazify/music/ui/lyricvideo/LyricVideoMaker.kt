@@ -85,6 +85,8 @@ internal data class LyricClip(
             val last = picked.last()
             var lines = (first..last).filter { usable(entries[it]) }
             if (lines.isEmpty()) return null
+            // A line timed past the song's end is not a real time (plain lyrics get stand-ins).
+            if (durationMs > 0 && entries[lines.first()].time >= durationMs) return null
             val start = (entries[lines.first()].time - LEAD_MS).coerceAtLeast(0)
             fun endOf(i: Int): Long {
                 val next = entries.drop(i + 1).firstOrNull { it.time > entries[i].time }?.time
@@ -118,6 +120,10 @@ internal class LyricVideoMaker(
     suspend fun load(r: LyricVideoRequest): LyricVideoData? =
         withContext(Dispatchers.IO) {
             val clip = LyricClip.of(r.entries, r.selected, r.durationMs) ?: return@withContext null
+            YearVideoTimes.note(
+                "lyric clip ${clip.startMs}-${clip.endMs} ms of ${r.durationMs}, lines ${clip.lines} from picked ${r.selected}, " +
+                    "times ${clip.lines.map { r.entries[it].time }}",
+            )
             val cover = image(r.thumbnailUrl) ?: placeholder()
             val color =
                 Palette.from(cover).maximumColorCount(16).generate().let { p ->
@@ -143,29 +149,71 @@ internal class LyricVideoMaker(
 
     fun scene(
         data: LyricVideoData,
-        look: LyricVideoLook,
-    ): YearScene = lyricScene(look, data, fonts)
+        spec: LyricSpec,
+    ): YearScene = lyricScene(spec, data, fonts)
+
+    /**
+     * The person's photos, each cropped to fill the video's frame at the size it is made, so a
+     * frame never scales a 12-megapixel picture. Photos already baked are kept, not redone.
+     */
+    suspend fun photos(
+        uris: List<android.net.Uri>,
+        have: PhotoSet,
+    ): PhotoSet =
+        withContext(Dispatchers.IO) {
+            val h = VideoDevice.height(context)
+            val w = h * 9 / 16
+            val keep = ArrayList<android.net.Uri>()
+            val out = ArrayList<Bitmap>()
+            uris.forEach { u ->
+                val old = have.uris.indexOf(u)
+                val b =
+                    if (old >= 0) {
+                        have.bitmaps[old]
+                    } else {
+                        runCatching {
+                            val req =
+                                ImageRequest.Builder(context)
+                                    .data(u)
+                                    .size(w, h)
+                                    .scale(coil3.size.Scale.FILL)
+                                    .memoryCachePolicy(coil3.request.CachePolicy.DISABLED)
+                                    .allowHardware(false)
+                                    .build()
+                            context.imageLoader.execute(req).loadedBitmap()?.let { src ->
+                                val soft = if (src.config == Bitmap.Config.HARDWARE) src.copy(Bitmap.Config.ARGB_8888, false) else src
+                                soft.scaledCrop(w, h)
+                            }
+                        }.getOrNull()
+                    }
+                if (b != null) {
+                    keep += u
+                    out += b
+                }
+            }
+            PhotoSet(keep, out)
+        }
 
     /** Makes the MP4, or hands back the one already made from the same lines and look. */
     suspend fun make(
         data: LyricVideoData,
-        look: LyricVideoLook,
+        spec: LyricSpec,
         progress: (Phase, Float) -> Unit,
         preview: (Bitmap) -> Unit = {},
     ): File =
         YearVideoMaker.encoding.withLock {
-            ready(data, look)?.let { return@withLock it }
+            ready(data, spec)?.let { return@withLock it }
             dir.mkdirs()
             progress(Phase.SONG, 0f)
             val started = System.nanoTime()
             val pcm = sound(data)
             YearVideoTimes.note("lyric video sound ${YearVideoTimes.ms(started)} ms")
             progress(Phase.SONG, 1f)
-            val out = file(data, look)
+            val out = file(data, spec)
             val part = File(dir, out.name + ".part")
             withContext(Dispatchers.Default) {
                 YearVideoEncoder(part).encode(
-                    newScene = { scene(data, look) },
+                    newScene = { scene(data, spec) },
                     pcm = pcm,
                     workers = VideoDevice.workers(context),
                     height = VideoDevice.height(context),
@@ -175,18 +223,18 @@ internal class LyricVideoMaker(
                 )
             }
             if (!part.renameTo(out)) error("Could not keep the video")
-            keyFile(out).writeText(key(data, look))
+            keyFile(out).writeText(key(data, spec))
             tidy()
             out
         }
 
     fun ready(
         data: LyricVideoData,
-        look: LyricVideoLook,
+        spec: LyricSpec,
     ): File? {
-        val out = file(data, look)
+        val out = file(data, spec)
         val k = runCatching { keyFile(out).readText() }.getOrNull() ?: return null
-        return out.takeIf { it.exists() && it.length() > 0 && k == key(data, look) }
+        return out.takeIf { it.exists() && it.length() > 0 && k == key(data, spec) }
     }
 
     /** The song's sound for this clip, fetched once and kept for the other looks. */
@@ -200,20 +248,20 @@ internal class LyricVideoMaker(
 
     private fun file(
         data: LyricVideoData,
-        look: LyricVideoLook,
+        spec: LyricSpec,
     ): File {
         val safe = data.title.filter { it.isLetterOrDigit() || it == ' ' }.trim().replace(' ', '-').take(40).ifEmpty { "song" }
-        return File(dir, "Blazify-$safe-${look.name.lowercase()}.mp4")
+        return File(dir, "Blazify-$safe-${spec.id}.mp4")
     }
 
     private fun keyFile(out: File) = File(dir, out.name + ".key")
 
     private fun key(
         data: LyricVideoData,
-        look: LyricVideoLook,
+        spec: LyricSpec,
     ): String =
         buildString {
-            append(3).append('|').append(look).append('|').append(VideoDevice.height(context)).append('|')
+            append(4).append('|').append(spec.id).append('|').append(VideoDevice.height(context)).append('|')
             append(BuildConfig.VERSION_CODE).append('|').append(data.id).append('|')
             append(data.songStartMs).append('-').append(data.songEndMs).append('|').append(data.title).append('|').append(data.artist).append('|')
             data.lines.forEach { append(it.text).append('@').append(it.start).append(';') }
