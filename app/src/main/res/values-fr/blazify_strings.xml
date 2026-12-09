@@ -1067,7 +1067,7 @@
     <string name="romanize_languages_title">Langues à romaniser</string>
     <string name="report_problem">Signaler un problème</string>
     <string name="hint_report_problem">Quelque chose ne marche pas ? Dites-le-moi</string>
-    <string name="report_problem_body">Décrivez ce qui s\'est passé : ce sera envoyé avec les détails ci-dessous, pour que personne n\'ait à vous demander votre version.</string>
+    <string name="report_problem_body">Vous n\'avez rien à écrire. Le rapport contient votre version et votre numéro de téléphone, la configuration actuelle du son ainsi que l\'historique récent de l\'application ; il suffit donc de consulter ce rapport pour identifier le problème. Les liens et les identifiants ne sont pas inclus, et aucune information n\'est transmise à moins que vous ne la communiquiez vous-même.</string>
     <string name="report_problem_email">L\'envoyer par e-mail</string>
     <string name="report_problem_open">Ouvrir le suivi des problèmes</string>
     <string name="report_problem_copy">Le copier dans le presse-papiers</string>
@@ -1529,4 +1529,16 @@
     <string name="spatial_sound_hint_surround">Des haut-parleurs tout autour de vous, avec l\'espace sonore du morceau derrière vous</string>
     <string name="spatial_sound_hint_orbit">Le morceau tourne lentement en boucle dans votre tête</string>
     <string name="spatial_sound_headphones">À écouter de préférence avec un casque</string>
+    <string name="wrapped_card_minutes">%1$s minutes</string>
+    <string name="wrapped_card_video">Vidéo</string>
+    <string name="wrapped_card_hide">Masquer la « Rétrospective » pour cette année</string>
+    <string name="report_problem_what">Qu\'est-ce qui ne va pas ?</string>
+    <string name="report_kind_no_sound">Aucun son</string>
+    <string name="report_kind_wont_play">Les morceaux ne sont pas diffusés</string>
+    <string name="report_kind_stops">S\'arrête ou saute tout seul</string>
+    <string name="report_kind_crash">L\'application se ferme ou se bloque</string>
+    <string name="report_kind_other">Autre chose</string>
+    <string name="report_problem_show">Voir tout ce qui est envoyé</string>
+    <string name="report_problem_hide">Masquer les détails</string>
+    <string name="report_problem_copied">Le rapport a été copié. Collez-le dans votre message, vous n\'avez rien d\'autre à faire.</string>
 </resources>
