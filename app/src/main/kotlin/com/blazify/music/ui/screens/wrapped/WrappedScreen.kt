@@ -6,6 +6,7 @@
 
 package com.blazify.music.ui.screens.wrapped
 
+import com.blazify.music.ui.screens.wrapped.components.beatScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
@@ -41,7 +42,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.background
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -192,8 +192,6 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
             )
         }
     val pagerState = rememberPagerState(pageCount = { screens.size })
-    // Each page records what it draws, so the share button can turn the current card into a picture.
-    val pageLayers = remember { arrayOfNulls<androidx.compose.ui.graphics.layer.GraphicsLayer>(screens.size) }
     var showVideo by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     androidx.compose.runtime.SideEffect { videoUp.value = showVideo }
     val context = LocalContext.current
@@ -241,13 +239,37 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
 
     com.blazify.music.ui.screens.wrapped.components.WrappedTheme {
     val palette = com.blazify.music.ui.screens.wrapped.components.LocalWrappedPalette.current
+    // The music's beat and colours for every page: one frame loop reads the players' meters, and
+    // the pages read the result only while drawing.
+    val beat = remember { com.blazify.music.ui.screens.wrapped.components.BeatSignal() }
+    LaunchedEffect(Unit) {
+        var level = 0f
+        var start = -1L
+        while (true) {
+            androidx.compose.runtime.withFrameNanos { now ->
+                if (start < 0) start = now
+                beat.seconds.floatValue = (now - start) / 1_000_000_000f
+                beat.pulse.floatValue = audioService.pulse()
+                // Quick to rise, slow to fall, like a level meter.
+                val target = audioService.level()
+                level += (target - level) * (if (target > level) 0.35f else 0.07f)
+                beat.level.floatValue = level
+            }
+        }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(com.blazify.music.ui.screens.wrapped.components.LocalBeat provides beat) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     // The Blaze stamp on every page: glyph, BLAZIFY WRAPPED and the year.
                     androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        Icon(painterResource(R.drawable.small_icon), null, tint = palette.accent, modifier = androidx.compose.ui.Modifier.size(18.dp))
+                        Icon(
+                            painterResource(R.drawable.small_icon),
+                            null,
+                            tint = palette.accent,
+                            modifier = androidx.compose.ui.Modifier.size(18.dp).then(androidx.compose.ui.Modifier.beatScale(0.18f)),
+                        )
                         androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.width(8.dp))
                         Text(
                             text = "BLAZIFY " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year(),
@@ -256,43 +278,51 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             letterSpacing = 2.sp,
                         )
+                        androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.width(10.dp))
+                        com.blazify.music.ui.screens.wrapped.components.BeatBars()
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onClose) {
+                    // Round backs so the buttons read on any page behind them.
+                    val round = androidx.compose.ui.Modifier.padding(horizontal = 4.dp).size(42.dp)
+                    IconButton(onClick = onClose, modifier = round.background(palette.text.copy(alpha = 0.10f), androidx.compose.foundation.shape.CircleShape)) {
                         Icon(painterResource(R.drawable.arrow_back), stringResource(R.string.back_button_desc), tint = palette.text)
                     }
                 },
                 actions = {
-                    val stamp = "BLAZIFY " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year()
-                    IconButton(onClick = {
-                        val layer = pageLayers[pagerState.currentPage] ?: return@IconButton
-                        scope.launch {
-                            runCatching {
-                                com.blazify.music.ui.screens.wrapped.share.WrappedCardShare.share(
-                                    context,
-                                    layer.toImageBitmap().asAndroidBitmap(),
-                                    palette.dark,
-                                    stamp,
-                                )
-                            }.onFailure {
-                                android.widget.Toast.makeText(context, R.string.wrapped_share_card_failed, android.widget.Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }) {
-                        Icon(painterResource(R.drawable.share), stringResource(R.string.wrapped_share_card), tint = palette.text)
+                    val round =
+                        androidx.compose.ui.Modifier
+                            .padding(horizontal = 4.dp)
+                            .size(42.dp)
+                            .background(palette.text.copy(alpha = 0.10f), androidx.compose.foundation.shape.CircleShape)
+                    // Share makes and shares the year video.
+                    IconButton(
+                        onClick = {
+                            audioService.pause()
+                            showVideo = true
+                        },
+                        modifier = round,
+                    ) {
+                        Icon(painterResource(R.drawable.share), stringResource(R.string.year_video_title), tint = palette.text)
                     }
-                    IconButton(onClick = { audioService.toggleMute() }) {
+                    IconButton(onClick = { audioService.toggleMute() }, modifier = round) {
                         val icon = if (isMuted) R.drawable.volume_off else R.drawable.volume_up
                         Icon(painterResource(icon), stringResource(if (isMuted) R.string.unmute else R.string.mute), tint = palette.text)
                     }
+                    // As much room at the right edge as the back button has at the left.
+                    androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.width(8.dp))
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         containerColor = palette.background,
     ) { paddingValues ->
-        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().padding(paddingValues)) {
+        // The pages run under the top bar, so the song's light fills the screen; their content is
+        // kept clear of the bar through LocalWrappedInsets.
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+        androidx.compose.runtime.CompositionLocalProvider(
+            com.blazify.music.ui.screens.wrapped.components.LocalWrappedInsets provides paddingValues,
+        ) {
         VerticalPager(
             state = pagerState,
             beyondViewportPageCount = 1,
@@ -320,6 +350,10 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
                             clip = true
                         } else if (offset < 0f) {
                             val o = (-offset).coerceAtMost(1f)
+                            // The page coming in rises forward a little as it slides over.
+                            val scale = 1f - 0.04f * o
+                            scaleX = scale
+                            scaleY = scale
                             shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = (28f * o).dp, topEnd = (28f * o).dp)
                             clip = true
                         }
@@ -329,19 +363,10 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
                         if (offset > 0f) drawRect(Color.Black.copy(alpha = (if (palette.dark) 0.7f else 0.35f) * offset.coerceAtMost(1f)))
                     },
             ) {
-            val layer = androidx.compose.ui.graphics.rememberGraphicsLayer()
-            DisposableEffect(layer) {
-                pageLayers[page] = layer
-                onDispose { if (pageLayers[page] === layer) pageLayers[page] = null }
-            }
             androidx.compose.foundation.layout.Box(
                 Modifier
                     .fillMaxSize()
-                    .background(palette.background)
-                    .drawWithContent {
-                        layer.record { this@drawWithContent.drawContent() }
-                        drawLayer(layer)
-                    },
+                    .background(palette.background),
             ) {
             when (screens[page]) {
                 is WrappedScreenType.Welcome -> {
@@ -446,6 +471,7 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
             }
             }
         }
+        }
         WrappedProgress(
             count = screens.size,
             current = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
@@ -470,6 +496,7 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
             )
         }
         }
+    }
     }
     }
 }

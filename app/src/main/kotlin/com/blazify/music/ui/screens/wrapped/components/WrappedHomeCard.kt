@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.blazify.music.constants.ThumbnailCornerRadius
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -142,7 +143,8 @@ fun WrappedHomeCard(
                 Modifier
                     .fillMaxWidth()
                     .padding(16.dp)
-                    .clip(RoundedCornerShape(24.dp))
+                    // Only a little rounded, like the song and playlist covers around it on Home.
+                    .clip(RoundedCornerShape(ThumbnailCornerRadius * 2))
                     .background(container)
                     .heightIn(min = 186.dp)
                     // The whole card opens Wrapped; the ✕ and Video keep their own taps.
@@ -152,7 +154,7 @@ fun WrappedHomeCard(
             wall?.let { bitmap ->
                 // The wall drifts slowly along its columns. Only the finished picture moves, on
                 // its own layer: nothing is drawn again and the card is not recomposed per frame.
-                val drift = if (stillWall()) null else rememberDrift()
+                val drift = if (rememberCalmMotion()) null else rememberDrift()
                 val margin = WALL_MARGIN * density
                 val dx = sin(Math.toRadians(-TILT.toDouble())).toFloat()
                 val dy = cos(Math.toRadians(-TILT.toDouble())).toFloat()
@@ -414,23 +416,3 @@ private fun rememberDrift(): State<Float> =
         label = "wallDrift",
     )
 
-/**
- * The wall keeps still where motion costs more than it gives: phones Android calls low on memory,
- * under 3 GB or with four cores or fewer, battery saver, and animations turned off.
- */
-@Composable
-private fun stillWall(): Boolean {
-    val context = LocalContext.current
-    return remember {
-        val am = context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
-        val mem = android.app.ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
-        val power = context.getSystemService(android.content.Context.POWER_SERVICE) as? android.os.PowerManager
-        val animationsOff =
-            android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-        am?.isLowRamDevice == true ||
-            (mem.totalMem in 1 until 3L * 1024 * 1024 * 1024) ||
-            Runtime.getRuntime().availableProcessors() <= 4 ||
-            power?.isPowerSaveMode == true ||
-            animationsOff
-    }
-}

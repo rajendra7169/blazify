@@ -82,8 +82,39 @@ class WrappedAudioService(
     val isMuted = _isMuted.asStateFlow()
     private val master get() = if (_isMuted.value) 0f else 1f
 
-    private fun newPlayer(): ExoPlayer =
-        ExoPlayer.Builder(context).build().apply {
+    // Each player's beat meter, and how much of what is heard comes from it (the fade's share,
+    // not the mute: the pages keep moving with the music when the sound is off).
+    private val meters = HashMap<ExoPlayer, BeatMeter>()
+    private val weights = HashMap<ExoPlayer, Float>()
+
+    private val _currentId = MutableStateFlow<String?>(null)
+
+    /** The song being heard, for the pages' colours. */
+    val currentId = _currentId.asStateFlow()
+
+    /** The kick drum of what is heard, 0 to 1, for the pages to move with. Main thread. */
+    fun pulse(): Float = meters.entries.sumOf { (p, m) -> (m.pulse() * (weights[p] ?: 0f)).toDouble() }.toFloat()
+
+    /** How loud what is heard is, 0 to 1. Main thread. */
+    fun level(): Float = meters.entries.sumOf { (p, m) -> (m.level() * (weights[p] ?: 0f)).toDouble() }.toFloat()
+
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    private fun newPlayer(): ExoPlayer {
+        var meter: BeatMeter? = null
+        val renderers =
+            object : androidx.media3.exoplayer.DefaultRenderersFactory(context) {
+                override fun buildAudioSink(
+                    context: Context,
+                    enableFloatOutput: Boolean,
+                    enableAudioTrackPlaybackParams: Boolean,
+                ): androidx.media3.exoplayer.audio.AudioSink? =
+                    super.buildAudioSink(context, enableFloatOutput, enableAudioTrackPlaybackParams)?.let { sink ->
+                        BeatMeter(sink).also { meter = it }
+                    }
+            }
+        return ExoPlayer.Builder(context, renderers).build().apply {
+            meter?.let { meters[this] = it }
+            weights[this] = 0f
             addListener(
                 object : Player.Listener {
                     override fun onPlayerError(error: PlaybackException) {
@@ -98,6 +129,7 @@ class WrappedAudioService(
                 },
             )
         }
+    }
 
     /**
      * The songs Wrapped will play, pages first, then the rest of the year's top songs that fill in
@@ -183,7 +215,9 @@ class WrappedAudioService(
         if (fadeJob?.isActive == true) {
             fadeJob?.cancel()
             standby?.pause()
+            standby?.let { weights[it] = 0f }
             active?.volume = master
+            active?.let { weights[it] = 1f }
         }
         val player = standby ?: newPlayer().also { standby = it }
         player.volume = 0f
@@ -213,6 +247,7 @@ class WrappedAudioService(
         val outgoing = active
         active = incoming
         activeId = standbyId
+        _currentId.value = activeId
         activeClipEnd = clip.startMs + CLIP_MS
         standby = outgoing
         standbyId = null
@@ -225,13 +260,21 @@ class WrappedAudioService(
                 for (i in 1..steps) {
                     val t = i / steps.toFloat()
                     // Equal power, so the middle of the fade is not a dip in loudness.
-                    incoming.volume = sin(t * PI / 2).toFloat() * master
-                    outgoing?.volume = cos(t * PI / 2).toFloat() * master
+                    val rise = sin(t * PI / 2).toFloat()
+                    val fall = cos(t * PI / 2).toFloat()
+                    incoming.volume = rise * master
+                    weights[incoming] = rise
+                    outgoing?.let {
+                        it.volume = fall * master
+                        weights[it] = fall
+                    }
                     delay(STEP_MS.toLong())
                 }
                 incoming.volume = master
+                weights[incoming] = 1f
                 outgoing?.pause()
                 outgoing?.volume = 0f
+                outgoing?.let { weights[it] = 0f }
                 // Only now is the spare player free for the song after this one.
                 preloadNext()
             }
@@ -300,6 +343,8 @@ class WrappedAudioService(
         scope.cancel()
         active?.release()
         standby?.release()
+        meters.clear()
+        weights.clear()
         active = null
         standby = null
         Timber.tag(TAG).d("Players released.")

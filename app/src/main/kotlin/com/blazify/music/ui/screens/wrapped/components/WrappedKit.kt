@@ -141,6 +141,12 @@ private val LightWrapped =
 
 val LocalWrappedPalette = staticCompositionLocalOf { DarkWrapped }
 
+/**
+ * The room the top bar takes. Pages are drawn under it, so their light reaches the top of the
+ * screen; only their content keeps clear of it.
+ */
+val LocalWrappedInsets = staticCompositionLocalOf { androidx.compose.foundation.layout.PaddingValues() }
+
 /** Picks the dark or light Wrapped palette from the app's own theme. */
 @Composable
 fun WrappedTheme(content: @Composable () -> Unit) {
@@ -175,7 +181,7 @@ fun WrappedPage(
                 .background(LocalWrappedPalette.current.background),
     ) {
         MusicParticles(count = particles)
-        content()
+        Box(Modifier.fillMaxSize().padding(LocalWrappedInsets.current), content = content)
     }
 }
 
@@ -227,20 +233,23 @@ fun MusicParticles(count: Int = 14) {
         animationSpec = infiniteRepeatable(tween(600_000, easing = LinearEasing), RepeatMode.Restart),
         label = "seconds",
     )
+    val beat = LocalBeat.current
     Canvas(Modifier.fillMaxSize()) {
         val t = seconds
+        val kick = beat.pulse.floatValue
         particles.forEach { p ->
             val y = ((p.y - t * p.speed) % 1f + 1f) % 1f
             val x = p.x + sin(t * p.wobble + p.phase) * 0.02f
             // Fade in at the bottom edge and out at the top, so nothing pops.
             val edge = minOf(y / 0.12f, (1f - y) / 0.12f, 1f).coerceIn(0f, 1f)
-            val s = p.size.dp.toPx()
+            // Each kick lifts them a size and lights them up.
+            val s = p.size.dp.toPx() * (1f + 0.22f * kick)
             translate(x * size.width - s / 2f, y * size.height - s / 2f) {
                 rotate(degrees = sin(t * p.wobble * 0.8f + p.phase) * 16f, pivot = Offset(s / 2f, s / 2f)) {
                     with(if (p.flame) flame else note) {
                         draw(
                             size = Size(s, s),
-                            alpha = (p.alpha * (if (p.warm) 1.7f else 1f) * edge * strength).coerceAtMost(1f),
+                            alpha = (p.alpha * (if (p.warm) 1.7f else 1f) * edge * strength * (1f + 1.6f * kick)).coerceAtMost(1f),
                             colorFilter = if (p.warm) warm else plain,
                         )
                     }
@@ -368,7 +377,7 @@ fun ScoreNumber(
             land.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 420f))
         }
     }
-    BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
+    BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 24.dp).beatScale(0.035f), contentAlignment = Alignment.Center) {
         val maxWidth = constraints.maxWidth.toFloat()
         val layout =
             remember(text, maxWidth) {
@@ -541,6 +550,7 @@ fun HeroArt(
     )
     val out = remember { Animatable(0f) }
     LaunchedEffect(play) { if (play) out.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 120f)) }
+    val beat = LocalBeat.current
 
     if (circle) {
         val density = LocalDensity.current
@@ -553,10 +563,10 @@ fun HeroArt(
                         t = { turn },
                         accent = palette.accent,
                         baseRadius = { with(density) { (size / 2).toPx() } },
-                        strength = { out.value.coerceIn(0f, 1f) },
+                        strength = { out.value.coerceIn(0f, 1f) * (1f + 1.5f * beat.pulse.floatValue) },
                     ),
         ) {
-            WrappedArt(url = url, size = size, circle = true, contentDescription = contentDescription, ring = 2.dp)
+            WrappedArt(url = url, size = size, circle = true, contentDescription = contentDescription, ring = 2.dp, modifier = Modifier.beatScale(0.04f))
         }
         return
     }
@@ -601,6 +611,7 @@ fun HeroArt(
             Modifier
                 .align(Alignment.CenterStart)
                 .size(size)
+                .beatScale(0.03f)
                 .shadow(if (palette.dark) 0.dp else 14.dp, RoundedCornerShape(size * 0.08f)),
         ) {
             WrappedArt(url = url, size = size, circle = false, contentDescription = contentDescription)
@@ -689,6 +700,7 @@ fun RankRow(
 ) {
     val palette = LocalWrappedPalette.current
     val first = rank == 1
+    val beat = LocalBeat.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier =
@@ -696,6 +708,16 @@ fun RankRow(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(18.dp))
                 .background(if (first) palette.card else Color.Transparent)
+                // Number one's card lights up on each kick.
+                .then(
+                    if (first) {
+                        Modifier.drawBehind {
+                            drawRect(palette.accent.copy(alpha = 0.06f + 0.16f * beat.pulse.floatValue))
+                        }
+                    } else {
+                        Modifier
+                    },
+                )
                 .padding(horizontal = 12.dp, vertical = if (first) 12.dp else 8.dp),
     ) {
         Text(
@@ -753,6 +775,7 @@ fun PulseLogo(size: Dp) {
         label = "t",
     )
     val density = LocalDensity.current
+    val music = LocalBeat.current
     Box(
         contentAlignment = Alignment.Center,
         modifier =
@@ -771,7 +794,15 @@ fun PulseLogo(size: Dp) {
             modifier =
                 Modifier.size(size).graphicsLayer {
                     val e = enter.value
-                    val beat = if (t < 0.1f) t / 0.1f else exp(-(t - 0.1f) * 10f)
+                    // The song's own kick once music is heard; a steady beat of its own until then.
+                    val beat =
+                        if (music.level.floatValue > 0.02f) {
+                            music.pulse.floatValue * 1.4f
+                        } else if (t < 0.1f) {
+                            t / 0.1f
+                        } else {
+                            exp(-(t - 0.1f) * 10f)
+                        }
                     val scale = (0.4f + 0.6f * e) * (1f + 0.06f * beat * e.coerceIn(0f, 1f))
                     scaleX = scale
                     scaleY = scale
