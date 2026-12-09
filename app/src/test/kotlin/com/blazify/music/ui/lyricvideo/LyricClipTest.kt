@@ -68,4 +68,21 @@ class LyricClipTest {
         val c = LyricClip.of(withGap, listOf(3, 5), 200_000)!!
         assertEquals(listOf(3, 5), c.lines)
     }
+
+    @Test
+    fun aSetLengthRunsThatLongFromTheFirstPickWithEveryLineInIt() {
+        val c = LyricClip.of(song, listOf(3), 200_000, ClipLength.S60.ms)!!
+        assertEquals(22_000L - LyricClip.LEAD_MS, c.startMs)
+        assertEquals(c.startMs + 60_000L, c.endMs)
+        assertEquals(3, c.lines.first())
+        // Every line that starts at least a second before the end.
+        assertTrue(c.lines.all { song[it].time < c.endMs - 1_000 })
+        assertEquals(15, c.lines.size)
+    }
+
+    @Test
+    fun aSetLengthStopsAtTheSongsEnd() {
+        val c = LyricClip.of(song, listOf(27), 130_000, ClipLength.S30.ms)!!
+        assertEquals(130_000L, c.endMs)
+    }
 }

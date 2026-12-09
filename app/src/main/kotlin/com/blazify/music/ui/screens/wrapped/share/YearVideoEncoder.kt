@@ -58,11 +58,12 @@ internal fun sceneFor(
 internal fun YearScene.still(
     t: Float,
     width: Int,
+    frameH: Float = Timeline.H,
 ): Bitmap {
-    val h = width * 16 / 9
+    val h = (width * frameH / Timeline.W).toInt()
     val b = createBitmap(width, h)
     val c = Canvas(b)
-    c.scale(width / Timeline.W, h / Timeline.H)
+    c.scale(width / Timeline.W, h / frameH)
     draw(c, t)
     return b
 }
@@ -95,11 +96,24 @@ internal class YearVideoEncoder(
         val flags: Int,
     )
 
-    /** [height] lines where the phone's encoder can do it, smaller where it cannot. */
-    private fun videoFormat(height: Int): MediaFormat {
+    /**
+     * [height] lines where the phone's encoder can do it, smaller where it cannot; a feed (4:5)
+     * or square frame as wide as the tall one would be, in sizes encoders take.
+     */
+    private fun videoFormat(
+        height: Int,
+        frameH: Float,
+    ): MediaFormat {
         val list = MediaCodecList(MediaCodecList.REGULAR_CODECS)
-        val sizes = listOf(Triple(1080, 1920, 8_000_000), Triple(720, 1280, 5_000_000), Triple(540, 960, 3_000_000))
-        for ((w, h, rate) in sizes.filter { it.second <= height }) {
+        val tall = listOf(Triple(1080, 1920, 8_000_000), Triple(720, 1280, 5_000_000), Triple(540, 960, 3_000_000))
+        val sizes =
+            when {
+                frameH >= Timeline.H -> tall
+                frameH > Timeline.W -> listOf(Triple(1088, 1360, 7_000_000), Triple(704, 880, 4_000_000), Triple(512, 640, 2_500_000))
+                else -> listOf(Triple(1080, 1080, 6_000_000), Triple(720, 720, 3_500_000), Triple(544, 544, 2_000_000))
+            }
+        val widest = height * 9 / 16 + 8
+        for ((w, h, rate) in sizes.filter { it.first <= widest }) {
             val f = MediaFormat.createVideoFormat(MIME_VIDEO, w, h).apply {
                 setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
                 setInteger(MediaFormat.KEY_BIT_RATE, rate)
@@ -125,6 +139,7 @@ internal class YearVideoEncoder(
         progress: (Float) -> Unit,
         onFrame: (Bitmap) -> Unit = {},
         seconds: Float = Timeline.TOTAL,
+        frameH: Float = Timeline.H,
     ) {
         val started = System.nanoTime()
         // The soundtrack is the same for every look: encoded once, then reused.
@@ -132,7 +147,7 @@ internal class YearVideoEncoder(
         YearVideoTimes.note("audio ready in ${YearVideoTimes.ms(started)} ms")
         val glThread = Executors.newSingleThreadExecutor { r -> Thread(r, "YearVideoGL") }.asCoroutineDispatcher()
         try {
-            withContext(glThread) { encodeFrames(newScene, audio, workers.coerceAtLeast(1), height, progress, onFrame, seconds) }
+            withContext(glThread) { encodeFrames(newScene, audio, workers.coerceAtLeast(1), height, progress, onFrame, seconds, frameH) }
         } finally {
             glThread.close()
         }
@@ -151,8 +166,9 @@ internal class YearVideoEncoder(
         progress: (Float) -> Unit,
         onFrame: (Bitmap) -> Unit,
         seconds: Float,
+        frameH: Float,
     ) {
-        val vf = videoFormat(height)
+        val vf = videoFormat(height, frameH)
         val w = vf.getInteger(MediaFormat.KEY_WIDTH)
         val h = vf.getInteger(MediaFormat.KEY_HEIGHT)
         val codec = MediaCodec.createEncoderByType(MIME_VIDEO)
@@ -168,7 +184,7 @@ internal class YearVideoEncoder(
         val made = ArrayList<Frame>()
         fun newFrame(): Frame {
             val bitmap = createBitmap(w, h)
-            val canvas = Canvas(bitmap).apply { scale(w / Timeline.W, h / Timeline.H) }
+            val canvas = Canvas(bitmap).apply { scale(w / Timeline.W, h / frameH) }
             return Frame(bitmap, canvas).also { made += it }
         }
 

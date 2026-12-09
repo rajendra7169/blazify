@@ -67,19 +67,30 @@ internal data class TextPlace(
     }
 }
 
-/** One video to make: a look, and for Your style its text animation, photos and text place. */
+/** One video to make: a look, and for Your style how its words and photos look. */
 internal class LyricSpec(
     val look: LyricVideoLook,
-    val style: LyricTextStyle = LyricTextStyle.KARAOKE,
+    val text: TextLook = TextLook(),
     val photos: PhotoSet = PhotoSet.NONE,
-    val place: TextPlace = TextPlace(),
 ) {
-    val id: String = if (look == LyricVideoLook.CUSTOM) "custom-${style.name.lowercase()}-${photos.key}-${place.key}" else look.name.lowercase()
+    val custom get() = look == LyricVideoLook.CUSTOM
+
+    val id: String =
+        if (custom) {
+            "custom-${text.style.name.lowercase()}-" + sha(text.encode() + "|" + photos.key).take(12)
+        } else {
+            look.name.lowercase()
+        }
+
+    /** The frame's height on the 1080-wide drawing. */
+    val frameH: Float get() = if (custom) text.shape.h else Timeline.H
 
     override fun equals(other: Any?) = other is LyricSpec && other.id == id
 
     override fun hashCode() = id.hashCode()
 }
+
+private fun sha(s: String) = java.security.MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
 
 /**
  * Everything one lyric video shows. Times are on the video's clock: 0 is the first frame,
@@ -102,6 +113,8 @@ class LyricVideoData(
     val songDurationMs: Long,
     val logo: Bitmap,
     val logoWhite: Bitmap,
+    /** Which lyric each line is, for fixing its words. */
+    val entryIndex: List<Int> = emptyList(),
 )
 
 internal fun lyricScene(
@@ -114,7 +127,7 @@ internal fun lyricScene(
         LyricVideoLook.COVER -> CoverLyricScene(data, fonts)
         LyricVideoLook.POSTER -> PosterLyricScene(data, fonts)
         LyricVideoLook.PAPER -> PaperLyricScene(data, fonts)
-        LyricVideoLook.CUSTOM -> StyleLyricScene(data, spec.photos.bitmaps, spec.style, fonts, beats, spec.place)
+        LyricVideoLook.CUSTOM -> StyleLyricScene(data, spec.photos.bitmaps, spec.text, fonts, beats)
     }
 
 private const val W = Timeline.W

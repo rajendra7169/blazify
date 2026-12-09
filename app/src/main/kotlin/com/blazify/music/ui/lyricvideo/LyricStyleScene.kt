@@ -8,8 +8,10 @@ package com.blazify.music.ui.lyricvideo
 import android.graphics.Bitmap
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.icu.text.BreakIterator
@@ -21,6 +23,7 @@ import androidx.core.graphics.withSave
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import com.blazify.music.ui.screens.wrapped.share.Ease
+import com.blazify.music.ui.screens.wrapped.share.Grain
 import com.blazify.music.ui.screens.wrapped.share.Timeline
 import com.blazify.music.ui.screens.wrapped.share.VideoFonts
 import com.blazify.music.ui.screens.wrapped.share.VideoLine
@@ -45,16 +48,12 @@ import kotlin.math.sin
 enum class LyricTextStyle { KARAOKE, POP, TYPEWRITER, BLUR, RISE, NEON, ONE_WORD }
 
 private const val W = Timeline.W
-private const val H = Timeline.H
 
-/** Where the middle of the lyric sits unless moved, and how wide its lines may run. */
-private const val TEXT_Y = 1120f
+/** How wide the lyric's lines may run. */
 private const val TEXT_W = 920
 
-/** How close moved words may come to the sides, and to Blazify's mark and the song's name. */
+/** How close moved words may come to the sides. */
 private const val SIDE = 70f
-private const val TOP = 210f
-private const val BOTTOM = 340f
 
 /** How long one photo takes to fade into the next, the beat landing near its end. */
 private const val FADE_S = .32f
@@ -62,32 +61,75 @@ private const val FADE_S = .32f
 /**
  * Your style: the person's own photos (or the song's cover when there are none), each drifting
  * in a slow, steady push or pan and fading into the next on a beat, the picture breathing a
- * little with the kick; and the words moving in the way picked, where and as big as placed.
+ * little with the kick; and the words moving in the way picked, in the font, colours and effect
+ * picked, where and as big as placed, in a tall, feed or square frame.
  */
 internal class StyleLyricScene(
     private val d: LyricVideoData,
     private val photos: List<Bitmap>,
-    private val style: LyricTextStyle,
+    private val look: TextLook,
     fonts: VideoFonts,
     private val beats: List<Beat> = emptyList(),
-    place: TextPlace = TextPlace(),
 ) : YearScene {
     /** Where the words sit; the live preview moves them without making the scene again. */
-    @Volatile var place: TextPlace = place
-    private val size = place.scale.coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
+    @Volatile var place: TextPlace = look.place
+    private val style = look.style
+    private val size = look.place.scale.coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
+    private val pace = look.pace.k
+
+    // The frame: its height, and the room kept for Blazify's mark above and the song's name below.
+    private val fh = look.shape.h
+    private val tall = look.shape == VideoShape.TALL
+    private val markY = if (tall) 140f else 64f
+    private val top = markY + 70f
+    private val footY = fh - if (tall) 300f else 176f
+    private val bottom = fh - footY + 40f
 
     private val white = 0xffffffff.toInt()
-    private val accent = bright(d.color)
-    private val photoPaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val ink = look.color or 0xff000000.toInt()
+    private val accent = if (look.highlight == AUTO_COLOR) bright(d.color) else look.highlight or 0xff000000.toInt()
+
+    /** The colour that goes around the words: dark around light words, light around dark. */
+    private val around = if (isLight(ink)) 0xff000000.toInt() else white
+    private val effectColor = if (look.effect == TextEffect.GLOW) accent else around
+    private val effectAlpha =
+        when (look.effect) {
+            TextEffect.SHADOW -> .75f
+            TextEffect.GLOW -> .95f
+            else -> 1f
+        }
+    private val photoPaint =
+        Paint(Paint.FILTER_BITMAP_FLAG).apply { look.filter.matrix()?.let { colorFilter = ColorMatrixColorFilter(it) } }
     private val bmpPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+    private val maskPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+    private val boxPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val flash = Paint().apply { color = white }
     private val dim = Paint().apply { color = 0x30000000 }
+    private val bandH = minOf(560f, fh * .3f)
     private val band =
         Paint().apply {
-            shader = LinearGradient(0f, TEXT_Y - 560f, 0f, TEXT_Y + 560f, intArrayOf(0, 0x80000000.toInt(), 0), null, Shader.TileMode.CLAMP)
+            shader = LinearGradient(0f, -bandH, 0f, bandH, intArrayOf(0, 0x80000000.toInt(), 0), null, Shader.TileMode.CLAMP)
         }
-    private val head = Paint().apply { shader = LinearGradient(0f, 0f, 0f, 340f, 0x80000000.toInt(), 0, Shader.TileMode.CLAMP) }
-    private val foot = Paint().apply { shader = LinearGradient(0f, H - 560f, 0f, H, 0, 0xc0000000.toInt(), Shader.TileMode.CLAMP) }
+    private val headH = if (tall) 340f else 220f
+    private val head = Paint().apply { shader = LinearGradient(0f, 0f, 0f, headH, 0x80000000.toInt(), 0, Shader.TileMode.CLAMP) }
+    private val foot = Paint().apply { shader = LinearGradient(0f, footY - 260f, 0f, fh, 0, 0xc0000000.toInt(), Shader.TileMode.CLAMP) }
+    private val vignette =
+        if (look.vignette) {
+            Paint().apply {
+                shader =
+                    RadialGradient(
+                        W / 2f,
+                        fh / 2f,
+                        kotlin.math.hypot(W / 2f, fh / 2f) * 1.05f,
+                        intArrayOf(0, 0, 0xb0000000.toInt()),
+                        floatArrayOf(0f, .5f, 1f),
+                        Shader.TileMode.CLAMP,
+                    )
+            }
+        } else {
+            null
+        }
+    private val grain = if (look.grain) Grain(9) else null
     private val dst = RectF()
 
     // The pictures: when each one starts, and which photo it is.
@@ -100,7 +142,9 @@ internal class StyleLyricScene(
         pick = p
     }
 
-    private val coverArt = if (photos.isEmpty()) d.cover.rounded(460, 460, 28f) else null
+    private val coverSize = if (tall) 460 else if (look.shape == VideoShape.PORTRAIT) 360 else 280
+    private val coverY = if (tall) 300f else if (look.shape == VideoShape.PORTRAIT) 170f else 120f
+    private val coverArt = if (photos.isEmpty()) d.cover.rounded(coverSize, coverSize, 28f) else null
     private val footArt = d.cover.rounded(116, 116, 14f)
     private val titleP = paint(fonts.dmSans, 40f, white, 800)
     private val artistP = paint(fonts.dmSans, 32f, withAlpha(white, .75f), 500)
@@ -109,18 +153,27 @@ internal class StyleLyricScene(
     private val mark = Mark(d.logoWhite, fonts, withAlpha(white, .92f))
 
     private val textP: TextPaint =
-        when (style) {
-            LyricTextStyle.KARAOKE -> paint(fonts.dmSans, 86f * size, white, 800)
-            LyricTextStyle.POP -> paint(fonts.bigShoulders, 132f * size, white, 800)
-            LyricTextStyle.TYPEWRITER -> paint(fonts.mono, 80f * size, white)
-            LyricTextStyle.BLUR -> paint(fonts.serif, 104f * size, white)
-            LyricTextStyle.RISE -> paint(fonts.dmSans, 90f * size, white, 800)
-            LyricTextStyle.NEON -> paint(fonts.dmSans, 90f * size, white, 700)
-            LyricTextStyle.ONE_WORD -> paint(fonts.bigShoulders, 230f * size, white, 800)
+        run {
+            val (own, base, weight) =
+                when (style) {
+                    LyricTextStyle.KARAOKE -> Triple(fonts.dmSans, 86f, 800)
+                    LyricTextStyle.POP -> Triple(fonts.bigShoulders, 132f, 800)
+                    LyricTextStyle.TYPEWRITER -> Triple(fonts.mono, 80f, null)
+                    LyricTextStyle.BLUR -> Triple(fonts.serif, 104f, null)
+                    LyricTextStyle.RISE -> Triple(fonts.dmSans, 90f, 800)
+                    LyricTextStyle.NEON -> Triple(fonts.dmSans, 90f, 700)
+                    LyricTextStyle.ONE_WORD -> Triple(fonts.bigShoulders, 230f, 800)
+                }
+            val picked = LyricFonts.typeface(look.font, fonts)
+            if (picked == null) paint(own, base * size, ink, weight) else paint(picked, base * size, ink, LyricFonts.weight(look.font))
         }
     private val upper = style == LyricTextStyle.POP || style == LyricTextStyle.ONE_WORD
     private val texts = d.lines.map { l -> if (upper) l.text.uppercase().let { if (it.length == l.text.length) it else l.text } else l.text }
     private val space = textP.measureText(" ") / 2f
+
+    /** Shadows fall a little down and to the right. */
+    private val shadowDx = if (look.effect == TextEffect.SHADOW) textP.textSize * .04f else 0f
+    private val shadowDy = if (look.effect == TextEffect.SHADOW) textP.textSize * .06f else 0f
 
     /** One line, laid out once, with where each word sits and what its style bakes ahead. */
     private inner class Line(
@@ -132,6 +185,7 @@ internal class StyleLyricScene(
         val rtl = text.isNotEmpty() && layout.isRtlCharAt(0)
         val inkWidth: Float = (0 until layout.lineCount).maxOfOrNull { layout.getLineWidth(it) } ?: 0f
         val pad = 48f
+        val mpad = 64f
         val blurred: Bitmap? = if (style == LyricTextStyle.BLUR) bake { p -> p.maskFilter = BlurMaskFilter(20f, BlurMaskFilter.Blur.NORMAL) } else null
         val glow: Bitmap? =
             if (style == LyricTextStyle.NEON) {
@@ -144,10 +198,29 @@ internal class StyleLyricScene(
                         p.color = withAlpha(accent, .95f)
                         p.maskFilter = BlurMaskFilter(9f, BlurMaskFilter.Blur.NORMAL)
                     },
-                    { p -> p.color = mixColor(white, accent, .22f) },
+                    { p -> p.color = mixColor(ink, accent, .22f) },
                 )
             } else {
                 null
+            }
+
+        /** The outline, shadow or glow around the words, as a mask tinted when drawn. */
+        val mask: Bitmap? =
+            when (look.effect) {
+                TextEffect.OUTLINE ->
+                    bakeMask { p ->
+                        p.style = Paint.Style.STROKE
+                        p.strokeJoin = Paint.Join.ROUND
+                        p.strokeWidth = textP.textSize * .1f
+                    }
+                TextEffect.SHADOW -> bakeMask { p -> p.maskFilter = BlurMaskFilter(textP.textSize * .07f, BlurMaskFilter.Blur.NORMAL) }
+                TextEffect.GLOW ->
+                    bakeMask { p ->
+                        p.style = Paint.Style.FILL_AND_STROKE
+                        p.strokeWidth = textP.textSize * .05f
+                        p.maskFilter = BlurMaskFilter(textP.textSize * .17f, BlurMaskFilter.Blur.NORMAL)
+                    }
+                else -> null
             }
 
         /** Grapheme boundaries inside each word, so Devanagari letters type whole. */
@@ -178,7 +251,7 @@ internal class StyleLyricScene(
                     val s = text.substring(w.from.coerceAtMost(text.length), w.to.coerceAtMost(text.length))
                     val width = textP.measureText(s).coerceAtLeast(1f)
                     val base = textP.textSize
-                    (base * (W - SIDE * 2) / width).coerceAtMost(base).coerceAtLeast(40f)
+                    (base * (W - SIDE * 2 - 60f) / width).coerceAtMost(base).coerceAtLeast(40f)
                 }
             } else {
                 null
@@ -201,6 +274,24 @@ internal class StyleLyricScene(
             }
             return out
         }
+
+        /** One pass in alpha only (a quarter of the memory), the paint put back after. */
+        private fun bakeMask(setup: (TextPaint) -> Unit): Bitmap? {
+            if (style == LyricTextStyle.ONE_WORD) return null
+            val out = createBitmap((layout.width + mpad * 2).toInt(), (layout.height + mpad * 2).toInt(), Bitmap.Config.ALPHA_8)
+            val c = Canvas(out)
+            c.translate(mpad, mpad)
+            val p = layout.paint
+            val color = p.color
+            p.color = white
+            setup(p)
+            layout.draw(c)
+            p.maskFilter = null
+            p.style = Paint.Style.FILL
+            p.strokeWidth = 0f
+            p.color = color
+            return out
+        }
     }
 
     private val lines = d.lines.mapIndexed { j, l -> Line(l, texts[j]) }
@@ -210,26 +301,29 @@ internal class StyleLyricScene(
         t: Float,
     ) {
         if (photos.isEmpty()) drawCover(c, t) else drawPhotos(c, t)
-        c.drawRect(0f, 0f, W, H, dim)
+        vignette?.let { c.drawRect(0f, 0f, W, fh, it) }
+        grain?.draw(c, t, .09f)
+        c.drawRect(0f, 0f, W, fh, dim)
         // The shade behind the words follows them.
-        val by = (place.y * H).coerceIn(TOP, H - BOTTOM)
-        c.withTranslation(0f, by - TEXT_Y) { drawRect(0f, TEXT_Y - 560f, W, TEXT_Y + 560f, band) }
-        c.drawRect(0f, 0f, W, 340f, head)
-        c.drawRect(0f, H - 560f, W, H, foot)
+        val by = (place.y * fh).coerceIn(top, fh - bottom)
+        c.withTranslation(0f, by) { drawRect(0f, -bandH, W, bandH, band) }
+        c.drawRect(0f, 0f, W, headH, head)
+        c.drawRect(0f, footY - 260f, W, fh, foot)
 
         lines.forEachIndexed { j, l ->
             val tin = inAt(d.lines, j)
             val tout = outAt(d.lines, j, d.seconds)
-            val a = an(t, tin, .3f, Ease.decel) * (1f - an(t, tout, OUT_S, Ease.accel))
+            val a = an(t, tin, .3f * pace, Ease.decel) * (1f - an(t, tout, OUT_S, Ease.accel))
             if (a <= .004f) return@forEachIndexed
             if (style == LyricTextStyle.ONE_WORD) {
                 oneWord(c, l, t, a)
                 return@forEachIndexed
             }
-            val dy = (1f - an(t, tin, .3f, Ease.decel)) * 30f - an(t, tout, OUT_S, Ease.accel) * 30f
+            val dy = (1f - an(t, tin, .3f * pace, Ease.decel)) * 30f - an(t, tout, OUT_S, Ease.accel) * 30f
             val cx = centreX(l.inkWidth)
             val cy = centreY(l.layout.height.toFloat())
             c.withTranslation(cx - TEXT_W / 2f, cy - l.layout.height / 2f + dy) {
+                if (look.effect == TextEffect.BOX) boxes(this, l, a)
                 when (style) {
                     LyricTextStyle.KARAOKE -> karaoke(this, l, t, a)
                     LyricTextStyle.POP -> pop(this, l, t, a)
@@ -245,20 +339,59 @@ internal class StyleLyricScene(
         // The song's name at the foot, Blazify at the top.
         val fi = an(t, .1f, .5f, Ease.decel)
         bmpPaint.alpha = (fi * 255).toInt()
-        c.drawBitmap(footArt, 80f, H - 300f, bmpPaint)
+        c.drawBitmap(footArt, 80f, footY, bmpPaint)
         bmpPaint.alpha = 255
         val tx = 80f + 116f + 30f
-        val ty = H - 300f + (116f - title.height - 6f - artist.height) / 2f
+        val ty = footY + (116f - title.height - 6f - artist.height) / 2f
         c.drawLayout(title, tx, ty, fi)
         c.drawLayout(artist, tx, ty + title.height + 6f, fi)
-        mark.draw(c, 80f, 140f, .92f * fi)
+        mark.draw(c, 80f, markY, .92f * fi)
     }
 
     /** Where the words' middle goes, as placed, kept clear of the sides. */
     private fun centreX(w: Float): Float = if (w >= W - SIDE * 2) W / 2f else (place.x * W).coerceIn(SIDE + w / 2f, W - SIDE - w / 2f)
 
     /** The same up and down, clear of Blazify's mark and the song's name. */
-    private fun centreY(h: Float): Float = if (h >= H - TOP - BOTTOM) (TOP + H - BOTTOM) / 2f else (place.y * H).coerceIn(TOP + h / 2f, H - BOTTOM - h / 2f)
+    private fun centreY(h: Float): Float = if (h >= fh - top - bottom) (top + fh - bottom) / 2f else (place.y * fh).coerceIn(top + h / 2f, fh - bottom - h / 2f)
+
+    /** The outline, shadow or glow under the words, as strong as they are. */
+    private fun under(
+        c: Canvas,
+        l: Line,
+        a: Float,
+    ) {
+        val m = l.mask ?: return
+        maskPaint.color = effectColor
+        maskPaint.alpha = (clamp01(a * effectAlpha) * 255).toInt()
+        c.drawBitmap(m, -l.mpad + shadowDx, -l.mpad + shadowDy, maskPaint)
+    }
+
+    /** The words with their outline, shadow or glow. */
+    private fun inked(
+        c: Canvas,
+        l: Line,
+        a: Float,
+    ) {
+        under(c, l, a)
+        c.drawLayout(l.layout, 0f, 0f, a)
+    }
+
+    /** A rounded box behind each line of the lyric, the way short videos caption. */
+    private fun boxes(
+        c: Canvas,
+        l: Line,
+        a: Float,
+    ) {
+        val lay = l.layout
+        val px = textP.textSize * .3f
+        val r = textP.textSize * .24f
+        boxPaint.color = around
+        boxPaint.alpha = (clamp01(a) * (if (around == white) .94f else .72f) * 255).toInt()
+        for (i in 0 until lay.lineCount) {
+            if (lay.getLineWidth(i) < 1f) continue
+            c.drawRoundRect(lay.getLineLeft(i) - px, lay.getLineTop(i).toFloat(), lay.getLineRight(i) + px, lay.getLineBottom(i).toFloat() + textP.textSize * .06f, r, r, boxPaint)
+        }
+    }
 
     /** When photo [k] starts fading in: the beat lands three quarters of the way through. */
     private fun fadeStart(k: Int) = if (k == 0) 0f else cuts[k] - FADE_S * .75f
@@ -294,7 +427,8 @@ internal class StyleLyricScene(
 
     /**
      * Photo [k] at [t]: a steady push in, pan, pull out or rise (no easing, so it never stops
-     * and starts), settling in from a little closer as it arrives.
+     * and starts), settling in from a little closer as it arrives. The photos are tall; a feed or
+     * square frame shows their middle.
      */
     private fun drawPhoto(
         c: Canvas,
@@ -324,11 +458,11 @@ internal class StyleLyricScene(
         if (k > 0) z *= 1f + .05f * (1f - Ease.decel(seg(t, from, from + FADE_S + .3f)))
         z *= swell
         val w = W * z
-        val h = H * z
+        val h = Timeline.H * z
         val sx = (w - W) / 2f
-        val sy = (h - H) / 2f
+        val sy = (h - fh) / 2f
         val left = -sx + dx * sx * .8f
-        val top = -sy + dy * sy * .8f
+        val top = -sy + dy * (h - Timeline.H) / 2f * .8f
         dst.set(left, top, left + w, top + h)
         photoPaint.alpha = (clamp01(alpha) * 255).toInt()
         c.drawBitmap(photos[pick[k]], null, dst, photoPaint)
@@ -340,14 +474,14 @@ internal class StyleLyricScene(
         t: Float,
     ) {
         val z = (1f + .08f * seg(t, 0f, d.seconds)) * (1f + pulse(t))
-        c.withScale(z, z, W / 2f, H / 2f) {
-            dst.set(0f, 0f, W, H)
+        c.withScale(z, z, W / 2f, fh / 2f) {
+            dst.set(0f, (fh - Timeline.H) / 2f, W, (fh + Timeline.H) / 2f)
             drawBitmap(d.backdrop, null, dst, photoPaint)
         }
         val art = coverArt ?: return
         val hi = an(t, 0f, .6f, Ease.decel)
         bmpPaint.alpha = (hi * 255).toInt()
-        c.drawBitmap(art, (W - 460f) / 2f, 300f + (1f - hi) * 30f, bmpPaint)
+        c.drawBitmap(art, (W - coverSize) / 2f, coverY + (1f - hi) * 30f, bmpPaint)
         bmpPaint.alpha = 255
     }
 
@@ -360,6 +494,7 @@ internal class StyleLyricScene(
         t: Float,
         a: Float,
     ) {
+        under(c, l, a)
         c.drawLayout(l.layout, 0f, 0f, a * .55f)
         val p = l.layout.paint
         l.line.words.forEachIndexed { k, w ->
@@ -371,7 +506,7 @@ internal class StyleLyricScene(
                     if (l.rtl) clipRect(r.right + 4f - reach, r.top - 12f, r.right + 4f, r.bottom + 12f) else clipRect(r.left - 4f, r.top - 12f, r.left - 4f + reach, r.bottom + 12f)
                     p.color = accent
                     drawLayout(l.layout, 0f, 0f, a)
-                    p.color = white
+                    p.color = ink
                 }
             }
         }
@@ -385,14 +520,14 @@ internal class StyleLyricScene(
         a: Float,
     ) {
         l.line.words.forEachIndexed { k, w ->
-            val p = an(t, w.start - .06f, .26f, Ease.expo)
+            val p = an(t, w.start - .06f, .26f * pace, Ease.expo)
             if (p <= 0f) return@forEachIndexed
             val s = lerp(.55f, 1f, p) + .1f * sin(PI * p).toFloat()
             for (r in l.rects[k]) {
                 c.withScale(s, s, r.centerX(), r.centerY()) {
                     withSave {
                         clipRect(r.left - space, r.top - 14f, r.right + space, r.bottom + 14f)
-                        drawLayout(l.layout, 0f, 0f, a * clamp01(p * 1.6f))
+                        inked(this, l, a * clamp01(p * 1.6f))
                     }
                 }
             }
@@ -410,7 +545,7 @@ internal class StyleLyricScene(
         var cursorX = 0f
         val clusters = l.clusters ?: return
         l.line.words.forEachIndexed { k, w ->
-            val dur = (w.end - w.start).coerceIn(.12f, .7f)
+            val dur = (w.end - w.start).coerceIn(.12f, .7f) * pace
             val f = seg(t, w.start - .04f, w.start - .04f + dur)
             if (f <= 0f) return@forEachIndexed
             val b = clusters[k]
@@ -428,7 +563,7 @@ internal class StyleLyricScene(
                     }
                 c.withSave {
                     if (l.rtl) clipRect(x - 2f, r.top - 12f, r.right + 4f, r.bottom + 12f) else clipRect(r.left - 4f, r.top - 12f, x + 2f, r.bottom + 12f)
-                    drawLayout(l.layout, 0f, 0f, a)
+                    inked(this, l, a)
                 }
                 if (last) {
                     cursor = r
@@ -456,7 +591,7 @@ internal class StyleLyricScene(
     ) {
         val soft = l.blurred ?: return
         l.line.words.forEachIndexed { k, w ->
-            val f = an(t, w.start - .08f, .4f, Ease.decel)
+            val f = an(t, w.start - .08f, .4f * pace, Ease.decel)
             for (r in l.rects[k]) {
                 if (f < 1f) {
                     c.withSave {
@@ -471,7 +606,7 @@ internal class StyleLyricScene(
                     c.withScale(s, s, r.centerX(), r.centerY()) {
                         withSave {
                             clipRect(r.left - space, r.top - 14f, r.right + space, r.bottom + 14f)
-                            drawLayout(l.layout, 0f, 0f, a * f)
+                            inked(this, l, a * f)
                         }
                     }
                 }
@@ -487,13 +622,13 @@ internal class StyleLyricScene(
         a: Float,
     ) {
         l.line.words.forEachIndexed { k, w ->
-            val p = an(t, w.start - .1f, .34f, Ease.decel)
+            val p = an(t, w.start - .1f, .34f * pace, Ease.decel)
             if (p <= 0f) return@forEachIndexed
             for (r in l.rects[k]) {
                 c.withSave {
                     clipRect(r.left - space, r.top - 14f, r.right + space, r.bottom)
                     translate(0f, (1f - p) * (r.height() + 14f))
-                    drawLayout(l.layout, 0f, 0f, a * p)
+                    inked(this, l, a * p)
                 }
             }
         }
@@ -507,14 +642,15 @@ internal class StyleLyricScene(
         a: Float,
     ) {
         val p = l.layout.paint
-        p.color = withAlpha(mixColor(accent, white, .45f), .26f)
+        under(c, l, a)
+        p.color = withAlpha(mixColor(accent, ink, .45f), .26f)
         c.drawLayout(l.layout, 0f, 0f, a)
-        p.color = white
+        p.color = ink
         val glow = l.glow ?: return
         l.line.words.forEachIndexed { k, w ->
             val dt = t - (w.start - .03f)
             if (dt <= 0f) return@forEachIndexed
-            val flick = if (dt < .24f) (if ((dt * 42f).toInt() % 3 == 1) .25f else 1f) else .93f + .07f * sin(t * 7f + k).toFloat()
+            val flick = if (dt < .24f * pace) (if ((dt * 42f).toInt() % 3 == 1) .25f else 1f) else .93f + .07f * sin(t * 7f + k).toFloat()
             for (r in l.rects[k]) {
                 c.withSave {
                     clipRect(r.left - space, r.top - outer(l, r, true, 50f), r.right + space, r.bottom + outer(l, r, false, 50f))
@@ -545,15 +681,44 @@ internal class StyleLyricScene(
         val k = l.line.words.indexOfLast { t >= it.start - .04f }
         if (k < 0) return
         val w = l.line.words[k]
-        val p = an(t, w.start - .04f, .2f, Ease.expo)
+        val p = an(t, w.start - .04f, .2f * pace, Ease.expo)
         val s = lerp(1.45f, 1f, p)
         val old = textP.textSize
         textP.textSize = sizes[k]
         textP.textAlign = Paint.Align.CENTER
-        textP.alpha = (clamp01(a * p * 2f) * 255).toInt()
-        val cx = centreX(textP.measureText(l.words[k]))
+        val alpha = clamp01(a * p * 2f)
+        val word = l.words[k]
+        val ww = textP.measureText(word)
+        val cx = centreX(ww)
         val cy = centreY(sizes[k] * 1.1f)
-        c.withScale(s, s, cx, cy) { drawText(l.words[k], cx, cy + sizes[k] * .34f, textP) }
+        val base = cy + sizes[k] * .34f
+        c.withScale(s, s, cx, cy) {
+            when (look.effect) {
+                TextEffect.BOX -> {
+                    val px = sizes[k] * .22f
+                    boxPaint.color = around
+                    boxPaint.alpha = (alpha * (if (around == white) .94f else .72f) * 255).toInt()
+                    drawRoundRect(cx - ww / 2f - px, cy - sizes[k] * .52f, cx + ww / 2f + px, cy + sizes[k] * .5f, px, px, boxPaint)
+                }
+                TextEffect.OUTLINE -> {
+                    textP.style = Paint.Style.STROKE
+                    textP.strokeJoin = Paint.Join.ROUND
+                    textP.strokeWidth = sizes[k] * .1f
+                    textP.color = around
+                    textP.alpha = (alpha * 255).toInt()
+                    drawText(word, cx, base, textP)
+                    textP.style = Paint.Style.FILL
+                    textP.strokeWidth = 0f
+                    textP.color = ink
+                }
+                TextEffect.SHADOW -> textP.setShadowLayer(sizes[k] * .07f, sizes[k] * .04f, sizes[k] * .06f, withAlpha(around, .75f * alpha))
+                TextEffect.GLOW -> textP.setShadowLayer(sizes[k] * .17f, 0f, 0f, withAlpha(accent, .95f * alpha))
+                TextEffect.NONE -> Unit
+            }
+            textP.alpha = (alpha * 255).toInt()
+            drawText(word, cx, base, textP)
+            textP.clearShadowLayer()
+        }
         textP.alpha = 255
         textP.textAlign = Paint.Align.LEFT
         textP.textSize = old

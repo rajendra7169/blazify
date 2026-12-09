@@ -77,6 +77,7 @@ internal data class LyricClip(
             entries: List<LyricsEntry>,
             selected: List<Int>,
             durationMs: Long,
+            lengthMs: Long = 0,
         ): LyricClip? {
             if (!synced(entries)) return null
             val picked = selected.filter { it in entries.indices }.sorted()
@@ -88,6 +89,15 @@ internal data class LyricClip(
             // A line timed past the song's end is not a real time (plain lyrics get stand-ins).
             if (durationMs > 0 && entries[lines.first()].time >= durationMs) return null
             val start = (entries[lines.first()].time - LEAD_MS).coerceAtLeast(0)
+            // A set length: from the first picked line on, with every line that starts in it.
+            if (lengthMs > 0) {
+                var end = start + lengthMs
+                if (durationMs > 0) end = minOf(end, durationMs)
+                val firstTime = entries[lines.first()].time
+                val all = entries.indices.filter { i -> i >= lines.first() && usable(entries[i]) && entries[i].time >= firstTime && entries[i].time < end - 1_000 }
+                if (all.isEmpty() || end - start < 2_000) return null
+                return LyricClip(start, end, all)
+            }
             fun endOf(i: Int): Long {
                 val next = entries.drop(i + 1).firstOrNull { it.time > entries[i].time }?.time
                 return (next ?: (entries[i].time + 4_000)) + TAIL_MS
@@ -117,19 +127,29 @@ internal class LyricVideoMaker(
 
     enum class Phase { SONG, DRAWING }
 
-    suspend fun load(r: LyricVideoRequest): LyricVideoData? =
+    /** The video's data for these edits; the cover and its colour are fetched once. */
+    suspend fun load(
+        r: LyricVideoRequest,
+        edits: ClipEdits = ClipEdits(),
+    ): LyricVideoData? =
         withContext(Dispatchers.IO) {
-            val clip = LyricClip.of(r.entries, r.selected, r.durationMs) ?: return@withContext null
+            val clip = LyricClip.of(r.entries, r.selected, r.durationMs, edits.length.ms) ?: return@withContext null
             YearVideoTimes.note(
                 "lyric clip ${clip.startMs}-${clip.endMs} ms of ${r.durationMs}, lines ${clip.lines} from picked ${r.selected}, " +
                     "times ${clip.lines.map { r.entries[it].time }}",
             )
-            val cover = image(r.thumbnailUrl) ?: placeholder()
-            val color =
-                Palette.from(cover).maximumColorCount(16).generate().let { p ->
-                    p.getVibrantColor(p.getDominantColor(0xffffa726.toInt()))
-                }
-            val backdrop = cover.scaledCrop(540, 960).softBlur(18)
+            val art =
+                this@LyricVideoMaker.art?.takeIf { it.id == r.id } ?: run {
+                    val cover = image(r.thumbnailUrl) ?: placeholder()
+                    val color =
+                        Palette.from(cover).maximumColorCount(16).generate().let { p ->
+                            p.getVibrantColor(p.getDominantColor(0xffffa726.toInt()))
+                        }
+                    Art(r.id, cover, cover.scaledCrop(540, 960).softBlur(18), color)
+                }.also { this@LyricVideoMaker.art = it }
+            val cover = art.cover
+            val color = art.color
+            val backdrop = art.backdrop
             LyricVideoData(
                 id = r.id,
                 title = r.title,
@@ -137,15 +157,36 @@ internal class LyricVideoMaker(
                 cover = cover,
                 backdrop = backdrop,
                 color = color,
-                lines = lines(r.entries, clip),
+                lines = lines(r.entries, clip, edits),
                 seconds = clip.seconds,
                 songStartMs = clip.startMs,
                 songEndMs = clip.endMs,
                 songDurationMs = r.durationMs,
-                logo = BitmapFactory.decodeResource(context.resources, R.drawable.blaze_logo),
-                logoWhite = BitmapFactory.decodeResource(context.resources, R.drawable.blaze_logo_white),
+                logo = logos.first,
+                logoWhite = logos.second,
+                entryIndex = clip.lines,
             )
         }
+
+    private class Art(
+        val id: String,
+        val cover: Bitmap,
+        val backdrop: Bitmap,
+        val color: Int,
+    )
+
+    @Volatile private var art: Art? = null
+
+    private val logos by lazy {
+        BitmapFactory.decodeResource(context.resources, R.drawable.blaze_logo) to
+            BitmapFactory.decodeResource(context.resources, R.drawable.blaze_logo_white)
+    }
+
+    /** Colours that suit the photos, or the cover when there are none. */
+    suspend fun colours(
+        data: LyricVideoData,
+        photos: PhotoSet,
+    ): List<Int> = withContext(Dispatchers.Default) { swatches(photos.bitmaps.ifEmpty { listOf(data.cover) }) }
 
     fun scene(
         data: LyricVideoData,
@@ -244,6 +285,7 @@ internal class LyricVideoMaker(
                     progress = { progress(Phase.DRAWING, it) },
                     onFrame = preview,
                     seconds = data.seconds,
+                    frameH = spec.frameH,
                 )
             }
             if (!part.renameTo(out)) error("Could not keep the video")
@@ -285,10 +327,13 @@ internal class LyricVideoMaker(
         spec: LyricSpec,
     ): String =
         buildString {
-            append(5).append('|').append(spec.id).append('|').append(VideoDevice.height(context)).append('|')
+            append(6).append('|').append(spec.id).append('|').append(VideoDevice.height(context)).append('|')
             append(BuildConfig.VERSION_CODE).append('|').append(data.id).append('|')
             append(data.songStartMs).append('-').append(data.songEndMs).append('|').append(data.title).append('|').append(data.artist).append('|')
-            data.lines.forEach { append(it.text).append('@').append(it.start).append(';') }
+            data.lines.forEach { l ->
+                append(l.text).append('@').append(l.start).append(';')
+                l.words.forEach { w -> append(w.start).append(',') }
+            }
         }.let { text ->
             java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
         }
@@ -365,16 +410,19 @@ internal class LyricVideoMaker(
     private fun lines(
         entries: List<LyricsEntry>,
         clip: LyricClip,
+        edits: ClipEdits,
     ): List<VideoLine> {
-        val base = clip.startMs
+        // Lyrics moved earlier ([ClipEdits.shiftMs] above 0) come in sooner against the sound.
+        val base = clip.startMs + edits.shiftMs
         val len = clip.seconds
         return clip.lines.map { i ->
             val e = entries[i]
             val start = (e.time - base) / 1000f
             val next = entries.drop(i + 1).firstOrNull { it.time > e.time }?.time
             val end = minOf(if (next != null) (next - base) / 1000f else start + 4f, len - .2f).coerceAtLeast(start + .4f)
-            val text = e.text.trim()
-            VideoLine(text, start, end, words(text, e, start, end, base))
+            val own = e.text.trim()
+            val text = edits.texts[i]?.trim()?.takeIf { it.isNotEmpty() } ?: own
+            VideoLine(text, start, end, words(text, e, start, end, base, fixed = text != own))
         }
     }
 
@@ -384,9 +432,22 @@ internal class LyricVideoMaker(
         start: Float,
         end: Float,
         base: Long,
+        fixed: Boolean = false,
     ): List<VideoWord> {
         val timed = e.words
-        if (!timed.isNullOrEmpty()) {
+        // Fixed words: each keeps its sung time when the line still has as many words.
+        if (fixed && !timed.isNullOrEmpty()) {
+            val spans = Regex("\\S+").findAll(text).map { it.range }.toList()
+            val sung = timed.filter { it.text.isNotBlank() }
+            if (spans.size == sung.size) {
+                return spans.zip(sung).map { (r, w) ->
+                    val ws = ((w.startTime * 1000).toLong() - base) / 1000f
+                    val we = ((w.endTime * 1000).toLong() - base) / 1000f
+                    VideoWord(r.first, r.last + 1, ws, maxOf(we, ws + .05f))
+                }
+            }
+        }
+        if (!timed.isNullOrEmpty() && !fixed) {
             var cursor = 0
             val out = ArrayList<VideoWord>()
             for (w in timed) {
