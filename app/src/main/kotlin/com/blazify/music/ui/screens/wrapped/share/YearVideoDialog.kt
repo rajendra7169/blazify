@@ -198,8 +198,10 @@ fun YearVideoDialog(
         Box(Modifier.fillMaxSize().background(Ink).statusBarsPadding().navigationBarsPadding()) {
             Column(Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+                    // The picker has the big heading of its own; the other steps keep a small one
+                    // here, as the video needs the room.
                     Text(
-                        stringResource(R.string.year_video_title),
+                        if (stage is Stage.Pick) "" else stringResource(R.string.year_video_title),
                         color = Color.White,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
@@ -226,8 +228,26 @@ fun YearVideoDialog(
                             }
                         Stage.Pick ->
                             Column(Modifier.fillMaxSize()) {
+                                Spacer(Modifier.height(12.dp))
+                                Text(
+                                    "BLAZIFY · " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year(),
+                                    color = Amber,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 2.5.sp,
+                                )
+                                Spacer(Modifier.height(10.dp))
+                                Text(
+                                    stringResource(R.string.year_video_title),
+                                    color = Color.White,
+                                    fontSize = 42.sp,
+                                    lineHeight = 46.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    style = androidx.compose.ui.text.TextStyle(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading),
+                                )
+                                Spacer(Modifier.height(14.dp))
                                 Text(stringResource(R.string.year_video_intro), color = Soft, fontSize = 15.sp, lineHeight = 21.sp)
-                                Spacer(Modifier.height(20.dp))
+                                Spacer(Modifier.height(28.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                                     YearVideoTheme.entries.forEach { th ->
                                         ThemeCard(th, previews[th], th == theme, made[th] == true, Modifier.weight(1f)) { theme = th }

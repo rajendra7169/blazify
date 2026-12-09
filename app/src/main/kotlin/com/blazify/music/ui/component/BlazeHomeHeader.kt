@@ -80,6 +80,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.animation.togetherWith
 import coil3.compose.AsyncImage
 import com.blazify.music.R
 import com.blazify.music.constants.DarkModeKey
@@ -298,24 +300,52 @@ fun BlazeHomeHeader(
                 }
             }
 
-            // In front of her, in the card's corner, filled like the other card buttons.
+            // Small and quiet in the card's corner, in front of her: a W for Wrapped that turns
+            // into the share mark and back, so it says what it is without words. Still on
+            // phones that keep motion down.
             onWrappedVideoClick?.let { onClick ->
+                val calm = com.blazify.music.ui.screens.wrapped.components.rememberCalmMotion()
+                var showW by remember { mutableStateOf(false) }
+                if (!calm) {
+                    LaunchedEffect(Unit) {
+                        while (true) {
+                            kotlinx.coroutines.delay(2600)
+                            showW = !showW
+                        }
+                    }
+                }
+                val label = stringResource(R.string.wrapped_share_video)
+                val ink = onCard.copy(alpha = 0.8f)
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(10.dp)
-                        .size(40.dp)
+                        .size(30.dp)
                         .clip(CircleShape)
-                        .background(buttonFill)
-                        .clickable(role = Role.Button, onClick = onClick),
+                        .background(buttonFill.copy(alpha = 0.6f))
+                        .clickable(onClick = onClick)
+                        .semantics {
+                            contentDescription = label
+                            role = Role.Button
+                        },
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.share),
-                        contentDescription = stringResource(R.string.wrapped_share_video),
-                        tint = onCard,
-                        modifier = Modifier.size(20.dp),
-                    )
+                    androidx.compose.animation.AnimatedContent(
+                        targetState = showW && !calm,
+                        transitionSpec = {
+                            (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(380)) +
+                                androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(380), initialScale = 0.5f)) togetherWith
+                                (androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(220)) +
+                                    androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(220), targetScale = 0.5f))
+                        },
+                        label = "wrappedMark",
+                    ) { w ->
+                        if (w) {
+                            Text("W", color = ink, fontSize = 14.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold)
+                        } else {
+                            Icon(painterResource(R.drawable.share), contentDescription = null, tint = ink, modifier = Modifier.size(15.dp))
+                        }
+                    }
                 }
             }
         }

@@ -20,7 +20,8 @@ import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -268,46 +269,58 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
                             painterResource(R.drawable.small_icon),
                             null,
                             tint = palette.accent,
-                            modifier = androidx.compose.ui.Modifier.size(18.dp).then(androidx.compose.ui.Modifier.beatScale(0.18f)),
+                            modifier = androidx.compose.ui.Modifier.size(22.dp).then(androidx.compose.ui.Modifier.beatScale(0.18f)),
                         )
                         androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.width(8.dp))
-                        Text(
-                            text = "BLAZIFY " + stringResource(R.string.wrapped_group_title).uppercase() + " " + WrappedConstants.year(),
-                            color = palette.text,
-                            fontSize = 13.sp,
-                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                            letterSpacing = 2.sp,
-                        )
+                        // Two lines, so the year can be big: a small BLAZIFY over "Wrapped 2026".
+                        androidx.compose.foundation.layout.Column {
+                            Text(
+                                text = "BLAZIFY",
+                                color = palette.text.copy(alpha = 0.7f),
+                                fontSize = 10.sp,
+                                lineHeight = 11.sp,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                letterSpacing = 3.sp,
+                            )
+                            Text(
+                                text = stringResource(R.string.wrapped_group_title) + " " + WrappedConstants.year(),
+                                color = palette.text,
+                                fontSize = 20.sp,
+                                lineHeight = 22.sp,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold,
+                                maxLines = 1,
+                            )
+                        }
                         androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.width(10.dp))
                         com.blazify.music.ui.screens.wrapped.components.BeatBars()
                     }
                 },
                 navigationIcon = {
                     // Round backs so the buttons read on any page behind them.
-                    val round = androidx.compose.ui.Modifier.padding(horizontal = 4.dp).size(42.dp)
-                    IconButton(onClick = onClose, modifier = round.background(palette.text.copy(alpha = 0.10f), androidx.compose.foundation.shape.CircleShape)) {
-                        Icon(painterResource(R.drawable.arrow_back), stringResource(R.string.back_button_desc), tint = palette.text)
+                    val round = androidx.compose.ui.Modifier.padding(horizontal = 6.dp).size(36.dp)
+                    RoundButton(onClick = onClose, modifier = round.background(palette.text.copy(alpha = 0.10f), androidx.compose.foundation.shape.CircleShape)) {
+                        Icon(painterResource(R.drawable.arrow_back), stringResource(R.string.back_button_desc), tint = palette.text, modifier = androidx.compose.ui.Modifier.size(20.dp))
                     }
                 },
                 actions = {
                     val round =
                         androidx.compose.ui.Modifier
-                            .padding(horizontal = 4.dp)
-                            .size(42.dp)
+                            .padding(horizontal = 3.dp)
+                            .size(36.dp)
                             .background(palette.text.copy(alpha = 0.10f), androidx.compose.foundation.shape.CircleShape)
                     // Share makes and shares the year video.
-                    IconButton(
+                    RoundButton(
                         onClick = {
                             audioService.pause()
                             showVideo = true
                         },
                         modifier = round,
                     ) {
-                        Icon(painterResource(R.drawable.share), stringResource(R.string.year_video_title), tint = palette.text)
+                        Icon(painterResource(R.drawable.share), stringResource(R.string.year_video_title), tint = palette.text, modifier = androidx.compose.ui.Modifier.size(20.dp))
                     }
-                    IconButton(onClick = { audioService.toggleMute() }, modifier = round) {
+                    RoundButton(onClick = { audioService.toggleMute() }, modifier = round) {
                         val icon = if (isMuted) R.drawable.volume_off else R.drawable.volume_up
-                        Icon(painterResource(icon), stringResource(if (isMuted) R.string.unmute else R.string.mute), tint = palette.text)
+                        Icon(painterResource(icon), stringResource(if (isMuted) R.string.unmute else R.string.mute), tint = palette.text, modifier = androidx.compose.ui.Modifier.size(20.dp))
                     }
                     // As much room at the right edge as the back button has at the left.
                     androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.width(8.dp))
@@ -536,4 +549,22 @@ private fun WrappedProgress(
             }
         }
     }
+}
+
+/**
+ * A round top-bar button exactly as big as its modifier says. Material's IconButton grows itself
+ * to 48 dp, which made the round backs look heavy next to the heading.
+ */
+@Composable
+private fun RoundButton(
+    onClick: () -> Unit,
+    modifier: Modifier,
+    content: @Composable () -> Unit,
+) {
+    androidx.compose.foundation.layout.Box(
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+        modifier = modifier
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
+    ) { content() }
 }
