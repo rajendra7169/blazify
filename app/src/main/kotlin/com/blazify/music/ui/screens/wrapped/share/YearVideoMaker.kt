@@ -5,6 +5,9 @@
 
 package com.blazify.music.ui.screens.wrapped.share
 
+import com.blazify.music.BuildConfig
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.Mutex
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -157,26 +160,140 @@ internal class YearVideoMaker(
         theme: YearVideoTheme,
     ): YearScene = sceneFor(theme, data, fonts)
 
-    /** Makes the MP4. Returns the file and how many songs had to stay silent. */
+    /**
+     * Makes the MP4, or hands back the one already made from the same year, songs, words and
+     * look. Returns the file and how many songs had to stay silent.
+     */
     suspend fun make(
         data: YearVideoData,
         theme: YearVideoTheme,
         progress: (Phase, Float) -> Unit,
-    ): Pair<File, Int> {
-        dir.mkdirs()
-        val (pcm, silent) = YearVideoAudio(ep.downloadUtil().songReader(), File(dir, "audio")).build(data.songs) { progress(Phase.FETCHING, it) }
-        if (silent >= 3) error("Too many songs could not be fetched")
-        val out = File(dir, "Blazify-${data.year}-${theme.name.lowercase()}.mp4")
-        withContext(Dispatchers.Default) {
-            val scene = scene(data, theme)
-            YearVideoEncoder(out).encode(scene, pcm) { progress(Phase.DRAWING, it) }
+        preview: (Bitmap) -> Unit = {},
+    ): Pair<File, Int> =
+        // One video at a time: the phone has one video encoder to share, and a render that was
+        // just cancelled finishes letting go of it before the next one starts.
+        encoding.withLock {
+            ready(data, theme)?.let { return@withLock it }
+            dir.mkdirs()
+            val (pcm, silent) = soundtrack(data) { progress(Phase.FETCHING, it) }
+            if (silent >= 3) error("Too many songs could not be fetched")
+            val out = file(data, theme)
+            val part = File(dir, out.name + ".part")
+            withContext(Dispatchers.Default) {
+                YearVideoEncoder(part).encode(
+                    newScene = { scene(data, theme) },
+                    pcm = pcm,
+                    workers = workers(),
+                    height = height,
+                    progress = { progress(Phase.DRAWING, it) },
+                    onFrame = preview,
+                )
+            }
+            // Only a finished video gets its name and its key, so a cut-off one is never reused.
+            if (!part.renameTo(out)) error("Could not keep the video")
+            keyFile(out).writeText("${key(data, theme)}\n$silent")
+            out to silent
         }
-        return out to silent
+
+    /** The video of [theme] for this data if it is already made, else null. */
+    fun ready(
+        data: YearVideoData,
+        theme: YearVideoTheme,
+    ): Pair<File, Int>? {
+        val out = file(data, theme)
+        val lines = runCatching { keyFile(out).readLines() }.getOrNull() ?: return null
+        if (!out.exists() || out.length() == 0L || lines.firstOrNull() != key(data, theme)) return null
+        return out to (lines.getOrNull(1)?.toIntOrNull() ?: 0)
     }
 
-    /** Drops the fetched songs; the finished videos stay until the cache is cleared. */
+    private fun file(
+        data: YearVideoData,
+        theme: YearVideoTheme,
+    ) = File(dir, "Blazify-${data.year}-${theme.name.lowercase()}.mp4")
+
+    private fun keyFile(out: File) = File(dir, out.name + ".key")
+
+    /** Everything a video shows: when any of it changes, the old video no longer fits. */
+    private fun key(
+        data: YearVideoData,
+        theme: YearVideoTheme,
+    ): String {
+        val text =
+            buildString {
+                append(theme).append('|').append(height).append('|').append(data.year).append('|').append(data.minutes).append('|')
+                append(data.songsPlayed).append('|').append(data.artistCount).append('|').append(data.topArtist).append('|')
+                append(BuildConfig.VERSION_CODE).append('|').append(java.util.Locale.getDefault().toLanguageTag()).append('|')
+                append(data.strings.recap).append('|')
+                data.songs.forEach { sg ->
+                    append(sg.id).append(',').append(sg.title).append(',').append(sg.artist).append(',').append(sg.plays).append(',')
+                    append(sg.chorusMs).append(',').append(sg.photo != null).append(',').append(sg.cover.width).append(',')
+                    sg.lines.forEach { l -> append(l.text).append('@').append(l.start).append(';') }
+                    append('|')
+                }
+            }
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray())
+        return digest.joinToString("") { "%02x".format(it) }
+    }
+
+    /** The five choruses, fetched and mixed once and shared by every look made after. */
+    private suspend fun soundtrack(
+        data: YearVideoData,
+        progress: (Float) -> Unit,
+    ): Pair<ShortArray, Int> {
+        val songs = data.songs.joinToString { "${it.id}@${it.chorusMs}" }
+        mixed?.takeIf { it.first == songs }?.let {
+            progress(1f)
+            return it.second to it.third
+        }
+        val (pcm, silent) = YearVideoAudio(ep.downloadUtil().songReader(), File(dir, "audio")).build(data.songs, progress)
+        mixed = Triple(songs, pcm, silent)
+        return pcm to silent
+    }
+
+    /**
+     * How tall the video is, from the phone's hardware alone (never battery saver or the like, so
+     * the same phone always makes the same file): 1080p where Android rates the phone as fast
+     * for media, 540p on small phones, 720p otherwise. Status and chat apps shrink a video to
+     * about 720p anyway, and every step down draws in roughly half the time.
+     */
+    private val height: Int by lazy {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        val mem = android.app.ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
+        val small = am == null || am.isLowRamDevice || mem.totalMem < 3L * 1024 * 1024 * 1024 ||
+            Runtime.getRuntime().availableProcessors() <= 4
+        val fast = android.os.Build.VERSION.SDK_INT >= 31 &&
+            android.os.Build.VERSION.MEDIA_PERFORMANCE_CLASS >= android.os.Build.VERSION_CODES.S
+        when {
+            small -> 960
+            fast -> 1920
+            else -> 1280
+        }
+    }
+
+    /**
+     * How many frames are drawn at once: up to four, leaving two cores for the screen and the
+     * encoder; one on a phone Android calls low on memory. The workers share workers + 2 canvases
+     * (3.7 MB each at 720p, 8 MB at 1080p).
+     */
+    private fun workers(): Int {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        if (am == null || am.isLowRamDevice) return 1
+        val byCores = (Runtime.getRuntime().availableProcessors() - 2).coerceIn(1, 4)
+        val byMemory = if (am.memoryClass >= 192) 4 else 2
+        return minOf(byCores, byMemory)
+    }
+
+    /** Drops the fetched songs and the mixed soundtrack; the finished videos stay until the cache is cleared. */
     fun cleanUp() {
+        mixed = null
+        YearVideoEncoder.forgetAudio()
         File(dir, "audio").deleteRecursively()
+    }
+
+    private companion object {
+        val encoding = Mutex()
+
+        @Volatile var mixed: Triple<String, ShortArray, Int>? = null
     }
 
     private suspend fun image(

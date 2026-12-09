@@ -99,6 +99,7 @@ internal class YearVideoAudio(
     ): Pair<ShortArray, Int> =
         withContext(Dispatchers.IO) {
             dir.mkdirs()
+            val started = System.nanoTime()
             var done = 0
             val clips =
                 coroutineScope {
@@ -111,7 +112,9 @@ internal class YearVideoAudio(
                         }
                     }.awaitAll()
                 }
-            mix(clips) to clips.count { it == null }
+            val mixed = mix(clips)
+            YearVideoTimes.note("soundtrack ${YearVideoTimes.ms(started)} ms for ${songs.size} songs")
+            mixed to clips.count { it == null }
         }
 
     /** The song's bytes: the downloaded or cached copy when there is one, else fetched once. */
@@ -146,7 +149,9 @@ internal class YearVideoAudio(
         song: VideoSong,
         k: Int,
     ): FloatArray {
+        val fetchStart = System.nanoTime()
         val file = fetch(song.id)
+        YearVideoTimes.note("song ${k + 1} fetched in ${YearVideoTimes.ms(fetchStart)} ms (${file.length() / 1024} KB)")
         val a = Timeline.audioStart(k) - if (k == 0) 0f else FADE
         val b = Timeline.audioEnd(k) + if (k < 4) FADE else 0f
         // Song position at video time T: the chorus line sits exactly on the scene's cut.

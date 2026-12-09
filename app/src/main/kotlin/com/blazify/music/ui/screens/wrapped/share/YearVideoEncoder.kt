@@ -22,7 +22,15 @@ import android.opengl.GLES20
 import android.opengl.GLUtils
 import android.view.Surface
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.concurrent.Executors
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -67,10 +75,18 @@ internal fun YearScene.still(
 internal class YearVideoEncoder(
     private val out: File,
 ) {
-    private companion object {
-        const val SAMPLE_RATE = 48_000
-        const val MIME_VIDEO = MediaFormat.MIMETYPE_VIDEO_AVC
-        const val MIME_AUDIO = MediaFormat.MIMETYPE_AUDIO_AAC
+    companion object {
+        private const val SAMPLE_RATE = 48_000
+
+        /** The last soundtrack encoded, kept for the next look made from the same songs. */
+        @Volatile private var lastAudio: Pair<ShortArray, Pair<MediaFormat, List<Sample>>>? = null
+
+        fun forgetAudio() {
+            lastAudio = null
+        }
+
+        private const val MIME_VIDEO = MediaFormat.MIMETYPE_VIDEO_AVC
+        private const val MIME_AUDIO = MediaFormat.MIMETYPE_AUDIO_AAC
     }
 
     private class Sample(
@@ -79,10 +95,11 @@ internal class YearVideoEncoder(
         val flags: Int,
     )
 
-    /** 1080×1920 where the phone's encoder can do it, 720×1280 where it cannot. */
-    private fun videoFormat(): MediaFormat {
+    /** [height] lines where the phone's encoder can do it, smaller where it cannot. */
+    private fun videoFormat(height: Int): MediaFormat {
         val list = MediaCodecList(MediaCodecList.REGULAR_CODECS)
-        for ((w, h, rate) in listOf(Triple(1080, 1920, 8_000_000), Triple(720, 1280, 4_000_000))) {
+        val sizes = listOf(Triple(1080, 1920, 8_000_000), Triple(720, 1280, 5_000_000), Triple(540, 960, 3_000_000))
+        for ((w, h, rate) in sizes.filter { it.second <= height }) {
             val f = MediaFormat.createVideoFormat(MIME_VIDEO, w, h).apply {
                 setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
                 setInteger(MediaFormat.KEY_BIT_RATE, rate)
@@ -94,13 +111,46 @@ internal class YearVideoEncoder(
         error("This phone cannot make H.264 video")
     }
 
+    /**
+     * Frames are drawn by several workers at once, each with its own copy of the scene from
+     * [newScene] (a scene keeps caches and paints that are not safe to share), while this one
+     * thread hands them to the encoder in order. All GL and codec calls stay on that one thread,
+     * which owns the GL context.
+     */
     suspend fun encode(
-        scene: YearScene,
+        newScene: () -> YearScene,
         pcm: ShortArray,
+        workers: Int,
+        height: Int,
         progress: (Float) -> Unit,
+        onFrame: (Bitmap) -> Unit = {},
     ) {
-        val audio = encodeAudio(pcm)
-        val vf = videoFormat()
+        val started = System.nanoTime()
+        // The soundtrack is the same for every look: encoded once, then reused.
+        val audio = lastAudio?.takeIf { it.first === pcm }?.second ?: encodeAudio(pcm).also { lastAudio = pcm to it }
+        YearVideoTimes.note("audio ready in ${YearVideoTimes.ms(started)} ms")
+        val glThread = Executors.newSingleThreadExecutor { r -> Thread(r, "YearVideoGL") }.asCoroutineDispatcher()
+        try {
+            withContext(glThread) { encodeFrames(newScene, audio, workers.coerceAtLeast(1), height, progress, onFrame) }
+        } finally {
+            glThread.close()
+        }
+    }
+
+    private class Frame(
+        val bitmap: Bitmap,
+        val canvas: Canvas,
+    )
+
+    private suspend fun encodeFrames(
+        newScene: () -> YearScene,
+        audio: Pair<MediaFormat, List<Sample>>,
+        workers: Int,
+        height: Int,
+        progress: (Float) -> Unit,
+        onFrame: (Bitmap) -> Unit,
+    ) {
+        val vf = videoFormat(height)
         val w = vf.getInteger(MediaFormat.KEY_WIDTH)
         val h = vf.getInteger(MediaFormat.KEY_HEIGHT)
         val codec = MediaCodec.createEncoderByType(MIME_VIDEO)
@@ -112,9 +162,13 @@ internal class YearVideoEncoder(
         var started = false
         val info = MediaCodec.BufferInfo()
         val gl = Gl(input, w, h)
-        val frame = createBitmap(w, h)
-        val canvas = Canvas(frame)
-        canvas.scale(w / Timeline.W, h / Timeline.H)
+        // Canvases to draw on, shared by the workers (see the pool below).
+        val made = ArrayList<Frame>()
+        fun newFrame(): Frame {
+            val bitmap = createBitmap(w, h)
+            val canvas = Canvas(bitmap).apply { scale(w / Timeline.W, h / Timeline.H) }
+            return Frame(bitmap, canvas).also { made += it }
+        }
 
         fun drain(end: Boolean) {
             while (true) {
@@ -149,17 +203,64 @@ internal class YearVideoEncoder(
 
         try {
             val frames = (Timeline.TOTAL * Timeline.FPS).toInt()
-            for (n in 0 until frames) {
-                coroutineContext.ensureActive()
-                val t = n / Timeline.FPS.toFloat()
-                scene.draw(canvas, t)
-                gl.draw(frame, n * 1_000_000_000L / Timeline.FPS)
-                drain(false)
-                if (n % 6 == 0) progress(n / frames.toFloat())
+            val started = System.nanoTime()
+            val drawNanos = java.util.concurrent.atomic.AtomicLong()
+            var waitNanos = 0L
+            var glNanos = 0L
+            coroutineScope {
+                // Whoever is free draws the next frame, so fast cores draw more than slow ones
+                // (dealing frames out in turn made every worker wait for the slowest). A worker
+                // takes a canvas before its frame number, so the frame waited on always has one.
+                val pool = Channel<Frame>(capacity = workers + 2)
+                repeat(workers + 2) { pool.trySend(newFrame()) }
+                val drawn = Channel<Pair<Int, Frame>>(capacity = Channel.UNLIMITED)
+                val next = java.util.concurrent.atomic.AtomicInteger(0)
+                repeat(workers) {
+                    launch(Dispatchers.Default) {
+                        val scene = newScene()
+                        while (true) {
+                            val f = pool.receive()
+                            val n = next.getAndIncrement()
+                            if (n >= frames) {
+                                pool.send(f)
+                                break
+                            }
+                            val t0 = System.nanoTime()
+                            scene.draw(f.canvas, n / Timeline.FPS.toFloat())
+                            drawNanos.addAndGet(System.nanoTime() - t0)
+                            drawn.send(n to f)
+                        }
+                    }
+                }
+                // In order. Resuming after a wait comes back to this same single thread, so the GL
+                // context is always the current one.
+                val early = HashMap<Int, Frame>()
+                for (n in 0 until frames) {
+                    coroutineContext.ensureActive()
+                    val w0 = System.nanoTime()
+                    while (n !in early) {
+                        val (k, f) = drawn.receive()
+                        early[k] = f
+                    }
+                    val f = early.remove(n)!!
+                    val g0 = System.nanoTime()
+                    waitNanos += g0 - w0
+                    gl.draw(f.bitmap, n * 1_000_000_000L / Timeline.FPS)
+                    // Twice a second, a small copy for the screen to show the video taking shape.
+                    if (n % 15 == 0) runCatching { onFrame(f.bitmap.scale(f.bitmap.width / 4, f.bitmap.height / 4)) }
+                    pool.send(f)
+                    drain(false)
+                    glNanos += System.nanoTime() - g0
+                    if (n % 6 == 0) progress(n / frames.toFloat())
+                }
             }
             codec.signalEndOfInputStream()
             drain(true)
             progress(1f)
+            YearVideoTimes.note(
+                "frames ${w}x$h, $workers workers: ${YearVideoTimes.ms(started)} ms in all; drawing ${drawNanos.get() / 1_000_000 / (frames)} ms a frame, " +
+                    "upload and encode ${glNanos / 1_000_000 / frames} ms a frame, waiting for frames ${waitNanos / 1_000_000} ms",
+            )
         } finally {
             runCatching { codec.stop() }
             codec.release()
@@ -167,7 +268,7 @@ internal class YearVideoEncoder(
             input.release()
             runCatching { if (started) muxer.stop() }
             muxer.release()
-            frame.recycle()
+            made.forEach { it.bitmap.recycle() }
         }
     }
 
@@ -186,38 +287,46 @@ internal class YearVideoEncoder(
         var pos = 0 // in shorts
         var inputDone = false
         try {
-            while (true) {
+            // Feed every free input, then take every finished output, and only wait (briefly)
+            // when neither moved. Waiting 5 ms after each small piece took about 6 s for 30 s.
+            encode@ while (true) {
                 coroutineContext.ensureActive()
-                if (!inputDone) {
-                    val i = codec.dequeueInputBuffer(5_000)
-                    if (i >= 0) {
-                        val buf = codec.getInputBuffer(i)!!
-                        buf.clear()
-                        val n = minOf((buf.capacity() / 2) and 1.inv(), pcm.size - pos, 4096)
-                        val pts = (pos / 2).toLong() * 1_000_000L / SAMPLE_RATE
-                        if (n <= 0) {
-                            codec.queueInputBuffer(i, 0, 0, pts, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
-                            inputDone = true
-                        } else {
-                            buf.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(pcm, pos, n)
-                            codec.queueInputBuffer(i, 0, n * 2, pts, 0)
-                            pos += n
-                        }
+                var moved = false
+                while (!inputDone) {
+                    val i = codec.dequeueInputBuffer(0)
+                    if (i < 0) break
+                    moved = true
+                    val buf = codec.getInputBuffer(i)!!
+                    buf.clear()
+                    val n = minOf((buf.capacity() / 2) and 3.inv(), pcm.size - pos)
+                    val pts = (pos / 2).toLong() * 1_000_000L / SAMPLE_RATE
+                    if (n <= 0) {
+                        codec.queueInputBuffer(i, 0, 0, pts, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                        inputDone = true
+                    } else {
+                        buf.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(pcm, pos, n)
+                        codec.queueInputBuffer(i, 0, n * 2, pts, 0)
+                        pos += n
                     }
                 }
-                val o = codec.dequeueOutputBuffer(info, 5_000)
-                if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                    format = codec.outputFormat
-                } else if (o >= 0) {
-                    val b = codec.getOutputBuffer(o)!!
-                    if (info.size > 0 && (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
-                        val bytes = ByteArray(info.size)
-                        b.position(info.offset)
-                        b.get(bytes)
-                        samples += Sample(bytes, info.presentationTimeUs, info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM.inv())
+                var wait = if (moved) 0L else 2_000L
+                while (true) {
+                    val o = codec.dequeueOutputBuffer(info, wait)
+                    wait = 0L
+                    if (o == MediaCodec.INFO_TRY_AGAIN_LATER) break
+                    if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                        format = codec.outputFormat
+                    } else if (o >= 0) {
+                        val b = codec.getOutputBuffer(o)!!
+                        if (info.size > 0 && (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
+                            val bytes = ByteArray(info.size)
+                            b.position(info.offset)
+                            b.get(bytes)
+                            samples += Sample(bytes, info.presentationTimeUs, info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM.inv())
+                        }
+                        codec.releaseOutputBuffer(o, false)
+                        if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break@encode
                     }
-                    codec.releaseOutputBuffer(o, false)
-                    if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break
                 }
             }
         } finally {

@@ -5,6 +5,7 @@
 
 package com.blazify.music.ui.screens.wrapped.share
 
+import kotlinx.coroutines.delay
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -36,6 +37,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -51,7 +53,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,7 +69,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -98,7 +103,7 @@ private sealed interface Stage {
 
     data object Pick : Stage
 
-    data class Making(val phase: YearVideoMaker.Phase, val progress: Float) : Stage
+    data class Making(val render: YearVideoRenders.Render) : Stage
 
     data class Done(val file: File, val silent: Int) : Stage
 
@@ -121,7 +126,9 @@ fun YearVideoDialog(
     var theme by remember { mutableStateOf(YearVideoTheme.VINYL) }
     val previews = remember { mutableStateMapOf<YearVideoTheme, android.graphics.Bitmap>() }
     var job by remember { mutableStateOf<Job?>(null) }
-    var progress by remember { mutableFloatStateOf(0f) }
+    // Looks already made for this year, marked Ready in the picker.
+    val made = remember { mutableStateMapOf<YearVideoTheme, Boolean>() }
+    var previewsDone by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         val d = runCatching { maker.load(state, WrappedConstants.year()) }.onFailure { Timber.tag("YearVideo").e(it) }.getOrNull()
@@ -135,10 +142,23 @@ fun YearVideoDialog(
         withContext(Dispatchers.Default) {
             YearVideoTheme.entries.forEach { th -> previews[th] = maker.scene(d, th).still(Timeline.SONG[4] + 3.2f, 432) }
         }
+        withContext(Dispatchers.IO) { YearVideoTheme.entries.filter { maker.ready(d, it) != null } }.forEach { made[it] = true }
+        previewsDone = true
+    }
+    // The look picked starts being made while the picker is still open, once it has been the
+    // choice for a moment, so pressing Create usually finds it well under way or done.
+    LaunchedEffect(theme, previewsDone, stage is Stage.Pick) {
+        val d = data ?: return@LaunchedEffect
+        if (!previewsDone || stage !is Stage.Pick || made[theme] == true) return@LaunchedEffect
+        delay(1200)
+        YearVideoRenders.stopBackground(except = theme)
+        val r = YearVideoRenders.request(maker, d, theme, background = true)
+        if (runCatching { r.result.await() }.isSuccess) made[theme] = true
     }
     DisposableEffect(Unit) {
         onDispose {
             job?.cancel()
+            YearVideoRenders.stopAll()
             view.keepScreenOn = false
             maker.cleanUp()
         }
@@ -148,18 +168,17 @@ fun YearVideoDialog(
         val d = data ?: return
         job?.cancel()
         view.keepScreenOn = true
-        stage = Stage.Making(YearVideoMaker.Phase.FETCHING, 0f)
+        val picked = theme
+        val r = YearVideoRenders.request(maker, d, picked)
+        stage = Stage.Making(r)
         job =
             scope.launch {
                 stage =
                     try {
-                        val (file, silent) =
-                            maker.make(d, theme) { phase, p ->
-                                // Fetching is the first 35 %, drawing the rest.
-                                progress = if (phase == YearVideoMaker.Phase.FETCHING) p * .35f else .35f + p * .65f
-                                val s = Stage.Making(phase, progress)
-                                if ((stage as? Stage.Making)?.phase != phase) stage = s
-                            }
+                        val (file, silent) = r.result.await()
+                        made[picked] = true
+                        // The other looks are made behind this one, so trying another is quick.
+                        YearVideoRenders.makeOthers(maker, d, picked)
                         Stage.Done(file, silent)
                     } catch (e: CancellationException) {
                         throw e
@@ -211,34 +230,13 @@ fun YearVideoDialog(
                                 Spacer(Modifier.height(20.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                                     YearVideoTheme.entries.forEach { th ->
-                                        ThemeCard(th, previews[th], th == theme, Modifier.weight(1f)) { theme = th }
+                                        ThemeCard(th, previews[th], th == theme, made[th] == true, Modifier.weight(1f)) { theme = th }
                                     }
                                 }
                                 Spacer(Modifier.weight(1f))
                                 Pill(stringResource(R.string.year_video_create), primary = true, modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) { start() }
                             }
-                        is Stage.Making ->
-                            Centered {
-                                previews[theme]?.let {
-                                    Image(it.asImageBitmap(), null, Modifier.height(300.dp).aspectRatio(9f / 16f).clip(RoundedCornerShape(18.dp)), contentScale = ContentScale.Crop)
-                                    Spacer(Modifier.height(24.dp))
-                                }
-                                Text(
-                                    stringResource(if (s.phase == YearVideoMaker.Phase.FETCHING) R.string.year_video_fetching else R.string.year_video_drawing),
-                                    color = Color.White,
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                                Spacer(Modifier.height(12.dp))
-                                LinearProgressIndicator(
-                                    progress = { progress },
-                                    color = Amber,
-                                    trackColor = Color.White.copy(alpha = .14f),
-                                    modifier = Modifier.fillMaxWidth(.7f).height(6.dp).clip(RoundedCornerShape(3.dp)),
-                                )
-                                Spacer(Modifier.height(10.dp))
-                                Note(stringResource(R.string.year_video_keep_open))
-                            }
+                        is Stage.Making -> Making(s.render, data, previews[s.render.theme])
                         is Stage.Done -> Done(s, onAnother = { stage = Stage.Pick })
                     }
                 }
@@ -246,6 +244,87 @@ fun YearVideoDialog(
         }
     }
 }
+
+/**
+ * The wait, kept lively and honest: the video's latest frame as it is drawn, a glyph that never
+ * stops turning, a word that changes every moment, and underneath, what is really happening —
+ * which song is being fetched, which part of the video is being drawn — with the time left.
+ */
+@Composable
+private fun Making(
+    r: YearVideoRenders.Render,
+    data: YearVideoData?,
+    still: android.graphics.Bitmap?,
+) {
+    val phase by r.phase.collectAsState()
+    val progress by r.progress.collectAsState()
+    val frame by r.frame.collectAsState()
+    val verbs = stringArrayResource(R.array.year_video_verbs)
+    var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(130)
+            tick++
+        }
+    }
+    // Time left, from how fast the drawing has gone so far.
+    var drawStart by remember { mutableStateOf<Pair<Long, Float>?>(null) }
+    LaunchedEffect(phase) {
+        if (phase == YearVideoMaker.Phase.DRAWING && r.progress.value < .999f) drawStart = System.nanoTime() to r.progress.value
+    }
+    val left =
+        drawStart?.let { (t0, p0) ->
+            val secs = (System.nanoTime() - t0) / 1e9f
+            val rate = (progress - p0) / secs
+            if (secs < 2f || rate <= 0f) null else ((1f - progress) / rate).toInt().coerceAtLeast(1)
+        }
+    val drawn = ((progress - .35f) / .65f).coerceIn(0f, 1f)
+    val step =
+        when {
+            phase == YearVideoMaker.Phase.FETCHING && progress < .35f ->
+                stringResource(R.string.year_video_step_songs, (progress / .35f * 5).toInt().coerceIn(0, 4) + 1, 5)
+            drawn <= 0f -> stringResource(R.string.year_video_step_mixing)
+            drawn >= .985f -> stringResource(R.string.year_video_step_finishing)
+            else -> {
+                val t = drawn * Timeline.TOTAL
+                val k = (4 downTo 0).firstOrNull { t >= Timeline.moveStart(it) } ?: -1
+                val song = data?.songs?.getOrNull(k)
+                when {
+                    t >= Timeline.END -> stringResource(R.string.year_video_step_end)
+                    t >= Timeline.COLLECT -> stringResource(R.string.year_video_step_five)
+                    k >= 0 && song != null -> stringResource(R.string.year_video_step_song, 5 - k, song.title)
+                    else -> stringResource(R.string.year_video_step_minutes)
+                }
+            }
+        }
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        val shown = frame ?: still
+        Box(Modifier.height(300.dp).aspectRatio(9f / 16f).clip(RoundedCornerShape(18.dp)).background(Color.White.copy(alpha = .06f))) {
+            if (shown != null) Image(shown.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        }
+        Spacer(Modifier.height(26.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(GLYPHS[tick % GLYPHS.size], color = Amber, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(28.dp))
+            Text("${verbs[(tick / 12) % verbs.size]}…", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.width(10.dp))
+            Text("${(progress * 100).toInt()}%", color = Amber, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(step, color = Soft, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 24.dp))
+        Spacer(Modifier.height(14.dp))
+        LinearProgressIndicator(
+            progress = { progress },
+            color = Amber,
+            trackColor = Color.White.copy(alpha = .14f),
+            modifier = Modifier.fillMaxWidth(.7f).height(6.dp).clip(RoundedCornerShape(3.dp)),
+        )
+        Spacer(Modifier.height(10.dp))
+        Note(if (left != null) stringResource(R.string.year_video_left, left) else stringResource(R.string.year_video_keep_open))
+    }
+}
+
+/** Turns like a spark: out, then back in. */
+private val GLYPHS = listOf("·", "✢", "✳", "✶", "✻", "✽", "✻", "✶", "✳", "✢")
 
 @Composable
 private fun Done(
@@ -297,6 +376,7 @@ private fun ThemeCard(
     theme: YearVideoTheme,
     preview: android.graphics.Bitmap?,
     selected: Boolean,
+    ready: Boolean,
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
@@ -322,6 +402,22 @@ private fun ThemeCard(
                 Image(preview.asImageBitmap(), name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             } else {
                 CircularProgressIndicator(color = Amber, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
+            }
+            // Already made: Create shows it at once.
+            if (ready) {
+                Text(
+                    stringResource(R.string.year_video_ready),
+                    color = Ink,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(6.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(Amber)
+                            .padding(horizontal = 8.dp, vertical = 2.dp),
+                )
             }
         }
         Spacer(Modifier.height(8.dp))

@@ -1701,7 +1701,9 @@
 
     <!-- Year in Music video (Wrapped share) -->
     <string name="year_video_make">Make my year video</string>
+    <string name="wrapped_share_video">Share your year video</string>
     <string name="year_video_title">Your year as a video</string>
+    <string name="year_video_ready">Ready</string>
     <string name="year_video_intro">30 seconds of your top five songs, with their real sound and lyrics. Pick a look.</string>
     <string name="year_video_theme_vinyl">Vinyl</string>
     <string name="year_video_theme_neon">Neon</string>
@@ -1711,6 +1713,28 @@
     <string name="year_video_fetching">Fetching the songs</string>
     <string name="year_video_drawing">Drawing your video</string>
     <string name="year_video_keep_open">Keep Blazify open until it\'s done.</string>
+    <string name="year_video_step_songs">Getting song %1$d of %2$d</string>
+    <string name="year_video_step_mixing">Mixing the soundtrack</string>
+    <string name="year_video_step_minutes">Counting your minutes</string>
+    <string name="year_video_step_song">Drawing #%1$d · %2$s</string>
+    <string name="year_video_step_five">Lining up your top five</string>
+    <string name="year_video_step_end">Signing off your year</string>
+    <string name="year_video_step_finishing">Finishing the video</string>
+    <string name="year_video_left">About %d s left</string>
+    <string-array name="year_video_verbs">
+        <item>Spinning</item>
+        <item>Mixing</item>
+        <item>Grooving</item>
+        <item>Tuning</item>
+        <item>Layering</item>
+        <item>Beat-matching</item>
+        <item>Polishing</item>
+        <item>Remixing</item>
+        <item>Humming along</item>
+        <item>Pressing the record</item>
+        <item>Turning it up</item>
+        <item>Adding sparkle</item>
+    </string-array>
     <string name="year_video_done">Your video is ready</string>
     <string name="year_video_share">Share</string>
     <string name="year_video_save">Save to gallery</string>
