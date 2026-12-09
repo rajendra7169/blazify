@@ -208,42 +208,11 @@ fun BlazeHomeHeader(
         // to take only the theme's primary and darken it, so it never quite
         // matched the player below it. It reads the same colours from the same
         // artwork now, and falls back to the theme's primary when nothing plays.
-        val context = LocalContext.current
-        val playerConnection = LocalPlayerConnection.current
-        val mediaMetadata = playerConnection?.mediaMetadata?.collectAsState()?.value
-        var artColors by remember { mutableStateOf<List<Color>>(emptyList()) }
-        LaunchedEffect(mediaMetadata?.id) {
-            val url = mediaMetadata?.thumbnailUrl
-            if (url == null) {
-                artColors = emptyList()
-                return@LaunchedEffect
-            }
-            val extracted =
-                withContext(Dispatchers.IO) {
-                    val request =
-                        ImageRequest.Builder(context)
-                            .data(url)
-                            .size(100, 100)
-                            .allowHardware(false)
-                            .build()
-                    val bitmap = runCatching { context.imageLoader.execute(request) }.getOrNull().loadedBitmap()
-                        ?: return@withContext emptyList()
-                    val palette =
-                        withContext(Dispatchers.Default) {
-                            Palette.from(bitmap).maximumColorCount(8).resizeBitmapArea(100 * 100).generate()
-                        }
-                    PlayerColorExtractor.extractGradientColors(palette = palette, fallbackColor = 0xFF000000.toInt())
-                }
-            artColors = extracted
-        }
-        // Only the artwork's colour is borrowed, not the player's whole gradient: that
-        // one runs down to black to melt into a full screen, and on this card its dark
-        // end melted into the page instead. The card keeps its own shape, its colour
-        // and the same colour a little darker, so both ends stay lit.
-        val cardStart = artColors.firstOrNull() ?: MaterialTheme.colorScheme.primary
-        val cardColors = listOf(cardStart, lerp(cardStart, Color.Black, if (isDark) 0.30f else 0.20f))
-        val cardEnd = cardColors.last()
-        val onCard = if (cardStart.luminance() > 0.6f) Color.Black else Color.White
+        val songColors = rememberSongColors(isDark)
+        val cardStart = songColors.start
+        val cardEnd = songColors.end
+        val cardColors = listOf(cardStart, cardEnd)
+        val onCard = songColors.ink
         // The buttons' fill: the card's colour where they sit, darkened (or lightened
         // under dark text). Solid, because a shadow shows through a see-through fill.
         val cardMiddle = lerp(cardStart, cardEnd, 0.5f)
@@ -371,22 +340,18 @@ fun BlazeHomeHeader(
                 )
             }
 
-            val songStart by animateColorAsState(cardStart, tween(500), label = "recognizeStart")
-            val songEnd by animateColorAsState(cardEnd, tween(500), label = "recognizeEnd")
-            val songInk by animateColorAsState(onCard, tween(500), label = "recognizeInk")
+            val song = animated(songColors)
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(SearchRowHeight)
-                    .shadow(6.dp, CircleShape, ambientColor = songStart, spotColor = songStart)
-                    .clip(CircleShape)
-                    .background(Brush.linearGradient(listOf(songStart, songEnd)))
+                    .songFill(song, CircleShape)
                     .clickable(onClick = onMicClick),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.sound_wave),
                     contentDescription = stringResource(R.string.recognize_music),
-                    tint = songInk,
+                    tint = song.ink,
                     modifier = Modifier.size(24.dp),
                 )
             }

@@ -547,8 +547,12 @@ fun NavGraphBuilder.navigationBuilder(
         LoginScreen(navController)
     }
 
-    composable("wrapped") {
-        WrappedScreen()
+    // ?video=true opens it on the last page with the year video maker up (the Home card's Video).
+    composable(
+        route = "wrapped?video={video}",
+        arguments = listOf(navArgument("video") { type = NavType.BoolType; defaultValue = false }),
+    ) { entry ->
+        WrappedScreen(startWithVideo = entry.arguments?.getBoolean("video") == true)
     }
 
     composable("equalizer") {

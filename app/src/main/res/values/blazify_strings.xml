@@ -662,6 +662,10 @@
     <string name="wrapped_year">2025</string>
     <string name="wrapped_ready_title">YOUR WRAPPED IS READY!</string>
     <string name="wrapped_ready_subtitle">Time to see what you loved all this year…</string>
+    <string name="wrapped_card_minutes">%1$s minutes</string>
+    <string name="wrapped_card_top_artist">%1$s on top</string>
+    <string name="wrapped_card_video">Video</string>
+    <string name="wrapped_card_hide">Hide Wrapped for this year</string>
     <string name="wrapped_thank_you">Thank you for listening!</string>
     <string name="wrapped_special_thanks">Made with ❤️ for music lovers</string>
     <string name="wrapped_close">Close Wrapped</string>

@@ -837,11 +837,6 @@ fun HomeScreen(
     val scrollToTop =
         backStackEntry?.savedStateHandle?.getStateFlow("scrollToTop", false)?.collectAsStateWithLifecycle()
 
-    val wrappedDismissed by backStackEntry
-        ?.savedStateHandle
-        ?.getStateFlow("wrapped_seen", false)
-        ?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(false) }
-
     var randomSeed by rememberSaveable { mutableLongStateOf(System.currentTimeMillis()) }
 
     LaunchedEffect(isRefreshing) {
@@ -851,15 +846,6 @@ fun HomeScreen(
     }
 
     val foundInSettings = stringResource(R.string.found_in_settings_content)
-    LaunchedEffect(wrappedDismissed) {
-        if (wrappedDismissed) {
-            viewModel.markWrappedAsSeen()
-            scope.launch {
-                snackbarHostState.showSnackbar(foundInSettings)
-            }
-            backStackEntry?.savedStateHandle?.set("wrapped_seen", false) // Reset the value
-        }
-    }
 
     LaunchedEffect(scrollToTop?.value) {
         if (scrollToTop?.value == true) {
@@ -1609,9 +1595,21 @@ fun HomeScreen(
                 if (selectedChip == null) {
                     item(key = "wrapped_card") {
                         AnimatedVisibility(visible = shouldShowWrappedCard) {
+                            val wallCovers =
+                                remember(wrappedState.topSongs) {
+                                    wrappedState.topSongs.map { it.thumbnailUrl }.filter { it.isNotBlank() }.distinct().take(15)
+                                }
                             com.blazify.music.ui.screens.wrapped.components.WrappedHomeCard(
                                 ready = isWrappedDataReady,
+                                covers = wallCovers,
+                                minutes = wrappedState.totalMinutes,
+                                topArtist = wrappedState.topArtists.firstOrNull()?.artist?.name,
                                 onOpen = { navController.navigate("wrapped") },
+                                onVideo = { navController.navigate("wrapped?video=true") },
+                                onHide = {
+                                    viewModel.markWrappedAsSeen()
+                                    scope.launch { snackbarHostState.showSnackbar(foundInSettings) }
+                                },
                             )
                         }
                     }

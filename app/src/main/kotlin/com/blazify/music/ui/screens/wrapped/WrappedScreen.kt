@@ -103,22 +103,23 @@ sealed class WrappedScreenType {
 }
 
 @Composable
-fun WrappedScreen() {
+fun WrappedScreen(startWithVideo: Boolean = false) {
     val navController = LocalNavController.current
     val context = LocalContext.current
     val manager = remember { provideWrappedManager(context) }
 
     CompositionLocalProvider(LocalWrappedManager provides manager) {
-        WrappedScreenContent()
+        WrappedScreenContent(startWithVideo)
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun WrappedScreenContent() {
+fun WrappedScreenContent(startWithVideo: Boolean = false) {
     val navController = LocalNavController.current
+    // Closing Wrapped leaves its card on Home for the rest of the season, so it can be opened
+    // again (people wrote in when it vanished after one look). The card's own ✕ hides it.
     val onClose: () -> Unit = {
-        navController.previousBackStackEntry?.savedStateHandle?.set("wrapped_seen", true)
         navController.popBackStack()
     }
     BackHandler(onBack = onClose)
@@ -203,12 +204,25 @@ fun WrappedScreenContent() {
         manager.prepare()
     }
 
+    // Opened from the Home card's Video: straight to the last page with the video maker up,
+    // once the year has been counted. Only the first time, not again after turning the phone.
+    var videoOpened by rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    LaunchedEffect(startWithVideo, state.isDataReady) {
+        if (startWithVideo && !videoOpened && state.isDataReady) {
+            videoOpened = true
+            showVideo = true
+            audioService.pause()
+            pagerState.scrollToPage(screens.lastIndex)
+        }
+    }
+
     LaunchedEffect(pagerState, state.trackMap) {
         if (state.trackMap.isEmpty()) return@LaunchedEffect
 
         snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
             val screen = screens.getOrNull(page)
-            audioService.playTrack(state.trackMap[screen])
+            // The video maker plays the songs itself; nothing should start under it.
+            if (!showVideo) audioService.playTrack(state.trackMap[screen])
         }
     }
 
