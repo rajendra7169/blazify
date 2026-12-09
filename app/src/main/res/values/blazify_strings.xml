@@ -1806,7 +1806,7 @@
     <string name="lyric_range_listen">Listen</string>
     <string name="lyric_range_stop">Stop</string>
     <string name="lyric_range_no_words">No words in this part. Move it over the lyrics.</string>
-    <string name="lyric_range_hint">Drag the ends, or the middle to move the whole part. Up to 60 s.</string>
+    <string name="lyric_range_hint">Drag an end to change it, or the middle to move it. Up to 60 s.</string>
     <plurals name="lyric_range_lines">
         <item quantity="one">%d line</item>
         <item quantity="other">%d lines</item>

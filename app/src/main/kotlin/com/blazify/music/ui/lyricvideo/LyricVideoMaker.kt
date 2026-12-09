@@ -65,6 +65,9 @@ internal data class LyricClip(
         const val MIN_MS = 6_000L
         const val MAX_MS = 30_000L
 
+        /** A line counts as still being sung this long at most: past it is music before the next. */
+        const val SUNG_MAX_MS = 8_000L
+
         fun usable(e: LyricsEntry) = e.text.any { it.isLetterOrDigit() }
 
         /** True when the lyrics carry times, so a video can follow them. */
@@ -139,7 +142,7 @@ internal data class LyricClip(
             val lines =
                 entries.indices.filter { i ->
                     val e = entries[i]
-                    usable(e) && (durationMs <= 0 || e.time < durationMs) && e.time < end - 1_000 && lineEnd(entries, i) > start + 500
+                    usable(e) && (durationMs <= 0 || e.time < durationMs) && e.time < end - 1_000 && minOf(lineEnd(entries, i), e.time + SUNG_MAX_MS) > start + 500
                 }
             if (lines.isEmpty()) return null
             return LyricClip(start, end, lines)

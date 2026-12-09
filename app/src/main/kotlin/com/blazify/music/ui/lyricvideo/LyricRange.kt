@@ -9,8 +9,10 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -181,10 +183,11 @@ internal fun RangePanel(
             onStart = ::setStart,
             onEnd = ::setEnd,
             onSlide = ::slide,
+            onJump = { ms -> slide(ms - from) },
             onDone = { which ->
                 when (which) {
-                    Grab.START -> commit(snapStart(from).coerceAtMost(to - ClipEdits.RANGE_MIN), to)
-                    Grab.END -> commit(from, snapEnd(to).coerceAtLeast(from + ClipEdits.RANGE_MIN))
+                    Grab.START -> commit(snapStart(from).coerceIn(to - ClipEdits.RANGE_MAX, to - ClipEdits.RANGE_MIN), to)
+                    Grab.END -> commit(from, snapEnd(to).coerceIn(from + ClipEdits.RANGE_MIN, minOf(songMs, from + ClipEdits.RANGE_MAX)))
                     Grab.BOTH -> commit(from, to)
                 }
             },
@@ -232,6 +235,7 @@ private fun RangeBar(
     onStart: (Long) -> Unit,
     onEnd: (Long) -> Unit,
     onSlide: (Long) -> Unit,
+    onJump: (Long) -> Unit,
     onDone: (Grab) -> Unit,
 ) {
     val cs = MaterialTheme.colorScheme
@@ -239,7 +243,7 @@ private fun RangeBar(
     val inset = with(density) { 16.dp.toPx() }
     val reach = with(density) { 28.dp.toPx() }
     val cur by rememberUpdatedState(from to to)
-    val calls by rememberUpdatedState(listOf(onStart, onEnd, onSlide))
+    val calls by rememberUpdatedState(listOf(onStart, onEnd, onSlide, onJump))
     val done by rememberUpdatedState(onDone)
     val start = stringResource(R.string.lyric_range_start)
     val label = start + " " + clock(from) + ", " + stringResource(R.string.lyric_range_end) + " " + clock(to)
@@ -250,48 +254,46 @@ private fun RangeBar(
             .semantics { contentDescription = label }
             .pointerInput(songMs) {
                 fun msAt(x: Float) = ((x - inset) / (size.width - 2 * inset) * songMs).toLong().coerceIn(0, songMs)
-                detectTapGestures { p ->
-                    val (f, t) = cur
-                    val ms = msAt(p.x)
-                    if (abs(ms - f) <= abs(ms - t)) {
-                        calls[0](ms)
-                        done(Grab.START)
-                    } else {
-                        calls[1](ms)
-                        done(Grab.END)
-                    }
-                }
-            }.pointerInput(songMs) {
-                fun msAt(x: Float) = ((x - inset) / (size.width - 2 * inset) * songMs).toLong().coerceIn(0, songMs)
                 fun xAt(ms: Long) = inset + (size.width - 2 * inset) * ms / songMs
-                var grab = Grab.BOTH
-                var last = 0L
-                detectHorizontalDragGestures(
-                    onDragStart = { p ->
-                        val (f, t) = cur
-                        val df = abs(p.x - xAt(f))
-                        val dt = abs(p.x - xAt(t))
-                        grab =
-                            when {
-                                df <= reach && df <= dt -> Grab.START
-                                dt <= reach -> Grab.END
-                                p.x > xAt(f) && p.x < xAt(t) -> Grab.BOTH
-                                df < dt -> Grab.START
-                                else -> Grab.END
-                            }
-                        last = msAt(p.x)
-                    },
-                    onDragEnd = { done(grab) },
-                    onDragCancel = { done(grab) },
-                ) { change, _ ->
-                    change.consume()
-                    val ms = msAt(change.position.x)
-                    when (grab) {
-                        Grab.START -> calls[0](ms)
-                        Grab.END -> calls[1](ms)
-                        Grab.BOTH -> calls[2](ms - last)
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    val (f, t) = cur
+                    val df = abs(down.position.x - xAt(f))
+                    val dt = abs(down.position.x - xAt(t))
+                    // The nearer end when the finger lands on one; otherwise the whole part.
+                    val grab =
+                        when {
+                            df <= reach && df < dt -> Grab.START
+                            dt <= reach -> Grab.END
+                            df <= reach -> Grab.START
+                            else -> Grab.BOTH
+                        }
+                    var last = msAt(down.position.x)
+                    val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                    if (drag == null) {
+                        // No drag: a tap moves the part to start there (an end tapped stays put).
+                        val up = currentEvent.changes.firstOrNull { it.id == down.id }
+                        if (up != null && !up.pressed && grab == Grab.BOTH) {
+                            calls[3](last)
+                            done(Grab.BOTH)
+                        }
+                        return@awaitEachGesture
                     }
-                    last = ms
+                    fun move(x: Float) {
+                        val ms = msAt(x)
+                        when (grab) {
+                            Grab.START -> calls[0](ms)
+                            Grab.END -> calls[1](ms)
+                            Grab.BOTH -> calls[2](ms - last)
+                        }
+                        last = ms
+                    }
+                    move(drag.position.x)
+                    horizontalDrag(drag.id) { change ->
+                        change.consume()
+                        move(change.position.x)
+                    }
+                    done(grab)
                 }
             },
     ) {
@@ -304,7 +306,7 @@ private fun RangeBar(
         drawRoundRect(cs.primary, Offset(x(from), trackY - trackH / 2), Size(x(to) - x(from), trackH), r)
         // A tick where each line starts: the lines in the part stand out.
         val tickTop = 6.dp.toPx()
-        val tickBottom = trackY - trackH / 2 - 6.dp.toPx()
+        val tickBottom = trackY - 18.dp.toPx()
         ticks.forEach { t ->
             val on = t in from until to
             drawLine(
@@ -317,9 +319,12 @@ private fun RangeBar(
         if (head in from..to) {
             drawLine(cs.onSurface, Offset(x(head), trackY - 12.dp.toPx()), Offset(x(head), trackY + 12.dp.toPx()), strokeWidth = 3.dp.toPx())
         }
+        // Slim upright handles, so the two ends of a short part never cover each other.
+        val hw = 6.dp.toPx()
+        val hh = 28.dp.toPx()
         listOf(from, to).forEach { ms ->
-            drawCircle(cs.onPrimary, 12.dp.toPx(), Offset(x(ms), trackY))
-            drawCircle(cs.primary, 9.dp.toPx(), Offset(x(ms), trackY))
+            drawRoundRect(cs.onPrimary, Offset(x(ms) - hw / 2 - 2.dp.toPx(), trackY - hh / 2 - 2.dp.toPx()), Size(hw + 4.dp.toPx(), hh + 4.dp.toPx()), CornerRadius(hw))
+            drawRoundRect(cs.primary, Offset(x(ms) - hw / 2, trackY - hh / 2), Size(hw, hh), CornerRadius(hw / 2))
         }
     }
 }

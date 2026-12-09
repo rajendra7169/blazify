@@ -76,6 +76,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
@@ -288,7 +289,7 @@ fun LyricVideoDialog(
         withContext(Dispatchers.Default) { specs.forEach { sp -> previews[sp.id] = stillOf(d, sp) } }
         withContext(Dispatchers.IO) { specs.filter { maker.ready(d, it) != null } }.forEach { made[it.id] = true }
         if (moved) {
-            runCatching { maker.prepare(d) }.onFailure { Timber.tag("LyricVideo").w(it, "No beats") }
+            runCatching { maker.prepare(d) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it else Timber.tag("LyricVideo").w(it, "No beats") }
             previews.keys.filter { it.startsWith("custom") }.forEach { previews.remove(it) }
             beatsReady = true
         }
@@ -366,6 +367,17 @@ fun LyricVideoDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
         val cs = MaterialTheme.colorScheme
+        // The bar icons dark on a light screen, light on a dark one.
+        val lightScreen = cs.surface.luminance() > .5f
+        val dialogView = LocalView.current
+        LaunchedEffect(lightScreen) {
+            (dialogView.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.let { w ->
+                androidx.core.view.WindowCompat.getInsetsController(w, w.decorView).apply {
+                    isAppearanceLightStatusBars = lightScreen
+                    isAppearanceLightNavigationBars = lightScreen
+                }
+            }
+        }
         Box(Modifier.fillMaxSize().background(cs.surface).safeDrawingPadding()) {
             Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
@@ -545,23 +557,24 @@ private fun Pick(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth > maxHeight && maxWidth >= 560.dp
         if (wide) {
-            // Side by side: the video on the left, as big as the height allows; the choices on the right.
+            // Side by side: the video and Make on the left, as big as the height allows; the looks
+            // and tools on the right, with the whole height to scroll in.
             val paneW = maxWidth * .42f
-            val (pw, ph) = fit(paneW - 8.dp, maxHeight - (if (custom) 64.dp else 16.dp), spec.frameH)
+            val (pw, ph) = fit(paneW - 8.dp, maxHeight - (if (custom) 64.dp else 16.dp) - 104.dp, spec.frameH)
             Row(Modifier.fillMaxSize()) {
-                Column(Modifier.width(paneW).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Preview(Modifier.size(pw, ph))
-                    if (custom) SizeRow(ed)
-                }
-                Spacer(Modifier.width(16.dp))
-                Column(Modifier.weight(1f).fillMaxHeight()) {
-                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                        Spacer(Modifier.height(4.dp))
-                        Cards(68.dp)
-                        Spacer(Modifier.height(16.dp))
-                        Tools()
+                Column(Modifier.width(paneW).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                        Preview(Modifier.size(pw, ph))
+                        if (custom) SizeRow(ed)
                     }
                     MakeBar()
+                }
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+                    Spacer(Modifier.height(4.dp))
+                    Cards(60.dp)
+                    Spacer(Modifier.height(16.dp))
+                    Tools()
                 }
             }
         } else {
