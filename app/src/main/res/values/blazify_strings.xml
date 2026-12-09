@@ -1741,7 +1741,7 @@
     <string name="lyric_video_look_custom">Your style</string>
     <string name="lyric_video_text_style">Text animation</string>
     <string name="lyric_video_photos">Your photos</string>
-    <string name="lyric_video_photos_hint">Add up to %d. A new one comes with every line.</string>
+    <string name="lyric_video_photos_hint">Add up to %d. They change on the song\'s beat.</string>
     <string name="lyric_video_photos_add">Add photos</string>
     <string name="lyric_video_photo_remove">Remove photo</string>
     <string name="lyric_video_text_hint">Drag the words to move them. Pinch or use A− and A+ to resize.</string>

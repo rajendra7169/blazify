@@ -74,6 +74,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -389,11 +392,13 @@ private fun Pick(
     onMake: () -> Unit,
 ) {
     val scroll = rememberScrollState()
-    // Picking Your style brings its photos and animations into view.
+    val gap = with(LocalDensity.current) { 10.dp.roundToPx() }
+    var panelTop by remember { mutableIntStateOf(0) }
+    // Picking Your style scrolls its preview up to the top, whole, with the choices below it.
     LaunchedEffect(look) {
         if (look == LyricVideoLook.CUSTOM) {
-            delay(60)
-            scroll.animateScrollTo(scroll.maxValue)
+            delay(80)
+            scroll.animateScrollTo((panelTop - gap).coerceIn(0, scroll.maxValue))
         }
     }
     Column(Modifier.fillMaxSize()) {
@@ -430,7 +435,7 @@ private fun Pick(
                 }
             }
             if (look == LyricVideoLook.CUSTOM && data != null) {
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(22.dp).onGloballyPositioned { panelTop = it.positionInParent().y.toInt() + it.size.height })
                 StylePanel(
                     data = data,
                     maker = maker,

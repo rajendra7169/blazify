@@ -122,9 +122,31 @@ internal class YearVideoAudio(
         val f = File(dir, "${id.hashCode()}.audio")
         if (f.length() > 0) return f
         val tmp = File(dir, "${id.hashCode()}.part")
+        try {
+            copy(id, tmp, fresh = false)
+        } catch (e: java.io.IOException) {
+            // The player's copy had a hole and nothing to fill it from: once more, with the
+            // song's address looked up first.
+            Timber.tag("YearVideo").w(e, "Song read failed, asking for its address")
+            tmp.delete()
+            copy(id, tmp, fresh = true)
+        }
+        tmp.renameTo(f)
+        return f
+    }
+
+    private suspend fun copy(
+        id: String,
+        tmp: File,
+        fresh: Boolean,
+    ) {
         val src = reader.createDataSource()
         try {
-            src.open(DataSpec.Builder().setUri(id).setKey(id).build())
+            src.open(
+                DataSpec.Builder().setUri(id).setKey(id).apply {
+                    if (fresh) setCustomData(com.blazify.music.playback.DownloadUtil.FRESH_ADDRESS)
+                }.build(),
+            )
             tmp.outputStream().use { out ->
                 val buf = ByteArray(64 * 1024)
                 var total = 0L
@@ -140,8 +162,6 @@ internal class YearVideoAudio(
         } finally {
             runCatching { src.close() }
         }
-        tmp.renameTo(f)
-        return f
     }
 
     /** Decodes the part of the song heard in the video, resampled to 48 kHz stereo floats. */
