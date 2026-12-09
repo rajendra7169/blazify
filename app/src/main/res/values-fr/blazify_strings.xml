@@ -1541,4 +1541,28 @@
     <string name="report_problem_show">Voir tout ce qui est envoyé</string>
     <string name="report_problem_hide">Masquer les détails</string>
     <string name="report_problem_copied">Le rapport a été copié. Collez-le dans votre message, vous n\'avez rien d\'autre à faire.</string>
+    <string name="report_problem_paste_in_issue">Le rapport a été copié. Collez-le dans la zone de description.</string>
+    <string name="whats_new_wrapped_title">Votre année, <annotation type="accent">Rétrospective</annotation></string>
+    <string name="whats_new_wrapped_desc">Vos morceaux préférés s\'enchaînent en un mix fluide et chaque page vibre au rythme de la musique. Accédez-y depuis la carte de la page d\'accueil.</string>
+    <string name="whats_new_year_video_title">Votre année en <annotation type="accent">vidéo</annotation></string>
+    <string name="whats_new_year_video_desc">30 secondes de vos cinq morceaux préférés, avec leur son original et leurs paroles. Partagez-les depuis la carte de vœux.</string>
+    <string name="whats_new_together_page_title">Un nouveau <annotation type="accent">Blaze Ensemble</annotation></string>
+    <string name="whats_new_together_page_desc">Organisez ou rejoignez une session en un seul clic, collez un code ou un lien, et voyez d\'un seul coup d\'œil qui est à l\'écoute.</string>
+    <string name="whats_new_languages_desc">Tous les écrans sont désormais disponibles en suédois, finnois, norvégien, tamoul, télougou, malayalam, pendjabi, persan, malais et bien d\'autres langues encore.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 langues supplémentaires</annotation></string>
+    <string name="whats_new_report_title">Rapports qui <annotation type="accent">s\'expliquent</annotation></string>
+    <string name="whats_new_report_desc">Un simple clic permet de savoir ce qui n\'a pas fonctionné, et le rapport contient les informations nécessaires pour y remédier, sans aucune donnée confidentielle.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Moins d\'arrêts</annotation>, plus de musique</string>
+    <string name="whats_new_fewer_stops_desc">Les fichiers téléchargés conservent leurs pochettes hors ligne, les fichiers endommagés sont téléchargés à nouveau et les tapotements rapides n\'interrompent plus la lecture d\'un morceau.</string>
+    <string name="year_video_make">Faites ma vidéo de l\'année</string>
+    <string name="wrapped_share_video">Partager votre vidéo de l\'année</string>
+    <string name="year_video_title">Votre année en vidéo</string>
+    <string name="year_video_ready">Prêt</string>
+    <string name="year_video_intro">30 secondes de vos cinq morceaux préférés, avec leur son original et leurs paroles. Choisissez un look.</string>
+    <string name="year_video_theme_vinyl">Vinyle</string>
+    <string name="year_video_theme_neon">Néon</string>
+    <string name="year_video_theme_paper">Papier</string>
+    <string name="year_video_create">Créer une vidéo</string>
+    <string name="year_video_getting_ready">Préparation de vos morceaux…</string>
+    <string name="year_video_fetching">Récupération des morceaux</string>
 </resources>
