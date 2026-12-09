@@ -1766,6 +1766,10 @@
     <string name="lyric_tool_length">Length</string>
     <string name="lyric_tool_timing">Timing</string>
     <string name="lyric_tool_words">Words</string>
+    <string name="lyric_tool_look">Looks</string>
+    <string name="lyric_tool_sound">Sound</string>
+    <string name="lyric_tool_size">Size</string>
+    <string name="lyric_tool_close">Close tool</string>
     <string name="lyric_speed">Speed</string>
     <string name="lyric_speed_slow">Slow</string>
     <string name="lyric_speed_normal">Normal</string>

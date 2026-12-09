@@ -18,6 +18,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -34,12 +35,14 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -81,10 +84,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
@@ -187,7 +187,8 @@ fun LyricVideoDialog(
     var step by remember { mutableStateOf<Step>(Step.Loading) }
     var data by remember { mutableStateOf<LyricVideoData?>(null) }
     var look by remember { mutableStateOf(LyricVideoLook.COVER) }
-    var tool by remember { mutableStateOf(if (request.direct) LyricTool.LENGTH else LyricTool.ANIMATION) }
+    // The tool open over the bar at the foot; none open gives the preview all the room.
+    var tool by remember { mutableStateOf<LyricTool?>(if (request.direct) LyricTool.LENGTH else LyricTool.LOOK) }
     // True once the song's sound is in and its beats found: previews then change on the beat.
     var beatsReady by remember { mutableStateOf(false) }
     var addingPhotos by remember { mutableStateOf(false) }
@@ -391,24 +392,30 @@ fun LyricVideoDialog(
             }
         }
         Box(Modifier.fillMaxSize().background(cs.surface).safeDrawingPadding()) {
-            Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+            Column(Modifier.fillMaxSize()) {
+                // Close on the left, Make video on the right, where CapCut keeps Export.
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(56.dp).padding(start = 4.dp, end = 12.dp)) {
+                    IconButton(onClick = onDismiss) {
+                        Icon(painterResource(R.drawable.close), stringResource(R.string.close), tint = cs.onSurface)
+                    }
                     Text(
                         stringResource(R.string.lyric_video_title),
                         color = cs.onSurface,
-                        fontSize = 20.sp,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).padding(start = 4.dp),
                     )
-                    if (step is Step.Pick && ed.history.isNotEmpty()) {
-                        IconButton(onClick = { ed.undo() }) {
-                            Icon(painterResource(R.drawable.lyric_undo), stringResource(R.string.undo), tint = cs.onSurface)
+                    if (step is Step.Pick && data != null) {
+                        Button(
+                            onClick = { start() },
+                            shape = RoundedCornerShape(50),
+                            contentPadding = PaddingValues(horizontal = 18.dp),
+                            modifier = Modifier.height(40.dp),
+                        ) {
+                            Text(stringResource(R.string.year_video_create), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                         }
-                    }
-                    IconButton(onClick = onDismiss) {
-                        Icon(painterResource(R.drawable.close), stringResource(R.string.close), tint = cs.onSurface)
                     }
                 }
                 AnimatedContent(
@@ -417,11 +424,12 @@ fun LyricVideoDialog(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     label = "step",
                 ) { _ ->
+                    val padded = Modifier.fillMaxSize().padding(horizontal = 20.dp)
                     when (val s = step) {
                         Step.Loading -> Centered { CircularProgressIndicator(color = cs.primary) }
                         Step.NoTiming -> Centered { Message(stringResource(R.string.lyric_video_no_timing)) }
                         Step.Failed ->
-                            Centered {
+                            Centered(padded) {
                                 Message(stringResource(R.string.year_video_failed))
                                 Spacer(Modifier.height(20.dp))
                                 Button(onClick = { if (data != null) step = Step.Pick else onDismiss() }) {
@@ -459,13 +467,13 @@ fun LyricVideoDialog(
                                     onAddPhotos = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                                     colours = colours,
                                     fonts = fonts,
-                                    onMake = { start() },
                                 )
                             }
                         }
-                        is Step.Making -> Making(s.render, data, s.frameH)
+                        is Step.Making -> Box(padded) { Making(s.render, data, s.frameH) }
                         is Step.Done ->
                             Done(
+                                modifier = padded,
                                 file = s.file,
                                 frameH = s.frameH,
                                 startAt = if (withSound) null else data?.songStartMs,
@@ -489,6 +497,11 @@ private fun fit(
     return height / ratio to height
 }
 
+/**
+ * The editor, CapCut style: the video big on top, the tools in a bar at the foot, and the one
+ * open in a panel just above the bar; tapping it again, or the tick, closes it. Wide screens keep
+ * the video on the left and the panel and bar on the right.
+ */
 @Composable
 private fun Pick(
     request: LyricVideoRequest,
@@ -497,8 +510,8 @@ private fun Pick(
     look: LyricVideoLook,
     onLook: (LyricVideoLook) -> Unit,
     ed: LyricEditorState,
-    tool: LyricTool,
-    onTool: (LyricTool) -> Unit,
+    tool: LyricTool?,
+    onTool: (LyricTool?) -> Unit,
     specOf: (LyricVideoLook) -> LyricSpec,
     previews: Map<String, Bitmap>,
     made: Map<String, Boolean>,
@@ -510,20 +523,18 @@ private fun Pick(
     onAddPhotos: () -> Unit,
     colours: List<Int>,
     fonts: List<Pair<LyricFont, FontFamily?>>,
-    onMake: () -> Unit,
 ) {
     val cs = MaterialTheme.colorScheme
     val custom = look == LyricVideoLook.CUSTOM
     val photo = look == LyricVideoLook.PHOTOS
-    val styled = custom || photo
     val tools = LyricTool.of(look)
-    // Your style's own tools only show for it; the others fall back to Length.
-    val shown = if (tool in tools) tool else LyricTool.LENGTH
+    // A tool the new look does not have closes.
+    val shown = tool?.takeIf { it in tools }
     val spec = specOf(look)
 
     @Composable
     fun Cards(cardW: Dp) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
             LyricVideoLook.entries.forEach { l ->
                 val sp = specOf(l)
                 LookCard(l, previews[sp.id], l == look, made[sp.id] == true, renders[sp.id], Modifier.width(cardW)) { onLook(l) }
@@ -532,23 +543,7 @@ private fun Pick(
     }
 
     @Composable
-    fun Preview(modifier: Modifier) {
-        if (styled) {
-            LivePreview(data, maker, spec, previews[spec.id], beatsReady, spec.text.place, { if (custom) ed.change(text = ed.text.copy(place = it)) }, modifier, movable = custom)
-        } else {
-            Box(modifier.clip(RoundedCornerShape(16.dp)).background(cs.surfaceVariant), contentAlignment = Alignment.Center) {
-                val b = previews[spec.id]
-                if (b != null) Image(b.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) else CircularProgressIndicator(color = cs.primary)
-            }
-        }
-    }
-
-    @Composable
-    fun ColumnScope.Tools() {
-        ToolBar(tools, shown, onTool)
-        Spacer(Modifier.height(14.dp))
-        ToolPanel(shown, photo, ed, request, data, maker, fonts, colours, addingPhotos, onAddPhotos)
-        Spacer(Modifier.height(18.dp))
+    fun Sound() {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { onSound(!withSound) }) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.lyric_video_sound), color = cs.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -563,77 +558,98 @@ private fun Pick(
             Switch(checked = withSound, onCheckedChange = onSound)
         }
         Spacer(Modifier.height(14.dp))
+        Text(stringResource(R.string.lyric_video_personal), color = cs.onSurfaceVariant.copy(alpha = .75f), fontSize = 12.sp, lineHeight = 16.sp)
     }
 
+    /**
+     * The open tool: its name and a tick to close it, then its choices. As tall as they need, up
+     * to [maxH], then they scroll.
+     */
     @Composable
-    fun ColumnScope.MakeBar() {
-        Text(stringResource(R.string.lyric_video_personal), color = cs.onSurfaceVariant.copy(alpha = .7f), fontSize = 11.sp, lineHeight = 15.sp)
-        Spacer(Modifier.height(8.dp))
-        Button(onClick = onMake, shape = RoundedCornerShape(28.dp), modifier = Modifier.fillMaxWidth().height(54.dp).padding(bottom = 0.dp)) {
-            Text(stringResource(R.string.year_video_create), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+    fun Panel(
+        t: LyricTool,
+        modifier: Modifier,
+        closable: Boolean,
+        maxH: Dp,
+    ) {
+        Column(modifier.background(cs.surfaceContainerLow)) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(44.dp).padding(start = 20.dp, end = 8.dp)) {
+                Text(stringResource(t.label), color = cs.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                if (closable) {
+                    IconButton(onClick = { onTool(null) }) {
+                        Icon(painterResource(R.drawable.check), stringResource(R.string.lyric_tool_close), tint = cs.primary)
+                    }
+                }
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                // Looks: cards as tall as the panel allows, four and a half across at most.
+                val cardW = min((maxH - 44.dp - 64.dp) * (9f / 16f), (maxWidth - 40.dp) / 4.5f).coerceIn(56.dp, 110.dp)
+                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) {
+                    when (t) {
+                        LyricTool.LOOK -> Cards(cardW)
+                        LyricTool.SOUND -> Sound()
+                        else -> ToolPanel(t, photo, ed, request, data, maker, fonts, colours, addingPhotos, onAddPhotos)
+                    }
+                }
+            }
         }
-        Spacer(Modifier.height(12.dp))
     }
+
+    /** The video playing, as big as [w] by [h] allows, with its length and Undo under it. */
+    @Composable
+    fun Stage(
+        w: Dp,
+        h: Dp,
+    ) {
+        val (pw, ph) = fit(w, h - 44.dp, spec.frameH)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            LivePreview(data, maker, spec, previews[spec.id], beatsReady, spec.text.place, { if (custom) ed.change(text = ed.text.copy(place = it)) }, Modifier.size(pw, ph), movable = custom)
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.width(maxOf(pw, 240.dp)).height(44.dp)) {
+                Text(
+                    stringResource(R.string.lyric_video_meta, request.title, Math.round(data.seconds)),
+                    color = cs.onSurfaceVariant,
+                    fontSize = 13.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = { ed.undo() }, enabled = ed.history.isNotEmpty()) {
+                    Icon(
+                        painterResource(R.drawable.lyric_undo),
+                        stringResource(R.string.undo),
+                        tint = if (ed.history.isNotEmpty()) cs.onSurface else cs.onSurface.copy(alpha = .3f),
+                    )
+                }
+            }
+        }
+    }
+
+    val pick: (LyricTool) -> Unit = { t -> onTool(if (t == shown) null else t) }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth > maxHeight && maxWidth >= 560.dp
         if (wide) {
-            // Side by side: the video and Make on the left, as big as the height allows; the looks
-            // and tools on the right, with the whole height to scroll in.
+            // The right side always has a tool open, Looks if none.
+            val open = shown ?: LyricTool.LOOK
             val paneW = maxWidth * .42f
-            val (pw, ph) = fit(paneW - 8.dp, maxHeight - (if (custom) 64.dp else 16.dp) - 104.dp, spec.frameH)
+            val fullH = maxHeight
             Row(Modifier.fillMaxSize()) {
-                Column(Modifier.width(paneW).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                        Preview(Modifier.size(pw, ph))
-                        if (custom) SizeRow(ed)
-                    }
-                    MakeBar()
+                Box(Modifier.width(paneW).fillMaxHeight().padding(8.dp), contentAlignment = Alignment.Center) {
+                    Stage(paneW - 16.dp, fullH - 16.dp)
                 }
-                Spacer(Modifier.width(16.dp))
-                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                    Spacer(Modifier.height(4.dp))
-                    Cards(60.dp)
-                    Spacer(Modifier.height(16.dp))
-                    Tools()
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    Panel(open, Modifier.weight(1f).fillMaxWidth(), closable = false, maxH = fullH - 70.dp)
+                    ToolBar(tools, open, { t -> onTool(t) })
                 }
             }
         } else {
-            val scroll = rememberScrollState()
-            val gap = with(LocalDensity.current) { 8.dp.roundToPx() }
-            var previewTop by remember { mutableIntStateOf(0) }
-            // Picking Your style or Photos scrolls its preview up into view, whole.
-            LaunchedEffect(look) {
-                if (styled) {
-                    delay(80)
-                    scroll.animateScrollTo((previewTop - gap).coerceIn(0, scroll.maxValue))
-                }
-            }
-            // Four and a half cards across, so the last one peeking says the row scrolls.
-            val cardW = ((maxWidth - 32.dp) / 4.5f).coerceAtMost(110.dp)
-            val (pw, ph) = fit(maxWidth, min(maxHeight * .58f, 520.dp), spec.frameH)
+            val panelH = (maxHeight * .42f).coerceIn(210.dp, 340.dp)
             Column(Modifier.fillMaxSize()) {
-                Column(Modifier.weight(1f).verticalScroll(scroll)) {
-                    Text(
-                        stringResource(R.string.lyric_video_meta, request.title, Math.round(data.seconds)),
-                        color = cs.onSurfaceVariant,
-                        fontSize = 14.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Cards(cardW)
-                    if (styled) {
-                        Spacer(Modifier.height(16.dp).onGloballyPositioned { previewTop = it.positionInParent().y.toInt() + it.size.height })
-                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Preview(Modifier.size(pw, ph))
-                            if (custom) SizeRow(ed)
-                        }
-                    }
-                    Spacer(Modifier.height(16.dp))
-                    Tools()
+                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
+                    Stage(maxWidth, maxHeight)
                 }
-                MakeBar()
+                if (shown != null) Panel(shown, Modifier.fillMaxWidth().heightIn(max = panelH).animateContentSize(tween(220)), closable = true, maxH = panelH)
+                ToolBar(tools, shown, pick)
             }
         }
     }
@@ -641,10 +657,9 @@ private fun Pick(
 
 /** Text size by tap, for those who would rather not pinch, and Reset for size and place. */
 @Composable
-private fun SizeRow(ed: LyricEditorState) {
-    val cs = MaterialTheme.colorScheme
+internal fun SizeRow(ed: LyricEditorState) {
     val place = ed.text.place
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 8.dp)) {
+    Column {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { ed.change(text = ed.text.copy(place = place.copy(scale = sized(place.scale - .1f)))) }) {
                 val label = stringResource(R.string.lyric_video_smaller)
@@ -658,7 +673,6 @@ private fun SizeRow(ed: LyricEditorState) {
                 TextButton(onClick = { ed.change(text = ed.text.copy(place = TextPlace())) }) { Text(stringResource(R.string.lyric_video_reset)) }
             }
         }
-        Text(stringResource(R.string.lyric_video_text_hint), color = cs.onSurfaceVariant, fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center)
     }
 }
 
@@ -696,8 +710,16 @@ private fun LivePreview(
     LaunchedEffect(place.scale) { if (sized(rawScale.floatValue) != place.scale) rawScale.floatValue = place.scale }
     val frameH = spec.frameH
 
-    // The scene, made again only when what is baked into it changes.
+    // The scene, made again only when what is baked into it changes. A new look drops the old
+    // one at once, so it never plays on under the new look's still.
+    val lastLook = remember { arrayOfNulls<LyricVideoLook>(1) }
     LaunchedEffect(spec.look, spec.text.bakedKey, spec.photos.key, beatsReady, calm, data) {
+        if (lastLook[0] != spec.look) {
+            lastLook[0] = spec.look
+            sceneRef[0] = null
+            holder[0] = null
+            tick.intValue++
+        }
         if (calm) return@LaunchedEffect
         sceneRef[0] = withContext(Dispatchers.Default) { maker.scene(data, spec) }
     }
@@ -721,6 +743,9 @@ private fun LivePreview(
                     (scene as? StyleLyricScene)?.place = current
                     val el = ((began - t0) / 1e9f) % (to - from)
                     val b = bufs[i % 3]
+                    // Wiped first: a fade between photos draws see-through, and must not show
+                    // what this buffer held three frames ago.
+                    b.eraseColor(android.graphics.Color.BLACK)
                     val c = Canvas(b)
                     c.scale(w / Timeline.W, h / frameH)
                     scene.draw(c, from + el)
@@ -909,6 +934,7 @@ private fun Making(
 
 @Composable
 private fun Done(
+    modifier: Modifier,
     file: File,
     frameH: Float,
     startAt: Long?,
@@ -963,7 +989,7 @@ private fun Done(
         TextButton(onClick = onAnother) { Text(stringResource(R.string.year_video_another), color = cs.onSurfaceVariant) }
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier) {
         val wide = maxWidth > maxHeight && maxWidth >= 560.dp
         if (wide) {
             val (vw, vh) = fit(maxWidth * .45f, maxHeight - 16.dp, frameH)
@@ -997,6 +1023,9 @@ private fun Message(text: String) {
 }
 
 @Composable
-private fun Centered(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally, content = content)
+private fun Centered(
+    modifier: Modifier = Modifier.fillMaxSize(),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally, content = content)
 }

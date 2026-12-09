@@ -14,6 +14,7 @@ import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -68,10 +69,11 @@ import com.blazify.music.R
 import kotlin.math.roundToInt
 
 /**
- * The tools under the preview. The first six belong to Your style, and Photos has Animation and
- * Photos of them; the rest are for every look.
+ * The tools in the bar at the foot, CapCut style: Looks first, then the six that belong to Your
+ * style (Photos has Animation and Photos of them), then the ones every look has, Sound last.
  */
 internal enum class LyricTool(val icon: Int, val label: Int, val custom: Boolean, val photo: Boolean = false) {
+    LOOK(R.drawable.grid_view, R.string.lyric_tool_look, false),
     ANIMATION(R.drawable.slow_motion_video, R.string.lyric_tool_animation, true, photo = true),
     FONT(R.drawable.lyric_font, R.string.lyric_tool_font, true),
     COLOUR(R.drawable.palette, R.string.lyric_tool_colour, true),
@@ -81,6 +83,7 @@ internal enum class LyricTool(val icon: Int, val label: Int, val custom: Boolean
     LENGTH(R.drawable.timer, R.string.lyric_tool_length, false),
     TIMING(R.drawable.sync, R.string.lyric_tool_timing, false),
     WORDS(R.drawable.edit, R.string.lyric_tool_words, false),
+    SOUND(R.drawable.volume_up, R.string.lyric_tool_sound, false),
     ;
 
     companion object {
@@ -184,44 +187,64 @@ internal class LyricEditorState {
     }
 }
 
-/** The row of tools, each an icon over its name; the one open is filled. */
+/**
+ * The bar at the foot: each tool an icon over its name, the one open lit. They share the width
+ * when they fit, and scroll sideways when they do not.
+ */
 @Composable
 internal fun ToolBar(
     tools: List<LyricTool>,
-    tool: LyricTool,
+    tool: LyricTool?,
     onTool: (LyricTool) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val cs = MaterialTheme.colorScheme
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-    ) {
-        tools.forEach { t ->
-            val on = t == tool
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier =
-                    Modifier
-                        .width(72.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(if (on) cs.primaryContainer else Color.Transparent)
-                        .clickable { onTool(t) }
-                        .padding(vertical = 8.dp),
-            ) {
-                Icon(painterResource(t.icon), null, tint = if (on) cs.onPrimaryContainer else cs.onSurfaceVariant, modifier = Modifier.size(22.dp))
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    stringResource(t.label),
-                    color = if (on) cs.onPrimaryContainer else cs.onSurfaceVariant,
-                    fontSize = 12.sp,
-                    fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+    BoxWithConstraints(modifier.fillMaxWidth().background(cs.surfaceContainer)) {
+        val fits = ITEM_W * tools.size <= maxWidth
+        // Too many to fit: half of one peeks out at the edge, so the bar plainly scrolls.
+        val w = if (fits) maxWidth / tools.size else maxWidth / (kotlin.math.floor(maxWidth / ITEM_W) - .5f)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .then(if (fits) Modifier else Modifier.horizontalScroll(rememberScrollState()))
+                .padding(vertical = 6.dp),
+        ) {
+            tools.forEach { t ->
+                val on = t == tool
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier =
+                        Modifier
+                            .width(w)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { onTool(t) }
+                            .padding(vertical = 4.dp),
+                ) {
+                    Box(
+                        Modifier
+                            .size(width = 48.dp, height = 30.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(if (on) cs.primaryContainer else Color.Transparent),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(painterResource(t.icon), null, tint = if (on) cs.onPrimaryContainer else cs.onSurfaceVariant, modifier = Modifier.size(22.dp))
+                    }
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        stringResource(t.label),
+                        color = if (on) cs.primary else cs.onSurfaceVariant,
+                        fontSize = 11.sp,
+                        fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }
 }
+
+private val ITEM_W = 58.dp
 
 /** A choice: a rounded chip, filled when picked. */
 @Composable
@@ -321,6 +344,10 @@ internal fun ToolPanel(
             LyricTool.FONT -> {
                 // Each font shows the song's own words, so the choice is what the video will say.
                 val sample = data.lines.firstOrNull()?.text?.take(18)?.trim()?.ifEmpty { null } ?: "Blazify"
+                Label(stringResource(R.string.lyric_tool_size))
+                SizeRow(ed)
+                Hint(stringResource(R.string.lyric_video_text_hint))
+                Label(stringResource(R.string.lyric_tool_font))
                 Chips {
                     fonts.forEach { (f, family) ->
                         Choice(if (f == LyricFont.AUTO) stringResource(R.string.lyric_font_auto) else sample, f == text.font, family = family) {
@@ -438,6 +465,8 @@ internal fun ToolPanel(
                 }
             }
             LyricTool.WORDS -> WordsPanel(ed, data)
+            // Looks and Sound are laid out by the screen.
+            LyricTool.LOOK, LyricTool.SOUND -> Unit
         }
     }
 }
