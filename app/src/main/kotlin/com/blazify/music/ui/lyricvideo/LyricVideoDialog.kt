@@ -135,6 +135,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
+import kotlin.math.abs
 import kotlin.math.hypot
 
 /** The last Your style made, so the next video starts from it, and the last look picked. */
@@ -731,12 +732,17 @@ private fun LivePreview(
     LaunchedEffect(movable) { if (!movable) selected = false }
     val frameH = spec.frameH
     val density = LocalDensity.current
-    val handleR = with(density) { 14.dp.toPx() }
-    val reach = with(density) { 30.dp.toPx() }
+    val handleR = with(density) { 8.dp.toPx() }
+    val reach = with(density) { 28.dp.toPx() }
     val slack = with(density) { 14.dp.toPx() }
     val stroke = with(density) { 1.5.dp.toPx() }
+    val btnR = with(density) { 17.dp.toPx() }
+    val btnGap = with(density) { 22.dp.toPx() }
+    val btnOff = with(density) { 30.dp.toPx() }
     val boxColor = androidx.compose.ui.graphics.Color.White
-    val handleInk = cs.primary
+    val guideColor = cs.primary
+    // The middle lines show while the words sit exactly in the middle of a drag.
+    val guides = remember { booleanArrayOf(false, false) }
 
     // The scene, made again only when what is baked into it changes. A new look drops the old
     // one at once, so it never plays on under the new look's still.
@@ -823,15 +829,47 @@ private fun LivePreview(
         return RectF(cx - hw, cy - hh, cx + hw, cy + hh)
     }
 
-    /** The resize handle's middle: the box's lower right corner, kept whole inside the preview. */
-    fun handleAt(
+    /** The four corner handles, each kept whole inside the preview. */
+    fun cornersOf(
         box: RectF,
         width: Float,
         height: Float,
-    ) = androidx.compose.ui.geometry.Offset(
-        box.right.coerceAtMost(width - handleR - stroke * 2),
-        box.bottom.coerceAtMost(height - handleR - stroke * 2),
-    )
+    ): List<androidx.compose.ui.geometry.Offset> {
+        val m = handleR + stroke * 2
+        val l = box.left.coerceAtLeast(m)
+        val r = box.right.coerceAtMost(width - m)
+        val t = box.top.coerceAtLeast(m)
+        val b = box.bottom.coerceAtMost(height - m)
+        return listOf(
+            androidx.compose.ui.geometry.Offset(l, t),
+            androidx.compose.ui.geometry.Offset(r, t),
+            androidx.compose.ui.geometry.Offset(l, b),
+            androidx.compose.ui.geometry.Offset(r, b),
+        )
+    }
+
+    /** The smaller and bigger buttons' middles: under the box, or over it when there is no room. */
+    fun buttonsOf(
+        box: RectF,
+        width: Float,
+        height: Float,
+    ): Pair<androidx.compose.ui.geometry.Offset, androidx.compose.ui.geometry.Offset> {
+        val y = if (box.bottom + btnOff + btnR <= height) box.bottom + btnOff else (box.top - btnOff).coerceAtLeast(btnR)
+        val cx = box.centerX().coerceIn(btnGap + btnR, width - btnGap - btnR)
+        return androidx.compose.ui.geometry.Offset(cx - btnGap, y) to androidx.compose.ui.geometry.Offset(cx + btnGap, y)
+    }
+
+    /** A drag's place, pulled to the exact middle when near it, lighting that middle's line. */
+    fun snapped(
+        x: Float,
+        y: Float,
+    ): Pair<Float, Float> {
+        val sx = abs(x - .5f) < SNAP
+        val sy = abs(y - .5f) < SNAP
+        guides[0] = sx
+        guides[1] = sy
+        return (if (sx) .5f else x.coerceIn(0f, 1f)) to (if (sy) .5f else y.coerceIn(0f, 1f))
+    }
 
     Box(
         modifier
@@ -844,13 +882,22 @@ private fun LivePreview(
                     val w = size.width.toFloat()
                     val h = size.height.toFloat()
                     val box = screenBox(w, h)
-                    val onHandle = selected && box != null && handleAt(box, w, h).let { hypot(down.position.x - it.x, down.position.y - it.y) } < reach
-                    val onWords = box != null && box.contains(down.position.x, down.position.y)
+                    val at = down.position
+                    fun near(o: androidx.compose.ui.geometry.Offset, r: Float) = hypot(at.x - o.x, at.y - o.y) < r
+                    val shown = selected && box != null
+                    val buttons = if (shown) buttonsOf(box!!, w, h) else null
+                    val onSmaller = buttons != null && near(buttons.first, btnR * 1.4f)
+                    val onBigger = buttons != null && near(buttons.second, btnR * 1.4f)
+                    val onCorner = shown && !onSmaller && !onBigger && cornersOf(box!!, w, h).any { near(it, reach) }
+                    val onWords = box != null && box.contains(at.x, at.y)
                     // Resizing pulls away from or towards the words' middle.
                     val cx = box?.centerX() ?: (w / 2f)
                     val cy = box?.centerY() ?: (h / 2f)
-                    val startDist = hypot(down.position.x - cx, down.position.y - cy).coerceAtLeast(1f)
+                    val startDist = hypot(at.x - cx, at.y - cy).coerceAtLeast(1f)
                     val startScale = rawScale.floatValue
+                    // Where the drag would put the words without the pull to the middle.
+                    var rawX = current.x
+                    var rawY = current.y
                     var moved = false
                     while (true) {
                         val event = awaitPointerEvent()
@@ -863,65 +910,94 @@ private fun LivePreview(
                             moved = true
                             val pan = event.calculatePan()
                             rawScale.floatValue = (rawScale.floatValue * event.calculateZoom()).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
-                            latestOnPlace(p.copy(x = (p.x + pan.x / w).coerceIn(0f, 1f), y = (p.y + pan.y / h).coerceIn(0f, 1f), scale = sized(rawScale.floatValue)))
-                        } else if (onHandle) {
+                            rawX += pan.x / w
+                            rawY += pan.y / h
+                            val (x, y) = snapped(rawX, rawY)
+                            latestOnPlace(p.copy(x = x, y = y, scale = sized(rawScale.floatValue)))
+                        } else if (onCorner) {
                             moved = true
-                            val at = pressed[0].position
-                            val k = hypot(at.x - cx, at.y - cy) / startDist
+                            val now = pressed[0].position
+                            val k = hypot(now.x - cx, now.y - cy) / startDist
                             rawScale.floatValue = (startScale * k).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
                             latestOnPlace(p.copy(scale = sized(rawScale.floatValue)))
-                        } else if (onWords) {
+                        } else if (onWords && !onSmaller && !onBigger) {
                             val d = pressed[0].positionChange()
                             if (d.x != 0f || d.y != 0f) {
                                 moved = true
                                 selected = true
-                                latestOnPlace(p.copy(x = (p.x + d.x / w).coerceIn(0f, 1f), y = (p.y + d.y / h).coerceIn(0f, 1f)))
+                                rawX += d.x / w
+                                rawY += d.y / h
+                                val (x, y) = snapped(rawX, rawY)
+                                latestOnPlace(p.copy(x = x, y = y))
                             }
                         }
                         event.changes.forEach { it.consume() }
                         tick.intValue++
                     }
-                    // A tap: on the words brings the box up, anywhere else puts it away.
-                    if (!moved) selected = onWords || onHandle
+                    guides[0] = false
+                    guides[1] = false
+                    if (!moved) {
+                        when {
+                            onSmaller || onBigger -> {
+                                rawScale.floatValue = sized(rawScale.floatValue + if (onBigger) .1f else -.1f)
+                                latestOnPlace(current.copy(scale = rawScale.floatValue))
+                            }
+                            // A tap: on the words brings the box up, anywhere else puts it away.
+                            else -> selected = onWords || onCorner
+                        }
+                    }
                     tick.intValue++
                 }
             }.drawBehind {
                 tick.intValue
                 val b = holder[0] ?: still ?: return@drawBehind
                 drawIntoCanvas { it.nativeCanvas.drawBitmap(b, null, RectF(0f, 0f, size.width, size.height), paint) }
-                if (movable && selected) {
-                    val r = screenBox(size.width, size.height) ?: return@drawBehind
-                    drawRoundRect(
-                        boxColor.copy(alpha = .25f),
-                        topLeft = androidx.compose.ui.geometry.Offset(r.left + stroke, r.top + stroke),
-                        size = androidx.compose.ui.geometry.Size(r.width(), r.height()),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(stroke * 4),
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(stroke),
-                    )
-                    drawRoundRect(
-                        boxColor,
-                        topLeft = androidx.compose.ui.geometry.Offset(r.left, r.top),
-                        size = androidx.compose.ui.geometry.Size(r.width(), r.height()),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(stroke * 4),
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(stroke),
-                    )
-                    // The resize handle: a white dot with a two-way arrow across it.
-                    val hc = handleAt(r, size.width, size.height)
-                    drawCircle(androidx.compose.ui.graphics.Color.Black.copy(alpha = .25f), handleR + stroke, hc.copy(y = hc.y + stroke))
-                    drawCircle(boxColor, handleR, hc)
-                    val a = handleR * .45f
-                    val s1 = androidx.compose.ui.geometry.Offset(hc.x - a, hc.y - a)
-                    val s2 = androidx.compose.ui.geometry.Offset(hc.x + a, hc.y + a)
-                    drawLine(handleInk, s1, s2, stroke * 1.4f)
-                    val t = a * .55f
-                    drawLine(handleInk, s1, s1.copy(x = s1.x + t), stroke * 1.4f)
-                    drawLine(handleInk, s1, s1.copy(y = s1.y + t), stroke * 1.4f)
-                    drawLine(handleInk, s2, s2.copy(x = s2.x - t), stroke * 1.4f)
-                    drawLine(handleInk, s2, s2.copy(y = s2.y - t), stroke * 1.4f)
+                if (!movable) return@drawBehind
+                // The middle lines, across the whole frame, while the words are snapped there.
+                if (guides[0]) drawLine(guideColor, androidx.compose.ui.geometry.Offset(size.width / 2f, 0f), androidx.compose.ui.geometry.Offset(size.width / 2f, size.height), stroke)
+                if (guides[1]) drawLine(guideColor, androidx.compose.ui.geometry.Offset(0f, size.height / 2f), androidx.compose.ui.geometry.Offset(size.width, size.height / 2f), stroke)
+                if (!selected) return@drawBehind
+                val r = screenBox(size.width, size.height) ?: return@drawBehind
+                val corner = androidx.compose.ui.geometry.CornerRadius(stroke * 4)
+                drawRoundRect(
+                    androidx.compose.ui.graphics.Color.Black.copy(alpha = .3f),
+                    topLeft = androidx.compose.ui.geometry.Offset(r.left + stroke, r.top + stroke),
+                    size = androidx.compose.ui.geometry.Size(r.width(), r.height()),
+                    cornerRadius = corner,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(stroke),
+                )
+                drawRoundRect(
+                    boxColor,
+                    topLeft = androidx.compose.ui.geometry.Offset(r.left, r.top),
+                    size = androidx.compose.ui.geometry.Size(r.width(), r.height()),
+                    cornerRadius = corner,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(stroke),
+                )
+                // A handle on each corner: drag any of them to size the words.
+                cornersOf(r, size.width, size.height).forEach { c ->
+                    drawCircle(androidx.compose.ui.graphics.Color.Black.copy(alpha = .3f), handleR + stroke, c.copy(y = c.y + stroke))
+                    drawCircle(boxColor, handleR, c)
+                    drawCircle(guideColor, handleR * .45f, c)
                 }
+                // Smaller and bigger, to tap.
+                val (minus, plus) = buttonsOf(r, size.width, size.height)
+                drawRoundRect(
+                    androidx.compose.ui.graphics.Color.Black.copy(alpha = .6f),
+                    topLeft = androidx.compose.ui.geometry.Offset(minus.x - btnR, minus.y - btnR),
+                    size = androidx.compose.ui.geometry.Size(plus.x - minus.x + btnR * 2, btnR * 2),
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(btnR),
+                )
+                drawLine(boxColor, androidx.compose.ui.geometry.Offset(plus.x - (plus.x - minus.x) / 2f, minus.y - btnR * .5f), androidx.compose.ui.geometry.Offset(plus.x - (plus.x - minus.x) / 2f, minus.y + btnR * .5f), stroke * .7f)
+                val arm = btnR * .42f
+                drawLine(boxColor, minus.copy(x = minus.x - arm), minus.copy(x = minus.x + arm), stroke * 1.6f)
+                drawLine(boxColor, plus.copy(x = plus.x - arm), plus.copy(x = plus.x + arm), stroke * 1.6f)
+                drawLine(boxColor, plus.copy(y = plus.y - arm), plus.copy(y = plus.y + arm), stroke * 1.6f)
             },
     )
 }
+
+/** How near the middle (as a share of the frame) a drag is pulled to it. */
+private const val SNAP = .02f
 
 @Composable
 private fun LookCard(
