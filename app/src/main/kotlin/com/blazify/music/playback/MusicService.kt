@@ -790,17 +790,27 @@ class MusicService :
         // On some OEMs (e.g. MIUI), even a DataStore read can be slow
         // enough to miss the window, so we promote before any I/O.
         ensureForegroundChannelExists()
-        if (!ensureStartedAsForegroundOrStop()) {
-            // Android would not let the service run here (started from the background). It stops
-            // without a player; say so, so the app opening now starts a fresh one instead of
-            // holding on to this one and showing no player at all.
-            gaveUpStarting = true
-            isRunning = false
-            return
+        if (!tryStartForegroundOnCreate()) {
+            // Android would not let the service into the foreground: it was created in the
+            // background by something binding to it, which is how Android Auto, a car or a watch
+            // connects. A bound service may run without being in the foreground, and it still
+            // needs its player and session: stopping here left Android Auto loading forever
+            // (Blazify 9.20.0, Android 16). It comes into the foreground once music plays.
+            Timber.tag(TAG).w("Created in the background without the foreground; carrying on as a bound service")
+            ProblemLog.note("Service", "created in the background (Android Auto or another app connecting); started without the foreground")
         }
 
         finishStarting()
     }
+
+    /** The first move into the foreground; refused when created in the background by a bind, which is fine. */
+    private fun tryStartForegroundOnCreate(): Boolean =
+        startForegroundSafely(
+            notification = createFallbackForegroundNotification(),
+            deniedMessage = "Foreground not allowed while created in the background",
+            failureMessage = "Failed to enter foreground on create",
+            stopOnFailure = false,
+        )
 
     /**
      * Everything after the service is allowed to run: the player, the session and the rest. Split from onCreate so an
@@ -5729,16 +5739,6 @@ class MusicService :
         }
     }
 
-    /**
-     * [Context.startForegroundService] requires [startForeground] to succeed quickly. If we cannot
-     * enter the foreground state, stop immediately so the system does not ANR the app process.
-     */
-    private fun ensureStartedAsForegroundOrStop(): Boolean =
-        startForegroundSafely(
-            notification = createFallbackForegroundNotification(),
-            deniedMessage = "Foreground service start not allowed; stopping service to avoid ANR",
-            failureMessage = "Failed to enter foreground; stopping service to avoid ANR",
-        )
 
     private fun ensureForegroundWithLatestNotificationOrStop(): Boolean =
         startForegroundSafely(
