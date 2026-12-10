@@ -375,7 +375,7 @@ internal class LyricVideoMaker(
         spec: LyricSpec,
     ): String =
         buildString {
-            append(7).append('|').append(spec.id).append('|').append(VideoDevice.height(context)).append('|')
+            append(8).append('|').append(spec.id).append('|').append(VideoDevice.height(context)).append('|')
             append(BuildConfig.VERSION_CODE).append('|').append(data.id).append('|')
             append(data.songStartMs).append('-').append(data.songEndMs).append('|').append(data.title).append('|').append(data.artist).append('|')
             data.lines.forEach { l ->

@@ -12,6 +12,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
 import android.text.Layout
+import android.text.StaticLayout
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withSave
 import androidx.core.graphics.withScale
@@ -299,20 +300,15 @@ private class PosterLyricScene(
                     drawLayout(l, 0f, (1f - pin) * 60f, a * pin)
                     return@withTranslation
                 }
-                // Each word: invisible until its beat, then in with a little overshoot.
+                // Each word: invisible until its beat, then in with a little overshoot. Only the word's
+                // own letters are drawn, shaped as in the line: cutting the word out of the whole
+                // line also caught the vowel signs of Hindi and Nepali words beside and below it,
+                // which stick out past their letters, and showed them early as stray marks.
                 words.forEach { w ->
                     val p = an(t, w.start - .06f, .22f, Ease.expo)
                     if (p <= 0f) return@forEach
-                    val first = l.getLineForOffset(w.from.coerceAtMost(l.text.length - 1))
-                    val x1 = l.getPrimaryHorizontal(w.from.coerceAtMost(l.text.length))
-                    val lineEnd = l.getLineEnd(first)
-                    val x2 = if (w.to >= lineEnd) l.getLineRight(first) else l.getPrimaryHorizontal(w.to)
-                    val r = RectF(minOf(x1, x2) - 4f, l.getLineTop(first).toFloat(), maxOf(x1, x2) + 8f, l.getLineBottom(first).toFloat())
                     val s = lerp(.78f, 1f, p) + .06f * kotlin.math.sin(p * Math.PI).toFloat()
-                    withSave {
-                        clipRect(r.left, r.top - 40f, r.right, r.bottom + 40f)
-                        withScale(s, s, r.centerX(), r.centerY()) { drawLayout(l, 0f, 0f, a * p) }
-                    }
+                    drawWord(l, w.from, w.to, s, a * p)
                 }
             }
         }
@@ -324,6 +320,49 @@ private class PosterLyricScene(
         mark.draw(c, 80f, 150f, .9f * fi)
         grain.draw(c, t, .05f)
     }
+}
+
+/**
+ * Draws the letters from [from] to [to] of [l] where the layout puts them, scaled by [scale] about
+ * their middle. A word broken over two lines is drawn in both parts.
+ */
+private fun Canvas.drawWord(
+    l: StaticLayout,
+    from: Int,
+    to: Int,
+    scale: Float,
+    alpha: Float,
+) {
+    if (alpha <= .004f) return
+    val text = l.text
+    val start = from.coerceIn(0, text.length)
+    val end = to.coerceIn(start, text.length)
+    if (end <= start) return
+    val p = l.paint
+    val old = p.alpha
+    p.alpha = (old * alpha.coerceIn(0f, 1f)).toInt()
+    var ln = l.getLineForOffset(start)
+    while (ln < l.lineCount) {
+        val ls = l.getLineStart(ln)
+        val le = l.getLineEnd(ln)
+        if (ls >= end) break
+        val a0 = maxOf(start, ls)
+        var a1 = minOf(end, le)
+        while (a1 > a0 && text[a1 - 1].isWhitespace()) a1--
+        if (a1 > a0) {
+            val rtl = l.getParagraphDirection(ln) == Layout.DIR_RIGHT_TO_LEFT
+            val x1 = l.getPrimaryHorizontal(a0)
+            val x2 = if (a1 >= le) (if (rtl) l.getLineLeft(ln) else l.getLineRight(ln)) else l.getPrimaryHorizontal(a1)
+            val left = minOf(x1, x2)
+            val cx = (x1 + x2) / 2f
+            val cy = (l.getLineTop(ln) + l.getLineBottom(ln)) / 2f
+            withScale(scale, scale, cx, cy) {
+                drawTextRun(text, a0, a1, ls, le, left, l.getLineBaseline(ln).toFloat(), rtl, p)
+            }
+        }
+        ln++
+    }
+    p.alpha = old
 }
 
 /**
