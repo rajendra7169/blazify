@@ -111,14 +111,16 @@ internal class StyleLyricScene(
     private val maskPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
     private val boxPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val flash = Paint().apply { color = white }
-    private val dim = Paint().apply { color = 0x30000000 }
+    // Photos keeps the pictures bright: no dimming over them, and only a light shade behind the
+    // words, whose own shadow keeps them readable.
+    private val dim = Paint().apply { color = if (bare) 0 else 0x30000000 }
     private val bandH = minOf(560f, fh * .3f)
     private val band =
         Paint().apply {
-            shader = LinearGradient(0f, -bandH, 0f, bandH, intArrayOf(0, 0x80000000.toInt(), 0), null, Shader.TileMode.CLAMP)
+            shader = LinearGradient(0f, -bandH, 0f, bandH, intArrayOf(0, if (bare) 0x40000000 else 0x80000000.toInt(), 0), null, Shader.TileMode.CLAMP)
         }
     private val headH = if (tall) 340f else 220f
-    private val head = Paint().apply { shader = LinearGradient(0f, 0f, 0f, headH, 0x80000000.toInt(), 0, Shader.TileMode.CLAMP) }
+    private val head = Paint().apply { shader = LinearGradient(0f, 0f, 0f, headH, if (bare) 0x50000000 else 0x80000000.toInt(), 0, Shader.TileMode.CLAMP) }
     private val foot = Paint().apply { shader = LinearGradient(0f, footY - 260f, 0f, fh, 0, 0xc0000000.toInt(), Shader.TileMode.CLAMP) }
     private val vignette =
         if (look.vignette) {
