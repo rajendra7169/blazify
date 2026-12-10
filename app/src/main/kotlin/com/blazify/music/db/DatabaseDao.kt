@@ -10,6 +10,7 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
+import androidx.room.MapColumn
 import androidx.room.Query
 import androidx.room.RawQuery
 import androidx.room.RewriteQueriesToDropUnusedColumns
@@ -857,6 +858,16 @@ interface DatabaseDao {
     @SuppressWarnings(RoomWarnings.QUERY_MISMATCH)
     @Query("SELECT *, (SELECT COUNT(1) FROM song_artist_map JOIN song ON song_artist_map.songId = song.id WHERE artistId = artist.id AND song.inLibrary IS NOT NULL) AS songCount FROM artist WHERE songCount > 0 ORDER BY rowId")
     fun artistsByCreateDateAsc(): Flow<List<Artist>>
+
+    /**
+     * A cover for each library artist, taken from one of their songs. Most artists come in
+     * through their songs and have no picture of their own until their page is opened; Android
+     * Auto shows this cover for them instead of an empty tile.
+     */
+    @Query(
+        "SELECT song_artist_map.artistId AS artistId, MIN(song.thumbnailUrl) AS thumbnailUrl FROM song_artist_map JOIN song ON song.id = song_artist_map.songId WHERE song.inLibrary IS NOT NULL AND song.thumbnailUrl LIKE 'http%' GROUP BY song_artist_map.artistId",
+    )
+    suspend fun artistSongCovers(): Map<@MapColumn("artistId") String, @MapColumn("thumbnailUrl") String>
 
     @Transaction
     @SuppressWarnings(RoomWarnings.QUERY_MISMATCH)

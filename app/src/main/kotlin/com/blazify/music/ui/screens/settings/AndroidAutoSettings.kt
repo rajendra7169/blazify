@@ -61,6 +61,7 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
 enum class AndroidAutoSection(val id: String) {
+    FOR_YOU("foryou"),
     LIKED("liked"),
     SONGS("songs"),
     ARTISTS("artists"),
@@ -70,6 +71,7 @@ enum class AndroidAutoSection(val id: String) {
 
 @Composable
 fun AndroidAutoSection.label(): String = when (this) {
+    AndroidAutoSection.FOR_YOU -> stringResource(R.string.home_for_you)
     AndroidAutoSection.LIKED -> stringResource(R.string.liked_songs)
     AndroidAutoSection.SONGS -> stringResource(R.string.songs)
     AndroidAutoSection.ARTISTS -> stringResource(R.string.artists)
@@ -82,13 +84,20 @@ fun serializeSections(sections: List<Pair<AndroidAutoSection, Boolean>>): String
 
 fun deserializeSections(raw: String): List<Pair<AndroidAutoSection, Boolean>> {
     if (raw.isBlank()) return AndroidAutoSection.values().map { it to true }
-    return raw.split(",").mapNotNull { token ->
+    val saved = raw.split(",").mapNotNull { token ->
         val parts = token.split(":")
         if (parts.size != 2) return@mapNotNull null
         val section = AndroidAutoSection.values().find { it.id == parts[0] } ?: return@mapNotNull null
         val enabled = parts[1].toBooleanStrictOrNull() ?: true
         section to enabled
-    }
+    }.distinctBy { it.first }
+    // Sections that came in an update after the order was saved are shown too: For you
+    // first, as it is the car's home, anything else at the end.
+    val (first, last) = AndroidAutoSection.values()
+        .filter { section -> saved.none { it.first == section } }
+        .map { it to true }
+        .partition { it.first == AndroidAutoSection.FOR_YOU }
+    return first + saved + last
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -179,6 +188,7 @@ fun AndroidAutoSettings(
                             Material3SettingsItem(
                                 icon = painterResource(
                                     when (section) {
+                                        AndroidAutoSection.FOR_YOU -> R.drawable.home_filled
                                         AndroidAutoSection.LIKED -> R.drawable.favorite
                                         AndroidAutoSection.SONGS -> R.drawable.music_note
                                         AndroidAutoSection.ARTISTS -> R.drawable.artist
