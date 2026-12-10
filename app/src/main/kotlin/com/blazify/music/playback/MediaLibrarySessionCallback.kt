@@ -338,6 +338,8 @@ constructor(
                             )
                         }
 
+                    // Liked and downloaded songs have no cover of their own; in the car's grid a bare
+                    // icon is stretched to the whole tile, so they get Blaze cover tiles instead.
                     MusicService.PLAYLIST -> {
                         val likedSongCount = database.likedSongsCount().first()
                         val downloadedSongCount = downloadUtil.downloads.value.size
@@ -347,14 +349,14 @@ constructor(
                                 "${MusicService.PLAYLIST}/${PlaylistEntity.LIKED_PLAYLIST_ID}",
                                 context.getString(R.string.liked_songs),
                                 context.resources.getQuantityString(R.plurals.n_song, likedSongCount, likedSongCount),
-                                drawableUri(R.drawable.favorite),
+                                drawableUri(R.drawable.car_tile_liked),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
                             ),
                             browsableMediaItem(
                                 "${MusicService.PLAYLIST}/${PlaylistEntity.DOWNLOADED_PLAYLIST_ID}",
                                 context.getString(R.string.downloaded_songs),
                                 context.resources.getQuantityString(R.plurals.n_song, downloadedSongCount, downloadedSongCount),
-                                drawableUri(R.drawable.download),
+                                drawableUri(R.drawable.car_tile_downloaded),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
                             ),
                         ) + database.playlistsByCreateDateAsc().first().map { playlist ->

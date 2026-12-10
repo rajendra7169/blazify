@@ -39,6 +39,7 @@ fun FeatureDemo(
         DemoId.LOOK_AND_FEEL -> LookAndFeelDemo(playing, quiet)
         DemoId.VIDEO_ART -> VideoArtDemo(playing, quiet)
         DemoId.CAST -> CastDemo(playing, quiet)
+        DemoId.CAR_SCREENS -> CarScreensDemo(playing, quiet)
         DemoId.TAP_ICON -> TapIconDemo(icon, playing, quiet)
     }
 }

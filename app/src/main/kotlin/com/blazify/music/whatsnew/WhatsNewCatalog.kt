@@ -31,6 +31,9 @@ enum class DemoId {
     VIDEO_ART,
     CAST,
 
+    /** Real Android Auto screens, For you and Playlists, side by side. */
+    CAR_SCREENS,
+
     /** A finger taps the feature's own icon. Stands in until a feature has a demo of its own. */
     TAP_ICON,
 }
@@ -90,6 +93,14 @@ object WhatsNewCatalog {
                             description = R.string.whats_new_lyric_video_desc,
                             demo = DemoId.TAP_ICON,
                             icon = R.drawable.lyric_movie,
+                        ),
+                        FeatureEntry(
+                            id = "android_auto",
+                            heading = R.string.whats_new_android_auto_title,
+                            description = R.string.whats_new_android_auto_desc,
+                            demo = DemoId.CAR_SCREENS,
+                            icon = R.drawable.ic_android_auto,
+                            kind = FeatureKind.IMPROVED,
                         ),
                         FeatureEntry(
                             id = "wrapped",
