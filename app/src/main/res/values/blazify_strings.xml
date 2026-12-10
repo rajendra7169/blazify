@@ -1613,6 +1613,8 @@
     <string name="whats_new_card_position">%1$d of %2$d</string>
     <string name="whats_new_preview_popup" translatable="false">Show the popup (debug builds only)</string>
 
+    <string name="whats_new_lyric_video_title">Lyrics as a <annotation type="accent">video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Tap Make video on the lyrics, choose the part, then style the words or set them on your photos. Tap the words to move or resize them.</string>
     <string name="whats_new_wrapped_title">Your year, <annotation type="accent">Wrapped</annotation></string>
     <string name="whats_new_wrapped_desc">Your top songs play as one flowing mix and every page moves with the beat. Open it from the card on Home.</string>
     <string name="whats_new_year_video_title">Your year as a <annotation type="accent">video</annotation></string>
@@ -1624,7 +1626,7 @@
     <string name="whats_new_report_title">Reports that <annotation type="accent">explain themselves</annotation></string>
     <string name="whats_new_report_desc">One tap says what went wrong, and the report carries what is needed to fix it, nothing private.</string>
     <string name="whats_new_fewer_stops_title"><annotation type="accent">Fewer stops</annotation>, more music</string>
-    <string name="whats_new_fewer_stops_desc">Downloads keep their covers offline, damaged copies are fetched again, and quick taps no longer stop a song.</string>
+    <string name="whats_new_fewer_stops_desc">Downloads keep their covers offline, damaged copies are fetched again, quick taps no longer stop a song, and Android Auto loads again.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D sound</annotation> moves the song around you</string>
     <string name="whats_new_spatial_sound_desc">Surround places it on speakers round you, 8D circles your head. Find it in Player settings.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Search</annotation> works with no connection</string>

@@ -85,6 +85,13 @@ object WhatsNewCatalog {
                 entries =
                     listOf(
                         FeatureEntry(
+                            id = "lyric_video",
+                            heading = R.string.whats_new_lyric_video_title,
+                            description = R.string.whats_new_lyric_video_desc,
+                            demo = DemoId.TAP_ICON,
+                            icon = R.drawable.lyric_movie,
+                        ),
+                        FeatureEntry(
                             id = "wrapped",
                             heading = R.string.whats_new_wrapped_title,
                             description = R.string.whats_new_wrapped_desc,
@@ -114,20 +121,20 @@ object WhatsNewCatalog {
                             icon = R.drawable.translate,
                         ),
                         FeatureEntry(
-                            id = "report_problem",
-                            heading = R.string.whats_new_report_title,
-                            description = R.string.whats_new_report_desc,
-                            demo = DemoId.TAP_ICON,
-                            icon = R.drawable.bug_report,
-                            kind = FeatureKind.IMPROVED,
-                        ),
-                        FeatureEntry(
                             id = "fewer_stops",
                             heading = R.string.whats_new_fewer_stops_title,
                             description = R.string.whats_new_fewer_stops_desc,
                             demo = DemoId.KEEPS_PLAYING,
                             icon = R.drawable.queue_music,
                             kind = FeatureKind.FIXED,
+                        ),
+                        FeatureEntry(
+                            id = "report_problem",
+                            heading = R.string.whats_new_report_title,
+                            description = R.string.whats_new_report_desc,
+                            demo = DemoId.TAP_ICON,
+                            icon = R.drawable.bug_report,
+                            kind = FeatureKind.IMPROVED,
                         ),
                     ),
             ),
