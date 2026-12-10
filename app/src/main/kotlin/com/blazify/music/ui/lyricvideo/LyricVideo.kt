@@ -63,9 +63,17 @@ internal data class TextPlace(
 ) {
     val key: String get() = String.format(java.util.Locale.US, "%.3f-%.3f-%.2f", x, y, scale)
 
+    /** Kept between videos as "x,y,scale". */
+    fun encode(): String = String.format(java.util.Locale.US, "%.3f,%.3f,%.2f", x, y, scale)
+
     companion object {
         const val MIN_SCALE = .6f
         const val MAX_SCALE = 1.5f
+
+        fun decode(s: String?): TextPlace? {
+            val v = s?.split(',')?.mapNotNull { it.toFloatOrNull() }?.takeIf { it.size == 3 } ?: return null
+            return TextPlace(v[0].coerceIn(0f, 1f), v[1].coerceIn(0f, 1f), v[2].coerceIn(MIN_SCALE, MAX_SCALE))
+        }
     }
 }
 

@@ -1814,6 +1814,9 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }
+
+                    // The lyric video editor, kept here rather than on the lyrics screen so turning the phone does not close it.
+                    com.blazify.music.ui.lyricvideo.LyricVideoHost()
                 }
             }
             }

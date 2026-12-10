@@ -5,6 +5,9 @@
 
 package com.blazify.music.ui.lyricvideo
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -68,6 +71,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -142,8 +146,9 @@ import kotlin.math.hypot
 private val LyricStyleKey = stringPreferencesKey("lyricVideoStyle")
 private val LyricLookKey = stringPreferencesKey("lyricVideoLook")
 private val LyricSimpleKey = stringPreferencesKey("lyricVideoSimple")
+private val LyricPhotoPlaceKey = stringPreferencesKey("lyricVideoPhotoPlace")
 
-private sealed interface Step {
+internal sealed interface Step {
     data object Loading : Step
 
     data object NoTiming : Step
@@ -166,48 +171,123 @@ internal class LyricRender(val spec: LyricSpec) {
 }
 
 /**
+ * One open lyric video editor and everything in it. Kept outside the screen, which turning the
+ * phone builds afresh: the editor comes back as it was, the video being made carries on, and the
+ * work already done is not done again.
+ */
+internal class LyricVideoSession(
+    val request: LyricVideoRequest,
+    context: Context,
+) {
+    val app: Context = context.applicationContext
+    val maker = LyricVideoMaker(app)
+
+    // Opened straight from the lyrics screen: start on choosing the part of the song.
+    val ed =
+        LyricEditorState().apply {
+            if (request.direct) {
+                LyricClip.of(request.entries, request.selected, request.durationMs)?.let { c ->
+                    start(ClipEdits(length = ClipLength.CUSTOM, fromMs = c.startMs, toMs = c.endMs))
+                }
+            }
+        }
+    var step by mutableStateOf<Step>(Step.Loading)
+    var data by mutableStateOf<LyricVideoData?>(null)
+    var look by mutableStateOf(LyricVideoLook.COVER)
+
+    // The tool open over the bar at the foot; none open gives the preview all the room.
+    var tool by mutableStateOf<LyricTool?>(if (request.direct) LyricTool.LENGTH else LyricTool.LOOK)
+
+    // True once the song's sound is in and its beats found: previews then change on the beat.
+    var beatsReady by mutableStateOf(false)
+    var addingPhotos by mutableStateOf(false)
+    var withSound by mutableStateOf(true)
+    var colours by mutableStateOf(emptyList<Int>())
+    var fonts by mutableStateOf(listOf<Pair<LyricFont, FontFamily?>>(LyricFont.AUTO to null))
+
+    // Keyed by the video's id, so each look and choice has its own still and file.
+    val previews = mutableStateMapOf<String, Bitmap>()
+    val made = mutableStateMapOf<String, Boolean>()
+    val renders = HashMap<String, LyricRender>()
+
+    // Its own scope, so a look that fails never takes the editor's other work down with it.
+    val renderScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    // Work that has to outlive the screen, such as waiting for the video being made.
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    // The saved style is read once; the video's data is loaded once for each set of edits.
+    var restored = false
+    var loadedEdits: Any? = null
+
+    private var closed = false
+
+    fun close() {
+        if (closed) return
+        closed = true
+        renderScope.cancel()
+        scope.cancel()
+        maker.cleanUp()
+    }
+}
+
+/** The lyric video editor open now, shown by [LyricVideoHost] at the top of the app. */
+object LyricVideoSessions {
+    internal var current by mutableStateOf<LyricVideoSession?>(null)
+        private set
+
+    fun open(
+        context: Context,
+        request: LyricVideoRequest,
+    ) {
+        current?.close()
+        current = LyricVideoSession(request, context)
+    }
+
+    internal fun close(session: LyricVideoSession) {
+        if (current === session) current = null
+        session.close()
+    }
+}
+
+/** Shows the lyric video editor while one is open. Sits at the top of the app, so the editor stays when the phone turns. */
+@Composable
+fun LyricVideoHost() {
+    val s = LyricVideoSessions.current ?: return
+    key(s) { LyricVideoDialog(s, onDismiss = { LyricVideoSessions.close(s) }) }
+}
+
+/**
  * The lyric video: the lines picked on the lyrics screen, sung word by word over the song's own
  * sound, in a look of the person's choosing. Pick a look, change what you like, share or save.
  * Follows the app's light or dark theme, and sits side by side when the screen is wide.
  */
 @OptIn(UnstableApi::class)
 @Composable
-fun LyricVideoDialog(
-    request: LyricVideoRequest,
+private fun LyricVideoDialog(
+    s: LyricVideoSession,
     onDismiss: () -> Unit,
 ) {
-    val context = LocalContext.current
+    val context = s.app
     val view = LocalView.current
-    val scope = rememberCoroutineScope()
-    val maker = remember { LyricVideoMaker(context) }
-    // Opened straight from the lyrics screen: start on choosing the part of the song.
-    val ed =
-        remember {
-            LyricEditorState().apply {
-                if (request.direct) {
-                    LyricClip.of(request.entries, request.selected, request.durationMs)?.let { c ->
-                        start(ClipEdits(length = ClipLength.CUSTOM, fromMs = c.startMs, toMs = c.endMs))
-                    }
-                }
-            }
-        }
-    var step by remember { mutableStateOf<Step>(Step.Loading) }
-    var data by remember { mutableStateOf<LyricVideoData?>(null) }
-    var look by remember { mutableStateOf(LyricVideoLook.COVER) }
-    // The tool open over the bar at the foot; none open gives the preview all the room.
-    var tool by remember { mutableStateOf<LyricTool?>(if (request.direct) LyricTool.LENGTH else LyricTool.LOOK) }
-    // True once the song's sound is in and its beats found: previews then change on the beat.
-    var beatsReady by remember { mutableStateOf(false) }
-    var addingPhotos by remember { mutableStateOf(false) }
-    var withSound by remember { mutableStateOf(true) }
-    var colours by remember { mutableStateOf(emptyList<Int>()) }
-    var fonts by remember { mutableStateOf(listOf<Pair<LyricFont, FontFamily?>>(LyricFont.AUTO to null)) }
-    // Keyed by the video's id, so each look and choice has its own still and file.
-    val previews = remember { mutableStateMapOf<String, Bitmap>() }
-    val made = remember { mutableStateMapOf<String, Boolean>() }
-    val renders = remember { HashMap<String, LyricRender>() }
-    // Its own scope, so a look that fails never takes the screen's other work down with it.
-    val renderScope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
+    val activity = LocalContext.current.findActivity()
+    val scope = s.scope
+    val request = s.request
+    val maker = s.maker
+    val ed = s.ed
+    var step by s::step
+    var data by s::data
+    var look by s::look
+    var tool by s::tool
+    var beatsReady by s::beatsReady
+    var addingPhotos by s::addingPhotos
+    var withSound by s::withSound
+    var colours by s::colours
+    var fonts by s::fonts
+    val previews = s.previews
+    val made = s.made
+    val renders = s.renders
+    val renderScope = s.renderScope
 
     fun specOf(l: LyricVideoLook) =
         when (l) {
@@ -266,12 +346,17 @@ fun LyricVideoDialog(
 
     // The style kept from last time, and the fonts this phone has.
     LaunchedEffect(Unit) {
-        val prefs = runCatching { context.dataStore.data.first() }.getOrNull()
-        ed.restore(
-            TextLook.decode(prefs?.get(LyricStyleKey)),
-            prefs?.get(LyricSimpleKey)?.let { n -> SIMPLE_STYLES.firstOrNull { it.name == n } },
-        )
-        prefs?.get(LyricLookKey)?.let { n -> LyricVideoLook.entries.firstOrNull { it.name == n } }?.let { look = it }
+        if (!s.restored) {
+            val prefs = runCatching { context.dataStore.data.first() }.getOrNull()
+            ed.restore(
+                TextLook.decode(prefs?.get(LyricStyleKey)),
+                prefs?.get(LyricSimpleKey)?.let { n -> SIMPLE_STYLES.firstOrNull { it.name == n } },
+                TextPlace.decode(prefs?.get(LyricPhotoPlaceKey)),
+            )
+            prefs?.get(LyricLookKey)?.let { n -> LyricVideoLook.entries.firstOrNull { it.name == n } }?.let { look = it }
+            s.restored = true
+        }
+        if (fonts.size > 1) return@LaunchedEffect
         fonts =
             withContext(Dispatchers.Default) {
                 LyricFont.entries.mapNotNull { f ->
@@ -283,29 +368,52 @@ fun LyricVideoDialog(
                 }
             }
     }
+    // The words' style, place and size are kept as they change, so the next video starts from
+    // them, whether or not this one was made.
+    LaunchedEffect(ed.text, ed.simple, ed.photoPlace) {
+        if (!s.restored) return@LaunchedEffect
+        delay(600)
+        val text = ed.text
+        val simple = ed.simple
+        val place = ed.photoPlace
+        withContext(Dispatchers.IO) {
+            runCatching {
+                context.dataStore.edit {
+                    it[LyricStyleKey] = text.encode()
+                    it[LyricSimpleKey] = simple.name
+                    it[LyricPhotoPlaceKey] = place.encode()
+                }
+            }
+        }
+    }
     // The video's data, again whenever its length, timing or words change. The sound and its
     // beats are fetched only when the stretch of the song changes.
     LaunchedEffect(ed.edits) {
-        val old = data
-        if (old != null) delay(350)
-        val d = runCatching { maker.load(request, ed.edits) }.onFailure { Timber.tag("LyricVideo").e(it) }.getOrNull()
-        if (d == null) {
-            if (old == null) step = if (LyricClip.synced(request.entries)) Step.Failed else Step.NoTiming
-            return@LaunchedEffect
+        // Back after the phone turned, with these edits already loaded: only finish what was left.
+        if (data == null || s.loadedEdits != ed.edits) {
+            val old = data
+            if (old != null) delay(350)
+            val d = runCatching { maker.load(request, ed.edits) }.onFailure { Timber.tag("LyricVideo").e(it) }.getOrNull()
+            if (d == null) {
+                if (old == null) step = if (LyricClip.synced(request.entries)) Step.Failed else Step.NoTiming
+                return@LaunchedEffect
+            }
+            val moved = old == null || old.songStartMs != d.songStartMs || old.songEndMs != d.songEndMs
+            renders.values.forEach { it.result.cancel() }
+            renders.clear()
+            made.clear()
+            previews.clear()
+            if (moved) beatsReady = false
+            data = d
+            s.loadedEdits = ed.edits
+            if (step == Step.Loading) step = Step.Pick
         }
-        val moved = old == null || old.songStartMs != d.songStartMs || old.songEndMs != d.songEndMs
-        renders.values.forEach { it.result.cancel() }
-        renders.clear()
-        made.clear()
-        previews.clear()
-        if (moved) beatsReady = false
-        data = d
-        if (step == Step.Loading) step = Step.Pick
+        val d = data ?: return@LaunchedEffect
         // Each preview is a real frame, partway through the first line.
         val specs = LyricVideoLook.entries.map { specOf(it) }
-        withContext(Dispatchers.Default) { specs.forEach { sp -> previews[sp.id] = stillOf(d, sp) } }
-        withContext(Dispatchers.IO) { specs.filter { maker.ready(d, it) != null } }.forEach { made[it.id] = true }
-        if (moved) {
+        withContext(Dispatchers.Default) { specs.filter { previews[it.id] == null }.forEach { sp -> previews[sp.id] = stillOf(d, sp) } }
+        withContext(Dispatchers.IO) { specs.filter { made[it.id] == null && maker.ready(d, it) != null } }.forEach { made[it.id] = true }
+        if (!beatsReady) {
             runCatching { maker.prepare(d) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it else Timber.tag("LyricVideo").w(it, "No beats") }
             previews.keys.filter { it.startsWith("custom") || it.startsWith("photos") }.forEach { previews.remove(it) }
             beatsReady = true
@@ -338,11 +446,15 @@ fun LyricVideoDialog(
         val r = render(d, sp)
         if (runCatching { r.result.await() }.isSuccess) made[sp.id] = true else if (renders[sp.id] === r) renders.remove(sp.id)
     }
+    // The screen stays on while the video is being made, again after the phone turns.
+    LaunchedEffect(step is Step.Making) { view.keepScreenOn = step is Step.Making }
     DisposableEffect(Unit) {
         onDispose {
-            renderScope.cancel()
             view.keepScreenOn = false
-            maker.cleanUp()
+            // Closed, or the app itself is going: let the editor go. Turning the phone keeps it.
+            if (LyricVideoSessions.current !== s || activity?.isChangingConfigurations != true && activity?.isFinishing == true) {
+                LyricVideoSessions.close(s)
+            }
         }
     }
 
@@ -350,18 +462,13 @@ fun LyricVideoDialog(
         val d = data ?: return
         val sp = spec
         val chosen = look
-        val text = ed.text
-        val simple = ed.simple
         scope.launch(Dispatchers.IO) {
             runCatching {
                 context.dataStore.edit {
                     it[LyricLookKey] = chosen.name
-                    if (chosen == LyricVideoLook.CUSTOM) it[LyricStyleKey] = text.encode()
-                    if (chosen == LyricVideoLook.PHOTOS) it[LyricSimpleKey] = simple.name
                 }
             }
         }
-        view.keepScreenOn = true
         val r = render(d, sp)
         step = Step.Making(r, sp.frameH)
         scope.launch {
@@ -376,8 +483,6 @@ fun LyricVideoDialog(
                     Timber.tag("LyricVideo").e(e, "Lyric video failed")
                     renders.remove(sp.id)
                     Step.Failed
-                } finally {
-                    view.keepScreenOn = false
                 }
         }
     }
@@ -490,6 +595,13 @@ fun LyricVideoDialog(
         }
     }
 }
+
+private tailrec fun Context.findActivity(): Activity? =
+    when (this) {
+        is Activity -> this
+        is ContextWrapper -> baseContext.findActivity()
+        else -> null
+    }
 
 /** The biggest frame of this shape that fits [w] by [h]. */
 private fun fit(

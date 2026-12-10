@@ -363,7 +363,6 @@ fun ExperimentalLyrics(
     var showProgressDialog by remember { mutableStateOf(false) }
     var showShareDialog by remember { mutableStateOf(false) }
     var lyricVideoRequest by remember { mutableStateOf<com.blazify.music.ui.lyricvideo.LyricVideoRequest?>(null) }
-    var showLyricVideo by remember { mutableStateOf(false) }
     var showColorPickerDialog by remember { mutableStateOf(false) }
     var shareDialogData by remember { mutableStateOf<Triple<String, String, String>?>(null) }
     var isSelectionModeActive by rememberSaveable { mutableStateOf(false) }
@@ -980,7 +979,7 @@ fun ExperimentalLyrics(
                             selected = listOf(first, last).distinct(),
                             direct = true,
                         )
-                        showLyricVideo = true
+                        lyricVideoRequest?.let { com.blazify.music.ui.lyricvideo.LyricVideoSessions.open(context, it) }
                     })
                 }
             }
@@ -1078,17 +1077,11 @@ fun ExperimentalLyrics(
                 showShareDialog = false
                 showColorPickerDialog = true
             },
-            onShareAsVideo = lyricVideoRequest?.let { {
+            onShareAsVideo = lyricVideoRequest?.let { req -> {
                 showShareDialog = false
-                showLyricVideo = true
+                com.blazify.music.ui.lyricvideo.LyricVideoSessions.open(context, req)
             } },
         )
-    }
-
-    if (showLyricVideo) {
-        lyricVideoRequest?.let { req ->
-            com.blazify.music.ui.lyricvideo.LyricVideoDialog(request = req, onDismiss = { showLyricVideo = false })
-        }
     }
 
     if (showColorPickerDialog && shareDialogData != null) {

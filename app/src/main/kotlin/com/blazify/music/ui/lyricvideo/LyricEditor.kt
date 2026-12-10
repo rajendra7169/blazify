@@ -190,9 +190,11 @@ internal class LyricEditorState {
     fun restore(
         text: TextLook?,
         simple: LyricTextStyle?,
+        photoPlace: TextPlace?,
     ) {
         if (text != null) this.text = text
         if (simple != null) this.simple = simple
+        if (photoPlace != null) this.photoPlace = photoPlace
     }
 
     /** Starts on a part of the song, without anything to undo. */
