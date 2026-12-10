@@ -212,9 +212,12 @@ internal fun ToolBar(
 ) {
     val cs = MaterialTheme.colorScheme
     BoxWithConstraints(modifier.fillMaxWidth().background(cs.surfaceContainer)) {
-        val fits = ITEM_W * tools.size <= maxWidth
-        // Too many to fit: half of one peeks out at the edge, so the bar plainly scrolls.
+        // Seven or fewer always share the width, so the bar never hides one; more than that
+        // scroll, with half of one peeking out at the edge.
+        val fits = tools.size <= 7 || ITEM_W * tools.size <= maxWidth
         val w = if (fits) maxWidth / tools.size else maxWidth / (kotlin.math.floor(maxWidth / ITEM_W) - .5f)
+        // Narrow slots (small phones, big text) get smaller names.
+        val labelSize = if (w < 56.dp) 10.sp else 11.sp
         Row(
             Modifier
                 .fillMaxWidth()
@@ -245,7 +248,7 @@ internal fun ToolBar(
                     Text(
                         stringResource(t.label),
                         color = if (on) cs.primary else cs.onSurfaceVariant,
-                        fontSize = 11.sp,
+                        fontSize = labelSize,
                         fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
