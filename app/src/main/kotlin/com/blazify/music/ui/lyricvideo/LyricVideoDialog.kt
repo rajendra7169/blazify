@@ -27,7 +27,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,6 +86,8 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -130,6 +135,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
+import kotlin.math.hypot
 
 /** The last Your style made, so the next video starts from it, and the last look picked. */
 private val LyricStyleKey = stringPreferencesKey("lyricVideoStyle")
@@ -205,7 +211,7 @@ fun LyricVideoDialog(
     fun specOf(l: LyricVideoLook) =
         when (l) {
             LyricVideoLook.CUSTOM -> LyricSpec(l, ed.text, ed.photos)
-            LyricVideoLook.PHOTOS -> LyricSpec(l, photoText(ed.simple, ed.text), ed.photos)
+            LyricVideoLook.PHOTOS -> LyricSpec(l, photoText(ed.simple, ed.text, ed.photoPlace), ed.photos)
             else -> LyricSpec(l)
         }
     val spec = specOf(look)
@@ -599,10 +605,21 @@ private fun Pick(
     ) {
         val (pw, ph) = fit(w, h - 44.dp, spec.frameH)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            LivePreview(data, maker, spec, previews[spec.id], beatsReady, spec.text.place, { if (custom) ed.change(text = ed.text.copy(place = it)) }, Modifier.size(pw, ph), movable = custom)
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.width(maxOf(pw, 240.dp)).height(44.dp)) {
+            LivePreview(
+                data,
+                maker,
+                spec,
+                previews[spec.id],
+                beatsReady,
+                spec.text.place,
+                { p -> if (custom) ed.change(text = ed.text.copy(place = p)) else if (photo) ed.change(photoPlace = p) },
+                Modifier.size(pw, ph),
+                movable = custom || photo,
+            )
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.width(w).height(44.dp).padding(start = 8.dp)) {
+                // Where the words can be moved, say how; otherwise the song and the length.
                 Text(
-                    stringResource(R.string.lyric_video_meta, request.title, Math.round(data.seconds)),
+                    if (custom || photo) stringResource(R.string.lyric_video_text_tap) else stringResource(R.string.lyric_video_meta, request.title, Math.round(data.seconds)),
                     color = cs.onSurfaceVariant,
                     fontSize = 13.sp,
                     maxLines = 1,
@@ -676,10 +693,13 @@ internal fun SizeRow(ed: LyricEditorState) {
 private fun sized(x: Float) = (Math.round(x * 20f) / 20f).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
 
 /**
- * The video playing in small, drawn as it plays so a change shows at once; drag the words to
- * move them and pinch to size them. Frames go straight to the draw step (no recomposition),
- * about 25 a second; a move only shifts the words, anything else makes the scene again. Phones
- * that keep motion down get the still, and can still move the words.
+ * The video playing in small, drawn as it plays so a change shows at once. Frames go straight to
+ * the draw step (no recomposition), about 25 a second; a move only shifts the words, anything
+ * else makes the scene again. Phones that keep motion down get the still.
+ *
+ * When [movable], the words work as in CapCut: tap them and a box comes up round them; drag
+ * inside it to move them, drag the round handle at its corner to size them, or pinch anywhere.
+ * Tapping off the words puts the box away.
  */
 @Composable
 private fun LivePreview(
@@ -697,14 +717,26 @@ private fun LivePreview(
     val calm = rememberCalmMotion()
     val holder = remember { arrayOfNulls<Bitmap>(1) }
     val sceneRef = remember { arrayOfNulls<YearScene>(1) }
+    // The words' box in the frame's units, and the text size the scene drew it at.
+    val boxRef = remember { arrayOfNulls<RectF>(1) }
+    val boxScale = remember { floatArrayOf(1f) }
     val tick = remember { mutableIntStateOf(0) }
     val paint = remember { Paint(Paint.FILTER_BITMAP_FLAG) }
     val current by rememberUpdatedState(place)
     val latestOnPlace by rememberUpdatedState(onPlace)
-    // Pinches add up here, so many small steps still reach the next size.
+    var selected by remember { mutableStateOf(false) }
+    // Sizes add up here, so many small steps still reach the next size.
     val rawScale = remember { mutableFloatStateOf(place.scale) }
     LaunchedEffect(place.scale) { if (sized(rawScale.floatValue) != place.scale) rawScale.floatValue = place.scale }
+    LaunchedEffect(movable) { if (!movable) selected = false }
     val frameH = spec.frameH
+    val density = LocalDensity.current
+    val handleR = with(density) { 14.dp.toPx() }
+    val reach = with(density) { 30.dp.toPx() }
+    val slack = with(density) { 14.dp.toPx() }
+    val stroke = with(density) { 1.5.dp.toPx() }
+    val boxColor = androidx.compose.ui.graphics.Color.White
+    val handleInk = cs.primary
 
     // The scene, made again only when what is baked into it changes. A new look drops the old
     // one at once, so it never plays on under the new look's still.
@@ -714,10 +746,27 @@ private fun LivePreview(
             lastLook[0] = spec.look
             sceneRef[0] = null
             holder[0] = null
+            boxRef[0] = null
             tick.intValue++
         }
-        if (calm) return@LaunchedEffect
         sceneRef[0] = withContext(Dispatchers.Default) { maker.scene(data, spec) }
+        // A still phone draws no frames, so the box comes from the still's moment.
+        if (calm) {
+            (sceneRef[0] as? StyleLyricScene)?.let { sc ->
+                sc.textArea()?.let { boxRef[0] = it }
+                boxScale[0] = sc.textScale
+            }
+            tick.intValue++
+        }
+    }
+    // A still phone draws no frames, so its box follows each move here.
+    LaunchedEffect(place, calm) {
+        if (!calm) return@LaunchedEffect
+        (sceneRef[0] as? StyleLyricScene)?.let { sc ->
+            sc.place = place
+            sc.textArea()?.let { boxRef[0] = it }
+            tick.intValue++
+        }
     }
     LaunchedEffect(calm, frameH, data) {
         holder[0] = null
@@ -736,15 +785,19 @@ private fun LivePreview(
                 val began = System.nanoTime()
                 val scene = sceneRef[0]
                 if (scene != null) {
-                    (scene as? StyleLyricScene)?.place = current
-                    val el = ((began - t0) / 1e9f) % (to - from)
+                    val t = from + ((began - t0) / 1e9f) % (to - from)
+                    (scene as? StyleLyricScene)?.let { sc ->
+                        sc.place = current
+                        sc.textArea()?.let { boxRef[0] = it }
+                        boxScale[0] = sc.textScale
+                    }
                     val b = bufs[i % 3]
                     // Wiped first: a fade between photos draws see-through, and must not show
                     // what this buffer held three frames ago.
                     b.eraseColor(android.graphics.Color.BLACK)
                     val c = Canvas(b)
                     c.scale(w / Timeline.W, h / frameH)
-                    scene.draw(c, from + el)
+                    scene.draw(c, t)
                     holder[0] = b
                     tick.intValue++
                     i++
@@ -753,27 +806,119 @@ private fun LivePreview(
             }
         }
     }
+
+    /** The box on screen: the scene's, grown or shrunk at once to the size being dragged to. */
+    fun screenBox(
+        width: Float,
+        height: Float,
+    ): RectF? {
+        val b = boxRef[0] ?: return null
+        val k = (rawScale.floatValue / boxScale[0]).coerceIn(.3f, 3f)
+        val sx = width / Timeline.W
+        val sy = height / frameH
+        val cx = b.centerX() * sx
+        val cy = b.centerY() * sy
+        val hw = b.width() / 2f * sx * k + slack
+        val hh = b.height() / 2f * sy * k + slack
+        return RectF(cx - hw, cy - hh, cx + hw, cy + hh)
+    }
+
+    /** The resize handle's middle: the box's lower right corner, kept whole inside the preview. */
+    fun handleAt(
+        box: RectF,
+        width: Float,
+        height: Float,
+    ) = androidx.compose.ui.geometry.Offset(
+        box.right.coerceAtMost(width - handleR - stroke * 2),
+        box.bottom.coerceAtMost(height - handleR - stroke * 2),
+    )
+
     Box(
         modifier
             .clip(RoundedCornerShape(16.dp))
             .background(cs.surfaceVariant)
             .pointerInput(movable) {
                 if (!movable) return@pointerInput
-                detectTransformGestures { _, pan, zoom, _ ->
-                    val p = current
-                    rawScale.floatValue = (rawScale.floatValue * zoom).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
-                    latestOnPlace(
-                        p.copy(
-                            x = (p.x + pan.x / size.width).coerceIn(0f, 1f),
-                            y = (p.y + pan.y / size.height).coerceIn(0f, 1f),
-                            scale = sized(rawScale.floatValue),
-                        ),
-                    )
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    val w = size.width.toFloat()
+                    val h = size.height.toFloat()
+                    val box = screenBox(w, h)
+                    val onHandle = selected && box != null && handleAt(box, w, h).let { hypot(down.position.x - it.x, down.position.y - it.y) } < reach
+                    val onWords = box != null && box.contains(down.position.x, down.position.y)
+                    // Resizing pulls away from or towards the words' middle.
+                    val cx = box?.centerX() ?: (w / 2f)
+                    val cy = box?.centerY() ?: (h / 2f)
+                    val startDist = hypot(down.position.x - cx, down.position.y - cy).coerceAtLeast(1f)
+                    val startScale = rawScale.floatValue
+                    var moved = false
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val pressed = event.changes.filter { it.pressed }
+                        if (pressed.isEmpty()) break
+                        val p = current
+                        if (pressed.size >= 2) {
+                            // Two fingers: pinch to size and move, wherever they are.
+                            selected = true
+                            moved = true
+                            val pan = event.calculatePan()
+                            rawScale.floatValue = (rawScale.floatValue * event.calculateZoom()).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
+                            latestOnPlace(p.copy(x = (p.x + pan.x / w).coerceIn(0f, 1f), y = (p.y + pan.y / h).coerceIn(0f, 1f), scale = sized(rawScale.floatValue)))
+                        } else if (onHandle) {
+                            moved = true
+                            val at = pressed[0].position
+                            val k = hypot(at.x - cx, at.y - cy) / startDist
+                            rawScale.floatValue = (startScale * k).coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
+                            latestOnPlace(p.copy(scale = sized(rawScale.floatValue)))
+                        } else if (onWords) {
+                            val d = pressed[0].positionChange()
+                            if (d.x != 0f || d.y != 0f) {
+                                moved = true
+                                selected = true
+                                latestOnPlace(p.copy(x = (p.x + d.x / w).coerceIn(0f, 1f), y = (p.y + d.y / h).coerceIn(0f, 1f)))
+                            }
+                        }
+                        event.changes.forEach { it.consume() }
+                        tick.intValue++
+                    }
+                    // A tap: on the words brings the box up, anywhere else puts it away.
+                    if (!moved) selected = onWords || onHandle
+                    tick.intValue++
                 }
             }.drawBehind {
                 tick.intValue
                 val b = holder[0] ?: still ?: return@drawBehind
                 drawIntoCanvas { it.nativeCanvas.drawBitmap(b, null, RectF(0f, 0f, size.width, size.height), paint) }
+                if (movable && selected) {
+                    val r = screenBox(size.width, size.height) ?: return@drawBehind
+                    drawRoundRect(
+                        boxColor.copy(alpha = .25f),
+                        topLeft = androidx.compose.ui.geometry.Offset(r.left + stroke, r.top + stroke),
+                        size = androidx.compose.ui.geometry.Size(r.width(), r.height()),
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(stroke * 4),
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(stroke),
+                    )
+                    drawRoundRect(
+                        boxColor,
+                        topLeft = androidx.compose.ui.geometry.Offset(r.left, r.top),
+                        size = androidx.compose.ui.geometry.Size(r.width(), r.height()),
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(stroke * 4),
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(stroke),
+                    )
+                    // The resize handle: a white dot with a two-way arrow across it.
+                    val hc = handleAt(r, size.width, size.height)
+                    drawCircle(androidx.compose.ui.graphics.Color.Black.copy(alpha = .25f), handleR + stroke, hc.copy(y = hc.y + stroke))
+                    drawCircle(boxColor, handleR, hc)
+                    val a = handleR * .45f
+                    val s1 = androidx.compose.ui.geometry.Offset(hc.x - a, hc.y - a)
+                    val s2 = androidx.compose.ui.geometry.Offset(hc.x + a, hc.y + a)
+                    drawLine(handleInk, s1, s2, stroke * 1.4f)
+                    val t = a * .55f
+                    drawLine(handleInk, s1, s1.copy(x = s1.x + t), stroke * 1.4f)
+                    drawLine(handleInk, s1, s1.copy(y = s1.y + t), stroke * 1.4f)
+                    drawLine(handleInk, s2, s2.copy(x = s2.x - t), stroke * 1.4f)
+                    drawLine(handleInk, s2, s2.copy(y = s2.y - t), stroke * 1.4f)
+                }
             },
     )
 }

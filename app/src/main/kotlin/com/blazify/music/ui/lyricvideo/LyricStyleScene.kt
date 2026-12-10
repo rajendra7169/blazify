@@ -79,6 +79,9 @@ internal class StyleLyricScene(
     @Volatile var place: TextPlace = look.place
     private val style = look.style
     private val size = look.place.scale.coerceIn(TextPlace.MIN_SCALE, TextPlace.MAX_SCALE)
+
+    /** The text size this scene was made at, so a live preview can grow its box ahead of it. */
+    val textScale: Float get() = size
     private val pace = look.pace.k
 
     // The frame: its height, and the room kept for Blazify's mark above and the song's name below.
@@ -352,6 +355,20 @@ internal class StyleLyricScene(
             c.drawLayout(artist, tx, ty + title.height + 6f, fi)
         }
         mark.draw(c, 80f, markY, .92f * fi)
+    }
+
+    /**
+     * The box the words fill, in the frame's own units: as wide as the widest line and as tall as
+     * the tallest, where they are placed. It stays put while the lines change, so the live
+     * preview's move and resize box never jumps under a finger.
+     */
+    fun textArea(): RectF? {
+        if (lines.isEmpty()) return null
+        val w = lines.maxOf { it.inkWidth }
+        val h = lines.maxOf { it.layout.height }.toFloat()
+        val cx = centreX(w)
+        val cy = centreY(h)
+        return RectF(cx - w / 2f, cy - h / 2f, cx + w / 2f, cy + h / 2f)
     }
 
     /** Where the words' middle goes, as placed, kept clear of the sides. */

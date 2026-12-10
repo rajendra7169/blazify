@@ -121,14 +121,18 @@ internal val SIMPLE_STYLES = listOf(LyricTextStyle.KARAOKE, LyricTextStyle.BLUR,
 internal fun photoText(
     style: LyricTextStyle,
     base: TextLook,
+    place: TextPlace = PHOTO_PLACE,
 ) = TextLook(
     style = style,
     effect = TextEffect.SHADOW,
-    place = TextPlace(y = .5f, scale = .85f),
+    place = place,
     filter = base.filter,
     vignette = base.vignette,
     grain = base.grain,
 )
+
+/** Where Photos' words start: the middle, a little smaller than Your style's. */
+internal val PHOTO_PLACE = TextPlace(y = .5f, scale = .85f)
 
 /**
  * What the person has chosen, with Undo: each change keeps the one before, except changes that
@@ -141,6 +145,7 @@ internal class LyricEditorState {
         val edits: ClipEdits,
         val photos: PhotoSet,
         val simple: LyricTextStyle,
+        val photoPlace: TextPlace,
     )
 
     var text by mutableStateOf(TextLook())
@@ -153,6 +158,10 @@ internal class LyricEditorState {
     /** The text animation for Photos. */
     var simple by mutableStateOf(LyricTextStyle.KARAOKE)
         private set
+
+    /** Where Photos' words sit and how big, moved and sized on the preview. */
+    var photoPlace by mutableStateOf(PHOTO_PLACE)
+        private set
     val history = mutableStateListOf<Snap>()
     private var lastChange = 0L
 
@@ -161,11 +170,12 @@ internal class LyricEditorState {
         edits: ClipEdits = this.edits,
         photos: PhotoSet = this.photos,
         simple: LyricTextStyle = this.simple,
+        photoPlace: TextPlace = this.photoPlace,
     ) {
-        if (text == this.text && edits == this.edits && photos === this.photos && simple == this.simple) return
+        if (text == this.text && edits == this.edits && photos === this.photos && simple == this.simple && photoPlace == this.photoPlace) return
         val now = SystemClock.uptimeMillis()
         if (now - lastChange > 700) {
-            history += Snap(this.text, this.edits, this.photos, this.simple)
+            history += Snap(this.text, this.edits, this.photos, this.simple, this.photoPlace)
             if (history.size > 40) history.removeAt(0)
         }
         lastChange = now
@@ -173,6 +183,7 @@ internal class LyricEditorState {
         this.edits = edits
         this.photos = photos
         this.simple = simple
+        this.photoPlace = photoPlace
     }
 
     /** Starts from a kept style, without anything to undo. */
@@ -196,6 +207,7 @@ internal class LyricEditorState {
         edits = s.edits
         photos = s.photos
         simple = s.simple
+        photoPlace = s.photoPlace
     }
 }
 
