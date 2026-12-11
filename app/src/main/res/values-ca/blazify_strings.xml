@@ -1417,6 +1417,22 @@
     <string name="whats_new_kind_improved">Millorat</string>
     <string name="whats_new_kind_fixed">Corregit</string>
     <string name="whats_new_card_position">%1$d de %2$d</string>
+    <string name="whats_new_lyric_video_title">Lletres <annotation type="accent">en vídeo</annotation></string>
+    <string name="whats_new_lyric_video_desc">Fes un vídeo amb la lletra: tria el fragment i després dona estil a les paraules o posa-les sobre les teves fotos. Toca les paraules per moure-les o canviar-ne la mida.</string>
+    <string name="whats_new_android_auto_title">Millor al <annotation type="accent">cotxe</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto s\'obre a Per a tu, mostra les teves cançons, àlbums i artistes amb portades i carrega a l\'instant. En alguns telèfons ja no es queda carregant.</string>
+    <string name="whats_new_wrapped_title">La <annotation type="accent">Recopilació</annotation> del teu any</string>
+    <string name="whats_new_wrapped_desc">Les teves cançons preferides sonen com una sola mescla fluida i cada pàgina es mou al ritme. Obre-la des de la targeta de l\'Inici.</string>
+    <string name="whats_new_year_video_title">El teu any <annotation type="accent">en vídeo</annotation></string>
+    <string name="whats_new_year_video_desc">30 segons de les teves cinc preferides amb el so i la lletra reals. Comparteix-lo des de la targeta de salutació.</string>
+    <string name="whats_new_together_page_title">Un nou <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Organitza o uneix-te amb un sol interruptor, enganxa un codi o un enllaç i mira d\'un cop d\'ull qui escolta.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 idiomes més</annotation></string>
+    <string name="whats_new_languages_desc">Totes les pantalles ara en suec, finès, noruec, tàmil, telugu, malaiàlam, panjabi, persa, malai i més.</string>
+    <string name="whats_new_report_title">Informes que <annotation type="accent">s\'expliquen sols</annotation></string>
+    <string name="whats_new_report_desc">Un toc diu què ha fallat, i l\'informe porta el necessari per arreglar-ho, res de privat.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Menys aturades</annotation>, més música</string>
+    <string name="whats_new_fewer_stops_desc">Les baixades conserven les portades sense connexió, les còpies malmeses es tornen a baixar i els tocs ràpids ja no aturen la cançó.</string>
     <string name="whats_new_spatial_sound_title">El <annotation type="accent">so 3D</annotation> mou la cançó al teu voltant</string>
     <string name="whats_new_spatial_sound_desc">Envolvent la col·loca en altaveus al teu voltant i 8D la fa girar al voltant del cap. És a la configuració del reproductor.</string>
     <string name="whats_new_offline_search_title">La <annotation type="accent">cerca</annotation> funciona sense connexió</string>
