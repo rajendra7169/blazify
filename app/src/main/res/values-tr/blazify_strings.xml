@@ -1397,6 +1397,22 @@
     <string name="whats_new_kind_improved">İyileştirildi</string>
     <string name="whats_new_kind_fixed">Düzeltildi</string>
     <string name="whats_new_card_position">%1$d. kart, toplam %2$d</string>
+    <string name="whats_new_lyric_video_title">Şarkı sözleri <annotation type="accent">video olarak</annotation></string>
+    <string name="whats_new_lyric_video_desc">Şarkı sözlerinden video yap: bölümü seç, ardından kelimelere stil ver ya da fotoğraflarının üzerine yerleştir. Taşımak veya boyutlandırmak için kelimelere dokun.</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">Arabada</annotation> daha iyi</string>
+    <string name="whats_new_android_auto_desc">Android Auto Sizin için bölümünde açılır, şarkılarını, albümlerini ve sanatçılarını kapaklarıyla gösterir ve hemen yüklenir. Bazı telefonlarda artık sonsuza dek yüklenmiyor.</string>
+    <string name="whats_new_wrapped_title">Senin yılın, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">En sevdiğin şarkılar tek bir akıcı miks olarak çalar ve her sayfa ritimle hareket eder. Ana Sayfa\'daki karttan aç.</string>
+    <string name="whats_new_year_video_title">Senin yılın <annotation type="accent">video olarak</annotation></string>
+    <string name="whats_new_year_video_desc">En iyi beşinden 30 saniye, gerçek sesi ve sözleriyle. Karşılama kartından paylaş.</string>
+    <string name="whats_new_together_page_title">Yeni bir <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Tek bir anahtarla oda aç ya da katıl, bir kod veya bağlantı yapıştır ve kimin dinlediğini bir bakışta gör.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 yeni dil</annotation></string>
+    <string name="whats_new_languages_desc">Her ekran artık İsveççe, Fince, Norveççe, Tamilce, Telugu, Malayalam, Pencapça, Farsça, Malayca ve daha fazlasında.</string>
+    <string name="whats_new_report_title"><annotation type="accent">Kendini anlatan</annotation> raporlar</string>
+    <string name="whats_new_report_desc">Tek dokunuş neyin ters gittiğini söyler, rapor da düzeltmek için gerekeni taşır, özel hiçbir şey yok.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Daha az durma</annotation>, daha çok müzik</string>
+    <string name="whats_new_fewer_stops_desc">İndirilenler kapaklarını çevrimdışı da korur, bozuk kopyalar yeniden alınır ve hızlı dokunuşlar artık şarkıyı durdurmaz.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D ses</annotation> şarkıyı etrafında gezdirir</string>
     <string name="whats_new_spatial_sound_desc">Surround onu etrafındaki hoparlörlere yerleştirir, 8D başının etrafında döner. Oynatıcı ayarlarında bulabilirsin.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Arama</annotation> bağlantı olmadan da çalışır</string>
