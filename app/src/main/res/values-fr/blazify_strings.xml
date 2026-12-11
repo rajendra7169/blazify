@@ -1737,4 +1737,11 @@
     <string name="year_video_step_minutes">Compter vos minutes</string>
     <string name="year_video_step_song">Tirage n° %1$d · %2$s</string>
     <string name="year_video_step_five">Faites votre top 5</string>
+    <string name="import_playlist_pick">Importez une playlist depuis une autre application. Choisissez son emplacement :</string>
+    <string name="import_playlist_paste">Collez le lien</string>
+    <string name="import_playlist_hint">Ouvrez la playlist dans %1$s, appuyez sur « Partager », puis sur « Copier le lien » et collez-le ici. La playlist doit être publique.</string>
+    <string name="import_playlist_cut">%1$s ne partage que les %2$d premiers titres de cette liste ; tout ce qui vient après n\'a donc pas été importé.</string>
+    <string name="import_playlist_other">Autres applications</string>
+    <string name="import_playlist_other_where">Exportez la playlist au format CSV depuis cette application (ou un site comme TuneMyMusic), puis sélectionnez Paramètres › Sauvegarde et restauration › Importer une playlist CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music et autres : exportez la playlist au format CSV et sélectionnez-la ici</string>
 </resources>
