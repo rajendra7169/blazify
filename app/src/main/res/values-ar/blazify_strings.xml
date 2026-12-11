@@ -1443,6 +1443,22 @@
     <string name="whats_new_kind_improved">محسَّن</string>
     <string name="whats_new_kind_fixed">تم الإصلاح</string>
     <string name="whats_new_card_position">%1$d من %2$d</string>
+    <string name="whats_new_lyric_video_title">الكلمات <annotation type="accent">كفيديو</annotation></string>
+    <string name="whats_new_lyric_video_desc">حوّل الكلمات إلى فيديو: اختر المقطع، ثم نسّق الكلمات أو ضعها على صورك. اضغط على الكلمات لتحريكها أو تغيير حجمها.</string>
+    <string name="whats_new_android_auto_title">تجربة أفضل في <annotation type="accent">السيارة</annotation></string>
+    <string name="whats_new_android_auto_desc">يفتح Android Auto على «لك»، ويعرض أغانيك وألبوماتك وفنانيك كأغلفة ويُحمَّل فورًا. ولم يعد يعلق في التحميل على بعض الهواتف.</string>
+    <string name="whats_new_wrapped_title">عامك، <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">تُشغَّل أغانيك المفضلة كمزيج واحد متدفق، وتتحرك كل صفحة مع الإيقاع. افتحه من البطاقة في الرئيسية.</string>
+    <string name="whats_new_year_video_title">عامك <annotation type="accent">في فيديو</annotation></string>
+    <string name="whats_new_year_video_desc">30 ثانية من أفضل خمس أغانٍ لديك بصوتها الحقيقي وكلماتها. شاركه من بطاقة الترحيب.</string>
+    <string name="whats_new_together_page_title"><annotation type="accent">Blaze Together</annotation> بحلّة جديدة</string>
+    <string name="whats_new_together_page_desc">استضف أو انضم بمفتاح واحد، والصق رمزًا أو رابطًا، واعرف من يستمع بنظرة واحدة.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 لغة إضافية</annotation></string>
+    <string name="whats_new_languages_desc">كل الشاشات الآن بالسويدية والفنلندية والنرويجية والتاميلية والتيلوغوية والمالايالامية والبنجابية والفارسية والملايوية وغيرها.</string>
+    <string name="whats_new_report_title">تقارير <annotation type="accent">تشرح نفسها</annotation></string>
+    <string name="whats_new_report_desc">لمسة واحدة تخبر بما حدث، ويحمل التقرير ما يلزم لإصلاحه، دون أي شيء خاص.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">توقفات أقل</annotation>، موسيقى أكثر</string>
+    <string name="whats_new_fewer_stops_desc">تحتفظ التنزيلات بأغلفتها دون اتصال، وتُجلب النسخ التالفة من جديد، ولم تعد اللمسات السريعة توقف الأغنية.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">الصوت ثلاثي الأبعاد</annotation> يحرّك الأغنية حولك</string>
     <string name="whats_new_spatial_sound_desc">الوضع المحيطي يوزّعها على مكبرات صوت حولك، و8D يدور حول رأسك. تجده في إعدادات المشغل.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">البحث</annotation> يعمل دون اتصال</string>
