@@ -86,6 +86,13 @@ object YTPlayerUtils {
         .callTimeout(6, java.util.concurrent.TimeUnit.SECONDS)
         .build()
 
+    // The 360p file's first read from the middle often takes YouTube several seconds (then 30 ms
+    // on a repeat), so its test is given longer: at 4 s it failed seven times in thirteen.
+    private val slowTestClient = httpClient.newBuilder()
+        .readTimeout(12, java.util.concurrent.TimeUnit.SECONDS)
+        .callTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
+        .build()
+
     private val poTokenGenerator = PoTokenGenerator()
 
     /**
@@ -697,7 +704,11 @@ object YTPlayerUtils {
             // Age-restricted: use WEB_CREATOR directly (no NewPipe needed from here)
             Timber.tag(logTag).d("Age-restricted detected, using WEB_CREATOR")
             Timber.tag(TAG).i("Age-restricted: using WEB_CREATOR for videoId=$videoId")
-            val creatorResponse = YouTube.player(videoId, playlistId, WEB_CREATOR, null, null)
+            // Without the player's signature timestamp and the token YouTube now answers this
+            // with "The page needs to be reloaded" nearly every time (seen on a signed-in phone,
+            // 2026-12-11): with both it played four songs of four.
+            val creatorResponse =
+                YouTube.player(videoId, playlistId, WEB_CREATOR, signatureTimestamp.timestamp, poToken?.playerRequestPoToken)
                 .onFailure {
                     // Distinguish thrown request/parse failures from genuine playability
                     // rejections (both otherwise surface as a null response downstream).
@@ -876,8 +887,9 @@ object YTPlayerUtils {
                         client.playerTokenFromSession -> poToken?.streamingDataPoToken
                         else -> poToken?.playerRequestPoToken
                     }
-                // Skip signature timestamp for age-restricted (faster), use it for normal content
-                val clientSigTimestamp = if (wasOriginallyAgeRestricted) null else signatureTimestamp.timestamp
+                // Age-restricted songs need it too: without it WEB_CREATOR was refused with "The
+                // page needs to be reloaded".
+                val clientSigTimestamp = signatureTimestamp.timestamp
                 streamPlayerResponse =
                     YouTube.player(videoId, playlistId, client, clientSigTimestamp, clientPoToken)
                         .onFailure {
@@ -1095,7 +1107,7 @@ object YTPlayerUtils {
                 } else {
                     null
                 }
-                if (playWithoutTest || validateStatus(streamUrl, testLength)) {
+                if (playWithoutTest || validateStatus(streamUrl, testLength, slow = currentClient.progressiveOnly)) {
                     if (isMainClient && !playWithoutTest) trustMainClient()
                     // working stream found
                     Timber.tag(logTag).d("Stream validated successfully with client: ${currentClient.clientName}")
@@ -1339,7 +1351,7 @@ object YTPlayerUtils {
      * after it, so a test at the start passed and the song then stopped about
      * thirty seconds in (issue 23). Late in the file, the test sees the refusal.
      */
-    private fun validateStatus(url: String, contentLength: Long?): Boolean {
+    private fun validateStatus(url: String, contentLength: Long?, slow: Boolean = false): Boolean {
         Timber.tag(logTag).d("Validating stream URL status")
         try {
             val probeAt = contentLength?.takeIf { it > 2 }?.let { it * 3 / 4 } ?: 0L
@@ -1354,7 +1366,7 @@ object YTPlayerUtils {
                 println("[PLAYBACK_DEBUG] Added cookie to validation request")
             }
 
-            httpClient.newCall(requestBuilder.build()).execute().use { response ->
+            (if (slow) slowTestClient else httpClient).newCall(requestBuilder.build()).execute().use { response ->
                 val isSuccessful = response.isSuccessful
                 Timber.tag(logTag).d("Stream URL validation result: ${if (isSuccessful) "Success" else "Failed"} (${response.code})")
                 return isSuccessful
