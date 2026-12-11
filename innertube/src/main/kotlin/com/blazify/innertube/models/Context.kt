@@ -21,6 +21,7 @@ data class Context(
         val gl: String,
         val hl: String,
         val visitorData: String?,
+        val userAgent: String? = null,
     )
 
     @Serializable

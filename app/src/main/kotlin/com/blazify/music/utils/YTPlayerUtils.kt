@@ -14,7 +14,10 @@ import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.YouTubeClient
 import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_VR_NO_AUTH
 import com.blazify.innertube.models.YouTubeClient.Companion.IOS
-import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5
+import com.blazify.innertube.models.YouTubeClient.Companion.IOS_PRODUCER
+import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5_SAMSUNG
+import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5_SIMPLY
+import com.blazify.innertube.models.YouTubeClient.Companion.VISIONOS_1_02
 import com.blazify.innertube.models.YouTubeClient.Companion.VISIONOS
 import com.blazify.innertube.models.YouTubeClient.Companion.WEB_CREATOR
 import com.blazify.innertube.models.YouTubeClient.Companion.WEB_REMIX
@@ -156,6 +159,8 @@ object YTPlayerUtils {
     private fun clientKey(client: YouTubeClient) = "${client.clientName}/${client.clientVersion}"
 
     private fun notePreferredFallback(client: YouTubeClient) {
+        // The last resort stays last: a song it saved must not make it the first one asked.
+        if (client.progressiveOnly) return
         val key = clientKey(client)
         val now = System.currentTimeMillis()
         if (key == preferredFallback && now - preferredFallbackAt < PREFERRED_FALLBACK_MS / 2) return
@@ -288,9 +293,17 @@ object YTPlayerUtils {
 
     private val MAIN_CLIENT: YouTubeClient = WEB_REMIX
 
-    // VISIONOS first (its CDN URL has no spc throttle gate, so it streams whole songs with no
-    // poToken/cipher — the most reliable fallback), then the two that need sign-in: WEB_CREATOR
-    // (signed-in age-restricted songs) and TVHTML5.
+    // In order:
+    // - VISIONOS 0.1 and 1.02: whole songs at full quality with no token and no cipher, signed in
+    //   or out. Two versions, so one being closed leaves the other.
+    // - WEB_CREATOR and TVHTML5_SAMSUNG: signed-in only, full quality, and they play
+    //   age-restricted songs. Skipped when signed out.
+    // - TVHTML5_SIMPLY: signed out too, full quality, with both browser tokens. Not for explicit
+    //   or age-restricted songs.
+    // - IOS_PRODUCER: the last resort, a 360p file whose sound is lower quality, for when every
+    //   other source has failed. It is never remembered as the preferred source, never cached
+    //   in place of the full song and never downloaded.
+    // The older TVHTML5 version they replace no longer returns usable sound.
     //
     // Taken out 2026-12-11 after each was tried alone on fresh songs (Android 17, signed out),
     // as every dead client cost a round trip on each song that reached it:
@@ -301,8 +314,11 @@ object YTPlayerUtils {
     // catalog marks the same ones broken.
     private val STREAM_FALLBACK_CLIENTS: Array<YouTubeClient> = arrayOf(
         VISIONOS,
+        VISIONOS_1_02,
         WEB_CREATOR,
-        TVHTML5,
+        TVHTML5_SAMSUNG,
+        TVHTML5_SIMPLY,
+        IOS_PRODUCER,
     )
 
     /** Client names disabled by the user in Settings → Stream sources. Updated reactively by MusicService. */
@@ -387,6 +403,11 @@ object YTPlayerUtils {
         val streamClient: String = "unknown",
         /** A broadcast that is on air: the stream URL is a playlist of segments, not a file. */
         val isLive: Boolean = false,
+        /**
+         * The last-resort progressive file (360p picture with lower-quality sound): played, but
+         * never kept as the song's cached copy, download or stored format.
+         */
+        val isProgressive: Boolean = false,
     )
 
     /**
@@ -578,7 +599,7 @@ object YTPlayerUtils {
      */
     private fun quickClient(): YouTubeClient? {
         fun usable(c: YouTubeClient) =
-            !c.useWebPoTokens && !c.loginRequired && !c.useSignatureTimestamp &&
+            !c.useWebPoTokens && !c.loginRequired && !c.useSignatureTimestamp && !c.progressiveOnly &&
                 c.clientName !in disabledStreamClients &&
                 c.clientName !in listOf("WEB", "WEB_REMIX", "WEB_CREATOR", "TVHTML5")
         preferredFallbackIndex()?.let { STREAM_FALLBACK_CLIENTS[it] }?.takeIf(::usable)?.let { return it }
@@ -844,8 +865,19 @@ object YTPlayerUtils {
                 }
 
                 Timber.tag(logTag).d("Fetching player response for fallback client: ${client.clientName}")
+                // A client that needs the session-bound token for its player request as well
+                // (TVHTML5_SIMPLY) is refused without it: skip it rather than spend a round trip.
+                if (client.playerTokenFromSession && poToken?.streamingDataPoToken == null) {
+                    Timber.tag(logTag).d("Skipping client ${client.clientName} - no session token")
+                    continue
+                }
                 // Only pass poToken for clients that support it
-                val clientPoToken = if (client.useWebPoTokens) poToken?.playerRequestPoToken else null
+                val clientPoToken =
+                    when {
+                        !client.useWebPoTokens -> null
+                        client.playerTokenFromSession -> poToken?.streamingDataPoToken
+                        else -> poToken?.playerRequestPoToken
+                    }
                 // Skip signature timestamp for age-restricted (faster), use it for normal content
                 val clientSigTimestamp = if (wasOriginallyAgeRestricted) null else signatureTimestamp.timestamp
                 streamPlayerResponse =
@@ -860,7 +892,8 @@ object YTPlayerUtils {
                 Timber.tag(logTag).d("Player response status OK for client: ${if (clientIndex == -1) MAIN_CLIENT.clientName else STREAM_FALLBACK_CLIENTS[clientIndex].clientName}")
 
                 // Skip NewPipe for age-restricted content (NewPipe doesn't use our auth)
-                val responseToUse = if (wasOriginallyAgeRestricted) {
+                val progressiveClient = clientIndex >= 0 && STREAM_FALLBACK_CLIENTS[clientIndex].progressiveOnly
+                val responseToUse = if (wasOriginallyAgeRestricted || progressiveClient) {
                     Timber.tag(logTag).d("Skipping NewPipe for age-restricted content")
                     streamPlayerResponse
                 } else {
@@ -880,11 +913,15 @@ object YTPlayerUtils {
                 }
 
                 format =
-                    findFormat(
-                        responseToUse,
-                        audioQuality,
-                        connectivityManager,
-                    )
+                    if (progressiveClient) {
+                        progressiveFormat(responseToUse)
+                    } else {
+                        findFormat(
+                            responseToUse,
+                            audioQuality,
+                            connectivityManager,
+                        )
+                    }
 
                 if (format == null) {
                     Timber.tag(logTag).d("No suitable format found for client: ${if (clientIndex == -1) MAIN_CLIENT.clientName else STREAM_FALLBACK_CLIENTS[clientIndex].clientName}")
@@ -959,8 +996,12 @@ object YTPlayerUtils {
                             }
                         }
 
-                        // Append pot= parameter with streaming data poToken
-                        val needsPoToken = currentClient.useWebPoTokens && poToken?.streamingDataPoToken != null
+                        // Append pot= parameter with streaming data poToken. The TV client
+                        // swaps the two: its player request carries the session token, so the
+                        // address carries the one made for this song.
+                        val streamToken =
+                            if (currentClient.playerTokenFromSession) poToken?.playerRequestPoToken else poToken?.streamingDataPoToken
+                        val needsPoToken = currentClient.useWebPoTokens && streamToken != null
                         Timber.tag(TAG).d("PoToken decision:")
                         Timber.tag(TAG).d("  needsPoToken: $needsPoToken")
                         Timber.tag(TAG).d("  hasStreamingDataPoToken: ${poToken?.streamingDataPoToken != null}")
@@ -968,7 +1009,7 @@ object YTPlayerUtils {
                         if (needsPoToken) {
                             Timber.tag(TAG).d("Appending pot= parameter to stream URL")
                             val separator = if ("?" in streamUrl) "&" else "?"
-                            streamUrl = "${streamUrl}${separator}pot=${Uri.encode(poToken.streamingDataPoToken)}"
+                            streamUrl = "${streamUrl}${separator}pot=${Uri.encode(streamToken)}"
                             Timber.tag(TAG).d("  Final URL length (with pot): ${streamUrl.length}")
                         }
                     } catch (e: kotlinx.coroutines.CancellationException) {
@@ -1141,6 +1182,7 @@ object YTPlayerUtils {
             streamUrl,
             streamExpiresInSeconds,
             streamClient = successClient ?: "unknown",
+            isProgressive = successIndex?.takeIf { it >= 0 }?.let { STREAM_FALLBACK_CLIENTS[it].progressiveOnly } == true,
         )
     } }.onFailure { e ->
         println("[PLAYBACK_DEBUG] EXCEPTION during playback for videoId=$videoId: ${e::class.simpleName}: ${e.message}")
@@ -1167,6 +1209,13 @@ object YTPlayerUtils {
             .onSuccess { Timber.tag(logTag).d("Successfully fetched metadata player response") }
             .onFailure { Timber.tag(logTag).e(it, "Failed to fetch metadata player response") }
     }
+
+    /** The progressive file of the last-resort client: itag 18 (360p, AAC sound) when offered. */
+    private fun progressiveFormat(playerResponse: PlayerResponse): PlayerResponse.StreamingData.Format? =
+        playerResponse.streamingData?.formats
+            ?.filter { it.url != null && it.mimeType.contains("mp4a") }
+            ?.let { formats -> formats.firstOrNull { it.itag == 18 } ?: formats.minByOrNull { it.bitrate } }
+            ?.also { Timber.tag(logTag).d("Progressive format: itag=${it.itag}, ${it.mimeType}") }
 
     private fun findFormat(
         playerResponse: PlayerResponse,

@@ -134,6 +134,9 @@ constructor(
                 if (YTPlayerUtils.isSongUnavailable(error)) throw error
                 throw IOException("Could not look up $mediaId", error)
             }
+            // Only the last-resort 360p file answered: a download is kept, so it waits and tries
+            // again for the real sound instead of saving the low-quality copy.
+            if (playbackData.isProgressive) throw IOException("Only a low-quality copy of $mediaId is available now")
             val format = playbackData.format
 
             // Some songs, uploads above all, arrive without a length. Asking the file itself is

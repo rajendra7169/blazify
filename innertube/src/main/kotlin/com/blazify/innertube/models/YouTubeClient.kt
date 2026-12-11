@@ -22,6 +22,12 @@ data class YouTubeClient(
     val useSignatureTimestamp: Boolean = false,
     val isEmbedded: Boolean = false,
     val useWebPoTokens: Boolean = false,
+    /** The player request's token is bound to the session (visitorData), not to the song. */
+    val playerTokenFromSession: Boolean = false,
+    /** Only offers a progressive file (sound and picture together), never sound alone. */
+    val progressiveOnly: Boolean = false,
+    /** The user agent goes in the request's client context as well as in its header. */
+    val includeUserAgentInContext: Boolean = false,
 ) {
     fun toContext(locale: YouTubeLocale, visitorData: String?, dataSyncId: String?) = Context(
         client = Context.Client(
@@ -34,7 +40,8 @@ data class YouTubeClient(
             androidSdkVersion = androidSdkVersion,
             gl = locale.gl,
             hl = locale.hl,
-            visitorData = visitorData
+            visitorData = visitorData,
+            userAgent = if (includeUserAgentInContext) userAgent else null,
         ),
         user = Context.User(
             onBehalfOfUser = if (loginSupported) dataSyncId else null
@@ -103,6 +110,62 @@ data class YouTubeClient(
             loginRequired = false,
             useSignatureTimestamp = true,
             isEmbedded = true,
+        )
+
+        /**
+         * The TV app's "simply" profile. Needs two tokens from the browser (the player request's,
+         * bound to the session, and the stream's) and the web cipher; the media is read in pieces
+         * of 512 KiB, as every stream here already is. Explicit and age-restricted songs are
+         * refused. (Profile from Metrolist's InnerTubeX catalog.)
+         */
+        val TVHTML5_SIMPLY = YouTubeClient(
+            clientName = "TVHTML5_SIMPLY",
+            clientVersion = "1.0",
+            clientId = "75",
+            userAgent = "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/25.lts.30.1034943-gold (unlike Gecko), Unknown_TV_Unknown_0/Unknown (Unknown, Unknown)",
+            useSignatureTimestamp = true,
+            useWebPoTokens = true,
+            playerTokenFromSession = true,
+        )
+
+        /**
+         * A Samsung TV's YouTube, for signed-in listening: no token, the web cipher. Plays normal,
+         * made-for-kids and age-restricted songs for a signed-in account (Metrolist's catalog,
+         * from yt-dlp's profile).
+         */
+        val TVHTML5_SAMSUNG = YouTubeClient(
+            clientName = "TVHTML5",
+            clientVersion = "5.20260707",
+            clientId = "7",
+            userAgent = "Mozilla/5.0 (SMART-TV; Linux; Tizen 2.4.0) AppleWebKit/538.1 (KHTML, like Gecko) Version/2.4.0 TV Safari/538.1",
+            osName = "Tizen",
+            osVersion = "2.4.0",
+            deviceMake = "Samsung",
+            deviceModel = "UKS9800",
+            friendlyName = "TV HTML5 Samsung",
+            loginSupported = true,
+            loginRequired = true,
+            useSignatureTimestamp = true,
+            includeUserAgentInContext = true,
+        )
+
+        /**
+         * The last resort: YouTube's iOS producer app hands out one progressive file (itag 18,
+         * 360p picture with AAC sound) with no token and no cipher, for songs without a video too.
+         * Lower quality, so it is only asked when every other source has failed, and never kept
+         * as the song's cached copy or download.
+         */
+        val IOS_PRODUCER = YouTubeClient(
+            clientName = "IOS_PRODUCER",
+            clientVersion = "0.10",
+            clientId = "92",
+            userAgent = "com.google.ios.youtubeproducer/0.10 (iPhone16,2; U; CPU iOS 18_6_2 like Mac OS X;)",
+            osName = "iPhone",
+            osVersion = "18.6.2.22G100",
+            deviceMake = "Apple",
+            deviceModel = "iPhone16,2",
+            friendlyName = "iOS Producer",
+            progressiveOnly = true,
         )
 
         val IOS = YouTubeClient(
@@ -226,6 +289,24 @@ data class YouTubeClient(
             friendlyName = "visionOS",
             loginSupported = false,
             useSignatureTimestamp = false
+        )
+
+        /**
+         * The newer visionOS version: the same whole-song, best-quality streams with no token or
+         * cipher. A second door in case the old 0.1 version is closed on its own.
+         */
+        val VISIONOS_1_02 = YouTubeClient(
+            clientName = "VISIONOS",
+            clientVersion = "1.02",
+            clientId = "101",
+            userAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
+            osName = "visionOS",
+            osVersion = "26.5.23O471",
+            deviceMake = "Apple",
+            deviceModel = "RealityDevice17,1",
+            friendlyName = "visionOS",
+            loginSupported = false,
+            useSignatureTimestamp = false,
         )
 
         /**

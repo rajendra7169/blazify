@@ -1719,6 +1719,12 @@ class MusicService :
                 .setDeviceVolumeControlEnabled(true)
                 .build()
 
+        // This player never shows a picture (Video Art has a player of its own), and the last
+        // backup source answers with a file that carries a small video track: without this its
+        // frames would be decoded for nothing, costing battery on every song it plays.
+        player.trackSelectionParameters =
+            player.trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true).build()
+
         playerNormalizationProcessors[player] = normalizationProcessor
         playerSilenceProcessors[player] = silenceProcessor
         playerSpatialProcessors[player] = spatialProcessor
@@ -4525,10 +4531,15 @@ class MusicService :
                     )
                 }
             }?.getOrNull() ?: return null
-        if (playback.isLive) return null
+        if (playback.isLive || playback.isProgressive) return null
         songUrlCache[mediaId] = playback.streamUrl to System.currentTimeMillis() + (playback.streamExpiresInSeconds * 1000L)
         return playback.streamUrl.toUri()
     }
+
+    /** Songs whose current stream is the last-resort progressive file. */
+    private val progressiveSongs: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    private fun progressiveCacheKey(mediaId: String) = "$mediaId#progressive"
 
     private fun createCacheDataSource(): CacheDataSource.Factory =
         CacheDataSource
@@ -4861,6 +4872,9 @@ class MusicService :
             audioQuality = audioQuality,
             connectivityManager = connectivityManager,
         ).getOrNull() ?: return
+        // The last resort is not looked up ahead: the song is asked again when it is reached,
+        // when the better sources may answer.
+        if (playback.isProgressive) return
 
         // The loudness that levelling needs travels with the same answer, so take
         // it now too — otherwise the first seconds of the next song play at the
@@ -5323,7 +5337,9 @@ class MusicService :
 
                 songUrlCache[mediaId]?.takeIf { it.second > System.currentTimeMillis() }?.let {
                     recoverSongDeduped(mediaId)
-                    return@Factory dataSpec.withUri(it.first.toUri())
+                    return@Factory dataSpec.withUri(it.first.toUri()).let { spec ->
+                        if (mediaId in progressiveSongs) spec.buildUpon().setKey(progressiveCacheKey(mediaId)).build() else spec
+                    }
                 }
             } else {
                 Timber.tag(TAG).i("BYPASSING CACHE for $mediaId due to quality change")
@@ -5387,6 +5403,21 @@ class MusicService :
                 Handler(Looper.getMainLooper()).post { playAsLiveStream(mediaId) }
                 return@Factory dataSpec.withUri(nonNullPlayback.streamUrl.toUri())
             }
+            // The last-resort progressive file (360p, lower-quality sound) plays, but under a cache
+            // key of its own: the song's own key stays empty, so it is not counted as cached, is
+            // looked up again next time, and its format is not stored as the song's.
+            if (nonNullPlayback.isProgressive) {
+                Timber.tag(TAG).w("$mediaId plays from the last-resort progressive file")
+                progressiveSongs.add(mediaId)
+                currentStreamClient.value = nonNullPlayback.streamClient
+                streamClients[mediaId] = nonNullPlayback.streamClient
+                songUrlCache[mediaId] =
+                    nonNullPlayback.streamUrl to System.currentTimeMillis() + (nonNullPlayback.streamExpiresInSeconds * 1000L)
+                return@Factory dataSpec.withUri(nonNullPlayback.streamUrl.toUri())
+                    .buildUpon().setKey(progressiveCacheKey(mediaId)).build()
+                    .subrange(dataSpec.uriPositionOffset, CHUNK_LENGTH)
+            }
+            progressiveSongs.remove(mediaId)
             run {
                 val format = nonNullPlayback.format
                 val loudnessDb = nonNullPlayback.audioConfig?.loudnessDb
