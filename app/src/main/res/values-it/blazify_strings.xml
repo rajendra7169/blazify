@@ -1404,6 +1404,22 @@
     <string name="whats_new_kind_improved">Migliorato</string>
     <string name="whats_new_kind_fixed">Corretto</string>
     <string name="whats_new_card_position">%1$d di %2$d</string>
+    <string name="whats_new_lyric_video_title">Testi <annotation type="accent">in video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Crea un video dal testo: scegli la parte, poi dai stile alle parole o mettile sulle tue foto. Tocca le parole per spostarle o ridimensionarle.</string>
+    <string name="whats_new_android_auto_title">Meglio in <annotation type="accent">auto</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto si apre su Per te, mostra brani, album e artisti con le copertine e si carica subito. Su alcuni telefoni non resta più a caricare all\'infinito.</string>
+    <string name="whats_new_wrapped_title">Il tuo anno, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">I tuoi brani preferiti suonano come un unico mix fluido e ogni pagina si muove a tempo. Aprilo dalla scheda nella Home.</string>
+    <string name="whats_new_year_video_title">Il tuo anno <annotation type="accent">in video</annotation></string>
+    <string name="whats_new_year_video_desc">30 secondi della tua top 5 con suono e testo veri. Condividilo dalla scheda di benvenuto.</string>
+    <string name="whats_new_together_page_title">Un nuovo <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Ospita o unisciti con un solo interruttore, incolla un codice o un link e vedi a colpo d\'occhio chi sta ascoltando.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 lingue in più</annotation></string>
+    <string name="whats_new_languages_desc">Ogni schermata ora in svedese, finlandese, norvegese, tamil, telugu, malayalam, punjabi, persiano, malese e altre.</string>
+    <string name="whats_new_report_title">Segnalazioni che <annotation type="accent">si spiegano da sole</annotation></string>
+    <string name="whats_new_report_desc">Un tocco dice cosa è andato storto, e la segnalazione porta ciò che serve per risolverlo, niente di privato.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Meno interruzioni</annotation>, più musica</string>
+    <string name="whats_new_fewer_stops_desc">I download mantengono le copertine offline, le copie danneggiate vengono riscaricate e i tocchi rapidi non fermano più il brano.</string>
     <string name="whats_new_spatial_sound_title">Il <annotation type="accent">suono 3D</annotation> muove il brano intorno a te</string>
     <string name="whats_new_spatial_sound_desc">Surround lo mette su altoparlanti intorno a te, 8D gira intorno alla testa. Lo trovi nelle impostazioni del lettore.</string>
     <string name="whats_new_offline_search_title">La <annotation type="accent">ricerca</annotation> funziona senza connessione</string>
