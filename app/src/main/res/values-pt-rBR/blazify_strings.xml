@@ -1408,6 +1408,22 @@
     <string name="whats_new_kind_improved">Melhorado</string>
     <string name="whats_new_kind_fixed">Corrigido</string>
     <string name="whats_new_card_position">%1$d de %2$d</string>
+    <string name="whats_new_lyric_video_title">Letras <annotation type="accent">em vídeo</annotation></string>
+    <string name="whats_new_lyric_video_desc">Faça um vídeo com a letra: escolha o trecho e depois dê estilo às palavras ou coloque-as nas suas fotos. Toque nas palavras para mover ou redimensionar.</string>
+    <string name="whats_new_android_auto_title">Melhor no <annotation type="accent">carro</annotation></string>
+    <string name="whats_new_android_auto_desc">O Android Auto abre em Para você, mostra suas músicas, álbuns e artistas com capas e carrega na hora. Não fica mais carregando sem parar em alguns celulares.</string>
+    <string name="whats_new_wrapped_title">Seu ano, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Suas músicas favoritas tocam como uma única mixagem contínua e cada página se mexe no ritmo. Abra pelo card no Início.</string>
+    <string name="whats_new_year_video_title">Seu ano <annotation type="accent">em vídeo</annotation></string>
+    <string name="whats_new_year_video_desc">30 segundos do seu top 5 com o som e a letra de verdade. Compartilhe pelo card de saudação.</string>
+    <string name="whats_new_together_page_title">Um novo <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Hospede ou entre com um só botão, cole um código ou link e veja num piscar de olhos quem está ouvindo.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">Mais 18 idiomas</annotation></string>
+    <string name="whats_new_languages_desc">Todas as telas agora em sueco, finlandês, norueguês, tâmil, télugo, malaiala, punjabi, persa, malaio e mais.</string>
+    <string name="whats_new_report_title">Relatórios que <annotation type="accent">se explicam sozinhos</annotation></string>
+    <string name="whats_new_report_desc">Um toque diz o que deu errado, e o relatório leva o necessário para corrigir, nada pessoal.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Menos paradas</annotation>, mais música</string>
+    <string name="whats_new_fewer_stops_desc">Os downloads mantêm as capas offline, cópias danificadas são baixadas de novo e toques rápidos não param mais a música.</string>
     <string name="whats_new_spatial_sound_title">O <annotation type="accent">som 3D</annotation> move a música ao seu redor</string>
     <string name="whats_new_spatial_sound_desc">O Surround coloca a música em caixas de som ao seu redor, o 8D gira em volta da sua cabeça. Fica nas configurações do tocador.</string>
     <string name="whats_new_offline_search_title">A <annotation type="accent">pesquisa</annotation> funciona sem conexão</string>
