@@ -1385,6 +1385,22 @@
     <string name="whats_new_kind_improved">Ditingkatkan</string>
     <string name="whats_new_kind_fixed">Diperbaiki</string>
     <string name="whats_new_card_position">%1$d dari %2$d</string>
+    <string name="whats_new_lyric_video_title">Lirik <annotation type="accent">jadi video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Buat video dari lirik: pilih bagiannya, lalu atur gaya kata-katanya atau taruh di atas foto Anda. Ketuk kata-kata untuk memindahkan atau mengubah ukurannya.</string>
+    <string name="whats_new_android_auto_title">Lebih baik di <annotation type="accent">mobil</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto terbuka di Untuk Anda, menampilkan lagu, album, dan artis Anda sebagai sampul, dan langsung dimuat. Tidak lagi terus memuat di beberapa ponsel.</string>
+    <string name="whats_new_wrapped_title">Tahun Anda, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Lagu teratas Anda diputar sebagai satu mix yang mengalir dan setiap halaman bergerak mengikuti ketukan. Buka dari kartu di Beranda.</string>
+    <string name="whats_new_year_video_title">Tahun Anda <annotation type="accent">dalam video</annotation></string>
+    <string name="whats_new_year_video_desc">30 detik dari lima lagu teratas Anda dengan suara dan lirik aslinya. Bagikan dari kartu sapaan.</string>
+    <string name="whats_new_together_page_title"><annotation type="accent">Blaze Together</annotation> yang baru</string>
+    <string name="whats_new_together_page_desc">Jadi host atau bergabung dengan satu sakelar, tempel kode atau tautan, dan lihat sekilas siapa yang sedang mendengarkan.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 bahasa baru</annotation></string>
+    <string name="whats_new_languages_desc">Semua layar kini dalam bahasa Swedia, Finlandia, Norwegia, Tamil, Telugu, Malayalam, Punjabi, Persia, Melayu, dan lainnya.</string>
+    <string name="whats_new_report_title">Laporan yang <annotation type="accent">menjelaskan dirinya sendiri</annotation></string>
+    <string name="whats_new_report_desc">Satu ketukan menyebutkan apa yang salah, dan laporan membawa yang dibutuhkan untuk memperbaikinya, tanpa hal pribadi.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Lebih jarang berhenti</annotation>, lebih banyak musik</string>
+    <string name="whats_new_fewer_stops_desc">Unduhan tetap punya sampul saat offline, salinan yang rusak diambil ulang, dan ketukan cepat tidak lagi menghentikan lagu.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">Suara 3D</annotation> menggerakkan lagu di sekitar Anda</string>
     <string name="whats_new_spatial_sound_desc">Surround menempatkannya di speaker sekitar Anda, 8D berputar mengelilingi kepala. Ada di pengaturan Pemutar.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Pencarian</annotation> bekerja tanpa koneksi</string>
