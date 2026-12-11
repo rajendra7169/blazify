@@ -1397,6 +1397,22 @@
     <string name="whats_new_kind_improved">Poboljšano</string>
     <string name="whats_new_kind_fixed">Ispravljeno</string>
     <string name="whats_new_card_position">%1$d od %2$d</string>
+    <string name="whats_new_lyric_video_title">Tekstovi <annotation type="accent">kao video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Napravi video od teksta: izaberi deo, pa uredi reči ili ih stavi na svoje fotografije. Dodirni reči da ih pomeriš ili promeniš veličinu.</string>
+    <string name="whats_new_android_auto_title">Bolje u <annotation type="accent">kolima</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto se otvara na „Za tebe“, prikazuje tvoje pesme, albume i izvođače kao omote i učitava se odmah. Na nekim telefonima više ne učitava bez kraja.</string>
+    <string name="whats_new_wrapped_title">Tvoja godina, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Tvoje omiljene pesme sviraju kao jedan tečan miks, a svaka stranica se kreće u ritmu. Otvori ga sa kartice na Početnoj.</string>
+    <string name="whats_new_year_video_title">Tvoja godina <annotation type="accent">kao video</annotation></string>
+    <string name="whats_new_year_video_desc">30 sekundi tvojih top pet pesama sa pravim zvukom i tekstom. Podeli ga sa kartice pozdrava.</string>
+    <string name="whats_new_together_page_title">Novi <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Budi domaćin ili se pridruži jednim prekidačem, nalepi kod ili link i odmah vidi ko sluša.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">Još 18 jezika</annotation></string>
+    <string name="whats_new_languages_desc">Svaki ekran sada i na švedskom, finskom, norveškom, tamilskom, teluguu, malajalamu, pandžapskom, persijskom, malajskom i drugim jezicima.</string>
+    <string name="whats_new_report_title">Prijave koje <annotation type="accent">same objašnjavaju</annotation></string>
+    <string name="whats_new_report_desc">Jedan dodir kaže šta je pošlo naopako, a prijava nosi ono što je potrebno za popravku, ništa privatno.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Manje prekida</annotation>, više muzike</string>
+    <string name="whats_new_fewer_stops_desc">Preuzete pesme čuvaju omote i bez veze, oštećene kopije se ponovo preuzimaju, a brzi dodiri više ne zaustavljaju pesmu.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D zvuk</annotation> pomera pesmu oko tebe</string>
     <string name="whats_new_spatial_sound_desc">Suraund je smešta u zvučnike oko tebe, 8D kruži oko tvoje glave. Pronađi ga u podešavanjima plejera.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Pretraga</annotation> radi bez veze</string>
