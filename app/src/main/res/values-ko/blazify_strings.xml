@@ -1385,6 +1385,22 @@
     <string name="whats_new_kind_improved">개선됨</string>
     <string name="whats_new_kind_fixed">수정됨</string>
     <string name="whats_new_card_position">%2$d개 중 %1$d번째</string>
+    <string name="whats_new_lyric_video_title">가사를 <annotation type="accent">동영상</annotation>으로</string>
+    <string name="whats_new_lyric_video_desc">가사로 동영상을 만들어 보세요. 구간을 고르고 글자를 꾸미거나 사진 위에 올릴 수 있어요. 글자를 탭하면 옮기거나 크기를 바꿀 수 있어요.</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">차</annotation>에서 더 좋아졌어요</string>
+    <string name="whats_new_android_auto_desc">Android Auto가 맞춤 추천에서 열리고, 노래·앨범·아티스트를 커버로 보여 주며 바로 로드돼요. 일부 휴대전화에서 계속 로딩되던 문제도 해결했어요.</string>
+    <string name="whats_new_wrapped_title">나의 한 해, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">인기곡이 하나로 이어지는 믹스로 재생되고 모든 페이지가 비트에 맞춰 움직여요. 홈의 카드에서 열어 보세요.</string>
+    <string name="whats_new_year_video_title">나의 한 해를 <annotation type="accent">동영상</annotation>으로</string>
+    <string name="whats_new_year_video_desc">나의 톱 5를 실제 사운드와 가사로 담은 30초. 인사 카드에서 공유하세요.</string>
+    <string name="whats_new_together_page_title">새로워진 <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">스위치 하나로 호스트하거나 참여하고, 코드나 링크를 붙여 넣고, 누가 듣고 있는지 한눈에 확인하세요.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18개 언어 추가</annotation></string>
+    <string name="whats_new_languages_desc">이제 모든 화면을 스웨덴어, 핀란드어, 노르웨이어, 타밀어, 텔루구어, 말라얄람어, 펀자브어, 페르시아어, 말레이어 등으로 볼 수 있어요.</string>
+    <string name="whats_new_report_title"><annotation type="accent">스스로 설명하는</annotation> 문제 신고</string>
+    <string name="whats_new_report_desc">한 번만 탭하면 무엇이 잘못됐는지 알려 주고, 신고에는 고치는 데 필요한 것만 담겨요. 개인 정보는 없어요.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">끊김은 줄이고</annotation> 음악은 더 많이</string>
+    <string name="whats_new_fewer_stops_desc">다운로드한 곡은 오프라인에서도 커버를 유지하고, 손상된 파일은 다시 받아 오며, 빠르게 탭해도 더 이상 노래가 멈추지 않아요.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D 사운드</annotation>로 노래가 내 주위를 움직여요</string>
     <string name="whats_new_spatial_sound_desc">서라운드는 주변 스피커에 배치하고, 8D는 머리 주위를 돌아요. 플레이어 설정에서 찾을 수 있어요.</string>
     <string name="whats_new_offline_search_title">연결 없이도 <annotation type="accent">검색</annotation>할 수 있어요</string>
