@@ -1387,6 +1387,22 @@
     <string name="whats_new_kind_improved">Pinahusay</string>
     <string name="whats_new_kind_fixed">Inayos</string>
     <string name="whats_new_card_position">%1$d ng %2$d</string>
+    <string name="whats_new_lyric_video_title">Lyrics bilang <annotation type="accent">video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Gawing video ang lyrics: piliin ang bahagi, saka i-style ang mga salita o ilagay sa iyong mga larawan. I-tap ang mga salita para ilipat o baguhin ang laki.</string>
+    <string name="whats_new_android_auto_title">Mas maganda sa <annotation type="accent">kotse</annotation></string>
+    <string name="whats_new_android_auto_desc">Bumubukas ang Android Auto sa Para sa iyo, ipinapakita ang iyong mga kanta, album at artist bilang cover at agad na naglo-load. Hindi na ito naiipit sa pag-load sa ilang phone.</string>
+    <string name="whats_new_wrapped_title">Ang taon mo, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Tumutugtog ang iyong mga top song bilang isang tuloy-tuloy na mix at gumagalaw ang bawat pahina sa beat. Buksan ito mula sa card sa Home.</string>
+    <string name="whats_new_year_video_title">Ang taon mo bilang <annotation type="accent">video</annotation></string>
+    <string name="whats_new_year_video_desc">30 segundo ng iyong top five na may tunay na tunog at lyrics. I-share ito mula sa greeting card.</string>
+    <string name="whats_new_together_page_title">Bagong <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Mag-host o sumali sa isang switch, mag-paste ng code o link, at makita agad kung sino ang nakikinig.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 pang wika</annotation></string>
+    <string name="whats_new_languages_desc">Bawat screen ay nasa Swedish, Finnish, Norwegian, Tamil, Telugu, Malayalam, Punjabi, Persian, Malay at iba pa.</string>
+    <string name="whats_new_report_title">Mga report na <annotation type="accent">nagpapaliwanag na</annotation></string>
+    <string name="whats_new_report_desc">Isang tap lang para sabihin kung ano ang nangyari, at dala ng report ang kailangan para maayos ito, walang pribado.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Mas kaunting hinto</annotation>, mas maraming musika</string>
+    <string name="whats_new_fewer_stops_desc">Nananatili ang mga cover ng download kahit offline, kinukuha ulit ang mga sirang kopya, at hindi na napapahinto ng mabilis na tap ang kanta.</string>
     <string name="whats_new_spatial_sound_title">Pinaiikot ng <annotation type="accent">3D na tunog</annotation> ang kanta sa paligid mo</string>
     <string name="whats_new_spatial_sound_desc">Inilalagay ito ng Surround sa mga speaker sa paligid mo, umiikot naman sa ulo mo ang 8D. Makikita ito sa mga setting ng Player.</string>
     <string name="whats_new_offline_search_title">Gumagana ang <annotation type="accent">paghahanap</annotation> kahit walang koneksyon</string>
