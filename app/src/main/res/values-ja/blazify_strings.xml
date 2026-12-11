@@ -1385,6 +1385,22 @@
     <string name="whats_new_kind_improved">改善</string>
     <string name="whats_new_kind_fixed">修正</string>
     <string name="whats_new_card_position">%2$d 件中 %1$d 件目</string>
+    <string name="whats_new_lyric_video_title">歌詞を<annotation type="accent">動画</annotation>に</string>
+    <string name="whats_new_lyric_video_desc">歌詞から動画を作成。パートを選んで、文字をスタイリングしたり写真に重ねたりできます。文字をタップすると移動やサイズ変更ができます。</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">車</annotation>でもっと快適に</string>
+    <string name="whats_new_android_auto_desc">Android Auto は「あなたへのおすすめ」から開き、曲・アルバム・アーティストをジャケットで表示してすぐに読み込みます。一部のスマートフォンで読み込みが終わらない問題も解消しました。</string>
+    <string name="whats_new_wrapped_title">あなたの一年を<annotation type="accent">Wrapped</annotation>で</string>
+    <string name="whats_new_wrapped_desc">トップソングがひとつながりのミックスで流れ、各ページがビートに合わせて動きます。ホームのカードから開けます。</string>
+    <string name="whats_new_year_video_title">あなたの一年を<annotation type="accent">動画</annotation>に</string>
+    <string name="whats_new_year_video_desc">トップ5の30秒を、本物のサウンドと歌詞で。あいさつカードから共有できます。</string>
+    <string name="whats_new_together_page_title">新しい<annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">スイッチひとつでホストまたは参加、コードやリンクを貼り付けて、誰が聴いているかがひと目でわかります。</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 の言語</annotation>を追加</string>
+    <string name="whats_new_languages_desc">すべての画面がスウェーデン語、フィンランド語、ノルウェー語、タミル語、テルグ語、マラヤーラム語、パンジャブ語、ペルシア語、マレー語などに対応。</string>
+    <string name="whats_new_report_title"><annotation type="accent">内容がひと目でわかる</annotation>問題報告</string>
+    <string name="whats_new_report_desc">ワンタップで何が起きたかを伝え、修正に必要な情報だけを送ります。個人情報は含みません。</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">途切れにくく</annotation>、もっと音楽を</string>
+    <string name="whats_new_fewer_stops_desc">ダウンロードした曲はオフラインでもジャケットを表示し、壊れたファイルは再取得され、素早いタップで曲が止まることもなくなりました。</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D サウンド</annotation>で曲があなたの周りを動く</string>
     <string name="whats_new_spatial_sound_desc">サラウンドは周りのスピーカーに配置し、8D は頭の周りを回ります。プレーヤー設定にあります。</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">検索</annotation>が接続なしでも使える</string>
