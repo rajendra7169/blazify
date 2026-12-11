@@ -1403,6 +1403,22 @@
     <string name="whats_new_kind_improved">Подобрено</string>
     <string name="whats_new_kind_fixed">Поправено</string>
     <string name="whats_new_card_position">%1$d от %2$d</string>
+    <string name="whats_new_lyric_video_title">Текстовете <annotation type="accent">като видео</annotation></string>
+    <string name="whats_new_lyric_video_desc">Направете видео от текста: изберете частта, после оформете думите или ги поставете върху свои снимки. Докоснете думите, за да ги преместите или преоразмерите.</string>
+    <string name="whats_new_android_auto_title">По-добре в <annotation type="accent">колата</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto се отваря на „За вас“, показва песните, албумите и изпълнителите ви като обложки и зарежда веднага. Вече не зарежда безкрай на някои телефони.</string>
+    <string name="whats_new_wrapped_title">Вашата година, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Любимите ви песни звучат като един плавен микс и всяка страница се движи в ритъма. Отворете го от картата в Начало.</string>
+    <string name="whats_new_year_video_title">Вашата година <annotation type="accent">като видео</annotation></string>
+    <string name="whats_new_year_video_desc">30 секунди от вашите топ пет с истинския им звук и текст. Споделете го от картата с поздрав.</string>
+    <string name="whats_new_together_page_title">Нов <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Бъдете домакин или се присъединете с един превключвател, поставете код или линк и вижте кой слуша с един поглед.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">Още 18 езика</annotation></string>
+    <string name="whats_new_languages_desc">Всеки екран вече е на шведски, фински, норвежки, тамилски, телугу, малаялам, пенджабски, персийски, малайски и други.</string>
+    <string name="whats_new_report_title">Доклади, които <annotation type="accent">се обясняват сами</annotation></string>
+    <string name="whats_new_report_desc">Едно докосване казва какво се е объркало, а докладът носи нужното за поправката, нищо лично.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">По-малко спирания</annotation>, повече музика</string>
+    <string name="whats_new_fewer_stops_desc">Изтеглените песни пазят обложките си офлайн, повредените копия се изтеглят отново, а бързите докосвания вече не спират песента.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D звукът</annotation> движи песента около вас</string>
     <string name="whats_new_spatial_sound_desc">Съраунд я поставя във високоговорители около вас, 8D обикаля главата ви. Намерете го в настройките на плейъра.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Търсенето</annotation> работи и без връзка</string>
