@@ -45,6 +45,9 @@ import androidx.datastore.preferences.core.edit
 import androidx.core.app.ServiceCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.Lifecycle
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Format
@@ -782,6 +785,7 @@ class MusicService :
                 }
             },
         )
+        ProcessLifecycleOwner.get().lifecycle.addObserver(appVisibleObserver)
 
         playerInitialized.value = false
 
@@ -5853,6 +5857,7 @@ class MusicService :
     override fun onDestroy() {
         BugReport.playerState = null
         isRunning = false
+        ProcessLifecycleOwner.get().lifecycle.removeObserver(appVisibleObserver)
 
         if (!::player.isInitialized) {
             try {
@@ -5934,15 +5939,37 @@ class MusicService :
             }
             return
         }
-        super.onTaskRemoved(rootIntent)
-        // Swiped away while paused: Media3 has just asked the service to stop, but a service stays
-        // alive while anything is connected to it, and it holds a controller of its own. It lived
-        // on with its notification, and once cleared that notification came back. Let it go; the
-        // queue is saved in onDestroy and opening the app restores it as usual.
-        if (::player.isInitialized && !player.isPlaying && castConnectionHandler?.isCasting?.value != true) {
+        // Media3's own onTaskRemoved is not called: it pauses and stops whenever isPlaying is
+        // false, and a song that is still loading is not playing yet, so swiping the app away at
+        // that moment stopped the music (same as Metrolist 4eb850cf).
+        // Swiped away while paused: a service stays alive while anything is connected to it, and it
+        // holds a controller of its own. It lived on with its notification, and once cleared that
+        // notification came back. Let it go; the queue is saved in onDestroy and opening the app
+        // restores it as usual.
+        if (!::player.isInitialized) {
+            stopSelf()
+            return
+        }
+        if (!playbackWanted() && castConnectionHandler?.isCasting?.value != true) {
             stopWhilePaused()
         }
     }
+
+    /**
+     * Playback is wanted: a song playing, one still loading, or a failed one being recovered.
+     * isPlaying alone is false for the last two, and services that stopped on it ended the music
+     * between songs.
+     */
+    private fun playbackWanted(): Boolean =
+        runCatching {
+            player.isPlaying ||
+                player.playWhenReady &&
+                (
+                    player.playbackState == Player.STATE_BUFFERING ||
+                        player.playbackState == Player.STATE_READY ||
+                        player.playerError != null
+                )
+        }.getOrDefault(false)
 
     /** Ends a paused service for good: the notification goes and nothing keeps the service alive. */
     private fun stopWhilePaused() {
@@ -5988,8 +6015,11 @@ class MusicService :
         // On Android O+, every startForegroundService() call requires
         // Service.startForeground() to be called within a short timeout.
         // Some OEMs (e.g. MIUI) strictly enforce this even when the
-        // service is already in the foreground, so always promote here.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        // service is already in the foreground, so promote here, unless Media3 is handling the
+        // notification being swiped away: promoting that intent put the dismissed controls back.
+        val isNotificationDismissal =
+            intent?.getBooleanExtra(MediaNotification.NOTIFICATION_DISMISSED_EVENT_KEY, false) == true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !isNotificationDismissal) {
             if (!ensureForegroundWithLatestNotificationOrStop()) {
                 return START_NOT_STICKY
             }
@@ -6253,6 +6283,21 @@ class MusicService :
         }
     }
 
+    // Android 17 mutes background audio unless the media foreground service was started while the
+    // app was visible. Once Android has refused a foreground start, the music stayed silent or
+    // stopped until a force stop. Opening the app while playback is wanted refreshes the
+    // notification, which starts the foreground again from the visible app. (Same fix as
+    // Metrolist #5934.)
+    private val appVisibleObserver =
+        LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START &&
+                playerInitialized.value && ::player.isInitialized && playbackWanted()
+            ) {
+                runCatching { triggerNotificationUpdate() }
+                    .onFailure { Timber.tag(TAG).w(it, "Notification refresh on app open failed") }
+            }
+        }
+
     private fun handleForegroundServiceStartNotAllowed(error: Throwable?) {
         if (error != null) {
             Timber.tag(TAG).w(error, "Foreground service start denied during notification update")
@@ -6269,11 +6314,17 @@ class MusicService :
             return
         }
 
-        if (player.isPlaying) {
+        // Playback still wanted: a song playing, or the next one still loading, which isPlaying
+        // counts as not playing. Stopping here ended the music each time a song changed with the
+        // screen off on Android 17, until the app was force stopped. Opening the app promotes the
+        // service again (see appVisibleObserver).
+        if (playbackWanted()) {
             Timber.tag(TAG).w("Keeping playback alive after denied foreground restart request")
+            ProblemLog.note("Service", "Android refused the foreground; playback kept, it comes back when the app is opened")
             return
         }
 
+        ProblemLog.note("Service", "Android refused the foreground while paused; service stopped")
         runCatching {
             pauseAllPlayersAndStopSelf()
         }.onFailure {
