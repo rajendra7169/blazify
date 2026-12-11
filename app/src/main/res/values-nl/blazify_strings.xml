@@ -1397,6 +1397,22 @@
     <string name="whats_new_kind_improved">Verbeterd</string>
     <string name="whats_new_kind_fixed">Opgelost</string>
     <string name="whats_new_card_position">%1$d van %2$d</string>
+    <string name="whats_new_lyric_video_title">Songteksten <annotation type="accent">als video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Maak een video van de songtekst: kies het stuk, geef de woorden stijl of zet ze op je foto\'s. Tik op de woorden om ze te verplaatsen of van grootte te veranderen.</string>
+    <string name="whats_new_android_auto_title">Beter in de <annotation type="accent">auto</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto opent op Voor jou, toont je nummers, albums en artiesten als hoesjes en laadt meteen. Op sommige telefoons blijft het niet meer eindeloos laden.</string>
+    <string name="whats_new_wrapped_title">Jouw jaar, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Je topnummers spelen als één vloeiende mix en elke pagina beweegt op de beat. Open het via de kaart op Thuis.</string>
+    <string name="whats_new_year_video_title">Jouw jaar <annotation type="accent">als video</annotation></string>
+    <string name="whats_new_year_video_desc">30 seconden van je top vijf met hun echte geluid en tekst. Deel het via de begroetingskaart.</string>
+    <string name="whats_new_together_page_title">Een nieuw <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Host of doe mee met één schakelaar, plak een code of link en zie in één oogopslag wie er luistert.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 nieuwe talen</annotation></string>
+    <string name="whats_new_languages_desc">Elk scherm nu in het Zweeds, Fins, Noors, Tamil, Telugu, Malayalam, Punjabi, Perzisch, Maleis en meer.</string>
+    <string name="whats_new_report_title">Meldingen die <annotation type="accent">zichzelf uitleggen</annotation></string>
+    <string name="whats_new_report_desc">Eén tik zegt wat er misging, en de melding bevat wat nodig is om het op te lossen, niets privés.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Minder haperingen</annotation>, meer muziek</string>
+    <string name="whats_new_fewer_stops_desc">Downloads houden offline hun hoesjes, beschadigde kopieën worden opnieuw opgehaald en snelle tikken stoppen een nummer niet meer.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D-geluid</annotation> beweegt het nummer om je heen</string>
     <string name="whats_new_spatial_sound_desc">Surround plaatst het op luidsprekers om je heen, 8D draait rond je hoofd. Te vinden in de spelerinstellingen.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Zoeken</annotation> werkt zonder verbinding</string>
