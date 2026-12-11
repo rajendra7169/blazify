@@ -1397,6 +1397,22 @@
     <string name="whats_new_kind_improved">Verbessert</string>
     <string name="whats_new_kind_fixed">Behoben</string>
     <string name="whats_new_card_position">%1$d von %2$d</string>
+    <string name="whats_new_lyric_video_title">Songtexte <annotation type="accent">als Video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Mach aus dem Songtext ein Video: Wähle den Teil, gestalte die Wörter oder lege sie auf deine Fotos. Tippe auf die Wörter, um sie zu verschieben oder ihre Größe zu ändern.</string>
+    <string name="whats_new_android_auto_title">Besser im <annotation type="accent">Auto</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto öffnet sich bei Für dich, zeigt deine Songs, Alben und Künstler als Cover und lädt sofort. Auf manchen Handys lädt es nicht mehr endlos.</string>
+    <string name="whats_new_wrapped_title">Dein Jahr, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Deine Top-Songs laufen als ein fließender Mix, und jede Seite bewegt sich im Takt. Öffne es über die Karte auf der Startseite.</string>
+    <string name="whats_new_year_video_title">Dein Jahr <annotation type="accent">als Video</annotation></string>
+    <string name="whats_new_year_video_desc">30 Sekunden deiner Top 5 mit echtem Sound und Songtext. Teile es über die Begrüßungskarte.</string>
+    <string name="whats_new_together_page_title">Ein neues <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Mit einem Schalter hosten oder beitreten, Code oder Link einfügen und auf einen Blick sehen, wer zuhört.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 weitere Sprachen</annotation></string>
+    <string name="whats_new_languages_desc">Jeder Bildschirm jetzt auf Schwedisch, Finnisch, Norwegisch, Tamil, Telugu, Malayalam, Punjabi, Persisch, Malaiisch und mehr.</string>
+    <string name="whats_new_report_title">Berichte, die <annotation type="accent">sich selbst erklären</annotation></string>
+    <string name="whats_new_report_desc">Ein Tipp sagt, was schiefging, und der Bericht enthält, was zur Behebung nötig ist, nichts Privates.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Weniger Aussetzer</annotation>, mehr Musik</string>
+    <string name="whats_new_fewer_stops_desc">Downloads behalten offline ihre Cover, beschädigte Kopien werden neu geladen, und schnelles Tippen stoppt keinen Song mehr.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D-Sound</annotation> bewegt den Song um dich herum</string>
     <string name="whats_new_spatial_sound_desc">Surround verteilt ihn auf Lautsprecher um dich herum, 8D kreist um deinen Kopf. Zu finden in den Player-Einstellungen.</string>
     <string name="whats_new_offline_search_title">Die <annotation type="accent">Suche</annotation> funktioniert ohne Verbindung</string>
