@@ -1421,6 +1421,22 @@
     <string name="whats_new_kind_improved">Vylepšeno</string>
     <string name="whats_new_kind_fixed">Opraveno</string>
     <string name="whats_new_card_position">%1$d z %2$d</string>
+    <string name="whats_new_lyric_video_title">Texty <annotation type="accent">jako video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Udělejte z textu video: vyberte část, pak upravte styl slov nebo je dejte na své fotky. Klepnutím na slova je přesunete nebo změníte jejich velikost.</string>
+    <string name="whats_new_android_auto_title">Lepší v <annotation type="accent">autě</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto se otevře na Pro vás, ukáže vaše skladby, alba a interprety jako obaly a načte se hned. Na některých telefonech už se nenačítá donekonečna.</string>
+    <string name="whats_new_wrapped_title">Váš rok, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Vaše nejoblíbenější skladby hrají jako jeden plynulý mix a každá stránka se hýbe do rytmu. Otevřete ho z karty na Domů.</string>
+    <string name="whats_new_year_video_title">Váš rok <annotation type="accent">jako video</annotation></string>
+    <string name="whats_new_year_video_desc">30 sekund z vaší top pětky s jejich skutečným zvukem a textem. Sdílejte ho z uvítací karty.</string>
+    <string name="whats_new_together_page_title">Nový <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Hostujte nebo se připojte jedním přepínačem, vložte kód nebo odkaz a hned uvidíte, kdo poslouchá.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 dalších jazyků</annotation></string>
+    <string name="whats_new_languages_desc">Každá obrazovka nově ve švédštině, finštině, norštině, tamilštině, telugštině, malajálamštině, paňdžábštině, perštině, malajštině a dalších.</string>
+    <string name="whats_new_report_title">Hlášení, která <annotation type="accent">mluví sama za sebe</annotation></string>
+    <string name="whats_new_report_desc">Jedno klepnutí řekne, co se pokazilo, a hlášení nese vše potřebné k opravě, nic soukromého.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Méně zastavení</annotation>, více hudby</string>
+    <string name="whats_new_fewer_stops_desc">Stažené skladby si offline drží obaly, poškozené kopie se stáhnou znovu a rychlá klepnutí už skladbu nezastaví.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D zvuk</annotation> pohybuje skladbou kolem vás</string>
     <string name="whats_new_spatial_sound_desc">Prostorový zvuk ji rozmístí do reproduktorů kolem vás, 8D krouží kolem hlavy. Najdete ho v nastavení přehrávače.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Vyhledávání</annotation> funguje i bez připojení</string>
