@@ -13,6 +13,7 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.time.LocalDateTime
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 
 /**
@@ -33,7 +34,23 @@ object SpotifyImport {
     /** Searches in flight at once: enough to be quick, few enough to stay polite. */
     private const val AT_ONCE = 4
 
-    data class Progress(val done: Int, val total: Int)
+    data class Progress(
+        val done: Int,
+        val total: Int,
+        /** The song this update is about, so the screen can list them as they come in. */
+        val song: Song? = null,
+    )
+
+    /** One song of the list: being looked for, found (with its cover here) or not found. */
+    data class Song(
+        val index: Int,
+        val title: String,
+        val artists: String,
+        val state: SongState,
+        val thumbnail: String? = null,
+    )
+
+    enum class SongState { SEARCHING, FOUND, MISSING }
 
     data class Outcome(
         val playlistId: String,
@@ -53,9 +70,18 @@ object SpotifyImport {
     ): Result<Outcome> {
         val playlist = PlaylistSources.read(source, link).getOrElse { return Result.failure(it) }
         // A YouTube Music list needs no search: its songs are added as they are.
-        if (playlist.ready.isNotEmpty()) return save(playlist, playlist.ready.toTypedArray(), database)
+        if (playlist.ready.isNotEmpty()) {
+            val total = playlist.ready.size
+            playlist.ready.forEachIndexed { index, item ->
+                val song = Song(index, item.title, item.artists.joinToString { it.name }, SongState.FOUND, item.thumbnail)
+                onProgress(Progress(index + 1, total, song))
+            }
+            return save(playlist, playlist.ready.toTypedArray(), database)
+        }
         val found = arrayOfNulls<SongItem>(playlist.tracks.size)
-        var done = 0
+        val done = AtomicInteger(0)
+        val total = playlist.tracks.size
+        onProgress(Progress(0, total))
 
         coroutineScope {
             val limit = Semaphore(AT_ONCE)
@@ -63,8 +89,12 @@ object SpotifyImport {
                 .mapIndexed { index, track ->
                     async(Dispatchers.IO) {
                         limit.withPermit {
-                            found[index] = search(track)
-                            onProgress(Progress(++done, playlist.tracks.size))
+                            onProgress(Progress(done.get(), total, Song(index, track.title, track.artists, SongState.SEARCHING)))
+                            val match = search(track)
+                            found[index] = match
+                            val state = if (match != null) SongState.FOUND else SongState.MISSING
+                            val song = Song(index, track.title, track.artists, state, match?.thumbnail)
+                            onProgress(Progress(done.incrementAndGet(), total, song))
                         }
                     }
                 }.forEach { it.await() }

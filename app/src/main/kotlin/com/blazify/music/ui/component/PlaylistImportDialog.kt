@@ -15,8 +15,37 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.zIndex
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.AlertDialogDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import coil3.compose.AsyncImage
+import com.blazify.music.ui.theme.BlazeGradientEnd
+import com.blazify.music.ui.theme.BlazeThemeColor
+import kotlin.math.PI
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -51,7 +80,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -82,7 +110,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.lerp
 import androidx.compose.ui.window.DialogWindowProvider
 import com.blazify.music.LocalDatabase
 import com.blazify.music.R
@@ -91,7 +118,6 @@ import com.blazify.music.utils.SpotifyImport
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.math.sin
-import kotlin.random.Random
 
 /** Each app's own colour, used only for the glow and the songs leaving its mark. */
 private val ImportSource.colour: Color
@@ -183,6 +209,11 @@ fun PlaylistImportDialog(
     var outcome by remember { mutableStateOf<SpotifyImport.Outcome?>(null) }
     var failed by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf<ImportSource?>(null) }
+    // Songs that are done (found or not), in the order they finished, and the one most recently
+    // started: four searches run at once, so listing every spinner would push the finished songs,
+    // with their covers and ticks, out of sight before anyone saw them.
+    val finishedSongs = remember { mutableStateListOf<SpotifyImport.Song>() }
+    var searching by remember { mutableStateOf<SpotifyImport.Song?>(null) }
 
     // Which app the link is from is read off the link itself; nothing needs picking first.
     val detected = ImportSource.of(link)
@@ -195,11 +226,25 @@ fun PlaylistImportDialog(
         failed = false
         done = 0
         total = 0
+        finishedSongs.clear()
+        searching = null
         scope.launch(Dispatchers.IO) {
             SpotifyImport
                 .import(from, link, database) { progress ->
-                    done = progress.done
-                    total = progress.total
+                    // Up to four searches report at once from different threads; the list is
+                    // only ever changed on the main thread, one update after another.
+                    scope.launch(Dispatchers.Main) {
+                        done = progress.done
+                        total = progress.total
+                        progress.song?.let { song ->
+                            if (song.state == SpotifyImport.SongState.SEARCHING) {
+                                searching = song
+                            } else {
+                                finishedSongs.add(song)
+                                if (searching?.index == song.index) searching = null
+                            }
+                        }
+                    }
                 }.onSuccess { outcome = it }
                 .onFailure { failed = true }
             running = false
@@ -244,9 +289,9 @@ fun PlaylistImportDialog(
         ) {
             val from = working
             if (from != null && (running || result != null)) {
-                TravellingSongs(
+                FillingFlame(
                     source = from,
-                    running = running,
+                    reading = running && total == 0,
                     finished = result != null,
                     fraction = if (total > 0) done.toFloat() / total else 0f,
                     compact = landscape,
@@ -288,24 +333,25 @@ fun PlaylistImportDialog(
                 }
 
                 running -> {
+                    if (finishedSongs.isNotEmpty() || searching != null) {
+                        SongList(
+                            finished = finishedSongs,
+                            searching = searching,
+                            source = from ?: ImportSource.SPOTIFY,
+                            rows = if (landscape) 2 else 3,
+                        )
+                    }
                     Text(
                         text =
                             if (total == 0) {
                                 stringResource(R.string.import_spotify_reading)
                             } else {
-                                stringResource(R.string.import_spotify_progress, done, total)
+                                stringResource(R.string.import_playlist_checked, done, total)
                             },
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                     )
-                    if (total == 0) {
-                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth().clip(CircleShape))
-                    } else {
-                        LinearProgressIndicator(
-                            progress = { done.toFloat() / total },
-                            modifier = Modifier.fillMaxWidth().clip(CircleShape),
-                        )
-                    }
                 }
 
                 else -> {
@@ -527,140 +573,303 @@ private fun Note(text: String) {
 }
 
 /**
- * The app's mark on one side, Blazify's on the other, and the songs crossing between them.
+ * Blazify's flame in a round window that fills with a moving amber wave as the songs come in.
  *
- * The app starts as the larger of the two, since that is where the music is. As songs arrive the
- * weight shifts: Blazify grows, the app settles back, and both glow while the work is going on.
- * When it finishes the glow stops, which is how the picture says "done" without a word.
+ * The app the list comes from sits on the rim and drips notes into it. Where the wave covers the
+ * flame the flame turns white, so it still reads when the window is full; at the end the wave
+ * calms and a tick pops onto the edge. Every moving part is read while drawing, so the dialog
+ * itself is not recomposed frame by frame.
  */
 @Composable
-private fun TravellingSongs(
+private fun FillingFlame(
     source: ImportSource,
-    running: Boolean,
+    reading: Boolean,
     finished: Boolean,
     fraction: Float,
     compact: Boolean,
 ) {
-    val base = if (compact) 40.dp else 56.dp
-    val accent = MaterialTheme.colorScheme.primary
+    val circle = if (compact) 76.dp else 104.dp
+    val badge = if (compact) 26.dp else 32.dp
     val brand = source.colour
+    val back = MaterialTheme.colorScheme.surfaceContainer
+    val rim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+    val ring = AlertDialogDefaults.containerColor
+    val orange = ImageBitmap.imageResource(R.drawable.blaze_logo)
+    val white = ImageBitmap.imageResource(R.drawable.blaze_logo_white)
+    val note = painterResource(R.drawable.music_note)
 
-    val shift by animateFloatAsState(
-        targetValue = if (finished) 1f else fraction,
-        animationSpec = tween(durationMillis = 600),
-        label = "shift",
+    val level by animateFloatAsState(
+        targetValue =
+            when {
+                finished -> 1f
+                reading -> 0.05f
+                else -> 0.08f + 0.92f * fraction
+            },
+        animationSpec = spring(stiffness = Spring.StiffnessVeryLow),
+        label = "level",
     )
-    val appSize = base * lerp(1f, 0.82f, shift)
-    val blazifySize = base * lerp(1f, 1.2f, shift)
-
-    val pulse by rememberInfiniteTransition(label = "import").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec =
-            infiniteRepeatable(
-                animation = tween(durationMillis = 1400, easing = LinearEasing),
-                repeatMode = RepeatMode.Reverse,
-            ),
-        label = "pulse",
+    val calm by animateFloatAsState(if (finished) 1f else 0f, tween(600), label = "calm")
+    val pop by animateFloatAsState(
+        targetValue = if (finished) 1f else 0f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
+        label = "tick",
     )
-    val flight by rememberInfiniteTransition(label = "flight").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec =
-            infiniteRepeatable(
-                animation = tween(durationMillis = 2200, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart,
-            ),
-        label = "travel",
-    )
-    // The glow belongs to the work: it fades in when it starts and out when it is over.
-    val glow by animateFloatAsState(
-        targetValue = if (running) 1f else 0f,
-        animationSpec = tween(durationMillis = 500),
-        label = "glow",
-    )
+    val motion = rememberInfiniteTransition(label = "fill")
+    val wave =
+        motion.animateFloat(
+            initialValue = 0f,
+            targetValue = (2 * PI).toFloat(),
+            animationSpec = infiniteRepeatable(tween(2400, easing = LinearEasing)),
+            label = "wave",
+        )
+    val drip =
+        motion.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(1400, easing = LinearEasing)),
+            label = "drip",
+        )
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().height(base * 1.6f).padding(top = 4.dp),
-    ) {
-        Badge(size = appSize, glow = glow * (0.45f + 0.55f * pulse), glowColor = brand) {
-            Image(
-                painter = painterResource(source.logo),
-                contentDescription = null,
-                modifier = Modifier.size(appSize).clip(CircleShape),
-            )
-        }
-
-        Canvas(
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .height(base)
-                    .padding(horizontal = 6.dp),
-        ) {
-            val y = size.height / 2f
-            // Nothing is drawn between the two marks but the songs on their way across.
-            if (!running) return@Canvas
-
-            val notes = 5
-            repeat(notes) { index ->
-                // Each note starts a fifth of a lap after the one before it, so they
-                // arrive one at a time rather than in a clump.
-                val position = (flight + index / notes.toFloat()) % 1f
-                val lift = sin(position * Math.PI).toFloat()
-                val radius = (2.5f + 2f * lift) * density
-                val fade = (1f - kotlin.math.abs(position - 0.5f) * 1.6f).coerceIn(0f, 1f)
-                drawCircle(
-                    color = if (index % 2 == 0) accent else brand,
-                    radius = radius,
-                    center = Offset(position * size.width, y - lift * size.height * 0.22f * seed(index)),
-                    alpha = fade,
+    Box(modifier = Modifier.padding(top = badge * 0.3f, start = badge * 0.3f).size(circle)) {
+        Canvas(modifier = Modifier.matchParentSize()) {
+            val r = size.minDimension / 2f
+            val c = center
+            val surfaceY = c.y + r - level * 2f * r
+            val amp = r * 0.09f * (1f - 0.65f * calm)
+            fun wavePath(phase: Float): Path =
+                Path().apply {
+                    moveTo(c.x - r, c.y + r)
+                    var x = -r
+                    while (x <= r) {
+                        lineTo(c.x + x, surfaceY + sin(x / r * 3f + phase) * amp)
+                        x += r / 24f
+                    }
+                    lineTo(c.x + r, c.y + r)
+                    close()
+                }
+            val front = wavePath(wave.value)
+            val circlePath = Path().apply { addOval(Rect(c, r)) }
+            clipPath(circlePath) {
+                drawRect(back)
+                drawPath(
+                    path = wavePath(wave.value * 0.75f + 2f),
+                    brush = Brush.verticalGradient(listOf(brand.copy(alpha = 0.55f), brand.copy(alpha = 0.3f)), startY = surfaceY, endY = c.y + r),
+                )
+                drawPath(
+                    path = front,
+                    brush = Brush.verticalGradient(listOf(BlazeThemeColor.copy(alpha = 0.92f), BlazeGradientEnd.copy(alpha = 0.95f)), startY = surfaceY, endY = c.y + r),
                 )
             }
-        }
+            drawCircle(color = rim, radius = r, center = c, style = Stroke(width = 1.5.dp.toPx()))
 
-        Badge(size = blazifySize, glow = glow * (0.45f + 0.55f * (1f - pulse)), glowColor = accent) {
-            Image(
-                painter = painterResource(R.drawable.blaze_logo),
+            // The flame sits inside its own margin in the image, so it is drawn larger than the
+            // window's half-width to fill it the way the logo does elsewhere.
+            val z = (r * 1.43f).toInt()
+            val at = IntOffset((c.x - z / 2f).toInt(), (c.y - z / 2f).toInt())
+            drawImage(orange, dstOffset = at, dstSize = IntSize(z, z), filterQuality = FilterQuality.High)
+            clipPath(front) {
+                drawImage(white, dstOffset = at, dstSize = IntSize(z, z), filterQuality = FilterQuality.High)
+            }
+
+            // Notes dripping from the app's mark on the rim into the window.
+            if (calm < 1f) {
+                val from = Offset(badge.toPx() * 0.2f, badge.toPx() * 0.2f)
+                repeat(3) { i ->
+                    val u = (drip.value + i / 3f) % 1f
+                    val e = FastOutSlowInEasing.transform(u)
+                    val x = from.x + (c.x - from.x) * e * 0.75f
+                    val y = from.y + (c.y - from.y) * e * 0.9f
+                    val s = (if (circle < 90.dp) 12.dp else 15.dp).toPx() * (0.7f + 0.3f * sin(PI.toFloat() * u))
+                    translate(x - s / 2f, y - s / 2f) {
+                        with(note) {
+                            draw(
+                                size = Size(s, s),
+                                alpha = sin(PI.toFloat() * u) * (1f - calm),
+                                colorFilter = ColorFilter.tint(lerp(brand, BlazeThemeColor, u)),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        Image(
+            painter = painterResource(source.logo),
+            contentDescription = null,
+            modifier =
+                Modifier
+                    .offset(x = -badge * 0.3f, y = -badge * 0.3f)
+                    .size(badge)
+                    .clip(CircleShape)
+                    .border(2.dp, ring, CircleShape),
+        )
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(if (compact) 22.dp else 28.dp)
+                    .graphicsLayer {
+                        scaleX = pop
+                        scaleY = pop
+                    }.clip(CircleShape)
+                    .background(ring)
+                    .padding(2.5.dp)
+                    .clip(CircleShape)
+                    .background(BlazeThemeColor),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.check),
                 contentDescription = null,
-                // The flame sits inside its own margin, so it is drawn a little larger to
-                // stand level with the other mark rather than looking smaller than it.
-                modifier = Modifier.size(blazifySize * 1.22f),
+                tint = Color(0xFF2A1700),
+                modifier = Modifier.size(if (compact) 14.dp else 17.dp),
             )
         }
     }
 }
 
-/** A fixed wobble per note, so they do not all fly the same arc. */
-private fun seed(index: Int) = Random(index).nextFloat() * 0.8f + 0.6f
+/**
+ * The songs as they are looked for: a spinner while each is searched, then its cover with an
+ * amber tick when it is found here, or a grey cross when it is not. The newest stay in view and
+ * the older ones slide up and fade out at the top.
+ */
+@Composable
+private fun SongList(
+    finished: List<SpotifyImport.Song>,
+    searching: SpotifyImport.Song?,
+    source: ImportSource,
+    rows: Int,
+) {
+    val rowHeight = 52.dp
+    val listState = rememberLazyListState()
+    val count = finished.size + if (searching != null) 1 else 0
+    LaunchedEffect(count) {
+        if (count > rows) listState.animateScrollToItem(count - rows)
+    }
+    LazyColumn(
+        state = listState,
+        userScrollEnabled = false,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(rowHeight * rows)
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    if (listState.canScrollBackward) {
+                        drawRect(
+                            brush = Brush.verticalGradient(0f to Color.Transparent, 0.35f to Color.Black),
+                            blendMode = BlendMode.DstIn,
+                        )
+                    }
+                },
+    ) {
+        items(items = finished, key = { it.index }) { song ->
+            SongRow(song = song, source = source, height = rowHeight, modifier = Modifier.animateItem())
+        }
+        if (searching != null) {
+            item(key = "searching") {
+                SongRow(song = searching, source = source, height = rowHeight, modifier = Modifier.animateItem())
+            }
+        }
+    }
+}
 
 @Composable
-private fun Badge(
-    size: Dp,
-    glow: Float,
-    glowColor: Color,
-    content: @Composable () -> Unit,
+private fun SongRow(
+    song: SpotifyImport.Song,
+    source: ImportSource,
+    height: Dp,
+    modifier: Modifier = Modifier,
 ) {
-    Box(contentAlignment = Alignment.Center) {
-        if (glow > 0.01f) {
-            Box(
-                modifier =
-                    Modifier
-                        .size(size * 1.55f)
-                        .background(
-                            Brush.radialGradient(
-                                listOf(glowColor.copy(alpha = 0.38f * glow), Color.Transparent),
-                            ),
-                            CircleShape,
-                        ),
-            )
-        }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth().height(height),
+    ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(size),
+            modifier =
+                Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(source.colour.copy(alpha = 0.16f)),
         ) {
-            content()
+            Icon(
+                painter = painterResource(R.drawable.music_note),
+                contentDescription = null,
+                tint = if (song.state == SpotifyImport.SongState.MISSING) MaterialTheme.colorScheme.onSurfaceVariant else source.colour,
+                modifier = Modifier.size(18.dp),
+            )
+            if (song.thumbnail != null) {
+                AsyncImage(
+                    model = song.thumbnail,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = song.title,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = song.artists,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        AnimatedContent(
+            targetState = song.state,
+            transitionSpec = {
+                (
+                    scaleIn(initialScale = 0.2f, animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn()
+                ).togetherWith(fadeOut(tween(120)))
+            },
+            contentAlignment = Alignment.Center,
+            label = "songState",
+            modifier = Modifier.size(24.dp),
+        ) { state ->
+            when (state) {
+                SpotifyImport.SongState.SEARCHING ->
+                    CircularProgressIndicator(
+                        color = BlazeThemeColor,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(20.dp),
+                    )
+
+                SpotifyImport.SongState.FOUND ->
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.size(22.dp).clip(CircleShape).background(BlazeThemeColor),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.check),
+                            contentDescription = null,
+                            tint = Color(0xFF2A1700),
+                            modifier = Modifier.size(15.dp),
+                        )
+                    }
+
+                SpotifyImport.SongState.MISSING ->
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.size(22.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.close),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(14.dp),
+                        )
+                    }
+            }
         }
     }
 }

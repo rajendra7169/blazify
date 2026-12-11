@@ -1574,6 +1574,7 @@
     <string name="import_playlist_how">In the other app, open the playlist, tap Share, then Copy link. It has to be public.</string>
     <string name="import_playlist_found">Link from %1$s. Tap Import to bring it over.</string>
     <string name="import_playlist_unknown">This isn\'t a playlist or album link from one of these apps.</string>
+    <string name="import_playlist_checked">%1$d of %2$d checked</string>
     <string name="import_playlist_cut">%1$s only shares the first %2$d songs of this list, so anything after that was not imported.</string>
     <string name="import_playlist_other">Other apps</string>
     <string name="import_playlist_other_where">Export the playlist as a CSV file from that app (or a site like TuneMyMusic), then use Settings › Backup and restore › Import a CSV playlist.</string>
