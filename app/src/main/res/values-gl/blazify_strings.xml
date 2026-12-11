@@ -1407,6 +1407,22 @@
     <string name="whats_new_kind_improved">Mellorado</string>
     <string name="whats_new_kind_fixed">Corrixido</string>
     <string name="whats_new_card_position">%1$d de %2$d</string>
+    <string name="whats_new_lyric_video_title">Letras <annotation type="accent">en vídeo</annotation></string>
+    <string name="whats_new_lyric_video_desc">Fai un vídeo coa letra: escolle o fragmento e logo dálles estilo ás palabras ou ponas sobre as túas fotos. Toca as palabras para movelas ou cambiar o seu tamaño.</string>
+    <string name="whats_new_android_auto_title">Mellor no <annotation type="accent">coche</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto ábrese en Para ti, amosa as túas cancións, álbums e artistas con portadas e carga ao instante. Xa non se queda cargando nalgúns teléfonos.</string>
+    <string name="whats_new_wrapped_title">O <annotation type="accent">Resumo</annotation> do teu ano</string>
+    <string name="whats_new_wrapped_desc">As túas cancións favoritas soan como unha soa mestura fluída e cada páxina móvese ao ritmo. Ábreo desde a tarxeta de Inicio.</string>
+    <string name="whats_new_year_video_title">O teu ano <annotation type="accent">en vídeo</annotation></string>
+    <string name="whats_new_year_video_desc">30 segundos das túas cinco favoritas co seu son e letra reais. Compárteo desde a tarxeta de saúdo.</string>
+    <string name="whats_new_together_page_title">Un novo <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Organiza ou únete cun só interruptor, pega un código ou ligazón e mira dunha ollada quen está a escoitar.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 idiomas máis</annotation></string>
+    <string name="whats_new_languages_desc">Todas as pantallas agora en sueco, finés, noruegués, támil, telugu, malaiala, panxabí, persa, malaio e máis.</string>
+    <string name="whats_new_report_title">Informes que <annotation type="accent">se explican sós</annotation></string>
+    <string name="whats_new_report_desc">Un toque di que fallou, e o informe leva o necesario para arranxalo, nada privado.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Menos paradas</annotation>, máis música</string>
+    <string name="whats_new_fewer_stops_desc">As descargas conservan as portadas sen conexión, as copias danadas vólvense descargar e os toques rápidos xa non deteñen a canción.</string>
     <string name="whats_new_spatial_sound_title">O <annotation type="accent">son 3D</annotation> move a canción ao teu redor</string>
     <string name="whats_new_spatial_sound_desc">Envolvente sitúaa en altofalantes ao teu redor e 8D xira arredor da túa cabeza. Atópao nos axustes do reprodutor.</string>
     <string name="whats_new_offline_search_title">A <annotation type="accent">busca</annotation> funciona sen conexión</string>
