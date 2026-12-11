@@ -1397,6 +1397,22 @@
     <string name="whats_new_kind_improved">बेहतर</string>
     <string name="whats_new_kind_fixed">ठीक किया गया</string>
     <string name="whats_new_card_position">%2$d में से %1$d</string>
+    <string name="whats_new_lyric_video_title">बोल अब <annotation type="accent">वीडियो</annotation> में</string>
+    <string name="whats_new_lyric_video_desc">बोल से वीडियो बनाएँ: हिस्सा चुनें, फिर शब्दों को सजाएँ या उन्हें अपनी फ़ोटो पर रखें। खिसकाने या आकार बदलने के लिए शब्दों पर टैप करें।</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">कार में</annotation> और बेहतर</string>
+    <string name="whats_new_android_auto_desc">Android Auto अब “आपके लिए” पर खुलता है, आपके गाने, एल्बम और कलाकार कवर के रूप में दिखाता है और तुरंत लोड होता है। कुछ फ़ोनों पर अब लगातार लोड होता नहीं रहता।</string>
+    <string name="whats_new_wrapped_title">आपका साल, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">आपके टॉप गाने एक बहते मिक्स की तरह बजते हैं और हर पेज बीट के साथ थिरकता है। इसे मुख्य स्थान के कार्ड से खोलें।</string>
+    <string name="whats_new_year_video_title">आपका साल <annotation type="accent">वीडियो में</annotation></string>
+    <string name="whats_new_year_video_desc">आपके टॉप पाँच गानों के 30 सेकंड, असली आवाज़ और बोल के साथ। इसे स्वागत कार्ड से शेयर करें।</string>
+    <string name="whats_new_together_page_title">नया <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">एक स्विच से होस्ट करें या जुड़ें, कोड या लिंक पेस्ट करें, और एक नज़र में देखें कि कौन सुन रहा है।</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 और भाषाएँ</annotation></string>
+    <string name="whats_new_languages_desc">हर स्क्रीन अब स्वीडिश, फ़िनिश, नॉर्वेजियन, तमिल, तेलुगु, मलयालम, पंजाबी, फ़ारसी, मलय और दूसरी भाषाओं में।</string>
+    <string name="whats_new_report_title">रिपोर्ट जो <annotation type="accent">खुद सब बताती हैं</annotation></string>
+    <string name="whats_new_report_desc">एक टैप में पता चलता है कि क्या गड़बड़ हुई, और रिपोर्ट में ठीक करने के लिए ज़रूरी जानकारी होती है, कुछ भी निजी नहीं।</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">कम रुकावटें</annotation>, ज़्यादा संगीत</string>
+    <string name="whats_new_fewer_stops_desc">डाउनलोड किए गाने ऑफ़लाइन भी अपने कवर रखते हैं, खराब कॉपियाँ दोबारा लाई जाती हैं, और जल्दी-जल्दी टैप करने से अब गाना नहीं रुकता।</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D साउंड</annotation> गाने को आपके चारों ओर घुमाता है</string>
     <string name="whats_new_spatial_sound_desc">सराउंड इसे आपके चारों ओर के स्पीकरों पर रखता है, 8D आपके सिर के चारों ओर घूमता है। यह प्लेयर सेटिंग्स में मिलेगा।</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">खोज</annotation> बिना कनेक्शन के भी चलती है</string>
