@@ -1383,6 +1383,22 @@
     <string name="whats_new_kind_improved">ਬਿਹਤਰ</string>
     <string name="whats_new_kind_fixed">ਠੀਕ ਕੀਤਾ</string>
     <string name="whats_new_card_position">%2$d ਵਿੱਚੋਂ %1$d</string>
+    <string name="whats_new_lyric_video_title">ਬੋਲ ਹੁਣ <annotation type="accent">ਵੀਡੀਓ</annotation> ਵਿੱਚ</string>
+    <string name="whats_new_lyric_video_desc">ਬੋਲਾਂ ਤੋਂ ਵੀਡੀਓ ਬਣਾਓ: ਹਿੱਸਾ ਚੁਣੋ, ਫਿਰ ਸ਼ਬਦਾਂ ਨੂੰ ਸਜਾਓ ਜਾਂ ਆਪਣੀਆਂ ਫ਼ੋਟੋਆਂ ’ਤੇ ਰੱਖੋ। ਹਿਲਾਉਣ ਜਾਂ ਆਕਾਰ ਬਦਲਣ ਲਈ ਸ਼ਬਦਾਂ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">ਕਾਰ ਵਿੱਚ</annotation> ਹੋਰ ਵਧੀਆ</string>
+    <string name="whats_new_android_auto_desc">Android Auto ਹੁਣ “ਤੁਹਾਡੇ ਲਈ” ’ਤੇ ਖੁੱਲ੍ਹਦਾ ਹੈ, ਤੁਹਾਡੇ ਗੀਤ, ਐਲਬਮ ਅਤੇ ਕਲਾਕਾਰ ਕਵਰਾਂ ਵਜੋਂ ਦਿਖਾਉਂਦਾ ਹੈ ਅਤੇ ਤੁਰੰਤ ਲੋਡ ਹੁੰਦਾ ਹੈ। ਕੁਝ ਫ਼ੋਨਾਂ ’ਤੇ ਹੁਣ ਲਗਾਤਾਰ ਲੋਡ ਨਹੀਂ ਹੁੰਦਾ ਰਹਿੰਦਾ।</string>
+    <string name="whats_new_wrapped_title">ਤੁਹਾਡਾ ਸਾਲ, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">ਤੁਹਾਡੇ ਟੌਪ ਗੀਤ ਇੱਕ ਵਗਦੇ ਮਿਕਸ ਵਾਂਗ ਵੱਜਦੇ ਹਨ ਅਤੇ ਹਰ ਪੰਨਾ ਬੀਟ ਨਾਲ ਹਿੱਲਦਾ ਹੈ। ਇਸਨੂੰ ਘਰ ਦੇ ਕਾਰਡ ਤੋਂ ਖੋਲ੍ਹੋ।</string>
+    <string name="whats_new_year_video_title">ਤੁਹਾਡਾ ਸਾਲ <annotation type="accent">ਵੀਡੀਓ ਵਿੱਚ</annotation></string>
+    <string name="whats_new_year_video_desc">ਤੁਹਾਡੇ ਟੌਪ ਪੰਜ ਗੀਤਾਂ ਦੇ 30 ਸਕਿੰਟ, ਅਸਲੀ ਆਵਾਜ਼ ਅਤੇ ਬੋਲਾਂ ਨਾਲ। ਇਸਨੂੰ ਸ਼ੁਭਕਾਮਨਾ ਕਾਰਡ ਤੋਂ ਸਾਂਝਾ ਕਰੋ।</string>
+    <string name="whats_new_together_page_title">ਨਵਾਂ <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">ਇੱਕ ਸਵਿੱਚ ਨਾਲ ਹੋਸਟ ਕਰੋ ਜਾਂ ਸ਼ਾਮਲ ਹੋਵੋ, ਕੋਡ ਜਾਂ ਲਿੰਕ ਪੇਸਟ ਕਰੋ, ਅਤੇ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਦੇਖੋ ਕਿ ਕੌਣ ਸੁਣ ਰਿਹਾ ਹੈ।</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 ਹੋਰ ਭਾਸ਼ਾਵਾਂ</annotation></string>
+    <string name="whats_new_languages_desc">ਹਰ ਸਕ੍ਰੀਨ ਹੁਣ ਸਵੀਡਿਸ਼, ਫਿਨਿਸ਼, ਨਾਰਵੇਜੀਅਨ, ਤਮਿਲ, ਤੇਲਗੂ, ਮਲਿਆਲਮ, ਪੰਜਾਬੀ, ਫ਼ਾਰਸੀ, ਮਲਯ ਅਤੇ ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ।</string>
+    <string name="whats_new_report_title">ਰਿਪੋਰਟਾਂ ਜੋ <annotation type="accent">ਆਪਣੇ ਆਪ ਸਮਝਾਉਂਦੀਆਂ ਹਨ</annotation></string>
+    <string name="whats_new_report_desc">ਇੱਕ ਟੈਪ ਦੱਸਦਾ ਹੈ ਕਿ ਕੀ ਗਲਤ ਹੋਇਆ, ਅਤੇ ਰਿਪੋਰਟ ਵਿੱਚ ਠੀਕ ਕਰਨ ਲਈ ਲੋੜੀਂਦੀ ਜਾਣਕਾਰੀ ਹੁੰਦੀ ਹੈ, ਕੁਝ ਵੀ ਨਿੱਜੀ ਨਹੀਂ।</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">ਘੱਟ ਰੁਕਾਵਟਾਂ</annotation>, ਵੱਧ ਸੰਗੀਤ</string>
+    <string name="whats_new_fewer_stops_desc">ਡਾਊਨਲੋਡ ਕੀਤੇ ਗੀਤ ਆਫ਼ਲਾਈਨ ਵੀ ਆਪਣੇ ਕਵਰ ਰੱਖਦੇ ਹਨ, ਖਰਾਬ ਕਾਪੀਆਂ ਦੁਬਾਰਾ ਲਿਆਂਦੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਅਤੇ ਤੇਜ਼ ਟੈਪ ਹੁਣ ਗੀਤ ਨਹੀਂ ਰੋਕਦੇ।</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D ਆਵਾਜ਼</annotation> ਗੀਤ ਨੂੰ ਤੁਹਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਘੁਮਾਉਂਦੀ ਹੈ</string>
     <string name="whats_new_spatial_sound_desc">ਸਰਾਊਂਡ ਇਸ ਨੂੰ ਤੁਹਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਸਪੀਕਰਾਂ ’ਤੇ ਰੱਖਦਾ ਹੈ, 8D ਤੁਹਾਡੇ ਸਿਰ ਦੁਆਲੇ ਘੁੰਮਾਉਂਦਾ ਹੈ। ਇਹ ਪਲੇਅਰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਮਿਲੇਗਾ।</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">ਖੋਜ</annotation> ਬਿਨਾਂ ਕਨੈਕਸ਼ਨ ਵੀ ਕੰਮ ਕਰਦੀ ਹੈ</string>
