@@ -1409,6 +1409,22 @@
     <string name="whats_new_kind_improved">שופר</string>
     <string name="whats_new_kind_fixed">תוקן</string>
     <string name="whats_new_card_position">%1$d מתוך %2$d</string>
+    <string name="whats_new_lyric_video_title">מילים <annotation type="accent">כסרטון</annotation></string>
+    <string name="whats_new_lyric_video_desc">צור סרטון מהמילים: בחר את הקטע, ואז עצב את המילים או שים אותן על התמונות שלך. הקש על המילים כדי להזיז אותן או לשנות את גודלן.</string>
+    <string name="whats_new_android_auto_title">טוב יותר <annotation type="accent">ברכב</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto נפתח ב„בשבילך”, מציג את השירים, האלבומים והאמנים שלך עם עטיפות ונטען מיד. בחלק מהטלפונים הוא כבר לא נתקע בטעינה.</string>
+    <string name="whats_new_wrapped_title">השנה שלך, <annotation type="accent">סיכום שנתי</annotation></string>
+    <string name="whats_new_wrapped_desc">השירים המובילים שלך מתנגנים כמיקס אחד זורם וכל עמוד זז לפי הקצב. פתח אותו מהכרטיס במסך הבית.</string>
+    <string name="whats_new_year_video_title">השנה שלך <annotation type="accent">בסרטון</annotation></string>
+    <string name="whats_new_year_video_desc">30 שניות מחמשת המובילים שלך עם הצליל והמילים האמיתיים. שתף אותו מכרטיס הברכה.</string>
+    <string name="whats_new_together_page_title"><annotation type="accent">Blaze Together</annotation> חדש</string>
+    <string name="whats_new_together_page_desc">ארח או הצטרף במתג אחד, הדבק קוד או קישור, וראה במבט אחד מי מאזין.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">עוד 18 שפות</annotation></string>
+    <string name="whats_new_languages_desc">כל מסך עכשיו גם בשוודית, פינית, נורווגית, טמילית, טלוגו, מלאיאלאם, פנג׳אבי, פרסית, מלאית ועוד.</string>
+    <string name="whats_new_report_title">דיווחים <annotation type="accent">שמסבירים את עצמם</annotation></string>
+    <string name="whats_new_report_desc">הקשה אחת אומרת מה השתבש, והדיווח נושא את מה שצריך כדי לתקן, שום דבר פרטי.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">פחות עצירות</annotation>, יותר מוזיקה</string>
+    <string name="whats_new_fewer_stops_desc">הורדות שומרות על העטיפות גם בלי חיבור, עותקים פגומים מורדים מחדש, והקשות מהירות כבר לא עוצרות שיר.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">צליל תלת-ממדי</annotation> מניע את השיר סביבך</string>
     <string name="whats_new_spatial_sound_desc">סראונד ממקם אותו ברמקולים סביבך, 8D מסובב אותו סביב הראש. תמצא את זה בהגדרות הנגן.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">החיפוש</annotation> עובד גם בלי חיבור</string>
