@@ -1397,6 +1397,22 @@
     <string name="whats_new_kind_improved">Βελτιωμένο</string>
     <string name="whats_new_kind_fixed">Διορθώθηκε</string>
     <string name="whats_new_card_position">%1$d από %2$d</string>
+    <string name="whats_new_lyric_video_title">Οι στίχοι <annotation type="accent">σε βίντεο</annotation></string>
+    <string name="whats_new_lyric_video_desc">Φτιάξτε βίντεο από τους στίχους: διαλέξτε το κομμάτι, μετά δώστε στυλ στις λέξεις ή βάλτε τις πάνω στις φωτογραφίες σας. Πατήστε τις λέξεις για να τις μετακινήσετε ή να αλλάξετε το μέγεθός τους.</string>
+    <string name="whats_new_android_auto_title">Καλύτερα στο <annotation type="accent">αυτοκίνητο</annotation></string>
+    <string name="whats_new_android_auto_desc">Το Android Auto ανοίγει στο Για εσάς, δείχνει τα τραγούδια, τα άλμπουμ και τους καλλιτέχνες σας με εξώφυλλα και φορτώνει αμέσως. Δεν μένει πια να φορτώνει σε ορισμένα κινητά.</string>
+    <string name="whats_new_wrapped_title">Η χρονιά σας, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Τα κορυφαία σας τραγούδια παίζουν ως ένα ενιαίο μιξ και κάθε σελίδα κινείται στον ρυθμό. Ανοίξτε το από την κάρτα στην Αρχική.</string>
+    <string name="whats_new_year_video_title">Η χρονιά σας <annotation type="accent">σε βίντεο</annotation></string>
+    <string name="whats_new_year_video_desc">30 δευτερόλεπτα από τα πέντε κορυφαία σας με τον αληθινό τους ήχο και στίχους. Μοιραστείτε το από την κάρτα χαιρετισμού.</string>
+    <string name="whats_new_together_page_title">Νέο <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Φιλοξενήστε ή συμμετάσχετε με έναν διακόπτη, επικολλήστε κωδικό ή σύνδεσμο και δείτε με μια ματιά ποιος ακούει.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 ακόμη γλώσσες</annotation></string>
+    <string name="whats_new_languages_desc">Κάθε οθόνη πλέον σε σουηδικά, φινλανδικά, νορβηγικά, ταμίλ, τελούγκου, μαλαγιάλαμ, παντζάμπι, περσικά, μαλαισιανά και άλλες.</string>
+    <string name="whats_new_report_title">Αναφορές που <annotation type="accent">εξηγούνται μόνες τους</annotation></string>
+    <string name="whats_new_report_desc">Ένα πάτημα λέει τι πήγε στραβά, και η αναφορά έχει ό,τι χρειάζεται για τη διόρθωση, τίποτα προσωπικό.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Λιγότερες διακοπές</annotation>, περισσότερη μουσική</string>
+    <string name="whats_new_fewer_stops_desc">Οι λήψεις κρατούν τα εξώφυλλά τους εκτός σύνδεσης, τα κατεστραμμένα αντίγραφα κατεβαίνουν ξανά και τα γρήγορα πατήματα δεν σταματούν πια το τραγούδι.</string>
     <string name="whats_new_spatial_sound_title">Ο <annotation type="accent">ήχος 3D</annotation> κινεί το τραγούδι γύρω σας</string>
     <string name="whats_new_spatial_sound_desc">Ο περιφερειακός το τοποθετεί σε ηχεία γύρω σας, το 8D το περιστρέφει γύρω από το κεφάλι σας. Θα το βρείτε στις ρυθμίσεις αναπαραγωγέα.</string>
     <string name="whats_new_offline_search_title">Η <annotation type="accent">αναζήτηση</annotation> λειτουργεί χωρίς σύνδεση</string>
