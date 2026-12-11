@@ -12,17 +12,10 @@ import androidx.media3.common.PlaybackException
 import com.blazify.innertube.NewPipeExtractor
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.YouTubeClient
-import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_CREATOR
-import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_VR_1_43_32
-import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_VR_1_61_48
 import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_VR_NO_AUTH
 import com.blazify.innertube.models.YouTubeClient.Companion.IOS
-import com.blazify.innertube.models.YouTubeClient.Companion.IPADOS
-import com.blazify.innertube.models.YouTubeClient.Companion.MOBILE
 import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5
-import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5_SIMPLY_EMBEDDED_PLAYER
 import com.blazify.innertube.models.YouTubeClient.Companion.VISIONOS
-import com.blazify.innertube.models.YouTubeClient.Companion.WEB
 import com.blazify.innertube.models.YouTubeClient.Companion.WEB_CREATOR
 import com.blazify.innertube.models.YouTubeClient.Companion.WEB_REMIX
 import com.blazify.innertube.models.response.PlayerResponse
@@ -296,22 +289,20 @@ object YTPlayerUtils {
     private val MAIN_CLIENT: YouTubeClient = WEB_REMIX
 
     // VISIONOS first (its CDN URL has no spc throttle gate, so it streams whole songs with no
-    // poToken/cipher — the most reliable fallback), then WEB_CREATOR, TVHTML5, the ANDROID_VR
-    // variants, then TVHTML5_SIMPLY_EMBEDDED_PLAYER (login-free, bypasses age-restriction for
-    // logged-out users), then the spc-gated IOS/IPADOS as last-ditch attempts.
+    // poToken/cipher — the most reliable fallback), then the two that need sign-in: WEB_CREATOR
+    // (signed-in age-restricted songs) and TVHTML5.
+    //
+    // Taken out 2026-12-11 after each was tried alone on fresh songs (Android 17, signed out),
+    // as every dead client cost a round trip on each song that reached it:
+    // ANDROID_VR (1.43.32, 1.61.48 and no-auth) "Sign in to confirm you're not a bot";
+    // TVHTML5_SIMPLY_EMBEDDED_PLAYER "YouTube is no longer supported in this application or
+    // device"; WEB "The page needs to be reloaded"; MOBILE answered with no stream address;
+    // IOS, IPADOS and ANDROID_CREATOR were already switched off for everyone. Metrolist's client
+    // catalog marks the same ones broken.
     private val STREAM_FALLBACK_CLIENTS: Array<YouTubeClient> = arrayOf(
         VISIONOS,
         WEB_CREATOR,
         TVHTML5,
-        ANDROID_VR_1_43_32,
-        ANDROID_VR_1_61_48,
-        TVHTML5_SIMPLY_EMBEDDED_PLAYER,
-        IOS,
-        IPADOS,
-        ANDROID_CREATOR,
-        ANDROID_VR_NO_AUTH,
-        MOBILE,
-        WEB,
     )
 
     /** Client names disabled by the user in Settings → Stream sources. Updated reactively by MusicService. */
