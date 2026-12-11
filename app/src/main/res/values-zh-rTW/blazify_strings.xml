@@ -1385,6 +1385,22 @@
     <string name="whats_new_kind_improved">改善</string>
     <string name="whats_new_kind_fixed">修正</string>
     <string name="whats_new_card_position">第 %1$d 項，共 %2$d 項</string>
+    <string name="whats_new_lyric_video_title">歌詞變成<annotation type="accent">影片</annotation></string>
+    <string name="whats_new_lyric_video_desc">用歌詞製作影片：選好段落，再替文字換個樣式，或把它們放到你的相片上。輕觸文字即可移動或調整大小。</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">車上</annotation>體驗更好</string>
+    <string name="whats_new_android_auto_desc">Android Auto 一開啟就是「為你推薦」，以封面顯示你的歌曲、專輯和藝人，而且立即載入。部分手機上不再一直轉圈載入。</string>
+    <string name="whats_new_wrapped_title">你的年度<annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">你的熱門歌曲串成一段流暢的混音播放，每一頁都隨節拍律動。從首頁的卡片開啟。</string>
+    <string name="whats_new_year_video_title">你的一年，<annotation type="accent">做成影片</annotation></string>
+    <string name="whats_new_year_video_desc">你最愛的五首歌各取片段，共 30 秒，帶原聲和歌詞。從問候卡片分享。</string>
+    <string name="whats_new_together_page_title">全新的<annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">一個開關即可主持或加入，貼上代碼或連結，誰在聽一目了然。</string>
+    <string name="whats_new_languages_title"><annotation type="accent">新增 18 種語言</annotation></string>
+    <string name="whats_new_languages_desc">所有畫面現已支援瑞典文、芬蘭文、挪威文、泰米爾文、泰盧固文、馬拉雅拉姆文、旁遮普文、波斯文、馬來文等。</string>
+    <string name="whats_new_report_title"><annotation type="accent">一看就懂</annotation>的問題回報</string>
+    <string name="whats_new_report_desc">輕觸一下就說明出了什麼問題，回報只帶修復所需的資訊，不含任何隱私。</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">更少中斷</annotation>，更多音樂</string>
+    <string name="whats_new_fewer_stops_desc">下載的歌曲離線也保留封面，損壞的檔案會重新取得，快速連點也不會再讓歌曲停止。</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D 音效</annotation>讓歌曲在你身邊移動</string>
     <string name="whats_new_spatial_sound_desc">環繞音效把歌曲放在你四周的喇叭上，8D 繞著你的頭旋轉。可在播放器設定中找到。</string>
     <string name="whats_new_offline_search_title">沒有網路也能<annotation type="accent">搜尋</annotation></string>
