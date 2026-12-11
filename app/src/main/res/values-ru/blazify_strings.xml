@@ -1421,6 +1421,22 @@
     <string name="whats_new_kind_improved">Улучшено</string>
     <string name="whats_new_kind_fixed">Исправлено</string>
     <string name="whats_new_card_position">%1$d из %2$d</string>
+    <string name="whats_new_lyric_video_title">Текст песни <annotation type="accent">в видео</annotation></string>
+    <string name="whats_new_lyric_video_desc">Сделайте видео из текста песни: выберите фрагмент, затем оформите слова или наложите их на свои фото. Нажмите на слова, чтобы переместить их или изменить размер.</string>
+    <string name="whats_new_android_auto_title">Лучше в <annotation type="accent">машине</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto открывается на разделе «Для вас», показывает ваши песни, альбомы и исполнителей с обложками и загружается сразу. На некоторых телефонах больше не грузится бесконечно.</string>
+    <string name="whats_new_wrapped_title">Ваш год, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Ваши любимые песни звучат одним плавным миксом, а каждая страница движется в ритм. Откройте его с карточки на Главной.</string>
+    <string name="whats_new_year_video_title">Ваш год <annotation type="accent">в видео</annotation></string>
+    <string name="whats_new_year_video_desc">30 секунд из вашей пятёрки лучших с настоящим звуком и текстом. Поделитесь им с карточки приветствия.</string>
+    <string name="whats_new_together_page_title">Новый <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Создайте комнату или присоединитесь одним переключателем, вставьте код или ссылку и сразу видите, кто слушает.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">Ещё 18 языков</annotation></string>
+    <string name="whats_new_languages_desc">Все экраны теперь на шведском, финском, норвежском, тамильском, телугу, малаялам, панджаби, персидском, малайском и других языках.</string>
+    <string name="whats_new_report_title">Отчёты, которые <annotation type="accent">говорят сами за себя</annotation></string>
+    <string name="whats_new_report_desc">Одно нажатие сообщает, что пошло не так, а в отчёте есть всё нужное для исправления и ничего личного.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Меньше остановок</annotation>, больше музыки</string>
+    <string name="whats_new_fewer_stops_desc">Загрузки сохраняют обложки без сети, повреждённые копии скачиваются заново, а быстрые нажатия больше не останавливают песню.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D-звук</annotation> перемещает песню вокруг вас</string>
     <string name="whats_new_spatial_sound_desc">Объёмный режим раскладывает её по колонкам вокруг вас, 8D кружит вокруг головы. Включается в настройках плеера.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Поиск</annotation> работает без подключения</string>
