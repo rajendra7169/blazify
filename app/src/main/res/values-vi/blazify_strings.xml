@@ -1385,6 +1385,22 @@
     <string name="whats_new_kind_improved">Cải tiến</string>
     <string name="whats_new_kind_fixed">Đã sửa</string>
     <string name="whats_new_card_position">%1$d trên %2$d</string>
+    <string name="whats_new_lyric_video_title">Lời bài hát <annotation type="accent">thành video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Tạo video từ lời bài hát: chọn đoạn, rồi tạo kiểu cho chữ hoặc đặt chúng lên ảnh của bạn. Chạm vào chữ để di chuyển hoặc đổi kích thước.</string>
+    <string name="whats_new_android_auto_title">Tốt hơn trên <annotation type="accent">ô tô</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto mở ở Dành cho bạn, hiển thị bài hát, album và nghệ sĩ của bạn bằng ảnh bìa và tải ngay. Không còn tải mãi trên một số điện thoại.</string>
+    <string name="whats_new_wrapped_title">Năm của bạn, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Các bài hát hàng đầu của bạn phát thành một bản mix liền mạch và mỗi trang chuyển động theo nhịp. Mở từ thẻ trên Trang chủ.</string>
+    <string name="whats_new_year_video_title">Năm của bạn <annotation type="accent">thành video</annotation></string>
+    <string name="whats_new_year_video_desc">30 giây từ top 5 của bạn với âm thanh và lời thật. Chia sẻ từ thẻ chào mừng.</string>
+    <string name="whats_new_together_page_title"><annotation type="accent">Blaze Together</annotation> hoàn toàn mới</string>
+    <string name="whats_new_together_page_desc">Làm chủ phòng hoặc tham gia chỉ với một công tắc, dán mã hoặc liên kết, và xem ngay ai đang nghe.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">Thêm 18 ngôn ngữ</annotation></string>
+    <string name="whats_new_languages_desc">Mọi màn hình giờ có tiếng Thụy Điển, Phần Lan, Na Uy, Tamil, Telugu, Malayalam, Punjab, Ba Tư, Mã Lai và nhiều hơn nữa.</string>
+    <string name="whats_new_report_title">Báo cáo <annotation type="accent">tự nói lên vấn đề</annotation></string>
+    <string name="whats_new_report_desc">Một chạm cho biết điều gì đã sai, và báo cáo mang theo những gì cần để sửa, không có gì riêng tư.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Ít bị dừng hơn</annotation>, nhiều nhạc hơn</string>
+    <string name="whats_new_fewer_stops_desc">Bài đã tải giữ ảnh bìa khi ngoại tuyến, bản bị hỏng được tải lại và chạm nhanh không còn làm dừng bài hát.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">Âm thanh 3D</annotation> đưa bài hát chuyển động quanh bạn</string>
     <string name="whats_new_spatial_sound_desc">Âm thanh vòm đặt bài hát lên các loa quanh bạn, 8D xoay quanh đầu bạn. Có trong cài đặt Trình phát.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Tìm kiếm</annotation> hoạt động khi không có kết nối</string>
