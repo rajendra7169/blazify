@@ -1385,6 +1385,22 @@
     <string name="whats_new_kind_improved">改进</string>
     <string name="whats_new_kind_fixed">修复</string>
     <string name="whats_new_card_position">第 %1$d 项，共 %2$d 项</string>
+    <string name="whats_new_lyric_video_title">歌词变成<annotation type="accent">视频</annotation></string>
+    <string name="whats_new_lyric_video_desc">用歌词制作视频：选好片段，再给文字换个样式，或把它们放到你的照片上。点按文字即可移动或调整大小。</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">车上</annotation>体验更好</string>
+    <string name="whats_new_android_auto_desc">Android Auto 打开即是“为你推荐”，用封面展示你的歌曲、专辑和艺人，并且瞬间加载。部分手机上不再一直转圈加载。</string>
+    <string name="whats_new_wrapped_title">你的年度<annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">你的热门歌曲连成一段流畅的混音播放，每一页都随节拍律动。从首页的卡片打开。</string>
+    <string name="whats_new_year_video_title">你的一年，<annotation type="accent">做成视频</annotation></string>
+    <string name="whats_new_year_video_desc">你最爱的五首歌各取片段，共 30 秒，带原声和歌词。从问候卡片分享。</string>
+    <string name="whats_new_together_page_title">全新的<annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">一个开关即可创建或加入，粘贴代码或链接，谁在听一目了然。</string>
+    <string name="whats_new_languages_title"><annotation type="accent">新增 18 种语言</annotation></string>
+    <string name="whats_new_languages_desc">所有页面现已支持瑞典语、芬兰语、挪威语、泰米尔语、泰卢固语、马拉雅拉姆语、旁遮普语、波斯语、马来语等。</string>
+    <string name="whats_new_report_title"><annotation type="accent">一看就懂</annotation>的问题报告</string>
+    <string name="whats_new_report_desc">轻点一下就说明出了什么问题，报告只带修复所需的信息，不含任何隐私。</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">更少中断</annotation>，更多音乐</string>
+    <string name="whats_new_fewer_stops_desc">下载的歌曲离线也保留封面，损坏的文件会重新获取，快速连点也不会再让歌曲停止。</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D 音效</annotation>让歌曲在你身边流动</string>
     <string name="whats_new_spatial_sound_desc">环绕声把歌曲放在你四周的音箱上，8D 绕着你的头旋转。可在播放器设置中找到。</string>
     <string name="whats_new_offline_search_title">没有网络也能<annotation type="accent">搜索</annotation></string>
