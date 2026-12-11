@@ -1387,6 +1387,22 @@
     <string name="whats_new_kind_improved">மேம்படுத்தப்பட்டது</string>
     <string name="whats_new_kind_fixed">சரிசெய்யப்பட்டது</string>
     <string name="whats_new_card_position">%2$d இல் %1$d</string>
+    <string name="whats_new_lyric_video_title">பாடல் வரிகள் <annotation type="accent">வீடியோவாக</annotation></string>
+    <string name="whats_new_lyric_video_desc">பாடல் வரிகளிலிருந்து வீடியோ உருவாக்குங்கள்: பகுதியைத் தேர்ந்தெடுத்து, சொற்களை அலங்கரியுங்கள் அல்லது உங்கள் படங்களின் மேல் வையுங்கள். நகர்த்த அல்லது அளவை மாற்ற சொற்களைத் தட்டுங்கள்.</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">காரில்</annotation> இன்னும் சிறப்பு</string>
+    <string name="whats_new_android_auto_desc">Android Auto “உங்களுக்காக” பகுதியில் திறக்கும், உங்கள் பாடல்கள், ஆல்பங்கள், கலைஞர்களை அட்டைப்படங்களாகக் காட்டி உடனே ஏறும். சில போன்களில் இனி முடிவில்லாமல் ஏற்றிக்கொண்டிருக்காது.</string>
+    <string name="whats_new_wrapped_title">உங்கள் ஆண்டு, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">உங்கள் சிறந்த பாடல்கள் ஒரே தொடர் மிக்ஸாக இயங்கும், ஒவ்வொரு பக்கமும் தாளத்திற்கு ஏற்ப அசையும். முகப்பில் உள்ள அட்டையிலிருந்து திறக்கவும்.</string>
+    <string name="whats_new_year_video_title">உங்கள் ஆண்டு <annotation type="accent">வீடியோவாக</annotation></string>
+    <string name="whats_new_year_video_desc">உங்கள் சிறந்த ஐந்து பாடல்களின் 30 விநாடிகள், உண்மையான ஒலியும் வரிகளும் சேர்த்து. வாழ்த்து அட்டையிலிருந்து பகிருங்கள்.</string>
+    <string name="whats_new_together_page_title">புதிய <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">ஒரே சுவிட்சில் ஹோஸ்ட் செய்யுங்கள் அல்லது சேருங்கள், குறியீடு அல்லது இணைப்பை ஒட்டுங்கள், யார் கேட்கிறார்கள் என்பதை ஒரே பார்வையில் பாருங்கள்.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">மேலும் 18 மொழிகள்</annotation></string>
+    <string name="whats_new_languages_desc">ஒவ்வொரு திரையும் இப்போது ஸ்வீடிஷ், ஃபின்னிஷ், நார்வேஜியன், தமிழ், தெலுங்கு, மலையாளம், பஞ்சாபி, பாரசீகம், மலாய் மற்றும் பல மொழிகளில்.</string>
+    <string name="whats_new_report_title"><annotation type="accent">தானே விளக்கும்</annotation> புகார்கள்</string>
+    <string name="whats_new_report_desc">ஒரே தட்டலில் என்ன தவறு நடந்தது என்று சொல்லும், சரிசெய்யத் தேவையானதைப் புகார் கொண்டு செல்லும், தனிப்பட்டது எதுவும் இல்லை.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">குறைவான நிறுத்தங்கள்</annotation>, அதிக இசை</string>
+    <string name="whats_new_fewer_stops_desc">பதிவிறக்கங்கள் ஆஃப்லைனிலும் அட்டைப்படங்களை வைத்திருக்கும், சேதமான நகல்கள் மீண்டும் பெறப்படும், வேகமான தட்டல்கள் இனி பாடலை நிறுத்தாது.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D ஒலி</annotation> பாடலை உங்களைச் சுற்றி நகர்த்தும்</string>
     <string name="whats_new_spatial_sound_desc">சரவுண்ட் அதை உங்களைச் சுற்றியுள்ள ஸ்பீக்கர்களில் வைக்கும், 8D உங்கள் தலையைச் சுற்றும். பிளேயர் அமைப்புகளில் காணலாம்.</string>
     <string name="whats_new_offline_search_title">இணைப்பு இல்லாமலும் <annotation type="accent">தேடல்</annotation> வேலை செய்யும்</string>
