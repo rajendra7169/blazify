@@ -1420,8 +1420,9 @@ class MainActivity : ComponentActivity() {
                                                     )
                                                     Spacer(Modifier.width(8.dp))
                                                     Text(
-                                                        text = stringResource(R.string.import_action),
+                                                        text = stringResource(R.string.import_playlist),
                                                         style = MaterialTheme.typography.labelLarge,
+                                                        maxLines = 1,
                                                     )
                                                 }
                                             } else {
