@@ -34,6 +34,21 @@ enum class DemoId {
     /** Real Android Auto screens, For you and Playlists, side by side. */
     CAR_SCREENS,
 
+    /** Make video on the lyrics, the editor with its words lighting up, and Poster picked. */
+    LYRIC_VIDEO,
+
+    /** The Home Wrapped card, then the most played song with its disc and the minutes counting. */
+    WRAPPED,
+
+    /** The year video picker, the wait screen, then the finished video with Share. */
+    YEAR_VIDEO,
+
+    /** App language: the list in each language's own name, and Home switching to it. */
+    LANGUAGES,
+
+    /** Report a problem: one tap on what's wrong, what is sent, then Copy. */
+    REPORT,
+
     /** A finger taps the feature's own icon. Stands in until a feature has a demo of its own. */
     TAP_ICON,
 }
@@ -91,7 +106,7 @@ object WhatsNewCatalog {
                             id = "lyric_video",
                             heading = R.string.whats_new_lyric_video_title,
                             description = R.string.whats_new_lyric_video_desc,
-                            demo = DemoId.TAP_ICON,
+                            demo = DemoId.LYRIC_VIDEO,
                             icon = R.drawable.lyric_movie,
                         ),
                         FeatureEntry(
@@ -106,14 +121,14 @@ object WhatsNewCatalog {
                             id = "wrapped",
                             heading = R.string.whats_new_wrapped_title,
                             description = R.string.whats_new_wrapped_desc,
-                            demo = DemoId.TAP_ICON,
+                            demo = DemoId.WRAPPED,
                             icon = R.drawable.celebration,
                         ),
                         FeatureEntry(
                             id = "year_video",
                             heading = R.string.whats_new_year_video_title,
                             description = R.string.whats_new_year_video_desc,
-                            demo = DemoId.TAP_ICON,
+                            demo = DemoId.YEAR_VIDEO,
                             icon = R.drawable.slow_motion_video,
                         ),
                         FeatureEntry(
@@ -125,13 +140,6 @@ object WhatsNewCatalog {
                             kind = FeatureKind.IMPROVED,
                         ),
                         FeatureEntry(
-                            id = "languages",
-                            heading = R.string.whats_new_languages_title,
-                            description = R.string.whats_new_languages_desc,
-                            demo = DemoId.TAP_ICON,
-                            icon = R.drawable.translate,
-                        ),
-                        FeatureEntry(
                             id = "fewer_stops",
                             heading = R.string.whats_new_fewer_stops_title,
                             description = R.string.whats_new_fewer_stops_desc,
@@ -140,10 +148,17 @@ object WhatsNewCatalog {
                             kind = FeatureKind.FIXED,
                         ),
                         FeatureEntry(
+                            id = "languages",
+                            heading = R.string.whats_new_languages_title,
+                            description = R.string.whats_new_languages_desc,
+                            demo = DemoId.LANGUAGES,
+                            icon = R.drawable.translate,
+                        ),
+                        FeatureEntry(
                             id = "report_problem",
                             heading = R.string.whats_new_report_title,
                             description = R.string.whats_new_report_desc,
-                            demo = DemoId.TAP_ICON,
+                            demo = DemoId.REPORT,
                             icon = R.drawable.bug_report,
                             kind = FeatureKind.IMPROVED,
                         ),

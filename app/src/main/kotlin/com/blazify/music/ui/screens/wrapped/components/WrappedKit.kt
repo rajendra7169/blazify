@@ -623,7 +623,7 @@ fun HeroArt(
  * A compact disc, data side up: a silver face with a soft rainbow sheen, fine track rings, the mirror
  * band and clear plastic hub, a see-through centre hole and two fixed glints of light.
  */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCompactDisc(palette: WrappedPalette) {
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCompactDisc(palette: WrappedPalette) {
     val r = size.minDimension / 2f
     val c = center
     val silver = Color(0xFFD5D9DF)

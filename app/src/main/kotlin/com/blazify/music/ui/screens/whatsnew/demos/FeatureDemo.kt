@@ -40,6 +40,11 @@ fun FeatureDemo(
         DemoId.VIDEO_ART -> VideoArtDemo(playing, quiet)
         DemoId.CAST -> CastDemo(playing, quiet)
         DemoId.CAR_SCREENS -> CarScreensDemo(playing, quiet)
+        DemoId.LYRIC_VIDEO -> LyricVideoDemo(playing, quiet)
+        DemoId.WRAPPED -> WrappedDemo(playing, quiet)
+        DemoId.YEAR_VIDEO -> YearVideoDemo(playing, quiet)
+        DemoId.LANGUAGES -> LanguagesDemo(playing, quiet)
+        DemoId.REPORT -> ReportDemo(playing, quiet)
         DemoId.TAP_ICON -> TapIconDemo(icon, playing, quiet)
     }
 }
