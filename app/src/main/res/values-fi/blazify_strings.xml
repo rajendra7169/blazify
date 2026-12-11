@@ -1383,6 +1383,22 @@
     <string name="whats_new_kind_improved">Parannettu</string>
     <string name="whats_new_kind_fixed">Korjattu</string>
     <string name="whats_new_card_position">%1$d/%2$d</string>
+    <string name="whats_new_lyric_video_title">Sanoitukset <annotation type="accent">videona</annotation></string>
+    <string name="whats_new_lyric_video_desc">Tee sanoituksista video: valitse kohta, muotoile sanat tai aseta ne omien kuviesi päälle. Napauta sanoja siirtääksesi niitä tai muuttaaksesi kokoa.</string>
+    <string name="whats_new_android_auto_title">Parempi <annotation type="accent">autossa</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto avautuu Sinulle-näkymään, näyttää kappaleesi, albumisi ja artistisi kansikuvina ja latautuu heti. Joillain puhelimilla se ei enää jää lataamaan loputtomiin.</string>
+    <string name="whats_new_wrapped_title">Vuotesi, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Suosikkikappaleesi soivat yhtenä sulavana miksauksena ja jokainen sivu liikkuu tahdissa. Avaa se etusivun kortista.</string>
+    <string name="whats_new_year_video_title">Vuotesi <annotation type="accent">videona</annotation></string>
+    <string name="whats_new_year_video_desc">30 sekuntia top viidestäsi aidolla äänellä ja sanoituksilla. Jaa se tervehdyskortista.</string>
+    <string name="whats_new_together_page_title">Uusi <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Isännöi tai liity yhdellä kytkimellä, liitä koodi tai linkki ja näe yhdellä silmäyksellä, kuka kuuntelee.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 uutta kieltä</annotation></string>
+    <string name="whats_new_languages_desc">Jokainen näkymä nyt ruotsiksi, suomeksi, norjaksi, tamiliksi, teluguksi, malajalamiksi, punjabiksi, persiaksi, malaijiksi ja muilla kielillä.</string>
+    <string name="whats_new_report_title">Raportit, jotka <annotation type="accent">selittävät itsensä</annotation></string>
+    <string name="whats_new_report_desc">Yksi napautus kertoo, mikä meni vikaan, ja raportissa on korjaukseen tarvittava, ei mitään yksityistä.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Vähemmän katkoja</annotation>, enemmän musiikkia</string>
+    <string name="whats_new_fewer_stops_desc">Lataukset säilyttävät kansikuvansa ilman yhteyttä, vioittuneet kopiot haetaan uudelleen, eivätkä nopeat napautukset enää pysäytä kappaletta.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D-ääni</annotation> liikuttaa kappaletta ympärilläsi</string>
     <string name="whats_new_spatial_sound_desc">Tilaääni sijoittaa sen ympärilläsi oleviin kaiuttimiin, 8D kiertää pääsi ympäri. Löydät sen soittimen asetuksista.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Haku</annotation> toimii ilman yhteyttä</string>
