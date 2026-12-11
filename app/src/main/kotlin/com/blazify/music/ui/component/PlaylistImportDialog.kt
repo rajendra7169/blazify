@@ -6,7 +6,15 @@ package com.blazify.music.ui.component
 
 import android.content.res.Configuration
 import android.view.WindowManager
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.zIndex
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -14,18 +22,13 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,7 +57,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -67,7 +69,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.focus.onFocusEvent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
@@ -88,7 +89,6 @@ import com.blazify.music.R
 import com.blazify.music.utils.ImportSource
 import com.blazify.music.utils.SpotifyImport
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.sin
 import kotlin.random.Random
@@ -116,18 +116,42 @@ fun ImportLogoStack(
     ring: Color,
     modifier: Modifier = Modifier,
     sources: List<ImportSource> = ImportSource.entries,
+    /** The app a pasted link belongs to: its mark lifts and grows while the others fade back. */
+    highlight: ImportSource? = null,
 ) {
     val step = size * 0.62f
     Box(modifier = modifier.width(size + step * (sources.size - 1)).height(size)) {
         sources.forEachIndexed { index, source ->
+            val picked = highlight == source
+            val scale by animateFloatAsState(
+                targetValue = if (picked) 1.22f else 1f,
+                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
+                label = "logoScale",
+            )
+            val lift by animateFloatAsState(
+                targetValue = if (picked) 1f else 0f,
+                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
+                label = "logoLift",
+            )
+            val fade by animateFloatAsState(
+                targetValue = if (highlight == null || picked) 1f else 0.35f,
+                animationSpec = tween(250),
+                label = "logoFade",
+            )
             Image(
                 painter = painterResource(source.logo),
                 contentDescription = null,
                 modifier =
                     Modifier
+                        .zIndex(if (picked) 1f else 0f)
                         .padding(start = step * index)
                         .size(size)
-                        .clip(CircleShape)
+                        .graphicsLayer {
+                            scaleX = scale
+                            scaleY = scale
+                            translationY = -lift * size.toPx() * 0.18f
+                            alpha = fade
+                        }.clip(CircleShape)
                         .border(size / 16, ring, CircleShape),
             )
         }
@@ -137,9 +161,8 @@ fun ImportLogoStack(
 /**
  * Paste a link from another music app, get the playlist here.
  *
- * First the apps are listed, each with its own mark; picking one opens its row into a link field
- * with the Import button beside it. A link from a different app than the one picked is taken for
- * what it is. The work is a search per song, so it takes a while: songs travel from the app's
+ * One field takes a link from any of the apps; which app it is gets read off the link, and its
+ * mark pops into the field and lifts out of the row above. The work is a search per song, so it takes a while: songs travel from the app's
  * mark to Blazify's, and at the end it says plainly how many were found.
  */
 @Composable
@@ -153,7 +176,6 @@ fun PlaylistImportDialog(
     val scope = rememberCoroutineScope()
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var link by rememberSaveable { mutableStateOf("") }
     var running by remember { mutableStateOf(false) }
     var done by remember { mutableIntStateOf(0) }
@@ -162,11 +184,12 @@ fun PlaylistImportDialog(
     var failed by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf<ImportSource?>(null) }
 
-    val chosen = picked?.let { name -> ImportSource.entries.firstOrNull { it.name == name } }
+    // Which app the link is from is read off the link itself; nothing needs picking first.
+    val detected = ImportSource.of(link)
     val result = outcome
 
-    fun start(source: ImportSource) {
-        val from = ImportSource.of(link) ?: source
+    fun start() {
+        val from = ImportSource.of(link) ?: return
         working = from
         running = true
         failed = false
@@ -232,7 +255,8 @@ fun PlaylistImportDialog(
                 ImportLogoStack(
                     size = if (landscape) 32.dp else 40.dp,
                     ring = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier.padding(top = 4.dp),
+                    highlight = detected,
+                    modifier = Modifier.padding(top = if (landscape) 6.dp else 10.dp),
                 )
             }
 
@@ -285,136 +309,38 @@ fun PlaylistImportDialog(
                 }
 
                 else -> {
-                    Note(stringResource(R.string.import_playlist_pick))
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        ImportSource.entries.forEach { source ->
-                            SourceRow(
-                                source = source,
-                                open = chosen == source,
-                                onClick = {
-                                    picked = if (chosen == source) null else source.name
-                                    failed = false
-                                },
-                                link = link,
-                                onLink = {
-                                    link = it
-                                    failed = false
-                                },
-                                failed = failed && chosen == source,
-                                onImport = { start(source) },
-                            )
-                        }
-                        OtherAppsRow(onCsv = onCsv)
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** One app: its mark and name; picked, it opens into the link field and the Import button. */
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun SourceRow(
-    source: ImportSource,
-    open: Boolean,
-    onClick: () -> Unit,
-    link: String,
-    onLink: (String) -> Unit,
-    failed: Boolean,
-    onImport: () -> Unit,
-) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainer),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onClick)
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-        ) {
-            Image(
-                painter = painterResource(source.logo),
-                contentDescription = null,
-                modifier = Modifier.size(32.dp).clip(CircleShape),
-            )
-            Spacer(Modifier.width(12.dp))
-            Text(
-                text = source.label,
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                painter = painterResource(if (open) R.drawable.expand_less else R.drawable.expand_more),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        AnimatedVisibility(
-            visible = open,
-            enter = expandVertically() + fadeIn(),
-            exit = shrinkVertically() + fadeOut(),
-        ) {
-            // The keyboard covers the lower half of the screen: whenever the field is picked or
-            // typed into, the open part (field, button and hint) scrolls up above it. The tries
-            // spread over the keyboard's slide-in, as the dialog only shrinks once it is up.
-            val inView = remember { BringIntoViewRequester() }
-            var focused by remember { mutableStateOf(false) }
-            LaunchedEffect(focused) {
-                if (focused) {
-                    repeat(4) {
-                        delay(150)
-                        inView.bringIntoView()
-                    }
-                }
-            }
-            LaunchedEffect(Unit) {
-                delay(250)
-                inView.bringIntoView()
-            }
-            // Typing makes the field ask only for its cursor to be seen, which can leave the
-            // bottom half under the keyboard; each change brings the whole open part back.
-            LaunchedEffect(link) {
-                if (focused) {
-                    delay(60)
-                    inView.bringIntoView()
-                }
-            }
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier =
-                    Modifier
-                        .bringIntoViewRequester(inView)
-                        .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
-            ) {
-                LinkAndImport(
-                    link = link,
-                    onLink = onLink,
-                    failed = failed,
-                    onImport = onImport,
-                    onFocus = { focused = it },
-                )
-                if (failed) {
-                    Text(
-                        text = stringResource(R.string.import_spotify_failed),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
+                    Note(stringResource(R.string.import_playlist_any))
+                    Spacer(Modifier.height(2.dp))
+                    LinkAndImport(
+                        detected = detected,
+                        link = link,
+                        onLink = {
+                            link = it
+                            failed = false
+                        },
+                        failed = failed,
+                        onImport = ::start,
                     )
-                } else {
+                    val wrong = link.isNotBlank() && detected == null
                     Text(
-                        text = stringResource(R.string.import_playlist_hint, source.label),
+                        text =
+                            when {
+                                failed -> stringResource(R.string.import_spotify_failed)
+                                wrong -> stringResource(R.string.import_playlist_unknown)
+                                detected != null -> stringResource(R.string.import_playlist_found, detected.label)
+                                else -> stringResource(R.string.import_playlist_how)
+                            },
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color =
+                            if (failed || wrong) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp),
                     )
+                    Spacer(Modifier.height(2.dp))
+                    OtherAppsRow(onCsv = onCsv)
                 }
             }
         }
@@ -427,16 +353,17 @@ private fun SourceRow(
  */
 @Composable
 private fun LinkAndImport(
+    detected: ImportSource?,
     link: String,
     onLink: (String) -> Unit,
     failed: Boolean,
     onImport: () -> Unit,
-    onFocus: (Boolean) -> Unit,
 ) {
+    val clipboard = LocalClipboardManager.current
     val height = 44.dp
     val outer = height / 2
     val inner = 6.dp
-    val usable = ImportSource.of(link) != null
+    val usable = detected != null
     val wrong = failed || (link.isNotBlank() && !usable)
     val fieldShape = RoundedCornerShape(topStart = outer, bottomStart = outer, topEnd = inner, bottomEnd = inner)
     val textStyle = MaterialTheme.typography.bodyMedium
@@ -452,7 +379,7 @@ private fun LinkAndImport(
                     .weight(1f)
                     .fillMaxHeight()
                     .clip(fieldShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .background(MaterialTheme.colorScheme.surfaceContainer)
                     .then(
                         if (wrong) {
                             Modifier.border(1.dp, MaterialTheme.colorScheme.error, fieldShape)
@@ -461,12 +388,38 @@ private fun LinkAndImport(
                         },
                     ).padding(start = 14.dp, end = 10.dp),
         ) {
-            Icon(
-                painter = painterResource(R.drawable.link),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(18.dp),
-            )
+            // The link icon turns into the app's own mark the moment its link is recognised.
+            AnimatedContent(
+                targetState = detected,
+                transitionSpec = {
+                    (
+                        scaleIn(
+                            initialScale = 0.3f,
+                            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                        ) + fadeIn()
+                    ).togetherWith(scaleOut(targetScale = 0.6f) + fadeOut())
+                },
+                contentAlignment = Alignment.Center,
+                label = "linkMark",
+                modifier = Modifier.size(24.dp),
+            ) { app ->
+                if (app == null) {
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(24.dp)) {
+                        Icon(
+                            painter = painterResource(R.drawable.link),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                } else {
+                    Image(
+                        painter = painterResource(app.logo),
+                        contentDescription = app.label,
+                        modifier = Modifier.size(24.dp).clip(CircleShape),
+                    )
+                }
+            }
             Spacer(Modifier.width(8.dp))
             Box(contentAlignment = Alignment.CenterStart, modifier = Modifier.weight(1f)) {
                 if (link.isEmpty()) {
@@ -486,10 +439,19 @@ private fun LinkAndImport(
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
                     keyboardActions = KeyboardActions(onGo = { if (usable) onImport() }),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (link.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.together_paste),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier =
                         Modifier
-                            .fillMaxWidth()
-                            .onFocusEvent { onFocus(it.isFocused) },
+                            .clip(CircleShape)
+                            .clickable { clipboard.getText()?.text?.trim()?.let(onLink) }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
                 )
             }
         }
