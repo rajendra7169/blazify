@@ -1409,6 +1409,22 @@
     <string name="whats_new_kind_improved">Îmbunătățit</string>
     <string name="whats_new_kind_fixed">Remediat</string>
     <string name="whats_new_card_position">%1$d din %2$d</string>
+    <string name="whats_new_lyric_video_title">Versuri <annotation type="accent">ca video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Fă un video din versuri: alege fragmentul, apoi stilizează cuvintele sau pune-le pe fotografiile tale. Atinge cuvintele ca să le muți sau să le redimensionezi.</string>
+    <string name="whats_new_android_auto_title">Mai bine în <annotation type="accent">mașină</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto se deschide pe Pentru tine, arată melodiile, albumele și artiștii tăi cu coperte și se încarcă imediat. Pe unele telefoane nu mai rămâne blocat la încărcare.</string>
+    <string name="whats_new_wrapped_title">Anul tău, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Melodiile tale de top cântă ca un singur mix fluid și fiecare pagină se mișcă pe ritm. Deschide-l din cardul de pe ecranul Acasă.</string>
+    <string name="whats_new_year_video_title">Anul tău <annotation type="accent">ca video</annotation></string>
+    <string name="whats_new_year_video_desc">30 de secunde din top cinci cu sunetul și versurile lor reale. Distribuie-l din cardul de salut.</string>
+    <string name="whats_new_together_page_title">Un nou <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Găzduiește sau alătură-te cu un singur comutator, lipește un cod sau un link și vezi dintr-o privire cine ascultă.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">Încă 18 limbi</annotation></string>
+    <string name="whats_new_languages_desc">Fiecare ecran acum în suedeză, finlandeză, norvegiană, tamilă, telugu, malayalam, punjabi, persană, malaeză și altele.</string>
+    <string name="whats_new_report_title">Rapoarte care <annotation type="accent">se explică singure</annotation></string>
+    <string name="whats_new_report_desc">O atingere spune ce nu a mers, iar raportul conține ce trebuie pentru reparare, nimic privat.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Mai puține opriri</annotation>, mai multă muzică</string>
+    <string name="whats_new_fewer_stops_desc">Descărcările își păstrează copertele offline, copiile deteriorate sunt aduse din nou, iar atingerile rapide nu mai opresc melodia.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">Sunetul 3D</annotation> mută melodia în jurul tău</string>
     <string name="whats_new_spatial_sound_desc">Surround o plasează în boxe din jurul tău, 8D se rotește în jurul capului. Găsești opțiunea în setările playerului.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Căutarea</annotation> funcționează fără conexiune</string>
