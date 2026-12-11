@@ -1395,6 +1395,22 @@
     <string name="whats_new_kind_improved">بهبودیافته</string>
     <string name="whats_new_kind_fixed">رفع‌شده</string>
     <string name="whats_new_card_position">%1$d از %2$d</string>
+    <string name="whats_new_lyric_video_title">متن ترانه <annotation type="accent">به شکل ویدیو</annotation></string>
+    <string name="whats_new_lyric_video_desc">از متن ترانه ویدیو بسازید: بخش را انتخاب کنید، سپس به کلمات سبک بدهید یا آن‌ها را روی عکس‌هایتان بگذارید. برای جابه‌جایی یا تغییر اندازه، روی کلمات ضربه بزنید.</string>
+    <string name="whats_new_android_auto_title">بهتر در <annotation type="accent">خودرو</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto در «برای شما» باز می‌شود، آهنگ‌ها، آلبوم‌ها و هنرمندانتان را با کاور نشان می‌دهد و فوراً بارگیری می‌شود. دیگر در برخی گوشی‌ها در حال بارگیری نمی‌ماند.</string>
+    <string name="whats_new_wrapped_title">سال شما، <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">آهنگ‌های برترتان به‌صورت یک میکس روان پخش می‌شوند و هر صفحه با ضرب‌آهنگ حرکت می‌کند. آن را از کارت صفحه خانه باز کنید.</string>
+    <string name="whats_new_year_video_title">سال شما <annotation type="accent">در یک ویدیو</annotation></string>
+    <string name="whats_new_year_video_desc">۳۰ ثانیه از پنج آهنگ برترتان با صدا و متن واقعی‌شان. آن را از کارت خوشامد به اشتراک بگذارید.</string>
+    <string name="whats_new_together_page_title"><annotation type="accent">Blaze با هم</annotation> با ظاهری تازه</string>
+    <string name="whats_new_together_page_desc">با یک کلید میزبانی کنید یا بپیوندید، کد یا پیوند را بچسبانید و با یک نگاه ببینید چه کسی گوش می‌دهد.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">۱۸ زبان دیگر</annotation></string>
+    <string name="whats_new_languages_desc">همه صفحه‌ها اکنون به سوئدی، فنلاندی، نروژی، تامیلی، تلوگو، مالایالام، پنجابی، فارسی، مالایی و زبان‌های دیگر.</string>
+    <string name="whats_new_report_title">گزارش‌هایی که <annotation type="accent">خودشان توضیح می‌دهند</annotation></string>
+    <string name="whats_new_report_desc">یک ضربه می‌گوید چه مشکلی پیش آمد و گزارش هر آنچه برای رفعش لازم است را دارد، بدون هیچ چیز خصوصی.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">توقف کمتر</annotation>، موسیقی بیشتر</string>
+    <string name="whats_new_fewer_stops_desc">دانلودها کاورهایشان را آفلاین نگه می‌دارند، نسخه‌های خراب دوباره دریافت می‌شوند و ضربه‌های سریع دیگر آهنگ را متوقف نمی‌کنند.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">صدای سه‌بعدی</annotation> آهنگ را دور شما می‌چرخاند</string>
     <string name="whats_new_spatial_sound_desc">حالت فراگیر آن را روی بلندگوهای اطرافتان می‌چیند و 8D دور سرتان می‌چرخاند. در تنظیمات پخش‌کننده پیدایش کنید.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">جستجو</annotation> بدون اتصال هم کار می‌کند</string>
