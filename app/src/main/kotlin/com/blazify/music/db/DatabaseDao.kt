@@ -684,7 +684,12 @@ interface DatabaseDao {
 
     @Transaction
     @Query("SELECT * FROM song WHERE id IN (:songIds)")
-    suspend fun getSongsByIds(songIds: List<String>): List<Song>
+    suspend fun songsByIdsInOneQuery(songIds: List<String>): List<Song>
+
+    // Phones on Android 10 and older refuse a query with more than 999 values ("too many SQL
+    // variables"), and a big cache or library passes thousands, so the ids go in parts of 500.
+    suspend fun getSongsByIds(songIds: List<String>): List<Song> =
+        songIds.chunked(500).flatMap { songsByIdsInOneQuery(it) }
 
 
     @Transaction
@@ -1237,10 +1242,17 @@ interface DatabaseDao {
     ): Int
 
     @Query("SELECT songId from playlist_song_map WHERE playlistId = :playlistId AND songId IN (:songIds)")
-    fun playlistDuplicates(
+    fun playlistDuplicatesInOneQuery(
         playlistId: String,
         songIds: List<String>,
     ): List<String>
+
+    // In parts of 500 for the same reason as getSongsByIds: adding a list of over 999 songs to a
+    // playlist crashed on Android 10 and older.
+    fun playlistDuplicates(
+        playlistId: String,
+        songIds: List<String>,
+    ): List<String> = songIds.chunked(500).flatMap { playlistDuplicatesInOneQuery(playlistId, it) }
 
     @Query("UPDATE playlist SET lastUpdateTime = :now WHERE id = :playlistId")
     fun updatePlaylistLastUpdated(
