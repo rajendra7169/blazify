@@ -1385,6 +1385,22 @@
     <string name="whats_new_kind_improved">ปรับปรุง</string>
     <string name="whats_new_kind_fixed">แก้ไขแล้ว</string>
     <string name="whats_new_card_position">%1$d จาก %2$d</string>
+    <string name="whats_new_lyric_video_title">เนื้อเพลงเป็น<annotation type="accent">วิดีโอ</annotation></string>
+    <string name="whats_new_lyric_video_desc">สร้างวิดีโอจากเนื้อเพลง: เลือกท่อน แล้วแต่งสไตล์ตัวอักษรหรือวางลงบนรูปของคุณ แตะที่ตัวอักษรเพื่อย้ายหรือปรับขนาด</string>
+    <string name="whats_new_android_auto_title">ดีขึ้นใน<annotation type="accent">รถ</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto เปิดที่หน้าสำหรับคุณ แสดงเพลง อัลบั้ม และศิลปินของคุณเป็นปก และโหลดทันที ไม่ค้างโหลดในโทรศัพท์บางรุ่นอีกต่อไป</string>
+    <string name="whats_new_wrapped_title">ปีของคุณใน<annotation type="accent">สรุปการฟัง</annotation></string>
+    <string name="whats_new_wrapped_desc">เพลงยอดนิยมของคุณเล่นต่อกันเป็นมิกซ์เดียว และทุกหน้าขยับตามจังหวะ เปิดได้จากการ์ดบนหน้าแรก</string>
+    <string name="whats_new_year_video_title">ปีของคุณเป็น<annotation type="accent">วิดีโอ</annotation></string>
+    <string name="whats_new_year_video_desc">30 วินาทีจากห้าเพลงยอดนิยมของคุณ พร้อมเสียงและเนื้อเพลงจริง แชร์ได้จากการ์ดทักทาย</string>
+    <string name="whats_new_together_page_title"><annotation type="accent">Blaze Together</annotation> แบบใหม่</string>
+    <string name="whats_new_together_page_desc">เป็นโฮสต์หรือเข้าร่วมด้วยสวิตช์เดียว วางโค้ดหรือลิงก์ และดูได้ในพริบตาว่าใครกำลังฟังอยู่</string>
+    <string name="whats_new_languages_title"><annotation type="accent">เพิ่มอีก 18 ภาษา</annotation></string>
+    <string name="whats_new_languages_desc">ทุกหน้าจอมีภาษาสวีเดน ฟินแลนด์ นอร์เวย์ ทมิฬ เตลูกู มาลายาลัม ปัญจาบี เปอร์เซีย มาเลย์ และอื่น ๆ แล้ว</string>
+    <string name="whats_new_report_title">รายงานที่<annotation type="accent">อธิบายตัวเองได้</annotation></string>
+    <string name="whats_new_report_desc">แตะครั้งเดียวก็บอกได้ว่าเกิดอะไรขึ้น และรายงานมีสิ่งที่จำเป็นต่อการแก้ไข โดยไม่มีข้อมูลส่วนตัว</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">สะดุดน้อยลง</annotation> ฟังเพลงได้มากขึ้น</string>
+    <string name="whats_new_fewer_stops_desc">เพลงที่ดาวน์โหลดยังมีปกแม้ออฟไลน์ สำเนาที่เสียจะถูกดึงมาใหม่ และการแตะเร็ว ๆ จะไม่ทำให้เพลงหยุดอีก</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">เสียง 3 มิติ</annotation> พาเพลงเคลื่อนรอบตัวคุณ</string>
     <string name="whats_new_spatial_sound_desc">รอบทิศทางวางเสียงไว้บนลำโพงรอบตัวคุณ ส่วน 8D หมุนวนรอบศีรษะ ดูได้ในการตั้งค่าเครื่องเล่น</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">การค้นหา</annotation> ใช้ได้แม้ไม่มีการเชื่อมต่อ</string>
