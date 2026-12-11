@@ -1391,6 +1391,22 @@
     <string name="whats_new_kind_improved">Təkmilləşdirilib</string>
     <string name="whats_new_kind_fixed">Düzəldilib</string>
     <string name="whats_new_card_position">%2$d-dən %1$d</string>
+    <string name="whats_new_lyric_video_title">Sözlər <annotation type="accent">video</annotation> kimi</string>
+    <string name="whats_new_lyric_video_desc">Sözlərdən video yaradın: hissəni seçin, sonra sözlərə üslub verin və ya onları şəkillərinizin üzərinə qoyun. Yerini və ölçüsünü dəyişmək üçün sözlərə toxunun.</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">Avtomobildə</annotation> daha yaxşı</string>
+    <string name="whats_new_android_auto_desc">Android Auto «Sizin üçün» bölməsində açılır, mahnılarınızı, albomlarınızı və ifaçılarınızı üz qabıqları ilə göstərir və dərhal yüklənir. Bəzi telefonlarda artıq sonsuz yüklənmir.</string>
+    <string name="whats_new_wrapped_title">İliniz, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Ən çox dinlədiyiniz mahnılar bir axıcı miks kimi səslənir və hər səhifə ritmlə hərəkət edir. Onu Ana səhifədəki kartdan açın.</string>
+    <string name="whats_new_year_video_title">İliniz <annotation type="accent">video</annotation> kimi</string>
+    <string name="whats_new_year_video_desc">Ən yaxşı beş mahnınızdan 30 saniyə, öz səsi və sözləri ilə. Salamlama kartından paylaşın.</string>
+    <string name="whats_new_together_page_title">Yeni <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Bir açarla yaradın və ya qoşulun, kod ya da keçid yapışdırın və kimin dinlədiyini bir baxışda görün.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">Daha 18 dil</annotation></string>
+    <string name="whats_new_languages_desc">Bütün ekranlar indi isveç, fin, norveç, tamil, teluqu, malayalam, pəncab, fars, malay və digər dillərdə.</string>
+    <string name="whats_new_report_title"><annotation type="accent">Özünü izah edən</annotation> hesabatlar</string>
+    <string name="whats_new_report_desc">Bir toxunuş nəyin səhv getdiyini deyir, hesabat isə düzəltmək üçün lazım olanı daşıyır, şəxsi heç nə yoxdur.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Daha az dayanma</annotation>, daha çox musiqi</string>
+    <string name="whats_new_fewer_stops_desc">Endirilənlər oflayn da üz qabıqlarını saxlayır, zədələnmiş nüsxələr yenidən yüklənir və cəld toxunuşlar artıq mahnını dayandırmır.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D səs</annotation> mahnını ətrafınızda hərəkət etdirir</string>
     <string name="whats_new_spatial_sound_desc">Əhatəli səs onu ətrafınızdakı dinamiklərə yerləşdirir, 8D başınızın ətrafında fırladır. Pleyer ayarlarında tapın.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Axtarış</annotation> bağlantı olmadan da işləyir</string>
