@@ -206,7 +206,8 @@ import com.blazify.music.ui.component.BottomSheetPage
 import com.blazify.music.ui.component.LocalBottomSheetPageState
 import com.blazify.music.ui.component.LocalMenuState
 import com.blazify.music.ui.component.BottomSheetState
-import com.blazify.music.ui.component.SpotifyImportDialog
+import com.blazify.music.ui.component.ImportLogoStack
+import com.blazify.music.ui.component.PlaylistImportDialog
 import com.blazify.music.ui.component.rememberBottomSheetState
 import com.blazify.music.ui.player.PLAYER_DESIGN_GALLERY_ROUTE
 import com.blazify.music.ui.component.shimmer.ShimmerTheme
@@ -1411,15 +1412,15 @@ class MainActivity : ComponentActivity() {
                                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                                                     modifier = Modifier.height(34.dp),
                                                 ) {
-                                                    Icon(
-                                                        painter = painterResource(R.drawable.spotify),
-                                                        contentDescription = null,
-                                                        tint = Color.Unspecified,
-                                                        modifier = Modifier.size(18.dp),
+                                                    // Every app a playlist can come from, so it is
+                                                    // plain at a glance what can be brought in.
+                                                    ImportLogoStack(
+                                                        size = 18.dp,
+                                                        ring = MaterialTheme.colorScheme.surfaceContainerHigh,
                                                     )
-                                                    Spacer(Modifier.width(6.dp))
+                                                    Spacer(Modifier.width(8.dp))
                                                     Text(
-                                                        text = stringResource(R.string.import_spotify),
+                                                        text = stringResource(R.string.import_action),
                                                         style = MaterialTheme.typography.labelLarge,
                                                     )
                                                 }
@@ -1771,7 +1772,7 @@ class MainActivity : ComponentActivity() {
                     )
 
                     if (showSpotifyImportDialog) {
-                        SpotifyImportDialog(
+                        PlaylistImportDialog(
                             onDismiss = { showSpotifyImportDialog = false },
                             onImported = { playlistId ->
                                 showSpotifyImportDialog = false

@@ -46,11 +46,14 @@ object SpotifyImport {
     )
 
     suspend fun import(
+        source: ImportSource,
         link: String,
         database: MusicDatabase,
         onProgress: (Progress) -> Unit = {},
     ): Result<Outcome> {
-        val playlist = SpotifyPlaylist.read(link).getOrElse { return Result.failure(it) }
+        val playlist = PlaylistSources.read(source, link).getOrElse { return Result.failure(it) }
+        // A YouTube Music list needs no search: its songs are added as they are.
+        if (playlist.ready.isNotEmpty()) return save(playlist, playlist.ready.toTypedArray(), database)
         val found = arrayOfNulls<SongItem>(playlist.tracks.size)
         var done = 0
 
@@ -67,6 +70,14 @@ object SpotifyImport {
                 }.forEach { it.await() }
         }
 
+        return save(playlist, found, database)
+    }
+
+    private suspend fun save(
+        playlist: PlaylistSources.Read,
+        found: Array<SongItem?>,
+        database: MusicDatabase,
+    ): Result<Outcome> {
         val entity =
             PlaylistEntity(
                 name = playlist.name,
@@ -85,18 +96,23 @@ object SpotifyImport {
                 database.addSongToPlaylist(stored, found.filterNotNull().map { it.id })
 
                 val missing =
-                    playlist.tracks
-                        .filterIndexed { index, _ -> found[index] == null }
-                        .map { it.title }
+                    if (playlist.ready.isNotEmpty()) {
+                        emptyList()
+                    } else {
+                        playlist.tracks
+                            .filterIndexed { index, _ -> found[index] == null }
+                            .map { it.title }
+                    }
+                val total = if (playlist.ready.isNotEmpty()) playlist.ready.size else playlist.tracks.size
                 Timber
                     .tag("SpotifyImport")
-                    .i("${playlist.name}: ${playlist.tracks.size - missing.size} of ${playlist.tracks.size} found")
+                    .i("${playlist.name}: ${total - missing.size} of $total found")
 
                 Outcome(
                     playlistId = entity.id,
                     name = playlist.name,
-                    matched = playlist.tracks.size - missing.size,
-                    total = playlist.tracks.size,
+                    matched = total - missing.size,
+                    total = total,
                     missing = missing,
                     mayHaveMore = playlist.mayHaveMore,
                 )

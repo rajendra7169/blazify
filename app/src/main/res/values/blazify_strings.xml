@@ -1569,6 +1569,13 @@
     <string name="update_prompt_body">New features and fixes are ready. Your music and library stay just as they are.</string>
     <string name="update_prompt_update">Update</string>
     <string name="import_spotify_csv_tip">For the whole list, export it as a CSV file (Exportify does it with your own Spotify sign-in), then use Settings › Backup and restore › Import a CSV playlist.</string>
+    <string name="import_playlist_pick">Bring a playlist over from another app. Pick where it is:</string>
+    <string name="import_playlist_paste">Paste the link</string>
+    <string name="import_playlist_hint">Open the playlist in %1$s, tap Share, then Copy link and paste it here. The playlist has to be public.</string>
+    <string name="import_playlist_cut">%1$s only shares the first %2$d songs of this list, so anything after that was not imported.</string>
+    <string name="import_playlist_other">Other apps</string>
+    <string name="import_playlist_other_where">Export the playlist as a CSV file from that app (or a site like TuneMyMusic), then use Settings › Backup and restore › Import a CSV playlist.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music and others: export the playlist as a CSV file and pick it here</string>
     <!-- 3D sound in the player -->
     <string name="spatial_sound">3D sound</string>
     <string name="spatial_sound_off">Off</string>

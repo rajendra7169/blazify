@@ -65,7 +65,7 @@ import com.blazify.music.ui.screens.settings.HiddenSongsSettings
 import com.blazify.music.ui.screens.settings.RomanizationSettings
 import com.blazify.music.ui.screens.settings.SettingsScreen
 import com.blazify.music.ui.screens.settings.StorageSettings
-import com.blazify.music.ui.component.SpotifyImportDialog
+import com.blazify.music.ui.component.PlaylistImportDialog
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -141,7 +141,7 @@ fun NavGraphBuilder.navigationBuilder(
     composable("yours/playlists") {
         var showSpotifyImport by rememberSaveable { mutableStateOf(false) }
         if (showSpotifyImport) {
-            SpotifyImportDialog(
+            PlaylistImportDialog(
                 onDismiss = { showSpotifyImport = false },
                 onImported = { playlistId ->
                     showSpotifyImport = false
