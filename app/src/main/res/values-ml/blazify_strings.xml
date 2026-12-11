@@ -1383,6 +1383,22 @@
     <string name="whats_new_kind_improved">മെച്ചപ്പെടുത്തി</string>
     <string name="whats_new_kind_fixed">പരിഹരിച്ചു</string>
     <string name="whats_new_card_position">%2$d-ൽ %1$d</string>
+    <string name="whats_new_lyric_video_title">വരികൾ <annotation type="accent">വീഡിയോ</annotation> ആയി</string>
+    <string name="whats_new_lyric_video_desc">വരികളിൽ നിന്ന് വീഡിയോ ഉണ്ടാക്കുക: ഭാഗം തിരഞ്ഞെടുക്കുക, എന്നിട്ട് വാക്കുകൾക്ക് സ്റ്റൈൽ നൽകുക അല്ലെങ്കിൽ നിങ്ങളുടെ ഫോട്ടോകളിൽ വയ്ക്കുക. നീക്കാനോ വലുപ്പം മാറ്റാനോ വാക്കുകളിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">കാറിൽ</annotation> കൂടുതൽ മികച്ചത്</string>
+    <string name="whats_new_android_auto_desc">Android Auto “നിങ്ങൾക്കായി” എന്നതിൽ തുറക്കുന്നു, നിങ്ങളുടെ പാട്ടുകളും ആൽബങ്ങളും ആർട്ടിസ്റ്റുകളും കവറുകളായി കാണിക്കുന്നു, ഉടൻ ലോഡ് ആകുന്നു. ചില ഫോണുകളിൽ ഇനി ലോഡിങ്ങിൽ കുടുങ്ങില്ല.</string>
+    <string name="whats_new_wrapped_title">നിങ്ങളുടെ വർഷം, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">നിങ്ങളുടെ മികച്ച പാട്ടുകൾ ഒഴുകുന്ന ഒരൊറ്റ മിക്സായി പ്ലേ ചെയ്യുന്നു, ഓരോ പേജും താളത്തിനൊത്ത് നീങ്ങുന്നു. ഹോമിലെ കാർഡിൽ നിന്ന് തുറക്കുക.</string>
+    <string name="whats_new_year_video_title">നിങ്ങളുടെ വർഷം <annotation type="accent">വീഡിയോ</annotation> ആയി</string>
+    <string name="whats_new_year_video_desc">നിങ്ങളുടെ മികച്ച അഞ്ചെണ്ണത്തിന്റെ 30 സെക്കൻഡ്, യഥാർത്ഥ ശബ്ദവും വരികളും സഹിതം. ആശംസാ കാർഡിൽ നിന്ന് പങ്കിടുക.</string>
+    <string name="whats_new_together_page_title">പുതിയ <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">ഒരു സ്വിച്ചിൽ ഹോസ്റ്റ് ചെയ്യുക അല്ലെങ്കിൽ ചേരുക, കോഡോ ലിങ്കോ പേസ്റ്റ് ചെയ്യുക, ആരൊക്കെ കേൾക്കുന്നുവെന്ന് ഒറ്റനോട്ടത്തിൽ കാണുക.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 പുതിയ ഭാഷകൾ</annotation></string>
+    <string name="whats_new_languages_desc">എല്ലാ സ്ക്രീനുകളും ഇപ്പോൾ സ്വീഡിഷ്, ഫിന്നിഷ്, നോർവീജിയൻ, തമിഴ്, തെലുങ്ക്, മലയാളം, പഞ്ചാബി, പേർഷ്യൻ, മലായ് എന്നിവയിലും മറ്റും.</string>
+    <string name="whats_new_report_title"><annotation type="accent">സ്വയം വിശദീകരിക്കുന്ന</annotation> റിപ്പോർട്ടുകൾ</string>
+    <string name="whats_new_report_desc">ഒരു ടാപ്പിൽ എന്താണ് പ്രശ്നമെന്ന് പറയുന്നു, പരിഹരിക്കാൻ വേണ്ടത് റിപ്പോർട്ടിലുണ്ട്, സ്വകാര്യമായ ഒന്നുമില്ല.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">കുറവ് തടസ്സങ്ങൾ</annotation>, കൂടുതൽ സംഗീതം</string>
+    <string name="whats_new_fewer_stops_desc">ഡൗൺലോഡുകൾ ഓഫ്‌ലൈനിലും കവറുകൾ സൂക്ഷിക്കുന്നു, കേടായ പകർപ്പുകൾ വീണ്ടും എടുക്കുന്നു, വേഗത്തിലുള്ള ടാപ്പുകൾ ഇനി പാട്ട് നിർത്തില്ല.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D ശബ്ദം</annotation> പാട്ടിനെ നിങ്ങൾക്ക് ചുറ്റും ചലിപ്പിക്കുന്നു</string>
     <string name="whats_new_spatial_sound_desc">സറൗണ്ട് അതിനെ നിങ്ങൾക്ക് ചുറ്റുമുള്ള സ്പീക്കറുകളിൽ വയ്ക്കുന്നു, 8D തലയ്ക്ക് ചുറ്റും കറക്കുന്നു. പ്ലെയർ ക്രമീകരണങ്ങളിൽ കാണാം.</string>
     <string name="whats_new_offline_search_title">കണക്ഷനില്ലാതെയും <annotation type="accent">തിരയൽ</annotation> പ്രവർത്തിക്കും</string>
