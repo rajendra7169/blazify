@@ -1397,6 +1397,22 @@
     <string name="whats_new_kind_improved">উন্নত</string>
     <string name="whats_new_kind_fixed">সমাধান</string>
     <string name="whats_new_card_position">%2$d-এর মধ্যে %1$d</string>
+    <string name="whats_new_lyric_video_title">লিরিক্স এখন <annotation type="accent">ভিডিও</annotation></string>
+    <string name="whats_new_lyric_video_desc">লিরিক্স থেকে ভিডিও বানান: অংশটি বেছে নিন, তারপর শব্দগুলো সাজান বা আপনার ছবির ওপর বসান। সরাতে বা আকার বদলাতে শব্দগুলোতে ট্যাপ করুন।</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">গাড়িতে</annotation> আরও ভালো</string>
+    <string name="whats_new_android_auto_desc">Android Auto এখন “আপনার জন্য” দিয়ে খোলে, আপনার গান, অ্যালবাম ও শিল্পীদের কভার হিসেবে দেখায় এবং সঙ্গে সঙ্গে লোড হয়। কিছু ফোনে আর অবিরাম লোড হতে থাকে না।</string>
+    <string name="whats_new_wrapped_title">আপনার বছর, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">আপনার সেরা গানগুলো একটানা একটি মিক্স হয়ে বাজে, আর প্রতিটি পাতা তালে তালে নড়ে। হোমের কার্ড থেকে খুলুন।</string>
+    <string name="whats_new_year_video_title">আপনার বছর <annotation type="accent">ভিডিওতে</annotation></string>
+    <string name="whats_new_year_video_desc">আপনার সেরা পাঁচটি গানের ৩০ সেকেন্ড, আসল সুর আর লিরিক্স সহ। শুভেচ্ছা কার্ড থেকে শেয়ার করুন।</string>
+    <string name="whats_new_together_page_title">নতুন <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">একটি সুইচেই হোস্ট করুন বা যোগ দিন, কোড বা লিংক পেস্ট করুন, আর এক নজরে দেখুন কে শুনছে।</string>
+    <string name="whats_new_languages_title"><annotation type="accent">আরও ১৮টি ভাষা</annotation></string>
+    <string name="whats_new_languages_desc">প্রতিটি স্ক্রিন এখন সুইডিশ, ফিনিশ, নরওয়েজীয়, তামিল, তেলুগু, মালয়ালম, পাঞ্জাবি, ফারসি, মালয় এবং আরও অনেক ভাষায়।</string>
+    <string name="whats_new_report_title">রিপোর্ট যা <annotation type="accent">নিজেই বুঝিয়ে দেয়</annotation></string>
+    <string name="whats_new_report_desc">এক ট্যাপেই জানা যায় কী সমস্যা হয়েছে, আর রিপোর্টে থাকে ঠিক করার জন্য যা দরকার, ব্যক্তিগত কিছু নয়।</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">কম থামা</annotation>, বেশি গান</string>
+    <string name="whats_new_fewer_stops_desc">ডাউনলোড করা গান অফলাইনেও কভার রাখে, নষ্ট কপি আবার আনা হয়, আর দ্রুত ট্যাপে গান আর থামে না।</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D সাউন্ড</annotation> গানটিকে আপনার চারপাশে ঘোরায়</string>
     <string name="whats_new_spatial_sound_desc">সারাউন্ড এটিকে আপনার চারপাশের স্পিকারে রাখে, 8D আপনার মাথার চারদিকে ঘোরায়। প্লেয়ার সেটিংসে পাবেন।</string>
     <string name="whats_new_offline_search_title">কানেকশন ছাড়াও <annotation type="accent">সার্চ</annotation> কাজ করে</string>
