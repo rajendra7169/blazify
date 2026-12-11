@@ -1391,6 +1391,22 @@
     <string name="whats_new_kind_improved">మెరుగుపడింది</string>
     <string name="whats_new_kind_fixed">సరిచేయబడింది</string>
     <string name="whats_new_card_position">%2$dలో %1$d</string>
+    <string name="whats_new_lyric_video_title">సాహిత్యం <annotation type="accent">వీడియోగా</annotation></string>
+    <string name="whats_new_lyric_video_desc">సాహిత్యం నుండి వీడియో చేయండి: భాగాన్ని ఎంచుకుని, పదాలకు స్టైల్ ఇవ్వండి లేదా మీ ఫోటోలపై ఉంచండి. కదిలించడానికి లేదా పరిమాణం మార్చడానికి పదాలను నొక్కండి.</string>
+    <string name="whats_new_android_auto_title"><annotation type="accent">కారులో</annotation> ఇంకా మెరుగ్గా</string>
+    <string name="whats_new_android_auto_desc">Android Auto “మీ కోసం”లో తెరుచుకుంటుంది, మీ పాటలు, ఆల్బమ్‌లు, కళాకారులను కవర్‌లుగా చూపిస్తుంది, వెంటనే లోడ్ అవుతుంది. కొన్ని ఫోన్‌లలో ఇక ఆగకుండా లోడ్ అవుతూ ఉండదు.</string>
+    <string name="whats_new_wrapped_title">మీ సంవత్సరం, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">మీ టాప్ పాటలు ఒకే ప్రవాహంలా మిక్స్‌గా ప్లే అవుతాయి, ప్రతి పేజీ బీట్‌కు తగ్గట్టు కదులుతుంది. హోమ్‌లోని కార్డ్ నుండి తెరవండి.</string>
+    <string name="whats_new_year_video_title">మీ సంవత్సరం <annotation type="accent">వీడియోగా</annotation></string>
+    <string name="whats_new_year_video_desc">మీ టాప్ ఐదు పాటల 30 సెకన్లు, అసలు శబ్దం మరియు సాహిత్యంతో. శుభాకాంక్షల కార్డ్ నుండి షేర్ చేయండి.</string>
+    <string name="whats_new_together_page_title">కొత్త <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">ఒకే స్విచ్‌తో హోస్ట్ చేయండి లేదా చేరండి, కోడ్ లేదా లింక్ పేస్ట్ చేయండి, ఎవరు వింటున్నారో ఒక్క చూపులో చూడండి.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">మరో 18 భాషలు</annotation></string>
+    <string name="whats_new_languages_desc">ప్రతి స్క్రీన్ ఇప్పుడు స్వీడిష్, ఫిన్నిష్, నార్వేజియన్, తమిళం, తెలుగు, మలయాళం, పంజాబీ, పర్షియన్, మలయ్ మరియు మరిన్ని భాషల్లో.</string>
+    <string name="whats_new_report_title"><annotation type="accent">తమను తాము వివరించే</annotation> నివేదికలు</string>
+    <string name="whats_new_report_desc">ఒక్క ట్యాప్‌తో ఏమి తప్పు జరిగిందో చెబుతుంది, సరిచేయడానికి కావలసింది నివేదికలో ఉంటుంది, వ్యక్తిగతమైనది ఏదీ ఉండదు.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">తక్కువ ఆగడాలు</annotation>, ఎక్కువ సంగీతం</string>
+    <string name="whats_new_fewer_stops_desc">డౌన్‌లోడ్‌లు ఆఫ్‌లైన్‌లోనూ కవర్‌లను ఉంచుకుంటాయి, పాడైన కాపీలు మళ్లీ తెచ్చుకోబడతాయి, వేగంగా నొక్కినా ఇక పాట ఆగదు.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D సౌండ్</annotation> పాటను మీ చుట్టూ తిప్పుతుంది</string>
     <string name="whats_new_spatial_sound_desc">సరౌండ్ దాన్ని మీ చుట్టూ ఉన్న స్పీకర్లపై ఉంచుతుంది, 8D మీ తల చుట్టూ తిప్పుతుంది. ప్లేయర్ సెట్టింగ్‌లలో చూడండి.</string>
     <string name="whats_new_offline_search_title">కనెక్షన్ లేకపోయినా <annotation type="accent">సెర్చ్</annotation> పనిచేస్తుంది</string>
