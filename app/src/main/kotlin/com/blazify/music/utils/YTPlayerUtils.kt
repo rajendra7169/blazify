@@ -294,12 +294,14 @@ object YTPlayerUtils {
     private val MAIN_CLIENT: YouTubeClient = WEB_REMIX
 
     // In order:
-    // - VISIONOS 0.1 and 1.02: whole songs at full quality with no token and no cipher, signed in
-    //   or out. Two versions, so one being closed leaves the other.
+    // - VISIONOS 0.1: whole songs at full quality with no token and no cipher, signed in or out.
     // - WEB_CREATOR and TVHTML5_SAMSUNG: signed-in only, full quality, and they play
     //   age-restricted songs. Skipped when signed out.
     // - TVHTML5_SIMPLY: signed out too, full quality, with both browser tokens. Not for explicit
     //   or age-restricted songs.
+    // - VISIONOS 1.02: a spare for when YouTube closes 0.1. Low in the list because on a freshly
+    //   installed app it was refused part of the time (one song in eight stopped after half a
+    //   minute, and songs fetched ahead were turned away), where 0.1 never was (2026-12-11).
     // - IOS_PRODUCER: the last resort, a 360p file whose sound is lower quality, for when every
     //   other source has failed. It is never remembered as the preferred source, never cached
     //   in place of the full song and never downloaded.
@@ -314,10 +316,10 @@ object YTPlayerUtils {
     // catalog marks the same ones broken.
     private val STREAM_FALLBACK_CLIENTS: Array<YouTubeClient> = arrayOf(
         VISIONOS,
-        VISIONOS_1_02,
         WEB_CREATOR,
         TVHTML5_SAMSUNG,
         TVHTML5_SIMPLY,
+        VISIONOS_1_02,
         IOS_PRODUCER,
     )
 
