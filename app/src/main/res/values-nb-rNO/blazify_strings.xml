@@ -1391,6 +1391,22 @@
     <string name="whats_new_kind_improved">Forbedret</string>
     <string name="whats_new_kind_fixed">Rettet</string>
     <string name="whats_new_card_position">%1$d av %2$d</string>
+    <string name="whats_new_lyric_video_title">Sangtekster <annotation type="accent">som video</annotation></string>
+    <string name="whats_new_lyric_video_desc">Lag en video av sangteksten: velg delen, gi ordene stil eller legg dem på bildene dine. Trykk på ordene for å flytte dem eller endre størrelsen.</string>
+    <string name="whats_new_android_auto_title">Bedre i <annotation type="accent">bilen</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto åpner på For deg, viser sangene, albumene og artistene dine som omslag og laster med en gang. Den blir ikke lenger stående og laste på noen telefoner.</string>
+    <string name="whats_new_wrapped_title">Året ditt, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Toppsangene dine spilles som én flytende miks, og hver side beveger seg i takt. Åpne den fra kortet på Hjem.</string>
+    <string name="whats_new_year_video_title">Året ditt <annotation type="accent">som video</annotation></string>
+    <string name="whats_new_year_video_desc">30 sekunder av topp fem med ekte lyd og tekst. Del den fra hilsenkortet.</string>
+    <string name="whats_new_together_page_title">Et nytt <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Vær vert eller bli med med én bryter, lim inn en kode eller lenke, og se med ett blikk hvem som lytter.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">18 nye språk</annotation></string>
+    <string name="whats_new_languages_desc">Hver skjerm nå på svensk, finsk, norsk, tamil, telugu, malayalam, punjabi, persisk, malayisk og flere.</string>
+    <string name="whats_new_report_title">Rapporter som <annotation type="accent">forklarer seg selv</annotation></string>
+    <string name="whats_new_report_desc">Ett trykk sier hva som gikk galt, og rapporten har det som trengs for å fikse det, ingenting privat.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Færre stopp</annotation>, mer musikk</string>
+    <string name="whats_new_fewer_stops_desc">Nedlastinger beholder omslagene uten nett, skadde kopier hentes på nytt, og raske trykk stopper ikke lenger en sang.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D-lyd</annotation> flytter sangen rundt deg</string>
     <string name="whats_new_spatial_sound_desc">Surround plasserer den på høyttalere rundt deg, 8D sirkler rundt hodet ditt. Du finner det i spillerinnstillingene.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Søk</annotation> fungerer uten tilkobling</string>
