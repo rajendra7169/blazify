@@ -1411,6 +1411,22 @@
     <string name="whats_new_kind_improved">Patobulinta</string>
     <string name="whats_new_kind_fixed">Ištaisyta</string>
     <string name="whats_new_card_position">%1$d iš %2$d</string>
+    <string name="whats_new_lyric_video_title">Dainų žodžiai <annotation type="accent">vaizdo įraše</annotation></string>
+    <string name="whats_new_lyric_video_desc">Sukurkite vaizdo įrašą iš dainos žodžių: pasirinkite dalį, tada pritaikykite žodžių stilių arba uždėkite juos ant savo nuotraukų. Bakstelėkite žodžius, kad juos perkeltumėte ar pakeistumėte dydį.</string>
+    <string name="whats_new_android_auto_title">Geriau <annotation type="accent">automobilyje</annotation></string>
+    <string name="whats_new_android_auto_desc">Android Auto atsidaro skiltyje Jums, rodo jūsų dainas, albumus ir atlikėjus su viršeliais ir įsikelia iš karto. Kai kuriuose telefonuose nebesikrauna be galo.</string>
+    <string name="whats_new_wrapped_title">Jūsų metai, <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_desc">Jūsų mėgstamiausios dainos skamba kaip vienas sklandus miksas, o kiekvienas puslapis juda pagal ritmą. Atidarykite jį iš kortelės pradžios ekrane.</string>
+    <string name="whats_new_year_video_title">Jūsų metai <annotation type="accent">vaizdo įraše</annotation></string>
+    <string name="whats_new_year_video_desc">30 sekundžių iš jūsų penketuko su tikru garsu ir žodžiais. Pasidalykite juo iš pasveikinimo kortelės.</string>
+    <string name="whats_new_together_page_title">Naujas <annotation type="accent">Blaze Together</annotation></string>
+    <string name="whats_new_together_page_desc">Būkite šeimininku arba prisijunkite vienu jungikliu, įklijuokite kodą ar nuorodą ir iš karto matykite, kas klausosi.</string>
+    <string name="whats_new_languages_title"><annotation type="accent">Dar 18 kalbų</annotation></string>
+    <string name="whats_new_languages_desc">Kiekvienas ekranas dabar ir švedų, suomių, norvegų, tamilų, telugų, malajalių, pandžabų, persų, malajų bei kitomis kalbomis.</string>
+    <string name="whats_new_report_title">Pranešimai, kurie <annotation type="accent">paaiškina patys save</annotation></string>
+    <string name="whats_new_report_desc">Vienas bakstelėjimas pasako, kas nutiko, o pranešime yra tai, ko reikia pataisymui, nieko asmeniško.</string>
+    <string name="whats_new_fewer_stops_title"><annotation type="accent">Mažiau sustojimų</annotation>, daugiau muzikos</string>
+    <string name="whats_new_fewer_stops_desc">Atsisiuntimai išlaiko viršelius neprisijungus, sugadintos kopijos atsiunčiamos iš naujo, o greiti bakstelėjimai nebestabdo dainos.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D garsas</annotation> judina dainą aplink jus</string>
     <string name="whats_new_spatial_sound_desc">Erdvinis režimas išdėsto ją garsiakalbiuose aplink jus, 8D suka aplink galvą. Rasite grotuvo nustatymuose.</string>
     <string name="whats_new_offline_search_title"><annotation type="accent">Paieška</annotation> veikia ir be ryšio</string>
