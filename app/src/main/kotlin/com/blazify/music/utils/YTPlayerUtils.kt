@@ -15,9 +15,7 @@ import com.blazify.innertube.models.YouTubeClient
 import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_VR_NO_AUTH
 import com.blazify.innertube.models.YouTubeClient.Companion.IOS
 import com.blazify.innertube.models.YouTubeClient.Companion.IOS_PRODUCER
-import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5_SAMSUNG
 import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5_SIMPLY
-import com.blazify.innertube.models.YouTubeClient.Companion.VISIONOS_1_02
 import com.blazify.innertube.models.YouTubeClient.Companion.VISIONOS
 import com.blazify.innertube.models.YouTubeClient.Companion.WEB_CREATOR
 import com.blazify.innertube.models.YouTubeClient.Companion.WEB_REMIX
@@ -294,18 +292,18 @@ object YTPlayerUtils {
     private val MAIN_CLIENT: YouTubeClient = WEB_REMIX
 
     // In order:
-    // - VISIONOS 0.1: whole songs at full quality with no token and no cipher, signed in or out.
-    // - WEB_CREATOR and TVHTML5_SAMSUNG: signed-in only, full quality, and they play
-    //   age-restricted songs. Skipped when signed out.
+    // - VISIONOS: whole songs at full quality with no token and no cipher, signed in or out.
+    // - WEB_CREATOR: signed-in only, full quality, and it plays age-restricted songs. Skipped when
+    //   signed out.
     // - TVHTML5_SIMPLY: signed out too, full quality, with both browser tokens. Not for explicit
     //   or age-restricted songs.
-    // - VISIONOS 1.02: a spare for when YouTube closes 0.1. Low in the list because on a freshly
-    //   installed app it was refused part of the time (one song in eight stopped after half a
-    //   minute, and songs fetched ahead were turned away), where 0.1 never was (2026-12-11).
     // - IOS_PRODUCER: the last resort, a 360p file whose sound is lower quality, for when every
     //   other source has failed. It is never remembered as the preferred source, never cached
     //   in place of the full song and never downloaded.
-    // The older TVHTML5 version they replace no longer returns usable sound.
+    // Only sources that played whole songs when tried alone are listed (2026-12-11). Left out:
+    // the older TVHTML5 (no usable sound any more); visionOS 1.02 (on a freshly installed app it
+    // was refused part of the time: one song in eight stopped after half a minute and songs
+    // fetched ahead were turned away); a Samsung TV version (not yet tried with an account).
     //
     // Taken out 2026-12-11 after each was tried alone on fresh songs (Android 17, signed out),
     // as every dead client cost a round trip on each song that reached it:
@@ -317,9 +315,7 @@ object YTPlayerUtils {
     private val STREAM_FALLBACK_CLIENTS: Array<YouTubeClient> = arrayOf(
         VISIONOS,
         WEB_CREATOR,
-        TVHTML5_SAMSUNG,
         TVHTML5_SIMPLY,
-        VISIONOS_1_02,
         IOS_PRODUCER,
     )
 
@@ -1067,7 +1063,10 @@ object YTPlayerUtils {
                     continue
                 }
 
-                if (clientIndex == STREAM_FALLBACK_CLIENTS.size - 1) {
+                // The 360p last resort is tested all the same: YouTube sometimes keeps only a stub
+                // of that file (76 KB of a three-minute song, then "not found"), and played
+                // untested the song sat loading for a minute and a half before failing.
+                if (clientIndex == STREAM_FALLBACK_CLIENTS.size - 1 && !currentClient.progressiveOnly) {
                     /** skip [validateStatus] for last client */
                     Timber.tag(logTag).d("Using last fallback client without validation: ${STREAM_FALLBACK_CLIENTS[clientIndex].clientName}")
                     Timber.tag(TAG)
@@ -1089,7 +1088,14 @@ object YTPlayerUtils {
                 } else if (playWithoutTest) {
                     Timber.tag(logTag).d("Main client trusted — playing its stream without a test request")
                 }
-                if (playWithoutTest || validateStatus(streamUrl, format.contentLength)) {
+                // A progressive file comes without its size: the test goes halfway through what
+                // its length and bitrate add up to, well inside a whole file and far past a stub.
+                val testLength = format.contentLength ?: if (currentClient.progressiveOnly) {
+                    format.approxDurationMs?.toLongOrNull()?.let { ms -> (format.averageBitrate ?: format.bitrate).toLong() * ms / 8000 * 2 / 3 }
+                } else {
+                    null
+                }
+                if (playWithoutTest || validateStatus(streamUrl, testLength)) {
                     if (isMainClient && !playWithoutTest) trustMainClient()
                     // working stream found
                     Timber.tag(logTag).d("Stream validated successfully with client: ${currentClient.clientName}")
@@ -1101,6 +1107,13 @@ object YTPlayerUtils {
                 } else {
                     Timber.tag(logTag).d("Stream validation failed for client: ${currentClient.clientName}")
                     if (currentClient.clientName == MAIN_CLIENT.clientName) noteMainClientRefused()
+                    // Whatever fails every test is still handed to the player from the last client
+                    // asked. Not a 360p file that failed: it is a stub, the player retried it
+                    // without end, and it would have been kept as if it were the full song.
+                    if (currentClient.progressiveOnly) {
+                        format = null
+                        streamUrl = null
+                    }
                     // A cipher client failing validation can mean a wrong-but-non-throwing signature
                     // from a stale/wrong player config — caught here at resolution, so it never
                     // reaches ExoPlayer and MusicService's 403 handler never fires. Ask the cipher to

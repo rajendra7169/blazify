@@ -26,8 +26,6 @@ data class YouTubeClient(
     val playerTokenFromSession: Boolean = false,
     /** Only offers a progressive file (sound and picture together), never sound alone. */
     val progressiveOnly: Boolean = false,
-    /** The user agent goes in the request's client context as well as in its header. */
-    val includeUserAgentInContext: Boolean = false,
 ) {
     fun toContext(locale: YouTubeLocale, visitorData: String?, dataSyncId: String?) = Context(
         client = Context.Client(
@@ -41,7 +39,6 @@ data class YouTubeClient(
             gl = locale.gl,
             hl = locale.hl,
             visitorData = visitorData,
-            userAgent = if (includeUserAgentInContext) userAgent else null,
         ),
         user = Context.User(
             onBehalfOfUser = if (loginSupported) dataSyncId else null
@@ -126,27 +123,6 @@ data class YouTubeClient(
             useSignatureTimestamp = true,
             useWebPoTokens = true,
             playerTokenFromSession = true,
-        )
-
-        /**
-         * A Samsung TV's YouTube, for signed-in listening: no token, the web cipher. Plays normal,
-         * made-for-kids and age-restricted songs for a signed-in account (Metrolist's catalog,
-         * from yt-dlp's profile).
-         */
-        val TVHTML5_SAMSUNG = YouTubeClient(
-            clientName = "TVHTML5",
-            clientVersion = "5.20260707",
-            clientId = "7",
-            userAgent = "Mozilla/5.0 (SMART-TV; Linux; Tizen 2.4.0) AppleWebKit/538.1 (KHTML, like Gecko) Version/2.4.0 TV Safari/538.1",
-            osName = "Tizen",
-            osVersion = "2.4.0",
-            deviceMake = "Samsung",
-            deviceModel = "UKS9800",
-            friendlyName = "TV HTML5 Samsung",
-            loginSupported = true,
-            loginRequired = true,
-            useSignatureTimestamp = true,
-            includeUserAgentInContext = true,
         )
 
         /**
@@ -289,24 +265,6 @@ data class YouTubeClient(
             friendlyName = "visionOS",
             loginSupported = false,
             useSignatureTimestamp = false
-        )
-
-        /**
-         * The newer visionOS version: the same whole-song, best-quality streams with no token or
-         * cipher. A second door in case the old 0.1 version is closed on its own.
-         */
-        val VISIONOS_1_02 = YouTubeClient(
-            clientName = "VISIONOS",
-            clientVersion = "1.02",
-            clientId = "101",
-            userAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
-            osName = "visionOS",
-            osVersion = "26.5.23O471",
-            deviceMake = "Apple",
-            deviceModel = "RealityDevice17,1",
-            friendlyName = "visionOS",
-            loginSupported = false,
-            useSignatureTimestamp = false,
         )
 
         /**
