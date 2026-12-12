@@ -53,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -67,6 +68,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import coil3.compose.AsyncImage
 import com.blazify.music.R
+import com.blazify.music.ui.theme.BlazeThemeColor
 import kotlin.math.roundToInt
 
 /**
@@ -117,6 +119,8 @@ internal val SIMPLE_STYLES = listOf(LyricTextStyle.KARAOKE, LyricTextStyle.BLUR,
 /**
  * Photos' words: plain white with a soft shadow so they read on any picture, in the middle, a
  * little smaller than Your style's; the photo filter, dark edges and grain are shared with it.
+ * The sung words light up in Your style's highlight when one was picked, else Blazify's amber:
+ * the cover's own colour (the automatic choice) vanished on photos of the same colour.
  */
 internal fun photoText(
     style: LyricTextStyle,
@@ -124,6 +128,7 @@ internal fun photoText(
     place: TextPlace = PHOTO_PLACE,
 ) = TextLook(
     style = style,
+    highlight = base.highlight.takeIf { it != AUTO_COLOR } ?: BlazeThemeColor.toArgb(),
     effect = TextEffect.SHADOW,
     place = place,
     filter = base.filter,

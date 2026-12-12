@@ -101,7 +101,9 @@ internal class StyleLyricScene(
     private val effectColor = if (look.effect == TextEffect.GLOW) accent else around
     private val effectAlpha =
         when (look.effect) {
-            TextEffect.SHADOW -> .75f
+            // Photos has no shade over its pictures, so its words' shadow is a little stronger
+            // to keep white and amber words clear on bright photos.
+            TextEffect.SHADOW -> if (bare) .9f else .75f
             TextEffect.GLOW -> .95f
             else -> 1f
         }
