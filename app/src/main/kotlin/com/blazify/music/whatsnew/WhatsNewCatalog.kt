@@ -49,6 +49,9 @@ enum class DemoId {
     /** Report a problem: one tap on what's wrong, what is sent, then Copy. */
     REPORT,
 
+    /** Import playlist: a link goes in, its app is found, then the flame fills as the songs arrive. */
+    PLAYLIST_IMPORT,
+
     /** A finger taps the feature's own icon. Stands in until a feature has a demo of its own. */
     TAP_ICON,
 }
@@ -90,7 +93,7 @@ data class WhatsNewRelease(
  */
 object WhatsNewCatalog {
     /** At most this many new-feature cards, however many versions were skipped. */
-    const val MAX_NEW = 6
+    const val MAX_NEW = 9
 
     /** How many of [coreFeatures] the page shows before "See all features". */
     const val HIGHLIGHT_COUNT = 5
@@ -108,6 +111,13 @@ object WhatsNewCatalog {
                             description = R.string.whats_new_lyric_video_desc,
                             demo = DemoId.LYRIC_VIDEO,
                             icon = R.drawable.lyric_movie,
+                        ),
+                        FeatureEntry(
+                            id = "playlist_import",
+                            heading = R.string.whats_new_import_title,
+                            description = R.string.whats_new_import_desc,
+                            demo = DemoId.PLAYLIST_IMPORT,
+                            icon = R.drawable.playlist_add,
                         ),
                         FeatureEntry(
                             id = "android_auto",

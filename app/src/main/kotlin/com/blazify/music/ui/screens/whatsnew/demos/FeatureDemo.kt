@@ -45,6 +45,7 @@ fun FeatureDemo(
         DemoId.YEAR_VIDEO -> YearVideoDemo(playing, quiet)
         DemoId.LANGUAGES -> LanguagesDemo(playing, quiet)
         DemoId.REPORT -> ReportDemo(playing, quiet)
+        DemoId.PLAYLIST_IMPORT -> ImportDemo(playing, quiet)
         DemoId.TAP_ICON -> TapIconDemo(icon, playing, quiet)
     }
 }

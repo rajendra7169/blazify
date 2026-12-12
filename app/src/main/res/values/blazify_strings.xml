@@ -1637,6 +1637,8 @@
     <string name="whats_new_languages_desc">Every screen now in Swedish, Finnish, Norwegian, Tamil, Telugu, Malayalam, Punjabi, Persian, Malay and more.</string>
     <string name="whats_new_report_title">Reports that <annotation type="accent">explain themselves</annotation></string>
     <string name="whats_new_report_desc">One tap says what went wrong, and the report carries what is needed to fix it, nothing private.</string>
+    <string name="whats_new_import_title">Bring playlists from <annotation type="accent">any app</annotation></string>
+    <string name="whats_new_import_desc">Paste a link from Spotify, Apple Music, YouTube Music, JioSaavn, Deezer or Gaana. Blazify knows the app and finds every song.</string>
     <string name="whats_new_fewer_stops_title"><annotation type="accent">Fewer stops</annotation>, more music</string>
     <string name="whats_new_fewer_stops_desc">Downloads keep their covers offline, damaged copies are fetched again, and quick taps no longer stop a song.</string>
     <string name="whats_new_spatial_sound_title"><annotation type="accent">3D sound</annotation> moves the song around you</string>

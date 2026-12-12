@@ -126,10 +126,10 @@ class WhatsNewGateTest {
         val many =
             listOf(
                 WhatsNewRelease("2.0.0", (1..4).map { entry("n$it") }),
-                WhatsNewRelease("1.0.0", listOf(entry("n1")) + (5..9).map { entry("n$it") }),
+                WhatsNewRelease("1.0.0", listOf(entry("n1")) + (5..12).map { entry("n$it") }),
             )
         val ids = WhatsNewCatalog.newEntries(many).map { it.id }
-        assertEquals(listOf("n1", "n2", "n3", "n4", "n5", "n6"), ids)
+        assertEquals((1..9).map { "n$it" }, ids)
         assertEquals(WhatsNewCatalog.MAX_NEW, ids.size)
     }
 
