@@ -1,0 +1,3 @@
+New: turn lyrics into a video to share (your photos, Choose part, your own style), import playlists from Spotify, Apple Music, YouTube Music, JioSaavn, Deezer or Gaana with one link, Wrapped and a year video, a For you home in Android Auto, a new Blaze Together page, and 18 more languages.
+
+Fixed: songs stopping during a crossfade, music stopping between songs on Android 17, Android Auto loading, offline covers on the lock screen, and crashes on older phones.
