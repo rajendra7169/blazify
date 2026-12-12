@@ -418,7 +418,13 @@ internal fun bakeGlowText(
     return out to pad
 }
 
-internal val bitmapPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+// One per thread: up to four workers draw frames at once, and drawBitmapAt changes its alpha.
+private val bitmapPaints =
+    object : ThreadLocal<Paint>() {
+        override fun initialValue() = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+    }
+
+internal val bitmapPaint: Paint get() = bitmapPaints.get()!!
 
 internal fun Canvas.drawBitmapAt(
     b: Bitmap,
@@ -429,7 +435,8 @@ internal fun Canvas.drawBitmapAt(
     h: Float = b.height.toFloat(),
 ) {
     if (alpha <= 0.004f) return
-    bitmapPaint.alpha = (clamp01(alpha) * 255).toInt()
-    drawBitmap(b, null, RectF(x, y, x + w, y + h), bitmapPaint)
-    bitmapPaint.alpha = 255
+    val paint = bitmapPaint
+    paint.alpha = (clamp01(alpha) * 255).toInt()
+    drawBitmap(b, null, RectF(x, y, x + w, y + h), paint)
+    paint.alpha = 255
 }

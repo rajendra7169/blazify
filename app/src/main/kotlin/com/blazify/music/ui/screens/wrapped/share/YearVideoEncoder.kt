@@ -98,14 +98,17 @@ internal class YearVideoEncoder(
 
     /**
      * [height] lines where the phone's encoder can do it, smaller where it cannot; a feed (4:5)
-     * or square frame as wide as the tall one would be, in sizes encoders take.
+     * or square frame as wide as the tall one would be, in sizes encoders take. Also gives the
+     * encoder that said yes to that size, when one did.
      */
     private fun videoFormat(
         height: Int,
         frameH: Float,
-    ): MediaFormat {
+    ): Pair<MediaFormat, String> {
         val list = MediaCodecList(MediaCodecList.REGULAR_CODECS)
-        val tall = listOf(Triple(1080, 1920, 8_000_000), Triple(720, 1280, 5_000_000), Triple(540, 960, 3_000_000))
+        // Sides in steps of 16, which every encoder takes (540 is not); 1080 is the one exception,
+        // the standard size every H.264 encoder is built for.
+        val tall = listOf(Triple(1080, 1920, 8_000_000), Triple(720, 1280, 5_000_000), Triple(544, 960, 3_000_000))
         val sizes =
             when {
                 frameH >= Timeline.H -> tall
@@ -120,7 +123,7 @@ internal class YearVideoEncoder(
                 setInteger(MediaFormat.KEY_FRAME_RATE, Timeline.FPS)
                 setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2)
             }
-            if (list.findEncoderForFormat(f) != null) return f
+            list.findEncoderForFormat(f)?.let { return f to it }
         }
         error("This phone cannot make H.264 video")
     }
@@ -168,60 +171,65 @@ internal class YearVideoEncoder(
         seconds: Float,
         frameH: Float,
     ) {
-        val vf = videoFormat(height, frameH)
+        val (vf, name) = videoFormat(height, frameH)
         val w = vf.getInteger(MediaFormat.KEY_WIDTH)
         val h = vf.getInteger(MediaFormat.KEY_HEIGHT)
-        val codec = MediaCodec.createEncoderByType(MIME_VIDEO)
-        codec.configure(vf, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-        val input = codec.createInputSurface()
-        codec.start()
-        val muxer = MediaMuxer(out.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-        var videoTrack = -1
+        // The encoder that said yes to this size, not just the first H.264 one, which may not take it.
+        val codec = runCatching { MediaCodec.createByCodecName(name) }.getOrNull() ?: MediaCodec.createEncoderByType(MIME_VIDEO)
+        // Everything made from here on is let go on the way out, whatever fails part way.
+        var input: Surface? = null
+        var muxer: MediaMuxer? = null
+        var gl: Gl? = null
         var started = false
-        val info = MediaCodec.BufferInfo()
-        val gl = Gl(input, w, h)
         // Canvases to draw on, shared by the workers (see the pool below).
         val made = ArrayList<Frame>()
-        fun newFrame(): Frame {
-            val bitmap = createBitmap(w, h)
-            val canvas = Canvas(bitmap).apply { scale(w / Timeline.W, h / frameH) }
-            return Frame(bitmap, canvas).also { made += it }
-        }
+        try {
+            codec.configure(vf, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            val surface = codec.createInputSurface().also { input = it }
+            codec.start()
+            val mx = MediaMuxer(out.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4).also { muxer = it }
+            var videoTrack = -1
+            val info = MediaCodec.BufferInfo()
+            val g = Gl(surface, w, h).also { gl = it }
+            fun newFrame(): Frame {
+                val bitmap = createBitmap(w, h)
+                val canvas = Canvas(bitmap).apply { scale(w / Timeline.W, h / frameH) }
+                return Frame(bitmap, canvas).also { made += it }
+            }
 
-        fun drain(end: Boolean) {
-            while (true) {
-                val i = codec.dequeueOutputBuffer(info, if (end) 10_000 else 0)
-                when {
-                    i == MediaCodec.INFO_TRY_AGAIN_LATER -> if (!end) return
-                    i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
-                        videoTrack = muxer.addTrack(codec.outputFormat)
-                        val audioTrack = muxer.addTrack(audio.first)
-                        muxer.start()
-                        started = true
-                        val ab = MediaCodec.BufferInfo()
-                        audio.second.forEach { s ->
-                            ab.set(0, s.data.size, s.pts, s.flags)
-                            muxer.writeSampleData(audioTrack, ByteBuffer.wrap(s.data), ab)
+            fun drain(end: Boolean) {
+                while (true) {
+                    val i = codec.dequeueOutputBuffer(info, if (end) 10_000 else 0)
+                    when {
+                        i == MediaCodec.INFO_TRY_AGAIN_LATER -> if (!end) return
+                        i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
+                            videoTrack = mx.addTrack(codec.outputFormat)
+                            val audioTrack = mx.addTrack(audio.first)
+                            mx.start()
+                            started = true
+                            val ab = MediaCodec.BufferInfo()
+                            audio.second.forEach { s ->
+                                ab.set(0, s.data.size, s.pts, s.flags)
+                                mx.writeSampleData(audioTrack, ByteBuffer.wrap(s.data), ab)
+                            }
                         }
-                    }
-                    i >= 0 -> {
-                        val buf = codec.getOutputBuffer(i)!!
-                        if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) info.size = 0
-                        if (info.size > 0 && started) {
-                            buf.position(info.offset)
-                            buf.limit(info.offset + info.size)
-                            muxer.writeSampleData(videoTrack, buf, info)
+                        i >= 0 -> {
+                            val buf = codec.getOutputBuffer(i)!!
+                            if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) info.size = 0
+                            if (info.size > 0 && started) {
+                                buf.position(info.offset)
+                                buf.limit(info.offset + info.size)
+                                mx.writeSampleData(videoTrack, buf, info)
+                            }
+                            codec.releaseOutputBuffer(i, false)
+                            if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) return
                         }
-                        codec.releaseOutputBuffer(i, false)
-                        if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) return
                     }
                 }
             }
-        }
 
-        try {
             val frames = (seconds * Timeline.FPS).toInt()
-            val started = System.nanoTime()
+            val drawStart = System.nanoTime()
             val drawNanos = java.util.concurrent.atomic.AtomicLong()
             var waitNanos = 0L
             var glNanos = 0L
@@ -263,7 +271,7 @@ internal class YearVideoEncoder(
                     val f = early.remove(n)!!
                     val g0 = System.nanoTime()
                     waitNanos += g0 - w0
-                    gl.draw(f.bitmap, n * 1_000_000_000L / Timeline.FPS)
+                    g.draw(f.bitmap, n * 1_000_000_000L / Timeline.FPS)
                     // Twice a second, a small copy for the screen to show the video taking shape.
                     if (n % 15 == 0) runCatching { onFrame(f.bitmap.scale(f.bitmap.width / 4, f.bitmap.height / 4)) }
                     pool.send(f)
@@ -274,18 +282,23 @@ internal class YearVideoEncoder(
             }
             codec.signalEndOfInputStream()
             drain(true)
+            // Closed here, not only on the way out: a file the muxer could not finish must fail
+            // the video, never be kept as done.
+            check(started) { "The encoder gave no video" }
+            started = false
+            mx.stop()
             progress(1f)
             YearVideoTimes.note(
-                "frames ${w}x$h, $workers workers: ${YearVideoTimes.ms(started)} ms in all; drawing ${drawNanos.get() / 1_000_000 / (frames)} ms a frame, " +
+                "frames ${w}x$h, $workers workers: ${YearVideoTimes.ms(drawStart)} ms in all; drawing ${drawNanos.get() / 1_000_000 / (frames)} ms a frame, " +
                     "upload and encode ${glNanos / 1_000_000 / frames} ms a frame, waiting for frames ${waitNanos / 1_000_000} ms",
             )
         } finally {
             runCatching { codec.stop() }
             codec.release()
-            gl.release()
-            input.release()
-            runCatching { if (started) muxer.stop() }
-            muxer.release()
+            runCatching { gl?.release() }
+            input?.release()
+            runCatching { if (started) muxer?.stop() }
+            muxer?.release()
             made.forEach { it.bitmap.recycle() }
         }
     }
@@ -297,14 +310,15 @@ internal class YearVideoEncoder(
             setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16_384)
         }
         val codec = MediaCodec.createEncoderByType(MIME_AUDIO)
-        codec.configure(f, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-        codec.start()
         val samples = ArrayList<Sample>()
         var format: MediaFormat? = null
         val info = MediaCodec.BufferInfo()
         var pos = 0 // in shorts
         var inputDone = false
         try {
+            // Inside the try, so a codec that will not start is still let go.
+            codec.configure(f, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            codec.start()
             // Feed every free input, then take every finished output, and only wait (briefly)
             // when neither moved. Waiting 5 ms after each small piece took about 6 s for 30 s.
             encode@ while (true) {
@@ -347,11 +361,12 @@ internal class YearVideoEncoder(
                     }
                 }
             }
+            // Read before the codec is let go: its format can't be asked for after.
+            return (format ?: codec.outputFormat) to samples
         } finally {
             runCatching { codec.stop() }
             codec.release()
         }
-        return (format ?: codec.outputFormat) to samples
     }
 
     /** The smallest GL needed: one texture, one quad, drawn onto the encoder's surface. */
@@ -376,29 +391,39 @@ internal class YearVideoEncoder(
         init {
             val v = IntArray(2)
             check(EGL14.eglInitialize(display, v, 0, v, 1)) { "EGL init failed" }
-            val attribs = intArrayOf(
-                EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8,
-                EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT, 0x3142, 1, // EGL_RECORDABLE_ANDROID
-                EGL14.EGL_NONE,
-            )
-            val configs = arrayOfNulls<EGLConfig>(1)
-            val num = IntArray(1)
-            check(EGL14.eglChooseConfig(display, attribs, 0, configs, 0, 1, num, 0) && num[0] > 0) { "No EGL config" }
-            context = EGL14.eglCreateContext(display, configs[0], EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE), 0)
-            eglSurface = EGL14.eglCreateWindowSurface(display, configs[0], surface, intArrayOf(EGL14.EGL_NONE), 0)
-            check(EGL14.eglMakeCurrent(display, eglSurface, eglSurface, context)) { "EGL make current failed" }
-            program = link(
-                "attribute vec4 p; attribute vec2 c; varying vec2 v; void main(){gl_Position=p;v=c;}",
-                "precision mediump float; varying vec2 v; uniform sampler2D s; void main(){gl_FragColor=texture2D(s,v);}",
-            )
-            val t = IntArray(1)
-            GLES20.glGenTextures(1, t, 0)
-            tex = t[0]
-            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, tex)
-            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
-            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
-            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
-            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+            try {
+                val attribs = intArrayOf(
+                    EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8,
+                    EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT, 0x3142, 1, // EGL_RECORDABLE_ANDROID
+                    EGL14.EGL_NONE,
+                )
+                val configs = arrayOfNulls<EGLConfig>(1)
+                val num = IntArray(1)
+                check(EGL14.eglChooseConfig(display, attribs, 0, configs, 0, 1, num, 0) && num[0] > 0) { "No EGL config" }
+                context = EGL14.eglCreateContext(display, configs[0], EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE), 0)
+                eglSurface = EGL14.eglCreateWindowSurface(display, configs[0], surface, intArrayOf(EGL14.EGL_NONE), 0)
+                check(EGL14.eglMakeCurrent(display, eglSurface, eglSurface, context)) { "EGL make current failed" }
+                program = link(
+                    "attribute vec4 p; attribute vec2 c; varying vec2 v; void main(){gl_Position=p;v=c;}",
+                    "precision mediump float; varying vec2 v; uniform sampler2D s; void main(){gl_FragColor=texture2D(s,v);}",
+                )
+                val t = IntArray(1)
+                GLES20.glGenTextures(1, t, 0)
+                tex = t[0]
+                GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, tex)
+                GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
+                GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
+                GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
+                GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+            } catch (e: Throwable) {
+                // Set up part way: let go of what was made (terminating frees the context and surface).
+                runCatching {
+                    EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
+                    EGL14.eglReleaseThread()
+                    EGL14.eglTerminate(display)
+                }
+                throw e
+            }
         }
 
         private fun shader(

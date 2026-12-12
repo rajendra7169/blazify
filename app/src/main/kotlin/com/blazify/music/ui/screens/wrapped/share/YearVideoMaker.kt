@@ -176,7 +176,7 @@ internal class YearVideoMaker(
             ready(data, theme)?.let { return@withLock it }
             dir.mkdirs()
             val (pcm, silent) = soundtrack(data) { progress(Phase.FETCHING, it) }
-            if (silent >= 3) error("Too many songs could not be fetched")
+            if (silent >= TOO_MANY_SILENT) error("Too many songs could not be fetched")
             val out = file(data, theme)
             val part = File(dir, out.name + ".part")
             withContext(Dispatchers.Default) {
@@ -247,7 +247,8 @@ internal class YearVideoMaker(
             return it.second to it.third
         }
         val (pcm, silent) = YearVideoAudio(ep.downloadUtil().songReader(), File(dir, "audio")).build(data.songs, progress)
-        mixed = Triple(songs, pcm, silent)
+        // A mix that failed is not kept, so Try again after reconnecting fetches the songs anew.
+        if (silent < TOO_MANY_SILENT) mixed = Triple(songs, pcm, silent)
         return pcm to silent
     }
 
@@ -267,6 +268,9 @@ internal class YearVideoMaker(
         val encoding = Mutex()
 
         @Volatile private var mixed: Triple<String, ShortArray, Int>? = null
+
+        /** This many silent songs and the video is not made. */
+        private const val TOO_MANY_SILENT = 3
     }
 
     private suspend fun image(
