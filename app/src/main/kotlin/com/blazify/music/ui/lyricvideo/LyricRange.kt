@@ -120,7 +120,9 @@ internal fun RangePanel(
 
     fun slide(by: Long) {
         val len = to - from
-        val f = (from + by).coerceIn(0, songMs - len)
+        // A kept part longer than the song as known here (its length unknown) would make the
+        // upper bound fall below 0, and coerceIn would throw.
+        val f = (from + by).coerceIn(0, (songMs - len).coerceAtLeast(0))
         from = f
         to = f + len
     }
@@ -208,7 +210,11 @@ internal fun RangePanel(
             onDone = { which ->
                 when (which) {
                     Grab.START -> commit(snapStart(from).coerceIn(to - ClipEdits.RANGE_MAX, to - ClipEdits.RANGE_MIN), to)
-                    Grab.END -> commit(from, snapEnd(to).coerceIn(from + ClipEdits.RANGE_MIN, minOf(songMs, from + ClipEdits.RANGE_MAX)))
+                    Grab.END -> {
+                        // Never a bound below the lowest, even for a start near the song's known end.
+                        val lo = from + ClipEdits.RANGE_MIN
+                        commit(from, snapEnd(to).coerceIn(lo, maxOf(lo, minOf(songMs, from + ClipEdits.RANGE_MAX))))
+                    }
                     Grab.BOTH -> commit(from, to)
                 }
             },

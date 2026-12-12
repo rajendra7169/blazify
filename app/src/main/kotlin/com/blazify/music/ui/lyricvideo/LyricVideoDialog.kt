@@ -168,6 +168,9 @@ internal class LyricRender(val spec: LyricSpec) {
     val phase = MutableStateFlow(LyricVideoMaker.Phase.SONG)
     val frame = MutableStateFlow<Bitmap?>(null)
     lateinit var result: Deferred<File>
+
+    // The finished file, once there is one.
+    @Volatile var file: File? = null
 }
 
 /**
@@ -315,7 +318,8 @@ private fun LyricVideoDialog(
         d: LyricVideoData,
         sp: LyricSpec,
     ): LyricRender {
-        renders[sp.id]?.takeIf { it.result.isActive || it.result.isCompleted && !it.result.isCancelled }?.let { return it }
+        // A finished one is kept only while its file is: tidying after a newer video may have deleted it.
+        renders[sp.id]?.takeIf { it.result.isActive || it.file?.exists() == true }?.let { return it }
         val r = LyricRender(sp)
         r.result =
             renderScope.async {
@@ -327,7 +331,7 @@ private fun LyricVideoDialog(
                         r.progress.value = if (ph == LyricVideoMaker.Phase.SONG) p * .15f else .15f + p * .85f
                     },
                     preview = { r.frame.value = it },
-                )
+                ).also { r.file = it }
             }
         renders[sp.id] = r
         return r
@@ -441,14 +445,26 @@ private fun LyricVideoDialog(
     LaunchedEffect(spec.id, step is Step.Pick, data) {
         val d = data ?: return@LaunchedEffect
         val sp = spec
-        if (step !is Step.Pick || made[sp.id] == true) return@LaunchedEffect
+        if (step !is Step.Pick) return@LaunchedEffect
         delay(1200)
+        // Also when the look picked is already made, so one left behind never holds the encoder.
         renders.values.filter { it.spec.id != sp.id && it.result.isActive && it.progress.value < .6f }.forEach {
             it.result.cancel()
             renders.remove(it.spec.id)
         }
+        if (made[sp.id] == true) return@LaunchedEffect
         val r = render(d, sp)
-        if (runCatching { r.result.await() }.isSuccess) made[sp.id] = true else if (renders[sp.id] === r) renders.remove(sp.id)
+        try {
+            r.result.await()
+            made[sp.id] = true
+        } catch (e: CancellationException) {
+            // Only this wait stopped (Make, the phone turning, another look): the video goes on
+            // and stays listed, so Make reuses it or the next pick stops it, never a lost copy.
+            if (r.result.isCancelled && renders[sp.id] === r) renders.remove(sp.id)
+            throw e
+        } catch (e: Exception) {
+            if (renders[sp.id] === r) renders.remove(sp.id)
+        }
     }
     // The screen stays on while the video is being made, again after the phone turns.
     LaunchedEffect(step is Step.Making) { view.keepScreenOn = step is Step.Making }
@@ -975,7 +991,9 @@ private fun LivePreview(
         height: Float,
     ): Pair<androidx.compose.ui.geometry.Offset, androidx.compose.ui.geometry.Offset> {
         val y = if (box.bottom + btnOff + btnR <= height) box.bottom + btnOff else (box.top - btnOff).coerceAtLeast(btnR)
-        val cx = box.centerX().coerceIn(btnGap + btnR, width - btnGap - btnR)
+        // A preview narrower than both buttons (split screen) just centres them; coerceIn would throw.
+        val lo = btnGap + btnR
+        val cx = if (width > 2 * lo) box.centerX().coerceIn(lo, width - lo) else width / 2f
         return androidx.compose.ui.geometry.Offset(cx - btnGap, y) to androidx.compose.ui.geometry.Offset(cx + btnGap, y)
     }
 
