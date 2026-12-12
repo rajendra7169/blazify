@@ -51,6 +51,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Format
+import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
@@ -210,6 +211,7 @@ import com.blazify.music.extensions.metadata
 import com.blazify.music.extensions.setOffloadEnabled
 import com.blazify.music.extensions.toEnum
 import com.blazify.music.extensions.toMediaItem
+import com.blazify.music.listentogether.AdminTrackActions
 import com.blazify.music.extensions.toPersistQueue
 import com.blazify.music.extensions.toQueue
 import com.blazify.music.lyrics.BetterLyricsClient
@@ -905,7 +907,7 @@ class MusicService :
         }
         mediaSession =
             MediaLibrarySession
-                .Builder(this, player, mediaLibrarySessionCallback)
+                .Builder(this, createMediaSessionPlayer(player), mediaLibrarySessionCallback)
                 .setSessionActivity(
                     PendingIntent.getActivity(
                         this,
@@ -3217,6 +3219,70 @@ class MusicService :
      * Seeks to saved position if available.
      */
     private fun inListenTogetherRoom() = ::listenTogetherManager.isInitialized && listenTogetherManager.isInRoom
+
+    private fun createMediaSessionPlayer(delegate: ExoPlayer): Player =
+        object : ForwardingPlayer(delegate) {
+            private fun currentRoomMetadata(): com.blazify.music.models.MediaMetadata? =
+                delegate.currentMetadata ?: delegate.currentMediaItem?.metadata
+
+            private fun forwardAdminAction(action: String): Boolean {
+                if (!inListenTogetherRoom() || listenTogetherManager.isHost) return false
+                currentRoomMetadata()?.let { metadata ->
+                    listenTogetherManager.requestRoomTrackAction(metadata, action)
+                }
+                return true
+            }
+
+            override fun play() {
+                if (inListenTogetherRoom() && !listenTogetherManager.isHost) {
+                    if (!delegate.playWhenReady) {
+                        forwardAdminAction(AdminTrackActions.TOGGLE_PLAY_PAUSE)
+                    }
+                    return
+                }
+                super.play()
+            }
+
+            override fun pause() {
+                if (inListenTogetherRoom() && !listenTogetherManager.isHost) {
+                    if (delegate.playWhenReady) {
+                        forwardAdminAction(AdminTrackActions.TOGGLE_PLAY_PAUSE)
+                    }
+                    return
+                }
+                super.pause()
+            }
+
+            override fun setPlayWhenReady(playWhenReady: Boolean) {
+                if (inListenTogetherRoom() && !listenTogetherManager.isHost) {
+                    if (delegate.playWhenReady != playWhenReady) {
+                        forwardAdminAction(AdminTrackActions.TOGGLE_PLAY_PAUSE)
+                    }
+                    return
+                }
+                super.setPlayWhenReady(playWhenReady)
+            }
+
+            override fun seekToNext() {
+                if (forwardAdminAction(AdminTrackActions.SKIP_NEXT)) return
+                super.seekToNext()
+            }
+
+            override fun seekToNextMediaItem() {
+                if (forwardAdminAction(AdminTrackActions.SKIP_NEXT)) return
+                super.seekToNextMediaItem()
+            }
+
+            override fun seekToPrevious() {
+                if (forwardAdminAction(AdminTrackActions.SKIP_PREV)) return
+                super.seekToPrevious()
+            }
+
+            override fun seekToPreviousMediaItem() {
+                if (forwardAdminAction(AdminTrackActions.SKIP_PREV)) return
+                super.seekToPreviousMediaItem()
+            }
+        }
 
     /**
      * Podcast speed per show: an episode plays at the speed last chosen for its show,

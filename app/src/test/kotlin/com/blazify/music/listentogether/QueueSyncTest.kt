@@ -84,4 +84,16 @@ class QueueSyncTest {
         assertEquals(false, merged.isPlaying)
         assertEquals(0L, merged.position)
     }
+
+    @Test
+    fun adminTrackActionMarkersAreRecognizedDistinctlyFromNormalSuggestions() {
+        assertEquals(true, AdminTrackActions.isAdminAction(AdminTrackActions.PLAY))
+        assertEquals(true, AdminTrackActions.isAdminAction(AdminTrackActions.PLAY_NEXT))
+        assertEquals(true, AdminTrackActions.isAdminAction(AdminTrackActions.ADD_TO_QUEUE))
+        assertEquals(true, AdminTrackActions.isAdminAction(AdminTrackActions.TOGGLE_PLAY_PAUSE))
+        assertEquals(true, AdminTrackActions.isAdminAction(AdminTrackActions.SKIP_NEXT))
+        assertEquals(true, AdminTrackActions.isAdminAction(AdminTrackActions.SKIP_PREV))
+        assertEquals(false, AdminTrackActions.isAdminAction("Alice"))
+        assertEquals(false, AdminTrackActions.isAdminAction(null))
+    }
 }

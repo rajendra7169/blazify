@@ -202,6 +202,9 @@ class PlayerConnection(
     // Callback to check if playback changes should be blocked (e.g., Listen Together guest)
     var shouldBlockPlaybackChanges: (() -> Boolean)? = null
 
+    // Callback to forward guest/admin track actions to the Listen Together host
+    var onRoomGuestTrackAction: ((com.blazify.music.models.MediaMetadata, String) -> Unit)? = null
+
     // Flag to allow internal sync operations to bypass blocking (set by ListenTogetherManager)
     @Volatile
     var allowInternalSync: Boolean = false
@@ -245,9 +248,18 @@ class PlayerConnection(
     }
 
     fun playQueue(queue: Queue) {
-        // Block if Listen Together guest (unless internal sync)
+        // Block if Listen Together guest (unless internal sync); forward track to host if in room
         if (!allowInternalSync && shouldBlockPlaybackChanges?.invoke() == true) {
-            Timber.tag("PlayerConnection").d("playQueue blocked - Listen Together guest")
+            val targetMetadata =
+                queue.preloadItem
+                    ?: (queue as? com.blazify.music.playback.queues.ListQueue)?.let { listQueue ->
+                        (listQueue.items.getOrNull(listQueue.startIndex) ?: listQueue.items.firstOrNull())?.metadata
+                    }
+            if (targetMetadata != null && onRoomGuestTrackAction != null) {
+                onRoomGuestTrackAction?.invoke(targetMetadata, com.blazify.music.listentogether.AdminTrackActions.PLAY)
+            } else {
+                Timber.tag("PlayerConnection").d("playQueue blocked - Listen Together guest")
+            }
             return
         }
         if (!playerReadinessFlow.value) {
@@ -286,9 +298,11 @@ class PlayerConnection(
     fun playNext(item: MediaItem) = playNext(listOf(item))
 
     fun playNext(items: List<MediaItem>) {
-        // Block if Listen Together guest (unless internal sync)
+        // Block if Listen Together guest (unless internal sync); forward track to host if in room
         if (!allowInternalSync && shouldBlockPlaybackChanges?.invoke() == true) {
-            Timber.tag("PlayerConnection").d("playNext blocked - Listen Together guest")
+            items.firstOrNull()?.metadata?.let { metadata ->
+                onRoomGuestTrackAction?.invoke(metadata, com.blazify.music.listentogether.AdminTrackActions.PLAY_NEXT)
+            } ?: Timber.tag("PlayerConnection").d("playNext blocked - Listen Together guest")
             return
         }
         try {
@@ -302,9 +316,11 @@ class PlayerConnection(
     fun addToQueue(item: MediaItem) = addToQueue(listOf(item))
 
     fun addToQueue(items: List<MediaItem>) {
-        // Block if Listen Together guest (unless internal sync)
+        // Block if Listen Together guest (unless internal sync); forward track to host if in room
         if (!allowInternalSync && shouldBlockPlaybackChanges?.invoke() == true) {
-            Timber.tag("PlayerConnection").d("addToQueue blocked - Listen Together guest")
+            items.firstOrNull()?.metadata?.let { metadata ->
+                onRoomGuestTrackAction?.invoke(metadata, com.blazify.music.listentogether.AdminTrackActions.ADD_TO_QUEUE)
+            } ?: Timber.tag("PlayerConnection").d("addToQueue blocked - Listen Together guest")
             return
         }
         try {
@@ -343,7 +359,12 @@ class PlayerConnection(
      * Toggle play/pause - handles Cast when active
      */
     fun togglePlayPause() {
-        if (!allowInternalSync && shouldBlockPlaybackChanges?.invoke() == true) return
+        if (!allowInternalSync && shouldBlockPlaybackChanges?.invoke() == true) {
+            (player.currentMetadata ?: player.currentMediaItem?.metadata)?.let { metadata ->
+                onRoomGuestTrackAction?.invoke(metadata, com.blazify.music.listentogether.AdminTrackActions.TOGGLE_PLAY_PAUSE)
+            }
+            return
+        }
         try {
             val castHandler = service.castConnectionHandler
             if (castHandler?.isCasting?.value == true) {
@@ -412,6 +433,12 @@ class PlayerConnection(
     }
 
     fun seekToNext() {
+        if (!allowInternalSync && shouldBlockPlaybackChanges?.invoke() == true) {
+            (player.currentMetadata ?: player.currentMediaItem?.metadata)?.let { metadata ->
+                onRoomGuestTrackAction?.invoke(metadata, com.blazify.music.listentogether.AdminTrackActions.SKIP_NEXT)
+            }
+            return
+        }
         try {
             // When casting, use Cast skip instead of local player
             val castHandler = service.castConnectionHandler
@@ -433,6 +460,12 @@ class PlayerConnection(
     var onRestartSong: (() -> Unit)? = null
 
     fun seekToPrevious() {
+        if (!allowInternalSync && shouldBlockPlaybackChanges?.invoke() == true) {
+            (player.currentMetadata ?: player.currentMediaItem?.metadata)?.let { metadata ->
+                onRoomGuestTrackAction?.invoke(metadata, com.blazify.music.listentogether.AdminTrackActions.SKIP_PREV)
+            }
+            return
+        }
         try {
             // When casting, use Cast skip instead of local player
             val castHandler = service.castConnectionHandler

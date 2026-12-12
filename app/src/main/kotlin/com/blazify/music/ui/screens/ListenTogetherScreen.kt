@@ -13,6 +13,7 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -252,10 +253,18 @@ fun ListenTogetherScreen(
 
     val isInRoom = listenTogetherManager.isInRoom
     val isHost = roomState?.hostId == userId
+    val adminUserIds by listenTogetherManager.adminUserIds.collectAsState()
 
     if (selectedUserForMenu != null && selectedUsername != null) {
+        val selectedIsAdmin = selectedUserForMenu in adminUserIds
         UserActionDialog(
             username = selectedUsername ?: "",
+            isAdmin = selectedIsAdmin,
+            onToggleAdmin = {
+                selectedUserForMenu?.let { listenTogetherManager.setUserAdmin(it, !selectedIsAdmin) }
+                selectedUserForMenu = null
+                selectedUsername = null
+            },
             onKick = {
                 selectedUserForMenu?.let { listenTogetherManager.kickUser(it, "Removed by host") }
                 selectedUserForMenu = null
@@ -403,8 +412,9 @@ fun ListenTogetherScreen(
             item(key = "listeners") {
                 val currentUserId = userId ?: ""
                 ListenersCard(
-                    users = room.users.sortedWith(compareByDescending<UserInfo> { it.isHost }.thenByDescending { it.isConnected }),
+                    users = room.users.sortedWith(compareByDescending<UserInfo> { it.isHost }.thenByDescending { it.userId in adminUserIds }.thenByDescending { it.isConnected }),
                     isHost = isHost,
+                    adminUserIds = adminUserIds,
                     currentUserId = currentUserId,
                     onUserClick = { clickedUserId, username ->
                         if (isHost && clickedUserId != currentUserId) {
@@ -1289,6 +1299,7 @@ private fun Badge(
 private fun ListenersCard(
     users: List<UserInfo>,
     isHost: Boolean,
+    adminUserIds: Set<String>,
     currentUserId: String,
     onUserClick: (String, String) -> Unit,
 ) {
@@ -1340,7 +1351,11 @@ private fun ListenersCard(
                     )
                     Spacer(Modifier.width(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
-                        if (user.isHost) Badge(stringResource(R.string.host_label), MaterialTheme.colorScheme.primary)
+                        if (user.isHost) {
+                            Badge(stringResource(R.string.host_label), MaterialTheme.colorScheme.primary)
+                        } else if (user.userId in adminUserIds) {
+                            Badge(stringResource(R.string.admin_label), MaterialTheme.colorScheme.secondary)
+                        }
                         if (isMe) Badge(stringResource(R.string.you_label), MaterialTheme.colorScheme.tertiary)
                         if (!user.isConnected) Badge(stringResource(R.string.together_away), MaterialTheme.colorScheme.outline)
                     }
@@ -1486,6 +1501,8 @@ private fun SettingsRow(onClick: () -> Unit) {
 @Composable
 private fun UserActionDialog(
     username: String,
+    isAdmin: Boolean,
+    onToggleAdmin: () -> Unit,
     onKick: () -> Unit,
     onPermanentKick: () -> Unit,
     onTransferOwnership: () -> Unit,
@@ -1505,6 +1522,14 @@ private fun UserActionDialog(
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ManageOption(
+                icon = R.drawable.person,
+                title = if (isAdmin) R.string.remove_admin else R.string.make_admin,
+                desc = if (isAdmin) R.string.remove_admin_desc else R.string.make_admin_desc,
+                tint = MaterialTheme.colorScheme.secondary,
+                container = MaterialTheme.colorScheme.secondaryContainer,
+                onClick = onToggleAdmin,
+            )
             ManageOption(
                 icon = R.drawable.crown,
                 title = R.string.transfer_ownership,
