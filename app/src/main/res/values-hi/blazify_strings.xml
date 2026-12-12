@@ -1362,6 +1362,16 @@
     <string name="star_prompt_title_short">Blazify पसंद आ रहा है?</string>
     <string name="star_prompt_body_short">GitHub पर एक स्टार दूसरों को इसे ढूँढने में मदद करता है। यह मुफ़्त है, बिना विज्ञापन।</string>
     <string name="import_spotify_csv_tip">पूरी सूची के लिए उसे CSV फ़ाइल में एक्सपोर्ट करें (Exportify यह आपके अपने Spotify लॉगिन से करता है), फिर सेटिंग्स › बैकअप और रिस्टोर › CSV प्लेलिस्ट इम्पोर्ट करें इस्तेमाल करें।</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer या Gaana से किसी प्लेलिस्ट का लिंक पेस्ट करें।</string>
+    <string name="import_playlist_paste">लिंक पेस्ट करें</string>
+    <string name="import_playlist_how">दूसरे ऐप में प्लेलिस्ट खोलें, शेयर पर टैप करें, फिर लिंक कॉपी करें। प्लेलिस्ट पब्लिक होनी चाहिए।</string>
+    <string name="import_playlist_found">%1$s का लिंक। लाने के लिए इंपोर्ट करें पर टैप करें।</string>
+    <string name="import_playlist_unknown">यह इनमें से किसी ऐप की प्लेलिस्ट या एल्बम का लिंक नहीं है।</string>
+    <string name="import_playlist_checked">%2$d में से %1$d जाँचे गए</string>
+    <string name="import_playlist_cut">%1$s इस सूची के सिर्फ़ पहले %2$d गाने ही देता है, इसलिए उसके बाद वाले गाने इंपोर्ट नहीं हुए।</string>
+    <string name="import_playlist_other">दूसरे ऐप</string>
+    <string name="import_playlist_other_where">उस ऐप से (या TuneMyMusic जैसी साइट से) प्लेलिस्ट को CSV फ़ाइल में एक्सपोर्ट करें, फिर सेटिंग्स › बैकअप और रिस्टोर › CSV प्लेलिस्ट इम्पोर्ट करें इस्तेमाल करें।</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music और बाकी: प्लेलिस्ट को CSV फ़ाइल में एक्सपोर्ट करें और यहाँ चुनें</string>
     <string name="festival_greeting_halloween">हैलोवीन की शुभकामनाएँ</string>
     <string name="star_prompt_already">स्टार पहले ही दे दिया</string>
     <string name="update_prompt_title">Blazify %s आ गया है</string>
@@ -1454,6 +1464,8 @@
     <string name="player_design_radio">रेडियो</string>
     <string name="whats_new_radio_player_title">एक <annotation type="accent">पुराना रेडियो</annotation> बजाता है आपके गाने</string>
     <string name="whats_new_radio_player_desc">नया प्लेयर डिज़ाइन: खिड़की में कवर, गाने के साथ चलती डायल की सुई, एक नॉब चलाने और रोकने के लिए और दूसरा वॉल्यूम के लिए।</string>
+    <string name="whats_new_import_title"><annotation type="accent">किसी भी ऐप</annotation> से प्लेलिस्ट लाएँ</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer या Gaana का लिंक पेस्ट करें। Blazify ऐप पहचान लेता है और हर गाना ढूँढ लेता है।</string>
     <string name="together_tagline">दोस्त कहीं भी हों, उनके साथ एक ही पल में एक ही गाना सुनें।</string>
     <string name="together_your_name">आपका नाम</string>
     <string name="together_name_hint">रूम में दोस्तों को यही नाम दिखेगा</string>

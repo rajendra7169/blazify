@@ -1350,6 +1350,16 @@
     <string name="star_prompt_title_short">Blazify 마음에 드세요?</string>
     <string name="star_prompt_body_short">GitHub에 별을 남기면 다른 사람들이 찾기 쉬워져요. 무료이고 광고가 없어요.</string>
     <string name="import_spotify_csv_tip">전체 목록을 가져오려면 CSV 파일로 내보낸 뒤(Exportify에서 내 Spotify 로그인으로 할 수 있어요) 설정 › 백업 및 복원 › CSV 재생목록 가져오기를 사용하세요.</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer 또는 Gaana의 재생목록 링크를 붙여넣으세요.</string>
+    <string name="import_playlist_paste">링크 붙여넣기</string>
+    <string name="import_playlist_how">다른 앱에서 재생목록을 열고 공유 → 링크 복사를 탭하세요. 공개 상태여야 합니다.</string>
+    <string name="import_playlist_found">%1$s 링크예요. 가져오기를 탭하면 옮겨 옵니다.</string>
+    <string name="import_playlist_unknown">이 앱들의 재생목록이나 앨범 링크가 아니에요.</string>
+    <string name="import_playlist_checked">%2$d곡 중 %1$d곡 확인</string>
+    <string name="import_playlist_cut">%1$s은(는) 이 목록의 처음 %2$d곡만 공유하므로 그 이후의 곡은 가져오지 못했습니다.</string>
+    <string name="import_playlist_other">다른 앱</string>
+    <string name="import_playlist_other_where">그 앱에서(또는 TuneMyMusic 같은 사이트에서) 재생목록을 CSV 파일로 내보낸 뒤 설정 › 백업 및 복원 › CSV 재생목록 가져오기를 사용하세요.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music 등: 재생목록을 CSV 파일로 내보내고 여기서 선택하세요</string>
     <string name="festival_greeting_halloween">해피 할로윈</string>
     <string name="star_prompt_already">이미 별을 남겼어요</string>
     <string name="update_prompt_title">Blazify %s 출시</string>
@@ -1442,6 +1452,8 @@
     <string name="player_design_radio">라디오</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">빈티지 라디오</annotation>로 노래를 들어요</string>
     <string name="whats_new_radio_player_desc">새 플레이어 디자인: 창 안에 커버가 보이고, 다이얼 바늘이 노래를 따라 움직여요. 노브 하나로 재생과 일시정지를, 다른 하나로 음량을 조절해요.</string>
+    <string name="whats_new_import_title"><annotation type="accent">어떤 앱</annotation>에서든 재생목록 가져오기</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer 또는 Gaana 링크를 붙여넣으세요. Blazify가 앱을 알아보고 모든 곡을 찾아 줍니다.</string>
     <string name="together_tagline">친구가 어디에 있든 같은 노래를 같은 순간에 함께 들으세요.</string>
     <string name="together_your_name">내 이름</string>
     <string name="together_name_hint">방에서 친구들에게 이 이름이 표시됩니다</string>

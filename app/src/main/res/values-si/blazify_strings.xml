@@ -65,4 +65,22 @@
     <string name="whats_new_radio_player_desc">නව ධාවක සැලසුමක්: කවරය එහි කවුළුවේ, ගීතය අනුගමනය කරන ඩයල් කටුවක්, වාදනයට සහ විරාමයට එක් බොත්තමක් සහ ශබ්ද මට්ටමට තවත් එකක්.</string>
     <string name="whats_new_core_player_designs_title">තෝරා ගැනීමට <annotation type="accent">ධාවක සැලසුම් හතක්</annotation></string>
     <string name="whats_new_core_player_designs_desc">සම්භාව්‍ය, මුදුව, සම්පූර්ණ කලාව, තැටිය, කැසට්, රේඩියෝ සහ Video Art, ගීතයේ වර්ණවලින්.</string>
+    <string name="whats_new_import_title"><annotation type="accent">ඕනෑම ඇප් එකකින්</annotation> ප්ලේලිස්ට් ගේන්න</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer හෝ Gaana ලින්ක් එකක් පේස්ට් කරන්න. Blazify ඇප් එක හඳුනාගෙන හැම ගීතයක්ම සොයා දෙනවා.</string>
+    <string name="import_spotify_reading">ප්ලේලිස්ට් එක කියවමින්…</string>
+    <string name="import_spotify_done">ගීත %2$d න් %1$d ක් හමු වුණා.</string>
+    <string name="import_spotify_missing">හමු නොවුණා: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify ප්ලේලිස්ට් එකක මුල් ගීත 100 පමණක් බෙදා ගන්නා නිසා, ඉන් පසු ඒවා ආයාත කළේ නැහැ.</string>
+    <string name="import_spotify_failed">එම ප්ලේලිස්ට් එක කියවන්න බැරි වුණා. ලින්ක් එක සහ ප්ලේලිස්ට් එක පොදු ද කියා පරීක්ෂා කරන්න.</string>
+    <string name="import_spotify_csv_tip">සම්පූර්ණ ලැයිස්තුව සඳහා, එය CSV ගොනුවක් ලෙස අපනයනය කරන්න (Exportify ඔබේම Spotify පිවිසුමෙන් එය කරයි), ඉන්පසු සැකසීම් › උපස්ථ සහ ප්‍රතිසාධනය › CSV ප්ලේලිස්ට් එකක් ආයාත කරන්න භාවිත කරන්න.</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer හෝ Gaana වෙතින් ප්ලේලිස්ට් ලින්ක් එකක් පේස්ට් කරන්න.</string>
+    <string name="import_playlist_paste">ලින්ක් එක පේස්ට් කරන්න</string>
+    <string name="import_playlist_how">අනෙක් ඇප් එකේ ප්ලේලිස්ට් එක විවෘත කර, Share තට්ටු කර, ඉන්පසු ලින්ක් එක කොපි කරන්න. එය පොදු විය යුතුයි.</string>
+    <string name="import_playlist_found">%1$s වෙතින් ලින්ක් එකක්. ගෙන ඒමට ආයාත කරන්න තට්ටු කරන්න.</string>
+    <string name="import_playlist_unknown">මෙය මේ ඇප් වලින් එකක ප්ලේලිස්ට් හෝ ඇල්බම ලින්ක් එකක් නොවේ.</string>
+    <string name="import_playlist_checked">%2$d න් %1$d ක් පරීක්ෂා කළා</string>
+    <string name="import_playlist_cut">%1$s මෙම ලැයිස්තුවේ මුල් ගීත %2$d පමණක් බෙදා ගන්නා නිසා, ඉන් පසු ඒවා ආයාත කළේ නැහැ.</string>
+    <string name="import_playlist_other">වෙනත් ඇප්</string>
+    <string name="import_playlist_other_where">එම ඇප් එකෙන් (හෝ TuneMyMusic වැනි අඩවියකින්) ප්ලේලිස්ට් එක CSV ගොනුවක් ලෙස අපනයනය කර, ඉන්පසු සැකසීම් › උපස්ථ සහ ප්‍රතිසාධනය › CSV ප්ලේලිස්ට් එකක් ආයාත කරන්න භාවිත කරන්න.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music සහ වෙනත්: ප්ලේලිස්ට් එක CSV ගොනුවක් ලෙස අපනයනය කර මෙතැනින් තෝරන්න</string>
 </resources>

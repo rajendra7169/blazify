@@ -6,4 +6,22 @@
     <string name="whats_new_radio_player_desc">Jauns atskaņotāja dizains: vāciņš savā lodziņā, skalas adata, kas seko dziesmai, viena poga atskaņošanai un pauzei, otra skaļumam.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Septiņi atskaņotāja dizaini</annotation>, no kuriem izvēlēties</string>
     <string name="whats_new_core_player_designs_desc">Klasisks, Gredzens, Pilns vāciņš, Plate, Kasete, Radio un Video Art, dziesmas krāsās.</string>
+    <string name="whats_new_import_title">Pārnesiet sarakstus no <annotation type="accent">jebkuras lietotnes</annotation></string>
+    <string name="whats_new_import_desc">Ielīmējiet saiti no Spotify, Apple Music, YouTube Music, JioSaavn, Deezer vai Gaana. Blazify atpazīst lietotni un atrod katru dziesmu.</string>
+    <string name="import_spotify_reading">Nolasa sarakstu…</string>
+    <string name="import_spotify_done">Atrastas %1$d no %2$d dziesmām.</string>
+    <string name="import_spotify_missing">Nav atrasts: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify kopīgo tikai saraksta pirmās 100 dziesmas, tāpēc pārējās netika importētas.</string>
+    <string name="import_spotify_failed">Neizdevās nolasīt šo sarakstu. Pārbaudiet saiti un to, vai saraksts ir publisks.</string>
+    <string name="import_spotify_csv_tip">Visam sarakstam eksportējiet to kā CSV failu (Exportify to izdara ar jūsu pašu Spotify pieteikšanos), pēc tam izmantojiet Iestatījumi › Dublēšana un atjaunošana › Importēt CSV atskaņošanas sarakstu.</string>
+    <string name="import_playlist_any">Ielīmējiet atskaņošanas saraksta saiti no Spotify, Apple Music, YouTube Music, JioSaavn, Deezer vai Gaana.</string>
+    <string name="import_playlist_paste">Ielīmēt saiti</string>
+    <string name="import_playlist_how">Otrā lietotnē atveriet sarakstu, pieskarieties Kopīgot un pēc tam Kopēt saiti. Tam jābūt publiskam.</string>
+    <string name="import_playlist_found">Saite no %1$s. Pieskarieties Importēt, lai to pārnestu.</string>
+    <string name="import_playlist_unknown">Šī nav nevienas no šīm lietotnēm atskaņošanas saraksta vai albuma saite.</string>
+    <string name="import_playlist_checked">Pārbaudītas %1$d no %2$d</string>
+    <string name="import_playlist_cut">%1$s kopīgo tikai šī saraksta pirmās %2$d dziesmas, tāpēc pārējās netika importētas.</string>
+    <string name="import_playlist_other">Citas lietotnes</string>
+    <string name="import_playlist_other_where">Eksportējiet sarakstu kā CSV failu no tās lietotnes (vai ar vietni, piemēram, TuneMyMusic), pēc tam izmantojiet Iestatījumi › Dublēšana un atjaunošana › Importēt CSV atskaņošanas sarakstu.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music un citas: eksportējiet sarakstu kā CSV failu un izvēlieties to šeit</string>
 </resources>

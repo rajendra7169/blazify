@@ -1362,6 +1362,16 @@
     <string name="star_prompt_title_short">Blazify hoşuna gidiyor mu?</string>
     <string name="star_prompt_body_short">GitHub’da bir yıldız, başkalarının onu bulmasına yardım eder. Ücretsiz ve reklamsız.</string>
     <string name="import_spotify_csv_tip">Listenin tamamı için onu CSV dosyası olarak dışa aktar (Exportify bunu kendi Spotify girişinle yapar), sonra Ayarlar › Yedekle ve geri yükle › CSV çalma listesi içe aktar\'ı kullan.</string>
+    <string name="import_playlist_any">Şu uygulamalardan birinden bir çalma listesi bağlantısı yapıştırın: Spotify, Apple Music, YouTube Music, JioSaavn, Deezer veya Gaana.</string>
+    <string name="import_playlist_paste">Bağlantıyı yapıştır</string>
+    <string name="import_playlist_how">Diğer uygulamada çalma listesini açın, Paylaş\'a ve ardından Bağlantıyı kopyala\'ya dokunun. Herkese açık olmalıdır.</string>
+    <string name="import_playlist_found">Bağlantı kaynağı: %1$s. Aktarmak için İçe aktar\'a dokunun.</string>
+    <string name="import_playlist_unknown">Bu, bu uygulamalardan birine ait bir çalma listesi veya albüm bağlantısı değil.</string>
+    <string name="import_playlist_checked">%1$d / %2$d kontrol edildi</string>
+    <string name="import_playlist_cut">%1$s bu listenin yalnızca ilk %2$d şarkısını paylaşır, bu yüzden sonrası içe aktarılmadı.</string>
+    <string name="import_playlist_other">Diğer uygulamalar</string>
+    <string name="import_playlist_other_where">Çalma listesini o uygulamadan (veya TuneMyMusic gibi bir siteden) CSV dosyası olarak dışa aktarın, sonra Ayarlar › Yedekle ve geri yükle › CSV çalma listesi içe aktar\'ı kullanın.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music ve diğerleri: çalma listesini CSV dosyası olarak dışa aktarın ve burada seçin</string>
     <string name="festival_greeting_halloween">Mutlu Cadılar Bayramı</string>
     <string name="star_prompt_already">Zaten yıldız verdim</string>
     <string name="update_prompt_title">Blazify %s geldi</string>
@@ -1454,6 +1464,8 @@
     <string name="player_design_radio">Radyo</string>
     <string name="whats_new_radio_player_title">Şarkılarını <annotation type="accent">eski bir radyo</annotation> çalıyor</string>
     <string name="whats_new_radio_player_desc">Yeni bir oynatıcı tasarımı: kapak kendi penceresinde, şarkıyı takip eden bir kadran ibresi, çalıp duraklatan bir düğme ve sesi ayarlayan bir düğme daha.</string>
+    <string name="whats_new_import_title">Çalma listelerini <annotation type="accent">her uygulamadan</annotation> getirin</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer veya Gaana bağlantısı yapıştırın. Blazify uygulamayı tanır ve her şarkıyı bulur.</string>
     <string name="together_tagline">Arkadaşların nerede olursa olsun, aynı şarkıyı aynı anda onlarla birlikte dinle.</string>
     <string name="together_your_name">Adın</string>
     <string name="together_name_hint">Arkadaşların odada bu adı görür</string>

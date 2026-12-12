@@ -1391,6 +1391,16 @@
     <string name="update_prompt_body">Nové funkce a opravy jsou připraveny. Vaše hudba a knihovna zůstanou tak, jak jsou.</string>
     <string name="update_prompt_update">Aktualizovat</string>
     <string name="import_spotify_csv_tip">Pro celý seznam ho exportujte jako soubor CSV (Exportify to zvládne s vaším přihlášením do Spotify) a pak použijte Nastavení › Zálohování a obnovení › Importovat playlist CSV.</string>
+    <string name="import_playlist_any">Vložte odkaz na playlist ze Spotify, Apple Music, YouTube Music, JioSaavn, Deezer nebo Gaana.</string>
+    <string name="import_playlist_paste">Vložit odkaz</string>
+    <string name="import_playlist_how">V druhé aplikaci otevřete playlist, klepněte na Sdílet a pak na Kopírovat odkaz. Musí být veřejný.</string>
+    <string name="import_playlist_found">Odkaz z aplikace %1$s. Klepnutím na Importovat ho přenesete.</string>
+    <string name="import_playlist_unknown">Tohle není odkaz na playlist ani album z žádné z těchto aplikací.</string>
+    <string name="import_playlist_checked">Zkontrolováno %1$d z %2$d</string>
+    <string name="import_playlist_cut">%1$s sdílí jen prvních %2$d skladeb tohoto seznamu, takže zbytek nebyl importován.</string>
+    <string name="import_playlist_other">Další aplikace</string>
+    <string name="import_playlist_other_where">Exportujte playlist z té aplikace jako soubor CSV (nebo přes web jako TuneMyMusic) a pak použijte Nastavení › Zálohování a obnovení › Importovat playlist CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music a další: exportujte playlist jako soubor CSV a vyberte ho zde</string>
     <string name="spatial_sound">3D zvuk</string>
     <string name="spatial_sound_off">Vypnuto</string>
     <string name="spatial_sound_surround">Prostorový</string>
@@ -1478,6 +1488,8 @@
     <string name="player_design_radio">Rádio</string>
     <string name="whats_new_radio_player_title">Skladby vám hraje <annotation type="accent">staré rádio</annotation></string>
     <string name="whats_new_radio_player_desc">Nový vzhled přehrávače: obal v okénku, ručička stupnice, která sleduje skladbu, jeden knoflík pro přehrávání a pozastavení a druhý pro hlasitost.</string>
+    <string name="whats_new_import_title">Přeneste playlisty z <annotation type="accent">jakékoli aplikace</annotation></string>
+    <string name="whats_new_import_desc">Vložte odkaz ze Spotify, Apple Music, YouTube Music, JioSaavn, Deezer nebo Gaana. Blazify pozná aplikaci a najde každou skladbu.</string>
     <string name="together_tagline">Poslouchejte stejnou skladbu ve stejnou chvíli jako vaši přátelé, ať jsou kdekoli.</string>
     <string name="together_your_name">Vaše jméno</string>
     <string name="together_name_hint">Přátelé uvidí toto jméno v místnosti</string>

@@ -1353,6 +1353,16 @@
     <string name="update_prompt_body">Uudet ominaisuudet ja korjaukset ovat valmiina. Musiikkisi ja kirjastosi pysyvät ennallaan.</string>
     <string name="update_prompt_update">Päivitä</string>
     <string name="import_spotify_csv_tip">Saat koko listan viemällä sen CSV-tiedostoksi (Exportify tekee sen omalla Spotify-kirjautumisellasi) ja valitsemalla sitten Asetukset › Varmuuskopiointi ja palautus › Tuo CSV-soittolista.</string>
+    <string name="import_playlist_any">Liitä soittolistan linkki jostakin näistä: Spotify, Apple Music, YouTube Music, JioSaavn, Deezer tai Gaana.</string>
+    <string name="import_playlist_paste">Liitä linkki</string>
+    <string name="import_playlist_how">Avaa soittolista toisessa sovelluksessa, napauta Jaa ja sitten Kopioi linkki. Listan on oltava julkinen.</string>
+    <string name="import_playlist_found">Linkki palvelusta %1$s. Tuo se napauttamalla Tuo.</string>
+    <string name="import_playlist_unknown">Tämä ei ole minkään näiden sovellusten soittolistan tai albumin linkki.</string>
+    <string name="import_playlist_checked">%1$d/%2$d tarkistettu</string>
+    <string name="import_playlist_cut">%1$s jakaa vain tämän listan %2$d ensimmäistä kappaletta, joten niiden jälkeisiä ei tuotu.</string>
+    <string name="import_playlist_other">Muut sovellukset</string>
+    <string name="import_playlist_other_where">Vie soittolista CSV-tiedostoksi siinä sovelluksessa (tai esimerkiksi TuneMyMusic-sivustolla) ja valitse sitten Asetukset › Varmuuskopiointi ja palautus › Tuo CSV-soittolista.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music ja muut: vie soittolista CSV-tiedostoksi ja valitse se tästä</string>
     <string name="spatial_sound">3D-ääni</string>
     <string name="spatial_sound_off">Pois</string>
     <string name="spatial_sound_surround">Tilaääni</string>
@@ -1439,6 +1449,8 @@
     <string name="whats_new_core_video_art_desc">Kappaleen oma video soi soittimen taustalla mykistettynä ja tahdissa.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Suoratoista</annotation> televisioosi</string>
     <string name="whats_new_core_cast_desc">Lähetä musiikki soittimesta Chromecastiin tai Google TV:hen.</string>
+    <string name="whats_new_import_title">Tuo soittolistat <annotation type="accent">mistä tahansa sovelluksesta</annotation></string>
+    <string name="whats_new_import_desc">Liitä linkki jostakin näistä: Spotify, Apple Music, YouTube Music, JioSaavn, Deezer tai Gaana. Blazify tunnistaa sovelluksen ja löytää jokaisen kappaleen.</string>
     <string name="wrapped_msg_1_tease">Toivottavasti et pety...</string>
     <string name="wrapped_msg_1_reveal">Se on **%d minuuttia**. Vasta lämmittelyä?</string>
     <string name="wrapped_msg_2_tease">Vasta varovasti kokeillen, vai?</string>

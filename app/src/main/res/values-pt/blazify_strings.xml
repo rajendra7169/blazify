@@ -1372,6 +1372,16 @@
     <string name="update_prompt_body">Há novas funcionalidades e correções prontas. A sua música e biblioteca ficam tal como estão.</string>
     <string name="update_prompt_update">Atualizar</string>
     <string name="import_spotify_csv_tip">Para a lista inteira, exporte-a como ficheiro CSV (o Exportify faz isso com a sua própria sessão do Spotify) e depois use Definições › Cópia de segurança e restauro › Importar lista de reprodução CSV.</string>
+    <string name="import_playlist_any">Cole a ligação de uma lista do Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ou Gaana.</string>
+    <string name="import_playlist_paste">Colar a ligação</string>
+    <string name="import_playlist_how">Na outra app, abra a lista, toque em Partilhar e depois em Copiar ligação. Tem de ser pública.</string>
+    <string name="import_playlist_found">Ligação de %1$s. Toque em Importar para a trazer.</string>
+    <string name="import_playlist_unknown">Esta não é uma ligação de lista nem de álbum de nenhuma destas apps.</string>
+    <string name="import_playlist_checked">%1$d de %2$d verificadas</string>
+    <string name="import_playlist_cut">%1$s só partilha as primeiras %2$d músicas desta lista, por isso o resto não foi importado.</string>
+    <string name="import_playlist_other">Outras apps</string>
+    <string name="import_playlist_other_where">Exporte a lista como ficheiro CSV nessa app (ou num site como o TuneMyMusic) e depois use Definições › Cópia de segurança e restauro › Importar lista de reprodução CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music e outras: exporte a lista como ficheiro CSV e escolha-a aqui</string>
     <string name="spatial_sound">Som 3D</string>
     <string name="spatial_sound_off">Desativado</string>
     <string name="spatial_sound_surround">Surround</string>
@@ -1459,6 +1469,8 @@
     <string name="player_design_radio">Rádio</string>
     <string name="whats_new_radio_player_title">Um <annotation type="accent">rádio antigo</annotation> toca as suas músicas</string>
     <string name="whats_new_radio_player_desc">Um novo design de leitor: a capa na sua janela, um ponteiro de sintonia que acompanha a música, um botão para reproduzir e pausar e outro para o volume.</string>
+    <string name="whats_new_import_title">Traga listas de <annotation type="accent">qualquer app</annotation></string>
+    <string name="whats_new_import_desc">Cole uma ligação do Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ou Gaana. O Blazify reconhece a app e encontra cada música.</string>
     <string name="together_tagline">Ouça a mesma música no mesmo instante que os seus amigos, estejam onde estiverem.</string>
     <string name="together_your_name">O seu nome</string>
     <string name="together_name_hint">Os amigos veem este nome na sala</string>

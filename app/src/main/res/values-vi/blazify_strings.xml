@@ -1350,6 +1350,16 @@
     <string name="star_prompt_title_short">Bạn thích Blazify chứ?</string>
     <string name="star_prompt_body_short">Một ngôi sao trên GitHub giúp người khác tìm thấy nó. Miễn phí, không quảng cáo.</string>
     <string name="import_spotify_csv_tip">Để có cả danh sách, hãy xuất nó thành tệp CSV (Exportify làm việc này bằng đăng nhập Spotify của bạn), rồi dùng Cài đặt › Sao lưu và khôi phục › Nhập danh sách phát CSV.</string>
+    <string name="import_playlist_any">Dán liên kết danh sách phát từ Spotify, Apple Music, YouTube Music, JioSaavn, Deezer hoặc Gaana.</string>
+    <string name="import_playlist_paste">Dán liên kết</string>
+    <string name="import_playlist_how">Trong ứng dụng kia, mở danh sách phát, chạm Chia sẻ rồi Sao chép liên kết. Danh sách phải ở chế độ công khai.</string>
+    <string name="import_playlist_found">Liên kết từ %1$s. Chạm Nhập để chuyển sang.</string>
+    <string name="import_playlist_unknown">Đây không phải liên kết danh sách phát hay album của ứng dụng nào trong số này.</string>
+    <string name="import_playlist_checked">Đã kiểm tra %1$d/%2$d</string>
+    <string name="import_playlist_cut">%1$s chỉ chia sẻ %2$d bài hát đầu tiên của danh sách này, nên các bài sau đó không được nhập.</string>
+    <string name="import_playlist_other">Ứng dụng khác</string>
+    <string name="import_playlist_other_where">Xuất danh sách phát thành tệp CSV từ ứng dụng đó (hoặc qua trang như TuneMyMusic), rồi dùng Cài đặt › Sao lưu và khôi phục › Nhập danh sách phát CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music và các ứng dụng khác: xuất danh sách phát thành tệp CSV và chọn ở đây</string>
     <string name="festival_greeting_halloween">Chúc mừng Halloween</string>
     <string name="star_prompt_already">Đã gắn sao rồi</string>
     <string name="update_prompt_title">Blazify %s đã có mặt</string>
@@ -1442,6 +1452,8 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Chiếc radio cổ</annotation> phát nhạc của bạn</string>
     <string name="whats_new_radio_player_desc">Một kiểu trình phát mới: ảnh bìa trong ô kính, kim dò đài chạy theo bài hát, một núm để phát và tạm dừng, một núm để chỉnh âm lượng.</string>
+    <string name="whats_new_import_title">Mang danh sách phát từ <annotation type="accent">mọi ứng dụng</annotation></string>
+    <string name="whats_new_import_desc">Dán liên kết từ Spotify, Apple Music, YouTube Music, JioSaavn, Deezer hoặc Gaana. Blazify nhận ra ứng dụng và tìm từng bài hát.</string>
     <string name="together_tagline">Nghe cùng một bài hát vào cùng một lúc với bạn bè, dù họ ở bất cứ đâu.</string>
     <string name="together_your_name">Tên của bạn</string>
     <string name="together_name_hint">Bạn bè sẽ thấy tên này trong phòng</string>

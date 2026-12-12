@@ -1391,6 +1391,16 @@
     <string name="update_prompt_body">Nowe funkcje i poprawki są gotowe. Twoja muzyka i biblioteka pozostaną bez zmian.</string>
     <string name="update_prompt_update">Aktualizuj</string>
     <string name="import_spotify_csv_tip">Aby zaimportować całą listę, wyeksportuj ją jako plik CSV (Exportify zrobi to z Twoim logowaniem do Spotify), a potem użyj Ustawienia › Kopia zapasowa i przywracanie › Importuj playlistę CSV.</string>
+    <string name="import_playlist_any">Wklej link do playlisty ze Spotify, Apple Music, YouTube Music, JioSaavn, Deezer lub Gaana.</string>
+    <string name="import_playlist_paste">Wklej link</string>
+    <string name="import_playlist_how">W drugiej aplikacji otwórz playlistę, stuknij Udostępnij, a potem Kopiuj link. Musi być publiczna.</string>
+    <string name="import_playlist_found">Link z aplikacji %1$s. Stuknij Importuj, aby ją przenieść.</string>
+    <string name="import_playlist_unknown">To nie jest link do playlisty ani albumu z żadnej z tych aplikacji.</string>
+    <string name="import_playlist_checked">Sprawdzono %1$d z %2$d</string>
+    <string name="import_playlist_cut">%1$s udostępnia tylko pierwsze %2$d utworów tej listy, więc dalsze nie zostały zaimportowane.</string>
+    <string name="import_playlist_other">Inne aplikacje</string>
+    <string name="import_playlist_other_where">Wyeksportuj playlistę jako plik CSV z tej aplikacji (albo przez stronę taką jak TuneMyMusic), a potem użyj Ustawienia › Kopia zapasowa i przywracanie › Importuj playlistę CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music i inne: wyeksportuj playlistę jako plik CSV i wybierz ją tutaj</string>
     <string name="spatial_sound">Dźwięk 3D</string>
     <string name="spatial_sound_off">Wył.</string>
     <string name="spatial_sound_surround">Przestrzenny</string>
@@ -1478,6 +1488,8 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Stare radio</annotation> odtwarza utwory</string>
     <string name="whats_new_radio_player_desc">Nowy wygląd odtwarzacza: okładka w okienku, wskazówka skali, która podąża za utworem, jedno pokrętło do odtwarzania i wstrzymywania, a drugie do głośności.</string>
+    <string name="whats_new_import_title">Przenieś playlisty z <annotation type="accent">dowolnej aplikacji</annotation></string>
+    <string name="whats_new_import_desc">Wklej link ze Spotify, Apple Music, YouTube Music, JioSaavn, Deezer lub Gaana. Blazify rozpozna aplikację i znajdzie każdy utwór.</string>
     <string name="together_tagline">Słuchaj tej samej piosenki w tej samej chwili co znajomi, gdziekolwiek są.</string>
     <string name="together_your_name">Twoje imię</string>
     <string name="together_name_hint">Znajomi zobaczą to imię w pokoju</string>

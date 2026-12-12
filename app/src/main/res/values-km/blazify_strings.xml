@@ -21,4 +21,22 @@
     <string name="whats_new_radio_player_desc">ការរចនាកម្មវិធីចាក់ថ្មី៖ គម្របនៅក្នុងបង្អួចរបស់វា ម្ជុលផ្ទាំងរលកដែលដើរតាមបទចម្រៀង ប៊ូតុងមួយសម្រាប់ចាក់ និងផ្អាក និងមួយទៀតសម្រាប់កម្រិតសំឡេង។</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">ការរចនាកម្មវិធីចាក់ប្រាំពីរ</annotation>សម្រាប់ជ្រើសរើស</string>
     <string name="whats_new_core_player_designs_desc">បុរាណ ចិញ្ចៀន រូបភាពពេញ ថាស កាសែត វិទ្យុ និង Video Art ដែលមានពណ៌តាមបទចម្រៀង។</string>
+    <string name="whats_new_import_title">នាំបញ្ជីចាក់មកពី<annotation type="accent">កម្មវិធីណាក៏បាន</annotation></string>
+    <string name="whats_new_import_desc">បិទភ្ជាប់តំណពី Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ឬ Gaana។ Blazify ស្គាល់កម្មវិធី ហើយរកឃើញបទចម្រៀងគ្រប់បទ។</string>
+    <string name="import_spotify_reading">កំពុងអានបញ្ជីចាក់…</string>
+    <string name="import_spotify_done">រកឃើញ %1$d នៃ %2$d បទ។</string>
+    <string name="import_spotify_missing">រកមិនឃើញ៖ %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify ចែករំលែកតែ 100 បទដំបូងនៃបញ្ជីចាក់ប៉ុណ្ណោះ ដូច្នេះបទបន្ទាប់ពីនោះមិនត្រូវបាននាំចូលទេ។</string>
+    <string name="import_spotify_failed">មិនអាចអានបញ្ជីចាក់នោះបានទេ។ សូមពិនិត្យតំណ ហើយប្រាកដថាបញ្ជីចាក់ជាសាធារណៈ។</string>
+    <string name="import_spotify_csv_tip">សម្រាប់បញ្ជីទាំងមូល សូមនាំចេញវាជាឯកសារ CSV (Exportify ធ្វើវាដោយប្រើការចូល Spotify របស់អ្នកផ្ទាល់) រួចប្រើ ការកំណត់ › បម្រុងទុក និងស្ដារ › នាំចូលបញ្ជីចាក់ CSV។</string>
+    <string name="import_playlist_any">បិទភ្ជាប់តំណបញ្ជីចាក់ពី Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ឬ Gaana។</string>
+    <string name="import_playlist_paste">បិទភ្ជាប់តំណ</string>
+    <string name="import_playlist_how">នៅក្នុងកម្មវិធីផ្សេងនោះ បើកបញ្ជីចាក់ ចុច ចែករំលែក រួចចុច ចម្លងតំណ។ វាត្រូវតែជាសាធារណៈ។</string>
+    <string name="import_playlist_found">តំណពី %1$s។ ចុច នាំចូល ដើម្បីយកវាមក។</string>
+    <string name="import_playlist_unknown">នេះមិនមែនជាតំណបញ្ជីចាក់ ឬអាល់ប៊ុមពីកម្មវិធីណាមួយក្នុងចំណោមកម្មវិធីទាំងនេះទេ។</string>
+    <string name="import_playlist_checked">បានពិនិត្យ %1$d នៃ %2$d</string>
+    <string name="import_playlist_cut">%1$s ចែករំលែកតែ %2$d បទដំបូងនៃបញ្ជីនេះប៉ុណ្ណោះ ដូច្នេះបទបន្ទាប់ពីនោះមិនត្រូវបាននាំចូលទេ។</string>
+    <string name="import_playlist_other">កម្មវិធីផ្សេងទៀត</string>
+    <string name="import_playlist_other_where">នាំចេញបញ្ជីចាក់ជាឯកសារ CSV ពីកម្មវិធីនោះ (ឬពីគេហទំព័រដូចជា TuneMyMusic) រួចប្រើ ការកំណត់ › បម្រុងទុក និងស្ដារ › នាំចូលបញ្ជីចាក់ CSV។</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music និងផ្សេងទៀត៖ នាំចេញបញ្ជីចាក់ជាឯកសារ CSV ហើយជ្រើសរើសវានៅទីនេះ</string>
 </resources>

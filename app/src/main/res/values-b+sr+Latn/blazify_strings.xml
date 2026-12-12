@@ -1367,6 +1367,16 @@
     <string name="update_prompt_body">Nove funkcije i ispravke su spremne. Tvoja muzika i biblioteka ostaju onakve kakve jesu.</string>
     <string name="update_prompt_update">Ažuriraj</string>
     <string name="import_spotify_csv_tip">Za celu listu izvezi je kao CSV datoteku (Exportify to radi uz tvoju Spotify prijavu), pa koristi Podešavanja › Rezervne kopije i vraćanje › Uvezi CSV plejlistu.</string>
+    <string name="import_playlist_any">Nalepi link plejliste iz aplikacije Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ili Gaana.</string>
+    <string name="import_playlist_paste">Nalepi link</string>
+    <string name="import_playlist_how">U drugoj aplikaciji otvori plejlistu, dodirni Podeli, pa Kopiraj link. Mora biti javna.</string>
+    <string name="import_playlist_found">Link iz aplikacije %1$s. Dodirni Uvezi da je prebaciš.</string>
+    <string name="import_playlist_unknown">Ovo nije link plejliste ili albuma ni iz jedne od ovih aplikacija.</string>
+    <string name="import_playlist_checked">Provereno %1$d od %2$d</string>
+    <string name="import_playlist_cut">%1$s deli samo prvih %2$d pesama ove liste, tako da sve posle toga nije uvezeno.</string>
+    <string name="import_playlist_other">Druge aplikacije</string>
+    <string name="import_playlist_other_where">Izvezi plejlistu kao CSV datoteku iz te aplikacije (ili sa sajta kao što je TuneMyMusic), pa koristi Podešavanja › Rezervne kopije i vraćanje › Uvezi CSV plejlistu.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music i druge: izvezi plejlistu kao CSV datoteku i izaberi je ovde</string>
     <string name="spatial_sound">3D zvuk</string>
     <string name="spatial_sound_off">Isključeno</string>
     <string name="spatial_sound_surround">Suraund</string>
@@ -1449,6 +1459,8 @@
     <string name="whats_new_core_video_art_desc">Pravi spot pesme svira iza plejera, bez zvuka i usklađeno.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Prebaci</annotation> na televizor</string>
     <string name="whats_new_core_cast_desc">Pošalji muziku na Chromecast ili Google TV iz plejera.</string>
+    <string name="whats_new_import_title">Prebaci plejliste iz <annotation type="accent">bilo koje aplikacije</annotation></string>
+    <string name="whats_new_import_desc">Nalepi link iz aplikacije Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ili Gaana. Blazify prepoznaje aplikaciju i pronalazi svaku pesmu.</string>
     <string name="wrapped_msg_1_tease">Stvarno se nadam da nisi razočaran...</string>
     <string name="wrapped_msg_1_reveal">To je **%d minuta**. Tek se zagrevaš?</string>
     <string name="wrapped_msg_2_tease">Ispitujemo teren, a?</string>

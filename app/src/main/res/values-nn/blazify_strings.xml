@@ -317,4 +317,22 @@
     <string name="whats_new_radio_player_desc">Eit nytt spelardesign: omslaget i eit vindauge, ei skalanål som følgjer songen, éin knott for avspeling og pause og éin for ljodstyrken.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Sju spelardesign</annotation> å velja mellom</string>
     <string name="whats_new_core_player_designs_desc">Klassisk, Ring, Heilt omslag, Plate, Kassett, Radio og Video Art, farga etter songen.</string>
+    <string name="whats_new_import_title">Hent spelelister frå <annotation type="accent">kva app som helst</annotation></string>
+    <string name="whats_new_import_desc">Lim inn ei lenkje frå Spotify, Apple Music, YouTube Music, JioSaavn, Deezer eller Gaana. Blazify kjenner att appen og finn kvar song.</string>
+    <string name="import_spotify_reading">Les spelelista…</string>
+    <string name="import_spotify_done">Fann %1$d av %2$d songar.</string>
+    <string name="import_spotify_missing">Ikkje funne: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify deler berre dei første 100 songane i ei speleliste, så resten vart ikkje importert.</string>
+    <string name="import_spotify_failed">Klarte ikkje å lese den spelelista. Sjekk lenkja, og at spelelista er offentleg.</string>
+    <string name="import_spotify_csv_tip">For heile lista kan du eksportere ho som ei CSV-fil (Exportify gjer det med di eiga Spotify-innlogging), og så bruke Innstillingar › Tryggleikskopiering og atteroppretting › Importer csv-speleliste.</string>
+    <string name="import_playlist_any">Lim inn ei spelelistelenkje frå Spotify, Apple Music, YouTube Music, JioSaavn, Deezer eller Gaana.</string>
+    <string name="import_playlist_paste">Lim inn lenkja</string>
+    <string name="import_playlist_how">Opne spelelista i den andre appen, trykk Del og så Kopier lenkje. Ho må vere offentleg.</string>
+    <string name="import_playlist_found">Lenkje frå %1$s. Trykk Importer for å hente ho.</string>
+    <string name="import_playlist_unknown">Dette er ikkje ei speleliste- eller albumlenkje frå nokon av desse appane.</string>
+    <string name="import_playlist_checked">%1$d av %2$d sjekka</string>
+    <string name="import_playlist_cut">%1$s deler berre dei første %2$d songane i denne lista, så resten vart ikkje importert.</string>
+    <string name="import_playlist_other">Andre appar</string>
+    <string name="import_playlist_other_where">Eksporter spelelista som ei CSV-fil frå den appen (eller via ei nettside som TuneMyMusic), og bruk så Innstillingar › Tryggleikskopiering og atteroppretting › Importer csv-speleliste.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music og andre: eksporter spelelista som ei CSV-fil og vel ho her</string>
 </resources>

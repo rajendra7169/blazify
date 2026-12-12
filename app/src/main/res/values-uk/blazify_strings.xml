@@ -1391,6 +1391,16 @@
     <string name="update_prompt_body">Нові функції та виправлення готові. Ваша музика й бібліотека залишаться такими, як є.</string>
     <string name="update_prompt_update">Оновити</string>
     <string name="import_spotify_csv_tip">Щоб отримати весь список, експортуйте його у файл CSV (Exportify робить це з вашим власним входом у Spotify), а потім відкрийте Параметри › Резервне копіювання та відновлення › Імпорт плейлиста CSV.</string>
+    <string name="import_playlist_any">Вставте посилання на плейлист зі Spotify, Apple Music, YouTube Music, JioSaavn, Deezer або Gaana.</string>
+    <string name="import_playlist_paste">Вставити посилання</string>
+    <string name="import_playlist_how">В іншому застосунку відкрийте плейлист, натисніть «Поділитися», потім «Копіювати посилання». Він має бути загальнодоступним.</string>
+    <string name="import_playlist_found">Посилання з %1$s. Натисніть «Імпортувати», щоб перенести його.</string>
+    <string name="import_playlist_unknown">Це не посилання на плейлист чи альбом із жодного з цих застосунків.</string>
+    <string name="import_playlist_checked">Перевірено %1$d з %2$d</string>
+    <string name="import_playlist_cut">%1$s надає лише перші %2$d пісень цього списку, тож решту не імпортовано.</string>
+    <string name="import_playlist_other">Інші застосунки</string>
+    <string name="import_playlist_other_where">Експортуйте плейлист у файл CSV у тому застосунку (або через сайт на кшталт TuneMyMusic), а потім відкрийте Параметри › Резервне копіювання та відновлення › Імпорт плейлиста CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music та інші: експортуйте плейлист у файл CSV і виберіть його тут</string>
     <string name="spatial_sound">3D-звук</string>
     <string name="spatial_sound_off">Вимк.</string>
     <string name="spatial_sound_surround">Об’ємний</string>
@@ -1478,6 +1488,8 @@
     <string name="player_design_radio">Радіо</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Вінтажне радіо</annotation> грає ваші пісні</string>
     <string name="whats_new_radio_player_desc">Новий дизайн плеєра: обкладинка у віконці, стрілка шкали рухається разом із піснею, одна ручка вмикає відтворення й паузу, друга регулює гучність.</string>
+    <string name="whats_new_import_title">Переносьте плейлисти з <annotation type="accent">будь-якого застосунку</annotation></string>
+    <string name="whats_new_import_desc">Вставте посилання зі Spotify, Apple Music, YouTube Music, JioSaavn, Deezer або Gaana. Blazify розпізнає застосунок і знайде кожну пісню.</string>
     <string name="together_tagline">Слухайте ту саму пісню в ту саму мить, що й ваші друзі, де б вони не були.</string>
     <string name="together_your_name">Ваше ім\'я</string>
     <string name="together_name_hint">Друзі бачитимуть це ім\'я в кімнаті</string>

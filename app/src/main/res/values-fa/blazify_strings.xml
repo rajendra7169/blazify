@@ -1365,6 +1365,16 @@
     <string name="update_prompt_body">ویژگی‌ها و رفع اشکال‌های جدید آماده است. موسیقی و کتابخانه شما همان‌طور که هست می‌ماند.</string>
     <string name="update_prompt_update">به‌روزرسانی</string>
     <string name="import_spotify_csv_tip">برای کل فهرست، آن را به‌صورت فایل CSV خروجی بگیرید (Exportify این کار را با ورود Spotify خودتان انجام می‌دهد)، سپس از تنظیمات › پشتیبان‌گیری و بازگردانی › وارد کردن فهرست پخش CSV استفاده کنید.</string>
+    <string name="import_playlist_any">پیوند فهرست پخش را از Spotify، Apple Music، YouTube Music، JioSaavn، Deezer یا Gaana جای‌گذاری کنید.</string>
+    <string name="import_playlist_paste">جای‌گذاری پیوند</string>
+    <string name="import_playlist_how">در برنامهٔ دیگر، فهرست پخش را باز کنید، روی اشتراک‌گذاری و سپس کپی پیوند بزنید. باید عمومی باشد.</string>
+    <string name="import_playlist_found">پیوند از %1$s. برای آوردنش روی وارد کردن بزنید.</string>
+    <string name="import_playlist_unknown">این پیوند فهرست پخش یا آلبوم از هیچ‌کدام از این برنامه‌ها نیست.</string>
+    <string name="import_playlist_checked">%1$d از %2$d بررسی شد</string>
+    <string name="import_playlist_cut">%1$s فقط %2$d آهنگ اول این فهرست را می‌دهد، پس آهنگ‌های بعد از آن وارد نشدند.</string>
+    <string name="import_playlist_other">برنامه‌های دیگر</string>
+    <string name="import_playlist_other_where">فهرست پخش را از آن برنامه (یا سایتی مثل TuneMyMusic) به‌صورت فایل CSV خروجی بگیرید، سپس از تنظیمات › پشتیبان‌گیری و بازگردانی › وارد کردن فهرست پخش CSV استفاده کنید.</string>
+    <string name="import_playlist_other_desc">Tidal، Amazon Music و بقیه: فهرست پخش را به‌صورت فایل CSV خروجی بگیرید و اینجا انتخابش کنید</string>
     <string name="spatial_sound">صدای سه‌بعدی</string>
     <string name="spatial_sound_off">خاموش</string>
     <string name="spatial_sound_surround">فراگیر</string>
@@ -1447,6 +1457,8 @@
     <string name="whats_new_core_video_art_desc">ویدیوی خود آهنگ پشت پخش‌کننده، بی‌صدا و هماهنگ پخش می‌شود.</string>
     <string name="whats_new_core_cast_title">روی تلویزیون <annotation type="accent">پخش کنید</annotation></string>
     <string name="whats_new_core_cast_desc">موسیقی را از پخش‌کننده به Chromecast یا Google TV بفرستید.</string>
+    <string name="whats_new_import_title">فهرست‌های پخش را از <annotation type="accent">هر برنامه‌ای</annotation> بیاورید</string>
+    <string name="whats_new_import_desc">پیوندی از Spotify، Apple Music، YouTube Music، JioSaavn، Deezer یا Gaana جای‌گذاری کنید. Blazify برنامه را می‌شناسد و تک‌تک آهنگ‌ها را پیدا می‌کند.</string>
     <string name="wrapped_msg_1_tease">واقعاً امیدوارم ناامید نشوید...</string>
     <string name="wrapped_msg_1_reveal">این یعنی **%d دقیقه**. تازه دارید گرم می‌شوید؟</string>
     <string name="wrapped_msg_2_tease">دارید آب را امتحان می‌کنید، نه؟</string>

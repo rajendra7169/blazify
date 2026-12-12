@@ -1365,6 +1365,16 @@
     <string name="update_prompt_body">Nya funktioner och rättningar är klara. Din musik och ditt bibliotek förblir precis som de är.</string>
     <string name="update_prompt_update">Uppdatera</string>
     <string name="import_spotify_csv_tip">För hela listan, exportera den som en CSV-fil (Exportify gör det med din egen Spotify-inloggning) och använd sedan Inställningar › Säkerhetskopiera och återställ › Importera en CSV-spellista.</string>
+    <string name="import_playlist_any">Klistra in en spellistelänk från Spotify, Apple Music, YouTube Music, JioSaavn, Deezer eller Gaana.</string>
+    <string name="import_playlist_paste">Klistra in länken</string>
+    <string name="import_playlist_how">Öppna spellistan i den andra appen, tryck på Dela och sedan Kopiera länk. Den måste vara offentlig.</string>
+    <string name="import_playlist_found">Länk från %1$s. Tryck på Importera för att hämta den.</string>
+    <string name="import_playlist_unknown">Det här är ingen spellist- eller albumlänk från någon av de här apparna.</string>
+    <string name="import_playlist_checked">%1$d av %2$d kollade</string>
+    <string name="import_playlist_cut">%1$s delar bara de första %2$d låtarna i den här listan, så resten importerades inte.</string>
+    <string name="import_playlist_other">Andra appar</string>
+    <string name="import_playlist_other_where">Exportera spellistan som en CSV-fil från den appen (eller via en sajt som TuneMyMusic) och använd sedan Inställningar › Säkerhetskopiera och återställ › Importera en CSV-spellista.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music och andra: exportera spellistan som en CSV-fil och välj den här</string>
     <string name="spatial_sound">3D-ljud</string>
     <string name="spatial_sound_off">Av</string>
     <string name="spatial_sound_surround">Surround</string>
@@ -1447,6 +1457,8 @@
     <string name="whats_new_core_video_art_desc">Låtens egen video spelas bakom spelaren, utan ljud och i takt.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Casta</annotation> till din tv</string>
     <string name="whats_new_core_cast_desc">Skicka musiken till en Chromecast eller Google TV från spelaren.</string>
+    <string name="whats_new_import_title">Hämta spellistor från <annotation type="accent">vilken app som helst</annotation></string>
+    <string name="whats_new_import_desc">Klistra in en länk från Spotify, Apple Music, YouTube Music, JioSaavn, Deezer eller Gaana. Blazify känner igen appen och hittar varje låt.</string>
     <string name="wrapped_msg_1_tease">Jag hoppas verkligen att du inte blir besviken...</string>
     <string name="wrapped_msg_1_reveal">Det blir **%d minuter**. Bara uppvärmning?</string>
     <string name="wrapped_msg_2_tease">Känner vi oss för lite?</string>

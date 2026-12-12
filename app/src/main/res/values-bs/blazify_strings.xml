@@ -108,4 +108,22 @@
     <string name="whats_new_radio_player_desc">Novi izgled plejera: naslovnica u prozorčiću, kazaljka skale koja prati pjesmu, jedno dugme za reprodukciju i pauzu i jedno za jačinu zvuka.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Sedam izgleda plejera</annotation> za odabir</string>
     <string name="whats_new_core_player_designs_desc">Klasični, Prsten, Cijela naslovnica, Ploča, Kaseta, Radio i Video Art, u bojama pjesme.</string>
+    <string name="whats_new_import_title">Prenesite playliste iz <annotation type="accent">bilo koje aplikacije</annotation></string>
+    <string name="whats_new_import_desc">Zalijepite vezu iz aplikacije Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ili Gaana. Blazify prepoznaje aplikaciju i pronalazi svaku pjesmu.</string>
+    <string name="import_spotify_reading">Čitam playlistu…</string>
+    <string name="import_spotify_done">Pronađeno %1$d od %2$d pjesama.</string>
+    <string name="import_spotify_missing">Nije pronađeno: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify dijeli samo prvih 100 pjesama playliste, pa ostatak nije uvezen.</string>
+    <string name="import_spotify_failed">Nije moguće pročitati tu playlistu. Provjerite vezu i da je playlista javna.</string>
+    <string name="import_spotify_csv_tip">Za cijelu listu izvezite je kao CSV datoteku (Exportify to radi uz vašu Spotify prijavu), a zatim koristite Podešavanja › Rezervne kopije i povratak › Uvoz playlista iz \"csv\" formata.</string>
+    <string name="import_playlist_any">Zalijepite vezu playliste iz aplikacije Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ili Gaana.</string>
+    <string name="import_playlist_paste">Zalijepite vezu</string>
+    <string name="import_playlist_how">U drugoj aplikaciji otvorite playlistu, dodirnite Podijeli, pa Kopiraj vezu. Mora biti javna.</string>
+    <string name="import_playlist_found">Veza iz aplikacije %1$s. Dodirnite Uvezi da je prenesete.</string>
+    <string name="import_playlist_unknown">Ovo nije veza playliste ili albuma ni iz jedne od ovih aplikacija.</string>
+    <string name="import_playlist_checked">Provjereno %1$d od %2$d</string>
+    <string name="import_playlist_cut">%1$s dijeli samo prvih %2$d pjesama ove liste, pa ostatak nije uvezen.</string>
+    <string name="import_playlist_other">Druge aplikacije</string>
+    <string name="import_playlist_other_where">Izvezite playlistu kao CSV datoteku iz te aplikacije (ili preko stranice kao što je TuneMyMusic), a zatim koristite Podešavanja › Rezervne kopije i povratak › Uvoz playlista iz \"csv\" formata.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music i druge: izvezite playlistu kao CSV datoteku i odaberite je ovdje</string>
 </resources>

@@ -50,4 +50,22 @@
     <string name="whats_new_radio_player_desc">নতুন প্লেয়াৰ ডিজাইন: খিৰিকীত কভাৰ, গানৰ লগে লগে আগবাঢ়ে ডায়েলৰ কাঁটা, এটা নবে বজায় আৰু ৰখায়, আনটোৱে ভলিউম সলনি কৰে।</string>
     <string name="whats_new_core_player_designs_title">বাছি ল\'বলৈ <annotation type="accent">সাতটা প্লেয়াৰ ডিজাইন</annotation></string>
     <string name="whats_new_core_player_designs_desc">ক্লাছিক, ৰিং, সম্পূৰ্ণ আৰ্ট, ৰেকৰ্ড, কেছেট, ৰেডিঅ\' আৰু ভিডিঅ\' আৰ্ট, গানৰ ৰঙেৰে ৰঙীন।</string>
+    <string name="whats_new_import_title"><annotation type="accent">যিকোনো এপৰ</annotation> পৰা প্লেলিষ্ট আনক</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer বা Gaana ৰ লিংক পেষ্ট কৰক। Blazify এ এপটো চিনি পায় আৰু প্ৰতিটো গান বিচাৰি উলিয়ায়।</string>
+    <string name="import_spotify_reading">প্লেলিষ্টটো পঢ়ি আছে…</string>
+    <string name="import_spotify_done">%2$d টা গানৰ ভিতৰত %1$d টা পোৱা গ\'ল।</string>
+    <string name="import_spotify_missing">পোৱা নগ\'ল: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify এ এটা প্লেলিষ্টৰ প্ৰথম 100 টা গানহে শ্বেয়াৰ কৰে, সেয়েহে তাৰ পিছৰবোৰ ইমপোৰ্ট কৰা হোৱা নাই।</string>
+    <string name="import_spotify_failed">সেই প্লেলিষ্টটো পঢ়িব পৰা নগ\'ল। লিংকটো পৰীক্ষা কৰক, আৰু প্লেলিষ্টটো ৰাজহুৱা হয়নে চাওক।</string>
+    <string name="import_spotify_csv_tip">গোটেই তালিকাটোৰ বাবে, ইয়াক CSV ফাইল হিচাপে এক্সপোৰ্ট কৰক (Exportify এ আপোনাৰ নিজৰ Spotify ছাইন-ইনেৰে এই কাম কৰে), তাৰ পিছত ছেটিংছ › বেকআপ আৰু ৰিষ্ট\'ৰ › CSV প্লেলিষ্ট ইমপোৰ্ট কৰক ব্যৱহাৰ কৰক।</string>
+    <string name="import_playlist_any">এই এপবোৰৰ কোনো এটাৰ পৰা প্লেলিষ্টৰ লিংক পেষ্ট কৰক: Spotify, Apple Music, YouTube Music, JioSaavn, Deezer বা Gaana।</string>
+    <string name="import_playlist_paste">লিংক পেষ্ট কৰক</string>
+    <string name="import_playlist_how">আনটো এপত প্লেলিষ্টটো খোলক, শ্বেয়াৰত টিপক, তাৰ পিছত লিংক কপি কৰক। ই ৰাজহুৱা হ\'ব লাগিব।</string>
+    <string name="import_playlist_found">%1$s ৰ লিংক। আনিবলৈ ইমপোৰ্টত টিপক।</string>
+    <string name="import_playlist_unknown">এইটো এই এপবোৰৰ কোনো এটাৰে প্লেলিষ্ট বা এলবামৰ লিংক নহয়।</string>
+    <string name="import_playlist_checked">%2$d টাৰ ভিতৰত %1$d টা পৰীক্ষা কৰা হ\'ল</string>
+    <string name="import_playlist_cut">%1$s এ এই তালিকাৰ প্ৰথম %2$d টা গানহে শ্বেয়াৰ কৰে, সেয়েহে তাৰ পিছৰবোৰ ইমপোৰ্ট কৰা হোৱা নাই।</string>
+    <string name="import_playlist_other">অন্য এপ</string>
+    <string name="import_playlist_other_where">সেই এপৰ পৰা (বা TuneMyMusic ৰ দৰে চাইটৰ পৰা) প্লেলিষ্টটো CSV ফাইল হিচাপে এক্সপোৰ্ট কৰক, তাৰ পিছত ছেটিংছ › বেকআপ আৰু ৰিষ্ট\'ৰ › CSV প্লেলিষ্ট ইমপোৰ্ট কৰক ব্যৱহাৰ কৰক।</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music আৰু অন্যান্য: প্লেলিষ্টটো CSV ফাইল হিচাপে এক্সপোৰ্ট কৰি ইয়াত বাছক</string>
 </resources>

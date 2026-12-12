@@ -1381,6 +1381,16 @@
     <string name="update_prompt_body">Naujos funkcijos ir pataisymai paruošti. Jūsų muzika ir biblioteka liks tokios pat.</string>
     <string name="update_prompt_update">Atnaujinti</string>
     <string name="import_spotify_csv_tip">Norėdami viso sąrašo, eksportuokite jį kaip CSV failą (Exportify tai padaro prisijungus jūsų Spotify paskyra), tada naudokite Nustatymai › Atsarginė kopija ir atkūrimas › Importuoti CSV grojaraštį.</string>
+    <string name="import_playlist_any">Įklijuokite grojaraščio nuorodą iš Spotify, Apple Music, YouTube Music, JioSaavn, Deezer arba Gaana.</string>
+    <string name="import_playlist_paste">Įklijuoti nuorodą</string>
+    <string name="import_playlist_how">Kitoje programėlėje atidarykite grojaraštį, palieskite Bendrinti, tada Kopijuoti nuorodą. Jis turi būti viešas.</string>
+    <string name="import_playlist_found">Nuoroda iš %1$s. Palieskite Importuoti, kad jį perkeltumėte.</string>
+    <string name="import_playlist_unknown">Tai nėra nė vienos iš šių programėlių grojaraščio ar albumo nuoroda.</string>
+    <string name="import_playlist_checked">Patikrinta %1$d iš %2$d</string>
+    <string name="import_playlist_cut">%1$s bendrina tik pirmąsias %2$d šio sąrašo dainų, todėl tolesnės nebuvo importuotos.</string>
+    <string name="import_playlist_other">Kitos programėlės</string>
+    <string name="import_playlist_other_where">Eksportuokite grojaraštį kaip CSV failą iš tos programėlės (arba per svetainę, pvz., TuneMyMusic), tada naudokite Nustatymai › Atsarginė kopija ir atkūrimas › Importuoti CSV grojaraštį.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music ir kitos: eksportuokite grojaraštį kaip CSV failą ir pasirinkite jį čia</string>
     <string name="spatial_sound">3D garsas</string>
     <string name="spatial_sound_off">Išjungta</string>
     <string name="spatial_sound_surround">Erdvinis</string>
@@ -1463,6 +1473,8 @@
     <string name="whats_new_core_video_art_desc">Dainos klipas rodomas už grotuvo, be garso ir sinchroniškai.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Perduokite</annotation> į televizorių</string>
     <string name="whats_new_core_cast_desc">Siųskite muziką į Chromecast ar Google TV tiesiai iš grotuvo.</string>
+    <string name="whats_new_import_title">Perkelkite grojaraščius iš <annotation type="accent">bet kurios programėlės</annotation></string>
+    <string name="whats_new_import_desc">Įklijuokite nuorodą iš Spotify, Apple Music, YouTube Music, JioSaavn, Deezer arba Gaana. Blazify atpažįsta programėlę ir suranda kiekvieną dainą.</string>
     <string name="wrapped_msg_1_tease">Labai tikiuosi, kad nenusivylėte...</string>
     <string name="wrapped_msg_1_reveal">Tai **%d min.** Tik apšilimas?</string>
     <string name="wrapped_msg_2_tease">Tik bandote vandenį, ar ne?</string>

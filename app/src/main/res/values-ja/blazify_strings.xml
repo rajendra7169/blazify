@@ -1350,6 +1350,16 @@
     <string name="star_prompt_title_short">Blazify を楽しんでいますか？</string>
     <string name="star_prompt_body_short">GitHub でスターを付けると、ほかの人が見つけやすくなります。無料で広告もありません。</string>
     <string name="import_spotify_csv_tip">全曲を入れるには CSV ファイルに書き出し（Exportify なら自分の Spotify ログインで書き出せます）、設定 › バックアップと復元 › CSV プレイリストを読み込む を使ってください。</string>
+    <string name="import_playlist_any">Spotify、Apple Music、YouTube Music、JioSaavn、Deezer、Gaana のプレイリストのリンクを貼り付けてください。</string>
+    <string name="import_playlist_paste">リンクを貼り付け</string>
+    <string name="import_playlist_how">元のアプリでプレイリストを開き、「共有」→「リンクをコピー」をタップしてください。公開されている必要があります。</string>
+    <string name="import_playlist_found">%1$s のリンクです。「インポート」をタップすると取り込めます。</string>
+    <string name="import_playlist_unknown">これらのアプリのプレイリストやアルバムのリンクではありません。</string>
+    <string name="import_playlist_checked">%2$d 曲中 %1$d 曲を確認</string>
+    <string name="import_playlist_cut">%1$s はこのリストの最初の %2$d 曲しか共有しないため、それ以降の曲はインポートされていません。</string>
+    <string name="import_playlist_other">その他のアプリ</string>
+    <string name="import_playlist_other_where">そのアプリ（または TuneMyMusic などのサイト）でプレイリストを CSV ファイルに書き出し、設定 › バックアップと復元 › CSV プレイリストを読み込む を使ってください。</string>
+    <string name="import_playlist_other_desc">Tidal、Amazon Music など：プレイリストを CSV ファイルに書き出して、ここで選んでください</string>
     <string name="festival_greeting_halloween">ハッピーハロウィン</string>
     <string name="star_prompt_already">スター済み</string>
     <string name="update_prompt_title">Blazify %s が登場</string>
@@ -1442,6 +1452,8 @@
     <string name="player_design_radio">ラジオ</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">レトロなラジオ</annotation>で曲を再生</string>
     <string name="whats_new_radio_player_desc">新しいプレーヤーデザイン。窓の中にカバーが映り、ダイヤルの針が曲に合わせて動きます。ノブの一つで再生と一時停止、もう一つで音量を操作できます。</string>
+    <string name="whats_new_import_title"><annotation type="accent">どのアプリ</annotation>からでもプレイリストを取り込み</string>
+    <string name="whats_new_import_desc">Spotify、Apple Music、YouTube Music、JioSaavn、Deezer、Gaana のリンクを貼り付けるだけ。Blazify がアプリを見分けて、全曲を探します。</string>
     <string name="together_tagline">友達がどこにいても、同じ曲を同じ瞬間に聴けます。</string>
     <string name="together_your_name">あなたの名前</string>
     <string name="together_name_hint">ルームで友達に表示される名前です</string>

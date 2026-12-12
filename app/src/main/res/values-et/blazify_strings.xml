@@ -141,4 +141,22 @@
     <string name="whats_new_radio_player_desc">Uus pleieri kujundus: kaanepilt oma aknas, skaalanõel, mis järgib lugu, üks nupp esitamiseks ja pausiks ning teine helitugevuse jaoks.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Seitse pleierikujundust</annotation> valikus</string>
     <string name="whats_new_core_player_designs_desc">Klassikaline, Rõngas, Täiskaanepilt, Vinüülplaat, Kassett, Raadio ja Video Art, loo värvides.</string>
+    <string name="whats_new_import_title">Too esitusloendid <annotation type="accent">mis tahes rakendusest</annotation></string>
+    <string name="whats_new_import_desc">Kleebi link ühest neist: Spotify, Apple Music, YouTube Music, JioSaavn, Deezer või Gaana. Blazify tunneb rakenduse ära ja leiab iga loo.</string>
+    <string name="import_spotify_reading">Esitusloendi lugemine…</string>
+    <string name="import_spotify_done">Leiti %1$d lugu %2$d-st.</string>
+    <string name="import_spotify_missing">Ei leitud: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify jagab esitusloendist ainult esimesed 100 lugu, seega ülejäänuid ei imporditud.</string>
+    <string name="import_spotify_failed">Seda esitusloendit ei õnnestunud lugeda. Kontrolli linki ja et esitusloend oleks avalik.</string>
+    <string name="import_spotify_csv_tip">Kogu loendi jaoks ekspordi see CSV-failina (Exportify teeb seda sinu enda Spotify sisselogimisega), siis kasuta valikut Seadistused › Varukoopia ja taastamine › Impordi csv vormingus esitusloendeid.</string>
+    <string name="import_playlist_any">Kleebi esitusloendi link ühest neist: Spotify, Apple Music, YouTube Music, JioSaavn, Deezer või Gaana.</string>
+    <string name="import_playlist_paste">Kleebi link</string>
+    <string name="import_playlist_how">Ava teises rakenduses esitusloend, puuduta Jaga ja siis Kopeeri link. See peab olema avalik.</string>
+    <string name="import_playlist_found">Link teenusest %1$s. Toomiseks puuduta Impordi.</string>
+    <string name="import_playlist_unknown">See pole ühegi nende rakenduste esitusloendi ega albumi link.</string>
+    <string name="import_playlist_checked">%1$d/%2$d kontrollitud</string>
+    <string name="import_playlist_cut">%1$s jagab sellest loendist ainult esimesed %2$d lugu, seega ülejäänuid ei imporditud.</string>
+    <string name="import_playlist_other">Muud rakendused</string>
+    <string name="import_playlist_other_where">Ekspordi esitusloend sellest rakendusest CSV-failina (või mõne saidiga nagu TuneMyMusic), siis kasuta valikut Seadistused › Varukoopia ja taastamine › Impordi csv vormingus esitusloendeid.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music ja teised: ekspordi esitusloend CSV-failina ja vali see siit</string>
 </resources>

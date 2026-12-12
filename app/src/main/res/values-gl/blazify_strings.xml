@@ -1377,6 +1377,16 @@
     <string name="update_prompt_body">Hai novas funcións e correccións listas. A túa música e a túa biblioteca quedan tal como están.</string>
     <string name="update_prompt_update">Actualizar</string>
     <string name="import_spotify_csv_tip">Para a lista completa, expórtaa como ficheiro CSV (Exportify faino coa túa propia sesión de Spotify) e despois usa Axustes › Copia de seguridade e restauración › Importar unha lista de reprodución CSV.</string>
+    <string name="import_playlist_any">Pega a ligazón dunha lista de reprodución de Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ou Gaana.</string>
+    <string name="import_playlist_paste">Pegar a ligazón</string>
+    <string name="import_playlist_how">Na outra app, abre a lista, toca Compartir e despois Copiar ligazón. Ten que ser pública.</string>
+    <string name="import_playlist_found">Ligazón de %1$s. Toca Importar para traela.</string>
+    <string name="import_playlist_unknown">Esta non é unha ligazón de lista nin de álbum de ningunha destas apps.</string>
+    <string name="import_playlist_checked">%1$d de %2$d revisadas</string>
+    <string name="import_playlist_cut">%1$s só comparte as primeiras %2$d cancións desta lista, así que o resto non se importou.</string>
+    <string name="import_playlist_other">Outras apps</string>
+    <string name="import_playlist_other_where">Exporta a lista como ficheiro CSV desde esa app (ou cun sitio como TuneMyMusic) e despois usa Axustes › Copia de seguridade e restauración › Importar unha lista de reprodución CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music e outras: exporta a lista como ficheiro CSV e escóllea aquí</string>
     <string name="spatial_sound">Son 3D</string>
     <string name="spatial_sound_off">Desactivado</string>
     <string name="spatial_sound_surround">Envolvente</string>
@@ -1459,6 +1469,8 @@
     <string name="whats_new_core_video_art_desc">O propio vídeo da canción reprodúcese detrás do reprodutor, sen son e sincronizado.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Emite</annotation> na túa televisión</string>
     <string name="whats_new_core_cast_desc">Envía a música a un Chromecast ou Google TV desde o reprodutor.</string>
+    <string name="whats_new_import_title">Trae listas desde <annotation type="accent">calquera app</annotation></string>
+    <string name="whats_new_import_desc">Pega unha ligazón de Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ou Gaana. Blazify recoñece a app e atopa cada canción.</string>
     <string name="wrapped_msg_1_tease">Espero de verdade que non te decepciones...</string>
     <string name="wrapped_msg_1_reveal">Son **%d minutos**. Estás quentando?</string>
     <string name="wrapped_msg_2_tease">Tanteando o terreo, non?</string>

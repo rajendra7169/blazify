@@ -1367,6 +1367,16 @@
     <string name="update_prompt_body">Nieuwe functies en verbeteringen staan klaar. Je muziek en bibliotheek blijven precies zoals ze zijn.</string>
     <string name="update_prompt_update">Bijwerken</string>
     <string name="import_spotify_csv_tip">Voor de hele lijst exporteer je die als CSV-bestand (Exportify doet dat met je eigen Spotify-login) en gebruik je daarna Instellingen › Back-up en herstel › CSV-afspeellijst importeren.</string>
+    <string name="import_playlist_any">Plak een afspeellijstlink uit Spotify, Apple Music, YouTube Music, JioSaavn, Deezer of Gaana.</string>
+    <string name="import_playlist_paste">Link plakken</string>
+    <string name="import_playlist_how">Open de afspeellijst in de andere app, tik op Delen en dan op Link kopiëren. Hij moet openbaar zijn.</string>
+    <string name="import_playlist_found">Link uit %1$s. Tik op Importeren om hem over te zetten.</string>
+    <string name="import_playlist_unknown">Dit is geen afspeellijst- of albumlink uit een van deze apps.</string>
+    <string name="import_playlist_checked">%1$d van %2$d gecontroleerd</string>
+    <string name="import_playlist_cut">%1$s deelt alleen de eerste %2$d nummers van deze lijst, dus alles daarna is niet geïmporteerd.</string>
+    <string name="import_playlist_other">Andere apps</string>
+    <string name="import_playlist_other_where">Exporteer de afspeellijst als CSV-bestand uit die app (of via een site als TuneMyMusic) en gebruik daarna Instellingen › Back-up en herstel › CSV-afspeellijst importeren.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music en andere: exporteer de afspeellijst als CSV-bestand en kies hem hier</string>
     <string name="spatial_sound">3D-geluid</string>
     <string name="spatial_sound_off">Uit</string>
     <string name="spatial_sound_surround">Surround</string>
@@ -1454,6 +1464,8 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Een <annotation type="accent">ouderwetse radio</annotation> speelt je nummers</string>
     <string name="whats_new_radio_player_desc">Een nieuw spelerontwerp: de hoes in het venster, een afstemnaald die het nummer volgt, één knop voor afspelen en pauzeren en één voor het volume.</string>
+    <string name="whats_new_import_title">Haal afspeellijsten uit <annotation type="accent">elke app</annotation></string>
+    <string name="whats_new_import_desc">Plak een link uit Spotify, Apple Music, YouTube Music, JioSaavn, Deezer of Gaana. Blazify herkent de app en vindt elk nummer.</string>
     <string name="together_tagline">Hoor hetzelfde nummer op hetzelfde moment als je vrienden, waar ze ook zijn.</string>
     <string name="together_your_name">Je naam</string>
     <string name="together_name_hint">Vrienden zien deze naam in de kamer</string>

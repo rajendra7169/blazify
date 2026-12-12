@@ -1367,6 +1367,16 @@
     <string name="update_prompt_body">নতুন ফিচার ও সমাধান তৈরি। আপনার গান ও লাইব্রেরি যেমন আছে তেমনই থাকবে।</string>
     <string name="update_prompt_update">আপডেট</string>
     <string name="import_spotify_csv_tip">পুরো লিস্টের জন্য এটি CSV ফাইল হিসেবে এক্সপোর্ট করুন (Exportify আপনার নিজের Spotify সাইন-ইন দিয়ে এটি করে), তারপর সেটিংস › ব্যাকআপ এবং রিস্টোর › একটি CSV প্লেলিস্ট ইম্পোর্ট করুন ব্যবহার করুন।</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer বা Gaana থেকে একটি প্লেলিস্টের লিংক পেস্ট করুন।</string>
+    <string name="import_playlist_paste">লিংক পেস্ট করুন</string>
+    <string name="import_playlist_how">অন্য অ্যাপে প্লেলিস্টটি খুলুন, শেয়ার ট্যাপ করুন, তারপর লিংক কপি করুন। এটি পাবলিক হতে হবে।</string>
+    <string name="import_playlist_found">%1$s থেকে লিংক। আনতে ইমপোর্ট ট্যাপ করুন।</string>
+    <string name="import_playlist_unknown">এটি এই অ্যাপগুলোর কোনোটির প্লেলিস্ট বা অ্যালবামের লিংক নয়।</string>
+    <string name="import_playlist_checked">%2$dটির মধ্যে %1$dটি দেখা হয়েছে</string>
+    <string name="import_playlist_cut">%1$s এই লিস্টের শুধু প্রথম %2$dটি গান শেয়ার করে, তাই এর পরের গানগুলো ইমপোর্ট হয়নি।</string>
+    <string name="import_playlist_other">অন্যান্য অ্যাপ</string>
+    <string name="import_playlist_other_where">সেই অ্যাপ থেকে (বা TuneMyMusic-এর মতো সাইট থেকে) প্লেলিস্টটি CSV ফাইল হিসেবে এক্সপোর্ট করুন, তারপর সেটিংস › ব্যাকআপ এবং রিস্টোর › একটি CSV প্লেলিস্ট ইম্পোর্ট করুন ব্যবহার করুন।</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music এবং অন্যান্য: প্লেলিস্টটি CSV ফাইল হিসেবে এক্সপোর্ট করে এখানে বেছে নিন</string>
     <string name="spatial_sound">3D সাউন্ড</string>
     <string name="spatial_sound_off">বন্ধ</string>
     <string name="spatial_sound_surround">সারাউন্ড</string>
@@ -1454,6 +1464,8 @@
     <string name="player_design_radio">রেডিও</string>
     <string name="whats_new_radio_player_title">আপনার গান বাজায় একটি <annotation type="accent">পুরোনো দিনের রেডিও</annotation></string>
     <string name="whats_new_radio_player_desc">নতুন প্লেয়ার ডিজাইন: জানালায় কভার, গানের সঙ্গে এগোয় ডায়ালের কাঁটা, একটি নব চালানো ও পজের জন্য আর একটি ভলিউমের জন্য।</string>
+    <string name="whats_new_import_title"><annotation type="accent">যেকোনো অ্যাপ</annotation> থেকে প্লেলিস্ট আনুন</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer বা Gaana থেকে একটি লিংক পেস্ট করুন। Blazify অ্যাপটি চিনে নেয় আর প্রতিটি গান খুঁজে দেয়।</string>
     <string name="together_tagline">বন্ধুরা যেখানেই থাকুক, একই মুহূর্তে একই গান শুনুন।</string>
     <string name="together_your_name">আপনার নাম</string>
     <string name="together_name_hint">রুমে বন্ধুরা এই নামটি দেখবে</string>

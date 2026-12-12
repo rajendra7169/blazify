@@ -1373,6 +1373,16 @@
     <string name="update_prompt_body">Новите функции и поправки са готови. Музиката и библиотеката ви остават точно каквито са.</string>
     <string name="update_prompt_update">Актуализирай</string>
     <string name="import_spotify_csv_tip">За целия списък го експортирайте като CSV файл (Exportify го прави с вашия собствен вход в Spotify), след това използвайте Настройки › Резервно копие и възстановяване › Импортиране на CSV плейлист.</string>
+    <string name="import_playlist_any">Поставете линк към плейлист от Spotify, Apple Music, YouTube Music, JioSaavn, Deezer или Gaana.</string>
+    <string name="import_playlist_paste">Поставете линка</string>
+    <string name="import_playlist_how">В другото приложение отворете плейлиста, докоснете „Споделяне“, след това „Копиране на линка“. Трябва да е публичен.</string>
+    <string name="import_playlist_found">Линк от %1$s. Докоснете „Импортирай“, за да го пренесете.</string>
+    <string name="import_playlist_unknown">Това не е линк към плейлист или албум от някое от тези приложения.</string>
+    <string name="import_playlist_checked">Проверени %1$d от %2$d</string>
+    <string name="import_playlist_cut">%1$s споделя само първите %2$d песни от този списък, така че всичко след тях не е импортирано.</string>
+    <string name="import_playlist_other">Други приложения</string>
+    <string name="import_playlist_other_where">Експортирайте плейлиста като CSV файл от това приложение (или от сайт като TuneMyMusic), след това използвайте Настройки › Резервно копие и възстановяване › Импортиране на CSV плейлист.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music и други: експортирайте плейлиста като CSV файл и го изберете тук</string>
     <string name="spatial_sound">3D звук</string>
     <string name="spatial_sound_off">Изкл.</string>
     <string name="spatial_sound_surround">Съраунд</string>
@@ -1455,6 +1465,8 @@
     <string name="whats_new_core_video_art_desc">Собственият клип на песента върви зад плейъра, без звук и в синхрон.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Предавайте</annotation> към телевизора си</string>
     <string name="whats_new_core_cast_desc">Изпратете музиката към Chromecast или Google TV от плейъра.</string>
+    <string name="whats_new_import_title">Пренесете плейлисти от <annotation type="accent">всяко приложение</annotation></string>
+    <string name="whats_new_import_desc">Поставете линк от Spotify, Apple Music, YouTube Music, JioSaavn, Deezer или Gaana. Blazify разпознава приложението и намира всяка песен.</string>
     <string name="wrapped_msg_1_tease">Наистина се надявам да не сте разочаровани...</string>
     <string name="wrapped_msg_1_reveal">Това са **%d минути**. Само загрявате ли?</string>
     <string name="wrapped_msg_2_tease">Опипвате почвата, а?</string>

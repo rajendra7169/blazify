@@ -1350,6 +1350,16 @@
     <string name="star_prompt_title_short">喜歡 Blazify 嗎？</string>
     <string name="star_prompt_body_short">在 GitHub 上給顆星，能幫更多人發現它。免費，無廣告。</string>
     <string name="import_spotify_csv_tip">要匯入完整清單，請先匯出為 CSV 檔（Exportify 可用你自己的 Spotify 登入完成），然後使用 設定 › 備份與還原 › 匯入 CSV 播放清單。</string>
+    <string name="import_playlist_any">貼上來自 Spotify、Apple Music、YouTube Music、JioSaavn、Deezer 或 Gaana 的播放清單連結。</string>
+    <string name="import_playlist_paste">貼上連結</string>
+    <string name="import_playlist_how">在另一個 App 開啟播放清單，輕觸「分享」，再輕觸「複製連結」。播放清單必須設為公開。</string>
+    <string name="import_playlist_found">來自 %1$s 的連結。輕觸「匯入」即可搬過來。</string>
+    <string name="import_playlist_unknown">這不是這些 App 的播放清單或專輯連結。</string>
+    <string name="import_playlist_checked">已檢查 %1$d / %2$d</string>
+    <string name="import_playlist_cut">%1$s 只會分享此清單的前 %2$d 首歌曲，之後的歌曲沒有匯入。</string>
+    <string name="import_playlist_other">其他 App</string>
+    <string name="import_playlist_other_where">在該 App 中（或透過 TuneMyMusic 等網站）將播放清單匯出為 CSV 檔，然後使用 設定 › 備份與還原 › 匯入 CSV 播放清單。</string>
+    <string name="import_playlist_other_desc">Tidal、Amazon Music 等：將播放清單匯出為 CSV 檔，然後在這裡選擇</string>
     <string name="festival_greeting_halloween">萬聖節快樂</string>
     <string name="star_prompt_already">已經給過星星了</string>
     <string name="update_prompt_title">Blazify %s 來了</string>
@@ -1442,6 +1452,8 @@
     <string name="player_design_radio">收音機</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">復古收音機</annotation>為你播放歌曲</string>
     <string name="whats_new_radio_player_desc">全新播放器樣式：封面嵌在視窗中，調頻指針隨歌曲移動，一個旋鈕用來播放和暫停，另一個用來調整音量。</string>
+    <string name="whats_new_import_title">從<annotation type="accent">任何 App</annotation>匯入播放清單</string>
+    <string name="whats_new_import_desc">貼上來自 Spotify、Apple Music、YouTube Music、JioSaavn、Deezer 或 Gaana 的連結。Blazify 會辨識 App 並找到每一首歌。</string>
     <string name="together_tagline">無論朋友身在何處，都能和他們在同一刻聽同一首歌。</string>
     <string name="together_your_name">您的名稱</string>
     <string name="together_name_hint">朋友會在房間中看到這個名稱</string>

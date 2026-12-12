@@ -1353,6 +1353,16 @@
     <string name="update_prompt_body">ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਅਤੇ ਸੁਧਾਰ ਤਿਆਰ ਹਨ। ਤੁਹਾਡਾ ਸੰਗੀਤ ਅਤੇ ਲਾਇਬ੍ਰੇਰੀ ਬਿਲਕੁਲ ਉਵੇਂ ਹੀ ਰਹਿਣਗੇ।</string>
     <string name="update_prompt_update">ਅੱਪਡੇਟ ਕਰੋ</string>
     <string name="import_spotify_csv_tip">ਪੂਰੀ ਸੂਚੀ ਲਈ, ਇਸ ਨੂੰ CSV ਫਾਈਲ ਵਜੋਂ ਐਕਸਪੋਰਟ ਕਰੋ (Exportify ਇਹ ਤੁਹਾਡੇ ਆਪਣੇ Spotify ਸਾਈਨ-ਇਨ ਨਾਲ ਕਰਦਾ ਹੈ), ਫਿਰ ਸੈਟਿੰਗਾਂ › ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ › CSV ਪਲੇਲਿਸਟ ਇੰਪੋਰਟ ਕਰੋ ਵਰਤੋ।</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ਜਾਂ Gaana ਤੋਂ ਪਲੇਲਿਸਟ ਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।</string>
+    <string name="import_playlist_paste">ਲਿੰਕ ਪੇਸਟ ਕਰੋ</string>
+    <string name="import_playlist_how">ਦੂਜੀ ਐਪ ਵਿੱਚ ਪਲੇਲਿਸਟ ਖੋਲ੍ਹੋ, ਸਾਂਝਾ ਕਰੋ ’ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ ਲਿੰਕ ਕਾਪੀ ਕਰੋ। ਇਹ ਜਨਤਕ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="import_playlist_found">%1$s ਦਾ ਲਿੰਕ। ਲਿਆਉਣ ਲਈ ਇੰਪੋਰਟ ਕਰੋ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="import_playlist_unknown">ਇਹ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਐਪ ਦੀ ਪਲੇਲਿਸਟ ਜਾਂ ਐਲਬਮ ਦਾ ਲਿੰਕ ਨਹੀਂ ਹੈ।</string>
+    <string name="import_playlist_checked">%2$d ਵਿੱਚੋਂ %1$d ਜਾਂਚੇ ਗਏ</string>
+    <string name="import_playlist_cut">%1$s ਇਸ ਸੂਚੀ ਦੇ ਸਿਰਫ਼ ਪਹਿਲੇ %2$d ਗੀਤ ਸਾਂਝੇ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਉਸ ਤੋਂ ਬਾਅਦ ਵਾਲੇ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋਏ।</string>
+    <string name="import_playlist_other">ਹੋਰ ਐਪਾਂ</string>
+    <string name="import_playlist_other_where">ਉਸ ਐਪ ਤੋਂ (ਜਾਂ TuneMyMusic ਵਰਗੀ ਸਾਈਟ ਤੋਂ) ਪਲੇਲਿਸਟ ਨੂੰ CSV ਫਾਈਲ ਵਜੋਂ ਐਕਸਪੋਰਟ ਕਰੋ, ਫਿਰ ਸੈਟਿੰਗਾਂ › ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ › CSV ਪਲੇਲਿਸਟ ਇੰਪੋਰਟ ਕਰੋ ਵਰਤੋ।</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music ਅਤੇ ਹੋਰ: ਪਲੇਲਿਸਟ ਨੂੰ CSV ਫਾਈਲ ਵਜੋਂ ਐਕਸਪੋਰਟ ਕਰੋ ਅਤੇ ਇੱਥੇ ਚੁਣੋ</string>
     <string name="spatial_sound">3D ਆਵਾਜ਼</string>
     <string name="spatial_sound_off">ਬੰਦ</string>
     <string name="spatial_sound_surround">ਸਰਾਊਂਡ</string>
@@ -1439,6 +1449,8 @@
     <string name="whats_new_core_video_art_desc">ਗੀਤ ਦਾ ਆਪਣਾ ਵੀਡੀਓ ਪਲੇਅਰ ਦੇ ਪਿੱਛੇ, ਬਿਨਾਂ ਆਵਾਜ਼ ਅਤੇ ਤਾਲ ਨਾਲ ਚੱਲਦਾ ਹੈ।</string>
     <string name="whats_new_core_cast_title">ਆਪਣੇ TV ’ਤੇ <annotation type="accent">ਕਾਸਟ ਕਰੋ</annotation></string>
     <string name="whats_new_core_cast_desc">ਪਲੇਅਰ ਤੋਂ ਸੰਗੀਤ ਨੂੰ Chromecast ਜਾਂ Google TV ’ਤੇ ਭੇਜੋ।</string>
+    <string name="whats_new_import_title"><annotation type="accent">ਕਿਸੇ ਵੀ ਐਪ</annotation> ਤੋਂ ਪਲੇਲਿਸਟਾਂ ਲਿਆਓ</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ਜਾਂ Gaana ਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ। Blazify ਐਪ ਨੂੰ ਪਛਾਣ ਲੈਂਦਾ ਹੈ ਅਤੇ ਹਰ ਗੀਤ ਲੱਭ ਲੈਂਦਾ ਹੈ।</string>
     <string name="wrapped_msg_1_tease">ਮੈਨੂੰ ਸੱਚਮੁੱਚ ਉਮੀਦ ਹੈ ਕਿ ਤੁਸੀਂ ਨਿਰਾਸ਼ ਨਹੀਂ ਹੋ...</string>
     <string name="wrapped_msg_1_reveal">ਇਹ **%d ਮਿੰਟ** ਹਨ। ਹਾਲੇ ਤਾਂ ਸ਼ੁਰੂਆਤ ਹੈ?</string>
     <string name="wrapped_msg_2_tease">ਪਾਣੀ ਪਰਖ ਰਹੇ ਹੋ, ਹੈ ਨਾ?</string>

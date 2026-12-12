@@ -1350,6 +1350,16 @@
     <string name="star_prompt_title_short">Suka Blazify?</string>
     <string name="star_prompt_body_short">Bintang di GitHub membantu orang lain menemukannya. Gratis, tanpa iklan.</string>
     <string name="import_spotify_csv_tip">Untuk seluruh daftar, ekspor sebagai file CSV (Exportify melakukannya dengan login Spotify milikmu), lalu buka Setelan › Cadangkan dan pulihkan › Impor playlist CSV.</string>
+    <string name="import_playlist_any">Tempel link playlist dari Spotify, Apple Music, YouTube Music, JioSaavn, Deezer, atau Gaana.</string>
+    <string name="import_playlist_paste">Tempel link</string>
+    <string name="import_playlist_how">Di aplikasi lain, buka playlist, ketuk Bagikan, lalu Salin link. Playlist harus publik.</string>
+    <string name="import_playlist_found">Link dari %1$s. Ketuk Impor untuk memindahkannya.</string>
+    <string name="import_playlist_unknown">Ini bukan link playlist atau album dari salah satu aplikasi ini.</string>
+    <string name="import_playlist_checked">%1$d dari %2$d dicek</string>
+    <string name="import_playlist_cut">%1$s hanya membagikan %2$d lagu pertama dari daftar ini, jadi lagu setelahnya tidak diimpor.</string>
+    <string name="import_playlist_other">Aplikasi lain</string>
+    <string name="import_playlist_other_where">Ekspor playlist sebagai file CSV dari aplikasi itu (atau situs seperti TuneMyMusic), lalu buka Setelan › Cadangkan dan pulihkan › Impor playlist CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music, dan lainnya: ekspor playlist sebagai file CSV lalu pilih di sini</string>
     <string name="festival_greeting_halloween">Selamat Halloween</string>
     <string name="star_prompt_already">Sudah diberi bintang</string>
     <string name="update_prompt_title">Blazify %s sudah hadir</string>
@@ -1442,6 +1452,8 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">Radio antik</annotation> memutar lagu Anda</string>
     <string name="whats_new_radio_player_desc">Desain pemutar baru: sampul di jendelanya, jarum penunjuk yang mengikuti lagu, satu kenop untuk memutar dan menjeda, satu lagi untuk volume.</string>
+    <string name="whats_new_import_title">Bawa playlist dari <annotation type="accent">aplikasi apa pun</annotation></string>
+    <string name="whats_new_import_desc">Tempel link dari Spotify, Apple Music, YouTube Music, JioSaavn, Deezer, atau Gaana. Blazify mengenali aplikasinya dan menemukan setiap lagu.</string>
     <string name="together_tagline">Dengarkan lagu yang sama di detik yang sama dengan teman-teman Anda, di mana pun mereka berada.</string>
     <string name="together_your_name">Nama Anda</string>
     <string name="together_name_hint">Teman akan melihat nama ini di ruangan</string>

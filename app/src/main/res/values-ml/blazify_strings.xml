@@ -1353,6 +1353,16 @@
     <string name="update_prompt_body">പുതിയ ഫീച്ചറുകളും പരിഹാരങ്ങളും തയ്യാർ. നിങ്ങളുടെ സംഗീതവും ലൈബ്രറിയും അതേപടി നിലനിൽക്കും.</string>
     <string name="update_prompt_update">അപ്‌ഡേറ്റ് ചെയ്യുക</string>
     <string name="import_spotify_csv_tip">മുഴുവൻ ലിസ്റ്റിനും, അത് ഒരു CSV ഫയലായി എക്സ്പോർട്ട് ചെയ്യുക (നിങ്ങളുടെ സ്വന്തം Spotify സൈൻ ഇൻ ഉപയോഗിച്ച് Exportify ഇത് ചെയ്യും), എന്നിട്ട് ക്രമീകരണങ്ങൾ › ബാക്കപ്പും വീണ്ടെടുക്കലും › ഒരു CSV പ്ലേലിസ്റ്റ് ഇമ്പോർട്ട് ചെയ്യുക ഉപയോഗിക്കുക.</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer അല്ലെങ്കിൽ Gaana എന്നിവയിൽ നിന്നുള്ള ഒരു പ്ലേലിസ്റ്റ് ലിങ്ക് പേസ്റ്റ് ചെയ്യുക.</string>
+    <string name="import_playlist_paste">ലിങ്ക് പേസ്റ്റ് ചെയ്യുക</string>
+    <string name="import_playlist_how">മറ്റേ ആപ്പിൽ പ്ലേലിസ്റ്റ് തുറന്ന്, Share ടാപ്പ് ചെയ്ത്, Copy link അമർത്തുക. അത് പബ്ലിക് ആയിരിക്കണം.</string>
+    <string name="import_playlist_found">%1$s ലിങ്ക്. കൊണ്ടുവരാൻ ഇമ്പോർട്ട് ടാപ്പ് ചെയ്യുക.</string>
+    <string name="import_playlist_unknown">ഇത് ഈ ആപ്പുകളിൽ ഒന്നിന്റെയും പ്ലേലിസ്റ്റ് അല്ലെങ്കിൽ ആൽബം ലിങ്ക് അല്ല.</string>
+    <string name="import_playlist_checked">%2$d-ൽ %1$d പരിശോധിച്ചു</string>
+    <string name="import_playlist_cut">%1$s ഈ ലിസ്റ്റിലെ ആദ്യ %2$d പാട്ടുകൾ മാത്രമേ പങ്കിടൂ, അതിനാൽ അതിനു ശേഷമുള്ളവ ഇമ്പോർട്ട് ചെയ്തില്ല.</string>
+    <string name="import_playlist_other">മറ്റ് ആപ്പുകൾ</string>
+    <string name="import_playlist_other_where">ആ ആപ്പിൽ നിന്ന് (അല്ലെങ്കിൽ TuneMyMusic പോലുള്ള ഒരു സൈറ്റിൽ നിന്ന്) പ്ലേലിസ്റ്റ് ഒരു CSV ഫയലായി എക്സ്പോർട്ട് ചെയ്യുക, എന്നിട്ട് ക്രമീകരണങ്ങൾ › ബാക്കപ്പും വീണ്ടെടുക്കലും › ഒരു CSV പ്ലേലിസ്റ്റ് ഇമ്പോർട്ട് ചെയ്യുക ഉപയോഗിക്കുക.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music തുടങ്ങിയവ: പ്ലേലിസ്റ്റ് ഒരു CSV ഫയലായി എക്സ്പോർട്ട് ചെയ്ത് ഇവിടെ തിരഞ്ഞെടുക്കുക</string>
     <string name="spatial_sound">3D ശബ്ദം</string>
     <string name="spatial_sound_off">ഓഫ്</string>
     <string name="spatial_sound_surround">സറൗണ്ട്</string>
@@ -1439,6 +1449,8 @@
     <string name="whats_new_core_video_art_desc">പാട്ടിന്റെ സ്വന്തം വീഡിയോ പ്ലെയറിന് പിന്നിൽ, മ്യൂട്ട് ചെയ്ത്, ഒരേ താളത്തിൽ പ്ലേ ചെയ്യുന്നു.</string>
     <string name="whats_new_core_cast_title">നിങ്ങളുടെ TV-യിലേക്ക് <annotation type="accent">കാസ്റ്റ് ചെയ്യുക</annotation></string>
     <string name="whats_new_core_cast_desc">പ്ലെയറിൽ നിന്ന് സംഗീതം ഒരു Chromecast-ലേക്കോ Google TV-യിലേക്കോ അയയ്ക്കുക.</string>
+    <string name="whats_new_import_title"><annotation type="accent">ഏത് ആപ്പിൽ</annotation> നിന്നും പ്ലേലിസ്റ്റുകൾ കൊണ്ടുവരാം</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer അല്ലെങ്കിൽ Gaana എന്നിവയിൽ നിന്നുള്ള ഒരു ലിങ്ക് പേസ്റ്റ് ചെയ്യുക. Blazify ആപ്പ് തിരിച്ചറിഞ്ഞ് എല്ലാ പാട്ടും കണ്ടെത്തും.</string>
     <string name="wrapped_msg_1_tease">നിങ്ങൾ നിരാശരാകില്ലെന്ന് ഞാൻ ശരിക്കും പ്രതീക്ഷിക്കുന്നു...</string>
     <string name="wrapped_msg_1_reveal">അത് **%d മിനിറ്റ്**. ഇപ്പോൾ തുടങ്ങിയതേയുള്ളോ?</string>
     <string name="wrapped_msg_2_tease">വെള്ളത്തിന്റെ ആഴം നോക്കുകയാണല്ലേ?</string>

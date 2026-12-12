@@ -1408,6 +1408,16 @@
     <string name="star_prompt_title_short">هل يعجبك Blazify؟</string>
     <string name="star_prompt_body_short">نجمة على GitHub تساعد الآخرين في العثور عليه. مجاني وبلا إعلانات.</string>
     <string name="import_spotify_csv_tip">للحصول على القائمة كاملة، صدّرها كملف CSV (يقوم Exportify بذلك عبر تسجيل دخولك إلى Spotify)، ثم استخدم الإعدادات › النسخ الاحتياطي والاستعادة › استيراد قائمة CSV.</string>
+    <string name="import_playlist_any">الصق رابط قائمة تشغيل من Spotify أو Apple Music أو YouTube Music أو JioSaavn أو Deezer أو Gaana.</string>
+    <string name="import_playlist_paste">الصق الرابط</string>
+    <string name="import_playlist_how">في التطبيق الآخر، افتح قائمة التشغيل، واضغط على مشاركة، ثم نسخ الرابط. يجب أن تكون عامة.</string>
+    <string name="import_playlist_found">رابط من %1$s. اضغط على استيراد لنقلها.</string>
+    <string name="import_playlist_unknown">هذا ليس رابط قائمة تشغيل أو ألبوم من أحد هذه التطبيقات.</string>
+    <string name="import_playlist_checked">تم فحص %1$d من %2$d</string>
+    <string name="import_playlist_cut">لا يشارك %1$s إلا أول %2$d أغنية من هذه القائمة، لذا لم يُستورد ما بعدها.</string>
+    <string name="import_playlist_other">تطبيقات أخرى</string>
+    <string name="import_playlist_other_where">صدّر قائمة التشغيل كملف CSV من ذلك التطبيق (أو من موقع مثل TuneMyMusic)، ثم استخدم الإعدادات › النسخ الاحتياطي والاستعادة › استيراد قائمة CSV.</string>
+    <string name="import_playlist_other_desc">Tidal وAmazon Music وغيرها: صدّر قائمة التشغيل كملف CSV واخترها هنا</string>
     <string name="festival_greeting_halloween">هالوين سعيد</string>
     <string name="star_prompt_already">أضفت نجمة بالفعل</string>
     <string name="update_prompt_title">وصل Blazify %s</string>
@@ -1500,6 +1510,8 @@
     <string name="player_design_radio">راديو</string>
     <string name="whats_new_radio_player_title"><annotation type="accent">راديو عتيق</annotation> يشغّل أغانيك</string>
     <string name="whats_new_radio_player_desc">تصميم جديد للمشغل: الغلاف في نافذته، وإبرة مؤشر تتبع الأغنية، ومقبض للتشغيل والإيقاف المؤقت وآخر لمستوى الصوت.</string>
+    <string name="whats_new_import_title">انقل قوائم التشغيل من <annotation type="accent">أي تطبيق</annotation></string>
+    <string name="whats_new_import_desc">الصق رابطًا من Spotify أو Apple Music أو YouTube Music أو JioSaavn أو Deezer أو Gaana. يتعرّف Blazify على التطبيق ويجد كل أغنية.</string>
     <string name="together_tagline">استمع إلى الأغنية نفسها في اللحظة نفسها مع أصدقائك، أينما كانوا.</string>
     <string name="together_your_name">اسمك</string>
     <string name="together_name_hint">يرى أصدقاؤك هذا الاسم في الغرفة</string>

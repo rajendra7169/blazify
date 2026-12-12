@@ -1361,6 +1361,16 @@
     <string name="update_prompt_body">Yeni funksiyalar və düzəlişlər hazırdır. Musiqiniz və kitabxananız olduğu kimi qalır.</string>
     <string name="update_prompt_update">Yenilə</string>
     <string name="import_spotify_csv_tip">Bütün siyahı üçün onu CSV faylı kimi ixrac edin (Exportify bunu sizin Spotify girişinizlə edir), sonra Ayarlar › Ehtiyat nüsxə və bərpa › CSV pleylisti idxal et bölməsindən istifadə edin.</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer və ya Gaana tətbiqindən pleylist linkini yapışdırın.</string>
+    <string name="import_playlist_paste">Linki yapışdırın</string>
+    <string name="import_playlist_how">Digər tətbiqdə pleylisti açın, Paylaş, sonra Linki kopyala düyməsinə toxunun. Pleylist açıq olmalıdır.</string>
+    <string name="import_playlist_found">Link: %1$s. Köçürmək üçün İdxal et düyməsinə toxunun.</string>
+    <string name="import_playlist_unknown">Bu, həmin tətbiqlərdən heç birinin pleylist və ya albom linki deyil.</string>
+    <string name="import_playlist_checked">%1$d / %2$d yoxlanıldı</string>
+    <string name="import_playlist_cut">%1$s bu siyahının yalnız ilk %2$d mahnısını paylaşır, ona görə ondan sonrakılar idxal edilmədi.</string>
+    <string name="import_playlist_other">Digər tətbiqlər</string>
+    <string name="import_playlist_other_where">Pleylisti həmin tətbiqdən (və ya TuneMyMusic kimi saytdan) CSV faylı kimi ixrac edin, sonra Ayarlar › Ehtiyat nüsxə və bərpa › CSV pleylisti idxal et bölməsindən istifadə edin.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music və digərləri: pleylisti CSV faylı kimi ixrac edin və burada seçin</string>
     <string name="spatial_sound">3D səs</string>
     <string name="spatial_sound_off">Söndürülüb</string>
     <string name="spatial_sound_surround">Əhatəli səs</string>
@@ -1443,6 +1453,8 @@
     <string name="whats_new_core_video_art_desc">Mahnının öz videosu pleyerin arxasında səssiz və sinxron oxunur.</string>
     <string name="whats_new_core_cast_title">Televizorunuza <annotation type="accent">ötürün</annotation></string>
     <string name="whats_new_core_cast_desc">Musiqini pleyerdən Chromecast və ya Google TV-yə göndərin.</string>
+    <string name="whats_new_import_title">Pleylistləri <annotation type="accent">istənilən tətbiqdən</annotation> gətirin</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer və ya Gaana linkini yapışdırın. Blazify tətbiqi tanıyır və hər mahnını tapır.</string>
     <string name="wrapped_msg_1_tease">Ümid edirəm, məyus olmamısınız...</string>
     <string name="wrapped_msg_1_reveal">Cəmi **%d dəqiqə**. Hələ isinirsiniz?</string>
     <string name="wrapped_msg_2_tease">Suyu yoxlayırsınız, deyəsən?</string>

@@ -271,4 +271,22 @@
     <string name="whats_new_radio_player_desc">Nov videz predvajalnika: naslovnica v okencu, kazalec skale, ki sledi skladbi, en gumb za predvajanje in premor ter drugi za glasnost.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Sedem videzov predvajalnika</annotation> na izbiro</string>
     <string name="whats_new_core_player_designs_desc">Klasični, Obroč, Cela naslovnica, Plošča, Kaseta, Radio in Video Art, v barvah skladbe.</string>
+    <string name="whats_new_import_title">Prenesite sezname predvajanja iz <annotation type="accent">katere koli aplikacije</annotation></string>
+    <string name="whats_new_import_desc">Prilepite povezavo iz aplikacije Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ali Gaana. Blazify prepozna aplikacijo in najde vsako skladbo.</string>
+    <string name="import_spotify_reading">Branje seznama predvajanja…</string>
+    <string name="import_spotify_done">Najdenih %1$d od %2$d skladb.</string>
+    <string name="import_spotify_missing">Ni najdeno: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify deli le prvih 100 skladb seznama predvajanja, zato preostale niso bile uvožene.</string>
+    <string name="import_spotify_failed">Tega seznama predvajanja ni bilo mogoče prebrati. Preverite povezavo in ali je seznam javen.</string>
+    <string name="import_spotify_csv_tip">Za celoten seznam ga izvozite kot datoteko CSV (Exportify to naredi z vašo prijavo v Spotify), nato uporabite Nastavitve › Varnostno kopiranje in obnovitev › Uvoz seznamov predvajanja \"csv\".</string>
+    <string name="import_playlist_any">Prilepite povezavo do seznama predvajanja iz aplikacije Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ali Gaana.</string>
+    <string name="import_playlist_paste">Prilepite povezavo</string>
+    <string name="import_playlist_how">V drugi aplikaciji odprite seznam predvajanja, tapnite Deli in nato Kopiraj povezavo. Biti mora javen.</string>
+    <string name="import_playlist_found">Povezava iz aplikacije %1$s. Tapnite Uvozi, da ga prenesete.</string>
+    <string name="import_playlist_unknown">To ni povezava do seznama predvajanja ali albuma iz nobene od teh aplikacij.</string>
+    <string name="import_playlist_checked">Preverjeno %1$d od %2$d</string>
+    <string name="import_playlist_cut">%1$s deli le prvih %2$d skladb tega seznama, zato preostale niso bile uvožene.</string>
+    <string name="import_playlist_other">Druge aplikacije</string>
+    <string name="import_playlist_other_where">Seznam predvajanja izvozite kot datoteko CSV iz te aplikacije (ali prek spletnega mesta, kot je TuneMyMusic), nato uporabite Nastavitve › Varnostno kopiranje in obnovitev › Uvoz seznamov predvajanja \"csv\".</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music in drugi: seznam predvajanja izvozite kot datoteko CSV in ga izberite tukaj</string>
 </resources>

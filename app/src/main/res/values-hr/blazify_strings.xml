@@ -1367,6 +1367,16 @@
     <string name="update_prompt_body">Nove značajke i ispravci su spremni. Vaša glazba i zbirka ostaju točno onakve kakve jesu.</string>
     <string name="update_prompt_update">Ažuriraj</string>
     <string name="import_spotify_csv_tip">Za cijeli popis izvezite ga kao CSV datoteku (Exportify to radi uz vašu Spotify prijavu), a zatim upotrijebite Postavke › Sigurnosna kopija i obnova › Uvezi CSV playlistu.</string>
+    <string name="import_playlist_any">Zalijepite vezu playliste iz aplikacije Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ili Gaana.</string>
+    <string name="import_playlist_paste">Zalijepite vezu</string>
+    <string name="import_playlist_how">U drugoj aplikaciji otvorite playlistu, dodirnite Podijeli pa Kopiraj vezu. Mora biti javna.</string>
+    <string name="import_playlist_found">Veza iz aplikacije %1$s. Dodirnite Uvezi da je prenesete.</string>
+    <string name="import_playlist_unknown">Ovo nije veza playliste ili albuma ni iz jedne od ovih aplikacija.</string>
+    <string name="import_playlist_checked">Provjereno %1$d od %2$d</string>
+    <string name="import_playlist_cut">%1$s dijeli samo prvih %2$d pjesama ovog popisa, pa ostatak nije uvezen.</string>
+    <string name="import_playlist_other">Druge aplikacije</string>
+    <string name="import_playlist_other_where">Izvezite playlistu kao CSV datoteku iz te aplikacije (ili putem stranice kao što je TuneMyMusic), a zatim upotrijebite Postavke › Sigurnosna kopija i obnova › Uvezi CSV playlistu.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music i druge: izvezite playlistu kao CSV datoteku i odaberite je ovdje</string>
     <string name="spatial_sound">3D zvuk</string>
     <string name="spatial_sound_off">Isključeno</string>
     <string name="spatial_sound_surround">Surround</string>
@@ -1449,6 +1459,8 @@
     <string name="whats_new_core_video_art_desc">Spot pjesme svira iza reproduktora, bez zvuka i usklađeno.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Emitirajte</annotation> na televizor</string>
     <string name="whats_new_core_cast_desc">Pošaljite glazbu na Chromecast ili Google TV iz reproduktora.</string>
+    <string name="whats_new_import_title">Prenesite playliste iz <annotation type="accent">bilo koje aplikacije</annotation></string>
+    <string name="whats_new_import_desc">Zalijepite vezu iz aplikacije Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ili Gaana. Blazify prepoznaje aplikaciju i pronalazi svaku pjesmu.</string>
     <string name="wrapped_msg_1_tease">Stvarno se nadam da nećete biti razočarani...</string>
     <string name="wrapped_msg_1_reveal">To je **%d minuta**. Tek se zagrijavate?</string>
     <string name="wrapped_msg_2_tease">Tek ispitujete teren, ha?</string>

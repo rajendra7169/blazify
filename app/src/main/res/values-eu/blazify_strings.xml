@@ -528,4 +528,22 @@
     <string name="whats_new_radio_player_desc">Erreproduzitzailearen diseinu berria: estalkia bere leihoan, abestiari jarraitzen dion orratz bat, botoi bat erreproduzitu eta pausatzeko eta beste bat bolumenerako.</string>
     <string name="whats_new_core_player_designs_title">Aukeratzeko <annotation type="accent">zazpi erreproduzitzaile-diseinu</annotation></string>
     <string name="whats_new_core_player_designs_desc">Klasikoa, Eraztuna, Estalki osoa, Diskoa, Kasetea, Irratia eta Video Art, abestiaren koloreekin.</string>
+    <string name="whats_new_import_title">Ekarri zerrendak <annotation type="accent">edozein aplikaziotatik</annotation></string>
+    <string name="whats_new_import_desc">Itsatsi Spotify, Apple Music, YouTube Music, JioSaavn, Deezer edo Gaana esteka bat. Blazifyk aplikazioa ezagutzen du eta abesti guztiak aurkitzen ditu.</string>
+    <string name="import_spotify_reading">Zerrenda irakurtzen…</string>
+    <string name="import_spotify_done">%2$d abestitatik %1$d aurkitu dira.</string>
+    <string name="import_spotify_missing">Ez da aurkitu: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotifyk zerrenda baten lehen 100 abestiak bakarrik partekatzen ditu, beraz ondorengoak ez dira inportatu.</string>
+    <string name="import_spotify_failed">Ezin izan da zerrenda hori irakurri. Egiaztatu esteka, eta zerrenda publikoa dela.</string>
+    <string name="import_spotify_csv_tip">Zerrenda osorako, esportatu CSV fitxategi gisa (Exportifyk zure Spotify saioarekin egiten du), eta erabili Ezarpenak › Babeskopia eta leheneratzea › CSV zerrenda gehitu.</string>
+    <string name="import_playlist_any">Itsatsi Spotify, Apple Music, YouTube Music, JioSaavn, Deezer edo Gaana zerrenda baten esteka.</string>
+    <string name="import_playlist_paste">Itsatsi esteka</string>
+    <string name="import_playlist_how">Beste aplikazioan, ireki zerrenda, sakatu Partekatu eta gero Kopiatu esteka. Publikoa izan behar du.</string>
+    <string name="import_playlist_found">%1$s esteka. Sakatu Inportatu ekartzeko.</string>
+    <string name="import_playlist_unknown">Hau ez da aplikazio hauetako baten zerrenda edo albumaren esteka.</string>
+    <string name="import_playlist_checked">%1$d / %2$d egiaztatuta</string>
+    <string name="import_playlist_cut">%1$s zerbitzuak zerrenda honen lehen %2$d abestiak bakarrik partekatzen ditu, beraz ondorengoak ez dira inportatu.</string>
+    <string name="import_playlist_other">Beste aplikazio batzuk</string>
+    <string name="import_playlist_other_where">Esportatu zerrenda CSV fitxategi gisa aplikazio horretatik (edo TuneMyMusic bezalako gune batetik), eta erabili Ezarpenak › Babeskopia eta leheneratzea › CSV zerrenda gehitu.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music eta beste batzuk: esportatu zerrenda CSV fitxategi gisa eta aukeratu hemen</string>
 </resources>

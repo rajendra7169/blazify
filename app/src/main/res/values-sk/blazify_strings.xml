@@ -1381,6 +1381,16 @@
     <string name="update_prompt_body">Nové funkcie a opravy sú pripravené. Vaša hudba a knižnica zostanú presne také, aké sú.</string>
     <string name="update_prompt_update">Aktualizovať</string>
     <string name="import_spotify_csv_tip">Ak chcete celý zoznam, exportujte ho ako súbor CSV (Exportify to urobí s vaším vlastným prihlásením do Spotify) a potom použite Nastavenia › Zálohovanie a obnovenie › Importovať playlist CSV.</string>
+    <string name="import_playlist_any">Vložte odkaz na playlist zo Spotify, Apple Music, YouTube Music, JioSaavn, Deezer alebo Gaana.</string>
+    <string name="import_playlist_paste">Vložiť odkaz</string>
+    <string name="import_playlist_how">V druhej aplikácii otvorte playlist, klepnite na Zdieľať a potom na Kopírovať odkaz. Musí byť verejný.</string>
+    <string name="import_playlist_found">Odkaz z aplikácie %1$s. Klepnutím na Importovať ho prenesiete.</string>
+    <string name="import_playlist_unknown">Toto nie je odkaz na playlist ani album zo žiadnej z týchto aplikácií.</string>
+    <string name="import_playlist_checked">Skontrolované %1$d z %2$d</string>
+    <string name="import_playlist_cut">%1$s zdieľa iba prvých %2$d skladieb tohto zoznamu, takže zvyšok sa neimportoval.</string>
+    <string name="import_playlist_other">Ďalšie aplikácie</string>
+    <string name="import_playlist_other_where">Exportujte playlist z tej aplikácie ako súbor CSV (alebo cez web ako TuneMyMusic) a potom použite Nastavenia › Zálohovanie a obnovenie › Importovať playlist CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music a ďalšie: exportujte playlist ako súbor CSV a vyberte ho tu</string>
     <string name="spatial_sound">3D zvuk</string>
     <string name="spatial_sound_off">Vypnuté</string>
     <string name="spatial_sound_surround">Priestorový</string>
@@ -1463,6 +1473,8 @@
     <string name="whats_new_core_video_art_desc">Vlastné video skladby hrá za prehrávačom, stlmené a synchronizované.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Prenášajte</annotation> do televízora</string>
     <string name="whats_new_core_cast_desc">Pošlite hudbu z prehrávača do Chromecastu alebo Google TV.</string>
+    <string name="whats_new_import_title">Preneste playlisty z <annotation type="accent">akejkoľvek aplikácie</annotation></string>
+    <string name="whats_new_import_desc">Vložte odkaz zo Spotify, Apple Music, YouTube Music, JioSaavn, Deezer alebo Gaana. Blazify spozná aplikáciu a nájde každú skladbu.</string>
     <string name="wrapped_msg_1_tease">Naozaj dúfam, že nebudete sklamaní...</string>
     <string name="wrapped_msg_1_reveal">To je **%d minút**. Len sa rozohrievate?</string>
     <string name="wrapped_msg_2_tease">Zatiaľ len skúmate terén?</string>

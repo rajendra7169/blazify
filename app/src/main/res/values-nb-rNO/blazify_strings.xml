@@ -1361,6 +1361,16 @@
     <string name="update_prompt_body">Nye funksjoner og rettelser er klare. Musikken og biblioteket ditt forblir akkurat som før.</string>
     <string name="update_prompt_update">Oppdater</string>
     <string name="import_spotify_csv_tip">For hele listen kan du eksportere den som en CSV-fil (Exportify gjør det med din egen Spotify-innlogging), og så bruke Innstillinger › Sikkerhetskopiering og gjenoppretting › Importer en CSV-spilleliste.</string>
+    <string name="import_playlist_any">Lim inn en spillelistelenke fra Spotify, Apple Music, YouTube Music, JioSaavn, Deezer eller Gaana.</string>
+    <string name="import_playlist_paste">Lim inn lenken</string>
+    <string name="import_playlist_how">Åpne spillelisten i den andre appen, trykk Del og så Kopier lenke. Den må være offentlig.</string>
+    <string name="import_playlist_found">Lenke fra %1$s. Trykk Importer for å hente den.</string>
+    <string name="import_playlist_unknown">Dette er ikke en spilleliste- eller albumlenke fra noen av disse appene.</string>
+    <string name="import_playlist_checked">%1$d av %2$d sjekket</string>
+    <string name="import_playlist_cut">%1$s deler bare de første %2$d sangene i denne listen, så resten ble ikke importert.</string>
+    <string name="import_playlist_other">Andre apper</string>
+    <string name="import_playlist_other_where">Eksporter spillelisten som en CSV-fil fra den appen (eller via et nettsted som TuneMyMusic), og bruk så Innstillinger › Sikkerhetskopiering og gjenoppretting › Importer en CSV-spilleliste.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music og andre: eksporter spillelisten som en CSV-fil og velg den her</string>
     <string name="spatial_sound">3D-lyd</string>
     <string name="spatial_sound_off">Av</string>
     <string name="spatial_sound_surround">Surround</string>
@@ -1443,6 +1453,8 @@
     <string name="whats_new_core_video_art_desc">Sangens egen video spilles bak spilleren, uten lyd og i takt.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Cast</annotation> til TV-en din</string>
     <string name="whats_new_core_cast_desc">Send musikken til en Chromecast eller Google TV fra spilleren.</string>
+    <string name="whats_new_import_title">Hent spillelister fra <annotation type="accent">hvilken som helst app</annotation></string>
+    <string name="whats_new_import_desc">Lim inn en lenke fra Spotify, Apple Music, YouTube Music, JioSaavn, Deezer eller Gaana. Blazify kjenner igjen appen og finner hver sang.</string>
     <string name="wrapped_msg_1_tease">Jeg håper virkelig at du ikke blir skuffet...</string>
     <string name="wrapped_msg_1_reveal">Det er **%d minutter**. Bare oppvarming?</string>
     <string name="wrapped_msg_2_tease">Kjenner du på vannet, eller?</string>

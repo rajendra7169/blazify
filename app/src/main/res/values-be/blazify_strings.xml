@@ -59,4 +59,22 @@
     <string name="whats_new_radio_player_desc">Новы дызайн плэера: вокладка ў акенцы, стрэлка шкалы рухаецца разам з песняй, адна ручка ўключае прайграванне і паўзу, другая рэгулюе гучнасць.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Сем дызайнаў плэера</annotation> на выбар</string>
     <string name="whats_new_core_player_designs_desc">Класічны, Кольца, Уся вокладка, Пласцінка, Касета, Радыё і Video Art, у колерах песні.</string>
+    <string name="whats_new_import_title">Пераносьце плэй-лісты з <annotation type="accent">любой праграмы</annotation></string>
+    <string name="whats_new_import_desc">Устаўце спасылку са Spotify, Apple Music, YouTube Music, JioSaavn, Deezer або Gaana. Blazify пазнае праграму і знойдзе кожную песню.</string>
+    <string name="import_spotify_reading">Чытаем плэй-ліст…</string>
+    <string name="import_spotify_done">Знойдзена %1$d з %2$d песень.</string>
+    <string name="import_spotify_missing">Не знойдзена: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify дае толькі першыя 100 песень плэй-ліста, таму астатнія не імпартаваныя.</string>
+    <string name="import_spotify_failed">Не ўдалося прачытаць гэты плэй-ліст. Праверце спасылку і ці ён публічны.</string>
+    <string name="import_spotify_csv_tip">Каб атрымаць увесь спіс, экспартуйце яго ў файл CSV (Exportify робіць гэта праз ваш уласны ўваход у Spotify), потым адкрыйце Налады › Рэзервовае капіраванне ды аднеўленне › Імпартаваць CSV-плэй-ліст.</string>
+    <string name="import_playlist_any">Устаўце спасылку на плэй-ліст са Spotify, Apple Music, YouTube Music, JioSaavn, Deezer або Gaana.</string>
+    <string name="import_playlist_paste">Уставіць спасылку</string>
+    <string name="import_playlist_how">У іншай праграме адкрыйце плэй-ліст, націсніце «Абагуліць», потым «Скапіраваць спасылку». Ён павінен быць публічным.</string>
+    <string name="import_playlist_found">Спасылка з %1$s. Націсніце «Імпартаваць», каб перанесці яго.</string>
+    <string name="import_playlist_unknown">Гэта не спасылка на плэй-ліст ці альбом ні з адной з гэтых праграм.</string>
+    <string name="import_playlist_checked">Праверана %1$d з %2$d</string>
+    <string name="import_playlist_cut">%1$s дае толькі першыя %2$d песень гэтага спісу, таму астатнія не імпартаваныя.</string>
+    <string name="import_playlist_other">Іншыя праграмы</string>
+    <string name="import_playlist_other_where">Экспартуйце плэй-ліст у файл CSV у той праграме (або праз сайт накшталт TuneMyMusic), потым адкрыйце Налады › Рэзервовае капіраванне ды аднеўленне › Імпартаваць CSV-плэй-ліст.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music і іншыя: экспартуйце плэй-ліст у файл CSV і выберыце яго тут</string>
 </resources>

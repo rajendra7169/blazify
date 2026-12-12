@@ -1373,6 +1373,16 @@
     <string name="star_prompt_title_short">Curtindo o Blazify?</string>
     <string name="star_prompt_body_short">Uma estrela no GitHub ajuda outras pessoas a encontrá-lo. É grátis e sem anúncios.</string>
     <string name="import_spotify_csv_tip">Para a lista completa, exporte como arquivo CSV (o Exportify faz isso com o seu próprio login do Spotify) e use Configurações › Backup e restauração › Importar uma playlist CSV.</string>
+    <string name="import_playlist_any">Cole o link de uma playlist do Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ou Gaana.</string>
+    <string name="import_playlist_paste">Colar o link</string>
+    <string name="import_playlist_how">No outro app, abra a playlist, toque em Compartilhar e depois em Copiar link. Ela precisa ser pública.</string>
+    <string name="import_playlist_found">Link de %1$s. Toque em Importar para trazê-la.</string>
+    <string name="import_playlist_unknown">Este não é um link de playlist nem de álbum de nenhum desses apps.</string>
+    <string name="import_playlist_checked">%1$d de %2$d verificadas</string>
+    <string name="import_playlist_cut">%1$s só compartilha as primeiras %2$d músicas desta lista, então o restante não foi importado.</string>
+    <string name="import_playlist_other">Outros apps</string>
+    <string name="import_playlist_other_where">Exporte a playlist como arquivo CSV nesse app (ou em um site como o TuneMyMusic) e use Configurações › Backup e restauração › Importar uma playlist CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music e outros: exporte a playlist como arquivo CSV e escolha aqui</string>
     <string name="festival_greeting_halloween">Feliz Halloween</string>
     <string name="star_prompt_already">Já dei estrela</string>
     <string name="update_prompt_title">Chegou o Blazify %s</string>
@@ -1465,6 +1475,8 @@
     <string name="player_design_radio">Rádio</string>
     <string name="whats_new_radio_player_title">Um <annotation type="accent">rádio antigo</annotation> toca suas músicas</string>
     <string name="whats_new_radio_player_desc">Um novo visual de tocador: a capa na janelinha, um ponteiro de sintonia que acompanha a música, um botão para tocar e pausar e outro para o volume.</string>
+    <string name="whats_new_import_title">Traga playlists de <annotation type="accent">qualquer app</annotation></string>
+    <string name="whats_new_import_desc">Cole um link do Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ou Gaana. O Blazify reconhece o app e encontra cada música.</string>
     <string name="together_tagline">Ouça a mesma música no mesmo instante que seus amigos, onde quer que eles estejam.</string>
     <string name="together_your_name">Seu nome</string>
     <string name="together_name_hint">Seus amigos veem este nome na sala</string>

@@ -1357,6 +1357,16 @@
     <string name="update_prompt_body">Handa na ang mga bagong feature at ayos. Mananatili ang iyong musika at aklatan gaya ng dati.</string>
     <string name="update_prompt_update">I-update</string>
     <string name="import_spotify_csv_tip">Para sa buong listahan, i-export ito bilang CSV file (kaya ito ng Exportify gamit ang sarili mong Spotify sign-in), saka gamitin ang Mga pagpipilian › I-backup at ibalik › Mag-import ng CSV playlist.</string>
+    <string name="import_playlist_any">I-paste ang link ng playlist mula sa Spotify, Apple Music, YouTube Music, JioSaavn, Deezer o Gaana.</string>
+    <string name="import_playlist_paste">I-paste ang link</string>
+    <string name="import_playlist_how">Sa kabilang app, buksan ang playlist, i-tap ang Share, saka Copy link. Dapat pampubliko ito.</string>
+    <string name="import_playlist_found">Link mula sa %1$s. I-tap ang I-import para mailipat ito.</string>
+    <string name="import_playlist_unknown">Hindi ito link ng playlist o album mula sa alinman sa mga app na ito.</string>
+    <string name="import_playlist_checked">%1$d sa %2$d ang nasuri</string>
+    <string name="import_playlist_cut">Unang %2$d kanta lang ng listahang ito ang ibinabahagi ng %1$s, kaya hindi na-import ang mga kasunod nito.</string>
+    <string name="import_playlist_other">Ibang mga app</string>
+    <string name="import_playlist_other_where">I-export ang playlist bilang CSV file mula sa app na iyon (o sa site tulad ng TuneMyMusic), saka gamitin ang Mga pagpipilian › I-backup at ibalik › Mag-import ng CSV playlist.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music at iba pa: i-export ang playlist bilang CSV file at piliin ito rito</string>
     <string name="spatial_sound">3D na tunog</string>
     <string name="spatial_sound_off">Naka-off</string>
     <string name="spatial_sound_surround">Surround</string>
@@ -1439,6 +1449,8 @@
     <string name="whats_new_core_video_art_desc">Tumutugtog ang sariling video ng kanta sa likod ng player, naka-mute at kasabay.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">I-cast</annotation> sa iyong TV</string>
     <string name="whats_new_core_cast_desc">Ipadala ang musika sa Chromecast o Google TV mula sa player.</string>
+    <string name="whats_new_import_title">Ilipat ang mga playlist mula sa <annotation type="accent">kahit anong app</annotation></string>
+    <string name="whats_new_import_desc">I-paste ang link mula sa Spotify, Apple Music, YouTube Music, JioSaavn, Deezer o Gaana. Kilala ng Blazify ang app at hahanapin nito ang bawat kanta.</string>
     <string name="wrapped_msg_1_tease">Sana talaga hindi ka madismaya...</string>
     <string name="wrapped_msg_1_reveal">**%d minuto** iyan. Nag-iinit pa lang?</string>
     <string name="wrapped_msg_2_tease">Sinusubukan mo pa lang ang tubig, ano?</string>

@@ -1379,6 +1379,16 @@
     <string name="update_prompt_body">Funcții noi și remedieri sunt gata. Muzica și biblioteca ta rămân exact cum sunt.</string>
     <string name="update_prompt_update">Actualizează</string>
     <string name="import_spotify_csv_tip">Pentru lista completă, export-o ca fișier CSV (Exportify face asta cu propria ta conectare Spotify), apoi folosește Setări › Backup și restaurare › Importă un playlist CSV.</string>
+    <string name="import_playlist_any">Lipește linkul unui playlist din Spotify, Apple Music, YouTube Music, JioSaavn, Deezer sau Gaana.</string>
+    <string name="import_playlist_paste">Lipește linkul</string>
+    <string name="import_playlist_how">În cealaltă aplicație, deschide playlistul, atinge Distribuie, apoi Copiază linkul. Trebuie să fie public.</string>
+    <string name="import_playlist_found">Link din %1$s. Atinge Importă ca să-l aduci.</string>
+    <string name="import_playlist_unknown">Acesta nu e un link de playlist sau album din vreuna dintre aceste aplicații.</string>
+    <string name="import_playlist_checked">%1$d din %2$d verificate</string>
+    <string name="import_playlist_cut">%1$s distribuie doar primele %2$d melodii din această listă, așa că restul nu a fost importat.</string>
+    <string name="import_playlist_other">Alte aplicații</string>
+    <string name="import_playlist_other_where">Exportă playlistul ca fișier CSV din acea aplicație (sau de pe un site ca TuneMyMusic), apoi folosește Setări › Backup și restaurare › Importă un playlist CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music și altele: exportă playlistul ca fișier CSV și alege-l aici</string>
     <string name="spatial_sound">Sunet 3D</string>
     <string name="spatial_sound_off">Dezactivat</string>
     <string name="spatial_sound_surround">Surround</string>
@@ -1466,6 +1476,8 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Un <annotation type="accent">radio de epocă</annotation> îți cântă melodiile</string>
     <string name="whats_new_radio_player_desc">Un nou design de player: coperta în fereastra ei, un ac de scală care urmează melodia, un buton pentru redare și pauză și unul pentru volum.</string>
+    <string name="whats_new_import_title">Adu playlisturi din <annotation type="accent">orice aplicație</annotation></string>
+    <string name="whats_new_import_desc">Lipește un link din Spotify, Apple Music, YouTube Music, JioSaavn, Deezer sau Gaana. Blazify recunoaște aplicația și găsește fiecare melodie.</string>
     <string name="together_tagline">Ascultă aceeași melodie în același moment cu prietenii tăi, oriunde s-ar afla.</string>
     <string name="together_your_name">Numele tău</string>
     <string name="together_name_hint">Prietenii văd acest nume în cameră</string>

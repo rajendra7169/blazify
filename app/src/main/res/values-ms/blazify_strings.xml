@@ -1360,6 +1360,16 @@
     <string name="update_prompt_body">Ciri baharu dan pembetulan sudah sedia. Muzik dan pustaka anda kekal seperti sedia ada.</string>
     <string name="update_prompt_update">Kemas kini</string>
     <string name="import_spotify_csv_tip">Untuk keseluruhan senarai, eksportnya sebagai fail CSV (Exportify melakukannya dengan log masuk Spotify anda sendiri), kemudian gunakan Tetapan › Sandaran dan pemulihan › Import senarai main CSV.</string>
+    <string name="import_playlist_any">Tampal pautan senarai main daripada Spotify, Apple Music, YouTube Music, JioSaavn, Deezer atau Gaana.</string>
+    <string name="import_playlist_paste">Tampal pautan</string>
+    <string name="import_playlist_how">Dalam apl lain, buka senarai main, ketik Kongsi, kemudian Salin pautan. Ia mesti awam.</string>
+    <string name="import_playlist_found">Pautan daripada %1$s. Ketik Import untuk membawanya ke sini.</string>
+    <string name="import_playlist_unknown">Ini bukan pautan senarai main atau album daripada mana-mana apl ini.</string>
+    <string name="import_playlist_checked">%1$d daripada %2$d disemak</string>
+    <string name="import_playlist_cut">%1$s hanya berkongsi %2$d lagu pertama dalam senarai ini, jadi lagu selepas itu tidak diimport.</string>
+    <string name="import_playlist_other">Apl lain</string>
+    <string name="import_playlist_other_where">Eksport senarai main sebagai fail CSV daripada apl itu (atau laman seperti TuneMyMusic), kemudian gunakan Tetapan › Sandaran dan pemulihan › Import senarai main CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music dan lain-lain: eksport senarai main sebagai fail CSV dan pilih di sini</string>
     <string name="spatial_sound">Bunyi 3D</string>
     <string name="spatial_sound_off">Mati</string>
     <string name="spatial_sound_surround">Surround</string>
@@ -1442,6 +1452,8 @@
     <string name="whats_new_core_video_art_desc">Video asal lagu dimainkan di belakang pemain, tanpa bunyi dan seiring.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Cast</annotation> ke TV anda</string>
     <string name="whats_new_core_cast_desc">Hantar muzik ke Chromecast atau Google TV dari pemain.</string>
+    <string name="whats_new_import_title">Bawa senarai main dari <annotation type="accent">mana-mana apl</annotation></string>
+    <string name="whats_new_import_desc">Tampal pautan daripada Spotify, Apple Music, YouTube Music, JioSaavn, Deezer atau Gaana. Blazify kenal apl itu dan mencari setiap lagu.</string>
     <string name="wrapped_msg_1_tease">Saya sangat berharap anda tidak kecewa...</string>
     <string name="wrapped_msg_1_reveal">Itu **%d minit**. Baru panaskan badan?</string>
     <string name="wrapped_msg_2_tease">Sekadar mencuba-cuba, ya?</string>

@@ -1362,6 +1362,16 @@
     <string name="star_prompt_title_short">Gefällt dir Blazify?</string>
     <string name="star_prompt_body_short">Ein Stern auf GitHub hilft anderen, es zu finden. Kostenlos und ohne Werbung.</string>
     <string name="import_spotify_csv_tip">Für die ganze Liste exportiere sie als CSV-Datei (Exportify macht das mit deiner eigenen Spotify-Anmeldung) und nutze dann Einstellungen › Sichern und wiederherstellen › CSV-Playlist importieren.</string>
+    <string name="import_playlist_any">Füge einen Playlist-Link aus Spotify, Apple Music, YouTube Music, JioSaavn, Deezer oder Gaana ein.</string>
+    <string name="import_playlist_paste">Link einfügen</string>
+    <string name="import_playlist_how">Öffne die Playlist in der anderen App, tippe auf Teilen und dann auf Link kopieren. Sie muss öffentlich sein.</string>
+    <string name="import_playlist_found">Link aus %1$s. Tippe auf Importieren, um sie zu übernehmen.</string>
+    <string name="import_playlist_unknown">Das ist kein Playlist- oder Album-Link aus einer dieser Apps.</string>
+    <string name="import_playlist_checked">%1$d von %2$d geprüft</string>
+    <string name="import_playlist_cut">%1$s gibt nur die ersten %2$d Songs dieser Liste frei, daher wurde alles danach nicht importiert.</string>
+    <string name="import_playlist_other">Andere Apps</string>
+    <string name="import_playlist_other_where">Exportiere die Playlist in dieser App (oder auf einer Seite wie TuneMyMusic) als CSV-Datei und nutze dann Einstellungen › Sichern und wiederherstellen › CSV-Playlist importieren.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music und andere: Exportiere die Playlist als CSV-Datei und wähle sie hier aus</string>
     <string name="festival_greeting_halloween">Fröhliches Halloween</string>
     <string name="star_prompt_already">Schon einen Stern vergeben</string>
     <string name="update_prompt_title">Blazify %s ist da</string>
@@ -1454,6 +1464,8 @@
     <string name="player_design_radio">Radio</string>
     <string name="whats_new_radio_player_title">Ein <annotation type="accent">Vintage-Radio</annotation> spielt deine Songs</string>
     <string name="whats_new_radio_player_desc">Ein neues Player-Design: das Cover im Sichtfenster, ein Skalenzeiger, der dem Song folgt, ein Drehknopf für Wiedergabe und Pause und einer für die Lautstärke.</string>
+    <string name="whats_new_import_title">Playlists aus <annotation type="accent">jeder App</annotation> holen</string>
+    <string name="whats_new_import_desc">Füge einen Link aus Spotify, Apple Music, YouTube Music, JioSaavn, Deezer oder Gaana ein. Blazify erkennt die App und findet jeden Song.</string>
     <string name="together_tagline">Hör denselben Song im selben Moment wie deine Freunde, egal wo sie sind.</string>
     <string name="together_your_name">Dein Name</string>
     <string name="together_name_hint">Freunde sehen diesen Namen im Raum</string>

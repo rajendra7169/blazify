@@ -237,4 +237,22 @@
     <string name="whats_new_radio_player_desc">Një dizajn i ri i luajtësit: kopertina në dritaren e saj, një gjilpërë shkalle që ndjek këngën, një çelës për luajtje dhe pauzë dhe një tjetër për volumin.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Shtatë dizajne luajtësi</annotation> për të zgjedhur</string>
     <string name="whats_new_core_player_designs_desc">Klasik, Unazë, Kopertinë e plotë, Disk, Kasetë, Radio dhe Video Art, me ngjyrat e këngës.</string>
+    <string name="whats_new_import_title">Sill listat nga <annotation type="accent">çdo aplikacion</annotation></string>
+    <string name="whats_new_import_desc">Ngjit një lidhje nga Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ose Gaana. Blazify e njeh aplikacionin dhe gjen çdo këngë.</string>
+    <string name="import_spotify_reading">Po lexohet lista…</string>
+    <string name="import_spotify_done">U gjetën %1$d nga %2$d këngë.</string>
+    <string name="import_spotify_missing">Nuk u gjet: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify ndan vetëm 100 këngët e para të një liste, ndaj pjesa tjetër nuk u importua.</string>
+    <string name="import_spotify_failed">Lista nuk u lexua dot. Kontrollo lidhjen dhe që lista të jetë publike.</string>
+    <string name="import_spotify_csv_tip">Për listën e plotë, eksportoje si skedar CSV (Exportify e bën me hyrjen tënde në Spotify), pastaj përdor Cilësimet › Kopjeruajtja dhe rikthimi › Importo një listë CSV.</string>
+    <string name="import_playlist_any">Ngjit lidhjen e një liste luajtjeje nga Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ose Gaana.</string>
+    <string name="import_playlist_paste">Ngjit lidhjen</string>
+    <string name="import_playlist_how">Në aplikacionin tjetër, hap listën, prek Ndaj dhe pastaj Kopjo lidhjen. Duhet të jetë publike.</string>
+    <string name="import_playlist_found">Lidhje nga %1$s. Prek Importo për ta sjellë.</string>
+    <string name="import_playlist_unknown">Kjo nuk është lidhje liste luajtjeje apo albumi nga asnjë prej këtyre aplikacioneve.</string>
+    <string name="import_playlist_checked">U kontrolluan %1$d nga %2$d</string>
+    <string name="import_playlist_cut">%1$s ndan vetëm %2$d këngët e para të kësaj liste, ndaj pjesa tjetër nuk u importua.</string>
+    <string name="import_playlist_other">Aplikacione të tjera</string>
+    <string name="import_playlist_other_where">Eksporto listën si skedar CSV nga ai aplikacion (ose me një faqe si TuneMyMusic), pastaj përdor Cilësimet › Kopjeruajtja dhe rikthimi › Importo një listë CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music dhe të tjera: eksporto listën si skedar CSV dhe zgjidhe këtu</string>
 </resources>

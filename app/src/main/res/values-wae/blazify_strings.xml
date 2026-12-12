@@ -5,4 +5,22 @@
     <string name="whats_new_radio_player_desc">Äs nüüs Player-Design: ds Cover i sim Fänschter, ä Zeiger, wa em Lied naageit, äs Rädli zum Spile und Pausiere und äs für d Luutstärchi.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">Sibe Player-Designs</annotation> zum Uswääle</string>
     <string name="whats_new_core_player_designs_desc">Klassisch, Ring, Ganzes Cover, Platte, Kassette, Radio und Video Art, i de Farbe vom Lied.</string>
+    <string name="whats_new_import_title">Playlists us <annotation type="accent">jeder App</annotation> hole</string>
+    <string name="whats_new_import_desc">Füeg ä Link vo Spotify, Apple Music, YouTube Music, JioSaavn, Deezer old Gaana ii. Blazify kennt d App und findt jedes Lied.</string>
+    <string name="import_spotify_reading">D Playlist wird gläse…</string>
+    <string name="import_spotify_done">%1$d vo %2$d Lieder gfunde.</string>
+    <string name="import_spotify_missing">Nid gfunde: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify git nume di erschte 100 Lieder vo ere Playlist frei, drum isch alls dernaa nid importiert worde.</string>
+    <string name="import_spotify_failed">Die Playlist het nid chönne gläse wäre. Prüef dr Link, und dass d Playlist öffentlich isch.</string>
+    <string name="import_spotify_csv_tip">Für di ganz Lischta exportier si als CSV-Datei (Exportify macht das mit dinere eigete Spotify-Aamäldig), und nimm denn Iistellige › Sichere und widerherstelle › CSV-Playlist importiere.</string>
+    <string name="import_playlist_any">Füeg ä Playlist-Link vo Spotify, Apple Music, YouTube Music, JioSaavn, Deezer old Gaana ii.</string>
+    <string name="import_playlist_paste">Link iifüege</string>
+    <string name="import_playlist_how">Mach i dr andre App d Playlist uf, tipp uf Teile und denn uf Link kopiere. Si mues öffentlich sii.</string>
+    <string name="import_playlist_found">Link vo %1$s. Tipp uf Importiere, zum si übernäh.</string>
+    <string name="import_playlist_unknown">Das isch kei Playlist- old Album-Link vo einere vo dene Apps.</string>
+    <string name="import_playlist_checked">%1$d vo %2$d prüeft</string>
+    <string name="import_playlist_cut">%1$s git nume di erschte %2$d Lieder vo dere Lischta frei, drum isch alls dernaa nid importiert worde.</string>
+    <string name="import_playlist_other">Anderi Apps</string>
+    <string name="import_playlist_other_where">Exportier d Playlist us dere App (old mit ere Siite wie TuneMyMusic) als CSV-Datei und nimm denn Iistellige › Sichere und widerherstelle › CSV-Playlist importiere.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music und anderi: exportier d Playlist als CSV-Datei und wääl si da us</string>
     </resources>

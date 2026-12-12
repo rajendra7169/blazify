@@ -1387,6 +1387,16 @@
     <string name="update_prompt_body">Hi ha noves funcions i correccions a punt. La teva música i la col·lecció es queden tal com estan.</string>
     <string name="update_prompt_update">Actualitza</string>
     <string name="import_spotify_csv_tip">Per a la llista sencera, exporta-la com a fitxer CSV (Exportify ho fa amb el teu propi inici de sessió de Spotify) i després fes servir Configuració › Còpia de seguretat i restauració › Importa una llista CSV.</string>
+    <string name="import_playlist_any">Enganxa l\'enllaç d\'una llista de Spotify, Apple Music, YouTube Music, JioSaavn, Deezer o Gaana.</string>
+    <string name="import_playlist_paste">Enganxa l\'enllaç</string>
+    <string name="import_playlist_how">A l\'altra app, obre la llista, toca Comparteix i després Copia l\'enllaç. Ha de ser pública.</string>
+    <string name="import_playlist_found">Enllaç de %1$s. Toca Importa per portar-la aquí.</string>
+    <string name="import_playlist_unknown">Aquest no és un enllaç de llista ni d\'àlbum de cap d\'aquestes apps.</string>
+    <string name="import_playlist_checked">%1$d de %2$d revisades</string>
+    <string name="import_playlist_cut">%1$s només comparteix les %2$d primeres cançons d\'aquesta llista, així que la resta no s\'ha importat.</string>
+    <string name="import_playlist_other">Altres apps</string>
+    <string name="import_playlist_other_where">Exporta la llista com a fitxer CSV des d\'aquella app (o amb un lloc web com TuneMyMusic) i després fes servir Configuració › Còpia de seguretat i restauració › Importa una llista CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music i altres: exporta la llista com a fitxer CSV i tria-la aquí</string>
     <string name="spatial_sound">So 3D</string>
     <string name="spatial_sound_off">Desactivat</string>
     <string name="spatial_sound_surround">Envolvent</string>
@@ -1469,6 +1479,8 @@
     <string name="whats_new_core_video_art_desc">El vídeo propi de la cançó sona darrere del reproductor, sense so i sincronitzat.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Emet</annotation> a la tele</string>
     <string name="whats_new_core_cast_desc">Envia la música a un Chromecast o a Google TV des del reproductor.</string>
+    <string name="whats_new_import_title">Porta llistes de <annotation type="accent">qualsevol app</annotation></string>
+    <string name="whats_new_import_desc">Enganxa un enllaç de Spotify, Apple Music, YouTube Music, JioSaavn, Deezer o Gaana. Blazify reconeix l\'app i troba cada cançó.</string>
     <string name="wrapped_msg_1_tease">Espero de veritat que no et decebi...</string>
     <string name="wrapped_msg_1_reveal">Són **%d minuts**. Només estaves escalfant?</string>
     <string name="wrapped_msg_2_tease">Tantejant el terreny, eh?</string>

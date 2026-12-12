@@ -1361,6 +1361,16 @@
     <string name="update_prompt_body">కొత్త ఫీచర్లు మరియు పరిష్కారాలు సిద్ధంగా ఉన్నాయి. మీ సంగీతం మరియు లైబ్రరీ ఉన్నట్లే ఉంటాయి.</string>
     <string name="update_prompt_update">అప్‌డేట్ చేయి</string>
     <string name="import_spotify_csv_tip">మొత్తం జాబితా కోసం, దాన్ని CSV ఫైల్‌గా ఎగుమతి చేయండి (Exportify మీ స్వంత Spotify సైన్ ఇన్‌తో చేస్తుంది), ఆ తర్వాత సెట్టింగ్‌లు › బ్యాకప్ మరియు పునరుద్ధరణ › CSV ప్లేలిస్ట్‌ను దిగుమతి చేయి ఉపయోగించండి.</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer లేదా Gaana నుండి ప్లేలిస్ట్ లింక్‌ను పేస్ట్ చేయండి.</string>
+    <string name="import_playlist_paste">లింక్ పేస్ట్ చేయండి</string>
+    <string name="import_playlist_how">ఇతర యాప్‌లో ప్లేలిస్ట్ తెరిచి, Share నొక్కి, ఆ తర్వాత Copy link నొక్కండి. అది పబ్లిక్‌గా ఉండాలి.</string>
+    <string name="import_playlist_found">%1$s లింక్. తీసుకురావడానికి దిగుమతి చేయి నొక్కండి.</string>
+    <string name="import_playlist_unknown">ఇది ఈ యాప్‌లలో దేనికీ చెందిన ప్లేలిస్ట్ లేదా ఆల్బమ్ లింక్ కాదు.</string>
+    <string name="import_playlist_checked">%2$dలో %1$d తనిఖీ చేశాం</string>
+    <string name="import_playlist_cut">%1$s ఈ జాబితాలోని మొదటి %2$d పాటలను మాత్రమే షేర్ చేస్తుంది, కాబట్టి ఆ తర్వాతివి దిగుమతి కాలేదు.</string>
+    <string name="import_playlist_other">ఇతర యాప్‌లు</string>
+    <string name="import_playlist_other_where">ఆ యాప్ నుండి (లేదా TuneMyMusic వంటి సైట్ నుండి) ప్లేలిస్ట్‌ను CSV ఫైల్‌గా ఎగుమతి చేయండి, ఆ తర్వాత సెట్టింగ్‌లు › బ్యాకప్ మరియు పునరుద్ధరణ › CSV ప్లేలిస్ట్‌ను దిగుమతి చేయి ఉపయోగించండి.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music మరియు ఇతరాలు: ప్లేలిస్ట్‌ను CSV ఫైల్‌గా ఎగుమతి చేసి ఇక్కడ ఎంచుకోండి</string>
     <string name="spatial_sound">3D సౌండ్</string>
     <string name="spatial_sound_off">ఆఫ్</string>
     <string name="spatial_sound_surround">సరౌండ్</string>
@@ -1443,6 +1453,8 @@
     <string name="whats_new_core_video_art_desc">పాట సొంత వీడియో ప్లేయర్ వెనుక, మ్యూట్‌లో, పాటతో పాటే ప్లే అవుతుంది.</string>
     <string name="whats_new_core_cast_title">మీ TVకి <annotation type="accent">క్యాస్ట్ చేయండి</annotation></string>
     <string name="whats_new_core_cast_desc">ప్లేయర్ నుండి సంగీతాన్ని Chromecast లేదా Google TVకి పంపండి.</string>
+    <string name="whats_new_import_title"><annotation type="accent">ఏ యాప్ నుండైనా</annotation> ప్లేలిస్ట్‌లు తెచ్చుకోండి</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer లేదా Gaana లింక్‌ను పేస్ట్ చేయండి. Blazify యాప్‌ను గుర్తించి ప్రతి పాటను కనుగొంటుంది.</string>
     <string name="wrapped_msg_1_tease">మీరు నిరాశ చెందరని నిజంగా ఆశిస్తున్నాను...</string>
     <string name="wrapped_msg_1_reveal">అది **%d నిమిషాలు**. ఇప్పుడే వార్మప్ చేస్తున్నారా?</string>
     <string name="wrapped_msg_2_tease">నీళ్ల లోతు చూస్తున్నారా?</string>

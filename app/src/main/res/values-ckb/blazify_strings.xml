@@ -50,4 +50,22 @@
     <string name="whats_new_radio_player_desc">دیزاینێکی نوێی لێدەر: بەرگەکە لە پەنجەرەکەیدا، دەرزییەکی پێوەر کە شوێن گۆرانییەکە دەکەوێت، دوگمەیەک بۆ لێدان و وەستاندن و یەکێکی تر بۆ بەرزی دەنگ.</string>
     <string name="whats_new_core_player_designs_title"><annotation type="accent">حەوت دیزاینی لێدەر</annotation> بۆ هەڵبژاردن</string>
     <string name="whats_new_core_player_designs_desc">کلاسیک، ئەڵقە، بەرگی تەواو، قەوان، کاسێت، ڕادیۆ و Video Art، بە ڕەنگەکانی گۆرانییەکە.</string>
+    <string name="whats_new_import_title">لیستی گۆرانی لە <annotation type="accent">هەر ئەپێکەوە</annotation> بهێنە</string>
+    <string name="whats_new_import_desc">بەستەرێک لە Spotify، Apple Music، YouTube Music، JioSaavn، Deezer یان Gaana دابنێ. Blazify ئەپەکە دەناسێتەوە و هەموو گۆرانییەک دەدۆزێتەوە.</string>
+    <string name="import_spotify_reading">خوێندنەوەی لیستەکە…</string>
+    <string name="import_spotify_done">%1$d لە %2$d گۆرانی دۆزرایەوە.</string>
+    <string name="import_spotify_missing">نەدۆزرایەوە: %1$s</string>
+    <string name="import_spotify_only_hundred">Spotify تەنها یەکەم 100 گۆرانی لیستێک هاوبەش دەکات، بۆیە ئەوانەی دواتر هاوردە نەکران.</string>
+    <string name="import_spotify_failed">نەتوانرا ئەو لیستە بخوێنرێتەوە. بەستەرەکە بپشکنە و دڵنیابە لیستەکە گشتییە.</string>
+    <string name="import_spotify_csv_tip">بۆ هەموو لیستەکە، وەک فایلی CSV هەناردەی بکە (Exportify بە چوونەژوورەوەی خۆت بۆ Spotify ئەمە دەکات)، پاشان ڕێکخستنەکان › پاشەکەوت و گەڕاندنەوە › هاوردەکردنی لیستی CSV بەکاربهێنە.</string>
+    <string name="import_playlist_any">بەستەری لیستی گۆرانی لە Spotify، Apple Music، YouTube Music، JioSaavn، Deezer یان Gaana دابنێ.</string>
+    <string name="import_playlist_paste">بەستەرەکە دابنێ</string>
+    <string name="import_playlist_how">لە ئەپەکەی تر لیستەکە بکەرەوە، دەست بنێ بە هاوبەشکردن، پاشان کۆپیکردنی بەستەر. دەبێت گشتی بێت.</string>
+    <string name="import_playlist_found">بەستەر لە %1$s. بۆ هێنانی، دەست بنێ بە هاوردەکردن.</string>
+    <string name="import_playlist_unknown">ئەمە بەستەری لیستی گۆرانی یان ئەلبومی هیچ یەکێک لەم ئەپانە نییە.</string>
+    <string name="import_playlist_checked">%1$d لە %2$d پشکنران</string>
+    <string name="import_playlist_cut">%1$s تەنها یەکەم %2$d گۆرانی ئەم لیستە هاوبەش دەکات، بۆیە ئەوانەی دواتر هاوردە نەکران.</string>
+    <string name="import_playlist_other">ئەپەکانی تر</string>
+    <string name="import_playlist_other_where">لیستەکە وەک فایلی CSV لەو ئەپەوە (یان لە ماڵپەڕێکی وەک TuneMyMusic) هەناردە بکە، پاشان ڕێکخستنەکان › پاشەکەوت و گەڕاندنەوە › هاوردەکردنی لیستی CSV بەکاربهێنە.</string>
+    <string name="import_playlist_other_desc">Tidal، Amazon Music و ئەوانی تر: لیستەکە وەک فایلی CSV هەناردە بکە و لێرە هەڵیبژێرە</string>
 </resources>

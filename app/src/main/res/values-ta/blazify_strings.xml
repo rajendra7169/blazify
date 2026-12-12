@@ -1357,6 +1357,16 @@
     <string name="update_prompt_body">புதிய அம்சங்களும் திருத்தங்களும் தயார். உங்கள் இசையும் நூலகமும் அப்படியே இருக்கும்.</string>
     <string name="update_prompt_update">புதுப்பி</string>
     <string name="import_spotify_csv_tip">முழுப் பட்டியலுக்கும், அதை CSV கோப்பாக ஏற்றுமதி செய்யவும் (Exportify உங்கள் சொந்த Spotify உள்நுழைவுடன் இதைச் செய்யும்), பிறகு அமைப்புகள் › காப்புப்பிரதி மற்றும் மீட்டமை › CSV பிளேலிஸ்ட்டை இறக்குமதி செய் என்பதைப் பயன்படுத்தவும்.</string>
+    <string name="import_playlist_any">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer அல்லது Gaana இலிருந்து ஒரு பிளேலிஸ்ட் இணைப்பை ஒட்டவும்.</string>
+    <string name="import_playlist_paste">இணைப்பை ஒட்டு</string>
+    <string name="import_playlist_how">மற்ற ஆப்பில் பிளேலிஸ்ட்டைத் திறந்து, பகிர் என்பதைத் தட்டி, பிறகு இணைப்பை நகலெடு என்பதைத் தட்டவும். அது பொதுவில் இருக்க வேண்டும்.</string>
+    <string name="import_playlist_found">%1$s இணைப்பு. கொண்டுவர இறக்குமதி செய் என்பதைத் தட்டவும்.</string>
+    <string name="import_playlist_unknown">இது இந்த ஆப்களில் எதனுடைய பிளேலிஸ்ட் அல்லது ஆல்பம் இணைப்பும் அல்ல.</string>
+    <string name="import_playlist_checked">%2$d இல் %1$d சரிபார்க்கப்பட்டது</string>
+    <string name="import_playlist_cut">%1$s இந்தப் பட்டியலின் முதல் %2$d பாடல்களை மட்டுமே பகிர்கிறது, எனவே அதற்குப் பிறகு உள்ளவை இறக்குமதி செய்யப்படவில்லை.</string>
+    <string name="import_playlist_other">பிற ஆப்கள்</string>
+    <string name="import_playlist_other_where">அந்த ஆப்பிலிருந்து (அல்லது TuneMyMusic போன்ற தளத்திலிருந்து) பிளேலிஸ்ட்டை CSV கோப்பாக ஏற்றுமதி செய்யவும், பிறகு அமைப்புகள் › காப்புப்பிரதி மற்றும் மீட்டமை › CSV பிளேலிஸ்ட்டை இறக்குமதி செய் என்பதைப் பயன்படுத்தவும்.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music மற்றும் பிற: பிளேலிஸ்ட்டை CSV கோப்பாக ஏற்றுமதி செய்து இங்கே தேர்ந்தெடுக்கவும்</string>
     <string name="spatial_sound">3D ஒலி</string>
     <string name="spatial_sound_off">அணை</string>
     <string name="spatial_sound_surround">சரவுண்ட்</string>
@@ -1439,6 +1449,8 @@
     <string name="whats_new_core_video_art_desc">பாடலின் சொந்த வீடியோ பிளேயரின் பின்னால், ஒலியின்றி ஒத்திசைவுடன் ஓடும்.</string>
     <string name="whats_new_core_cast_title">உங்கள் டிவிக்கு <annotation type="accent">Cast</annotation> செய்யுங்கள்</string>
     <string name="whats_new_core_cast_desc">பிளேயரிலிருந்து Chromecast அல்லது Google TV க்கு இசையை அனுப்புங்கள்.</string>
+    <string name="whats_new_import_title"><annotation type="accent">எந்த ஆப்பிலிருந்தும்</annotation> பிளேலிஸ்ட்களைக் கொண்டு வாருங்கள்</string>
+    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer அல்லது Gaana இணைப்பை ஒட்டவும். Blazify ஆப்பைக் கண்டறிந்து ஒவ்வொரு பாடலையும் தேடி எடுக்கும்.</string>
     <string name="wrapped_msg_1_tease">நீங்கள் ஏமாற்றமடையவில்லை என்று உண்மையாக நம்புகிறேன்...</string>
     <string name="wrapped_msg_1_reveal">அது **%d நிமிடங்கள்**. இப்போதுதான் தொடங்குகிறீர்களா?</string>
     <string name="wrapped_msg_2_tease">தண்ணீரைச் சோதித்துப் பார்க்கிறீர்களா?</string>

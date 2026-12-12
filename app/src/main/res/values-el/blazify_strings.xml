@@ -1367,6 +1367,16 @@
     <string name="update_prompt_body">Νέες λειτουργίες και διορθώσεις είναι έτοιμες. Η μουσική και η βιβλιοθήκη σας μένουν ακριβώς όπως είναι.</string>
     <string name="update_prompt_update">Ενημέρωση</string>
     <string name="import_spotify_csv_tip">Για ολόκληρη τη λίστα, εξαγάγετέ την ως αρχείο CSV (το Exportify το κάνει με τη δική σας σύνδεση Spotify) και μετά χρησιμοποιήστε Ρυθμίσεις › Αντίγραφα ασφ. και επαναφορά › Εισαγωγή λίστας CSV.</string>
+    <string name="import_playlist_any">Επικολλήστε σύνδεσμο λίστας από Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ή Gaana.</string>
+    <string name="import_playlist_paste">Επικόλληση συνδέσμου</string>
+    <string name="import_playlist_how">Στην άλλη εφαρμογή, ανοίξτε τη λίστα, πατήστε Κοινοποίηση και μετά Αντιγραφή συνδέσμου. Πρέπει να είναι δημόσια.</string>
+    <string name="import_playlist_found">Σύνδεσμος από %1$s. Πατήστε Εισαγωγή για να τη φέρετε εδώ.</string>
+    <string name="import_playlist_unknown">Αυτός δεν είναι σύνδεσμος λίστας ή άλμπουμ από κάποια από αυτές τις εφαρμογές.</string>
+    <string name="import_playlist_checked">Ελέγχθηκαν %1$d από %2$d</string>
+    <string name="import_playlist_cut">Το %1$s μοιράζεται μόνο τα πρώτα %2$d τραγούδια αυτής της λίστας, οπότε όσα ακολουθούν δεν εισήχθησαν.</string>
+    <string name="import_playlist_other">Άλλες εφαρμογές</string>
+    <string name="import_playlist_other_where">Εξαγάγετε τη λίστα ως αρχείο CSV από εκείνη την εφαρμογή (ή από έναν ιστότοπο όπως το TuneMyMusic) και μετά χρησιμοποιήστε Ρυθμίσεις › Αντίγραφα ασφ. και επαναφορά › Εισαγωγή λίστας CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music και άλλες: εξαγάγετε τη λίστα ως αρχείο CSV και επιλέξτε την εδώ</string>
     <string name="spatial_sound">Ήχος 3D</string>
     <string name="spatial_sound_off">Ανενεργό</string>
     <string name="spatial_sound_surround">Περιφερειακός</string>
@@ -1454,6 +1464,8 @@
     <string name="player_design_radio">Ραδιόφωνο</string>
     <string name="whats_new_radio_player_title">Ένα <annotation type="accent">παλιό ραδιόφωνο</annotation> παίζει τα τραγούδια σας</string>
     <string name="whats_new_radio_player_desc">Νέο σχέδιο αναπαραγωγέα: το εξώφυλλο στο παράθυρό του, μια βελόνα κλίμακας που ακολουθεί το τραγούδι, ένα περιστροφικό κουμπί για αναπαραγωγή και παύση κι ένα για την ένταση.</string>
+    <string name="whats_new_import_title">Φέρτε λίστες από <annotation type="accent">οποιαδήποτε εφαρμογή</annotation></string>
+    <string name="whats_new_import_desc">Επικολλήστε σύνδεσμο από Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ή Gaana. Το Blazify αναγνωρίζει την εφαρμογή και βρίσκει κάθε τραγούδι.</string>
     <string name="together_tagline">Ακούστε το ίδιο τραγούδι την ίδια στιγμή με τους φίλους σας, όπου κι αν βρίσκονται.</string>
     <string name="together_your_name">Το όνομά σας</string>
     <string name="together_name_hint">Οι φίλοι σας βλέπουν αυτό το όνομα στο δωμάτιο</string>

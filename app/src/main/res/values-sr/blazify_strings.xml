@@ -1353,6 +1353,16 @@
     <string name="update_prompt_body">Нове функције и исправке су спремне. Твоја музика и библиотека остају онакве какве јесу.</string>
     <string name="update_prompt_update">Ажурирај</string>
     <string name="import_spotify_csv_tip">За целу листу извези је као CSV датотеку (Exportify то ради уз твоју Spotify пријаву), па користи Подешавања › Резервне копије и враћање › Увези CSV плејлисту.</string>
+    <string name="import_playlist_any">Налепи линк плејлисте из апликације Spotify, Apple Music, YouTube Music, JioSaavn, Deezer или Gaana.</string>
+    <string name="import_playlist_paste">Налепи линк</string>
+    <string name="import_playlist_how">У другој апликацији отвори плејлисту, додирни Подели, па Копирај линк. Мора бити јавна.</string>
+    <string name="import_playlist_found">Линк из апликације %1$s. Додирни Увези да је пребациш.</string>
+    <string name="import_playlist_unknown">Ово није линк плејлисте или албума ни из једне од ових апликација.</string>
+    <string name="import_playlist_checked">Проверено %1$d од %2$d</string>
+    <string name="import_playlist_cut">%1$s дели само првих %2$d песама ове листе, тако да све после тога није увезено.</string>
+    <string name="import_playlist_other">Друге апликације</string>
+    <string name="import_playlist_other_where">Извези плејлисту као CSV датотеку из те апликације (или са сајта као што је TuneMyMusic), па користи Подешавања › Резервне копије и враћање › Увези CSV плејлисту.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music и друге: извези плејлисту као CSV датотеку и изабери је овде</string>
     <string name="spatial_sound">3D звук</string>
     <string name="spatial_sound_off">Искључено</string>
     <string name="spatial_sound_surround">Сураунд</string>
@@ -1439,6 +1449,8 @@
     <string name="whats_new_core_video_art_desc">Прави спот песме свира иза плејера, без звука и усклађено.</string>
     <string name="whats_new_core_cast_title"><annotation type="accent">Пребаци</annotation> на телевизор</string>
     <string name="whats_new_core_cast_desc">Пошаљи музику на Chromecast или Google TV из плејера.</string>
+    <string name="whats_new_import_title">Пребаци плејлисте из <annotation type="accent">било које апликације</annotation></string>
+    <string name="whats_new_import_desc">Налепи линк из апликације Spotify, Apple Music, YouTube Music, JioSaavn, Deezer или Gaana. Blazify препознаје апликацију и проналази сваку песму.</string>
     <string name="wrapped_msg_1_tease">Стварно се надам да ниси разочаран...</string>
     <string name="wrapped_msg_1_reveal">То је **%d минута**. Тек се загреваш?</string>
     <string name="wrapped_msg_2_tease">Испитујемо терен, а?</string>
