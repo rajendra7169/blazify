@@ -833,7 +833,13 @@ fun PlayerMenu(
                                         }
                                     }
                                 },
-                                onClick = { showListenTogetherDialog = true },
+                                // The Blaze Together page, the same one the top bar opens, rather
+                                // than the older dialog, so there is one place for rooms.
+                                onClick = {
+                                    onDismiss()
+                                    playerBottomSheetState.collapseSoft()
+                                    navController.navigate("listen_together_from_topbar") { launchSingleTop = true }
+                                },
                             ),
                         )
                         if (isListenTogetherGuest) {
