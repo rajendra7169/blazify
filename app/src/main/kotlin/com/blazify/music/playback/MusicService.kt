@@ -150,6 +150,7 @@ import com.blazify.music.constants.EnableSongCacheKey
 import com.blazify.music.constants.MaxSongCacheSizeKey
 import com.blazify.music.constants.HideExplicitKey
 import com.blazify.music.constants.HideVideoSongsKey
+import com.blazify.music.constants.IgnoreAudioFocusKey
 import com.blazify.music.constants.HiddenSongIdsKey
 import com.blazify.music.constants.BlockedArtistsKey
 import com.blazify.music.constants.PodcastSpeedsKey
@@ -335,6 +336,7 @@ class MusicService :
     private var lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
     private var wasPlayingBeforeAudioFocusLoss = false
     private var hasAudioFocus = false
+    private var cachedIgnoreAudioFocus = false
     private var reentrantFocusGain = false
     private var wasPlayingBeforeVolumeMute = false
     private var isPausedByVolumeMute = false
@@ -1274,10 +1276,19 @@ class MusicService :
             dataStore.data.map { it[AudioOffload] ?: false },
             dataStore.data.map { it[CrossfadeEnabledKey] ?: false },
             dataStore.data.map { it[SpatialSoundKey].toEnum(com.blazify.music.eq.audio.SpatialSound.OFF) },
-        ) { offloadPref, crossfadeEnabled, spatial ->
+            dataStore.data.map { it[IgnoreAudioFocusKey] ?: false },
+        ) { offloadPref, crossfadeEnabled, spatial, ignoreAudioFocus ->
             // Force disable offload if crossfade is enabled to prevent volume ramp issues; 3D sound needs the
-            // app's own sound path too, which offload skips.
-            if (crossfadeEnabled || spatial != com.blazify.music.eq.audio.SpatialSound.OFF) false else offloadPref
+            // app's own sound path too, which offload skips; VoIP/call mixing also requires software mixing.
+            if (crossfadeEnabled ||
+                spatial != com.blazify.music.eq.audio.SpatialSound.OFF ||
+                ignoreAudioFocus ||
+                audioManager.mode == AudioManager.MODE_IN_COMMUNICATION
+            ) {
+                false
+            } else {
+                offloadPref
+            }
         }.distinctUntilChanged()
             .collectLatest(scope) { useOffload ->
                 player.setOffloadEnabled(useOffload)
@@ -1539,6 +1550,17 @@ class MusicService :
             dataStore.data.map { it[SaveDataOnMobileKey] ?: true }.distinctUntilChanged().collect { YTPlayerUtils.saveDataOnMobile = it }
         }
         scope.launch {
+            dataStore.data.map { it[IgnoreAudioFocusKey] ?: false }.distinctUntilChanged().collect { ignore ->
+                cachedIgnoreAudioFocus = ignore
+                if (ignore) {
+                    audioFocusVolumeMultiplier.value = 1f
+                    wasPlayingBeforeAudioFocusLoss = false
+                    applyEffectiveVolume()
+                    abandonAudioFocus()
+                }
+            }
+        }
+        scope.launch {
             dataStore.data.map { it[PodcastSpeedsKey].orEmpty() }.distinctUntilChanged().collect { podcastSpeeds = decodePodcastSpeeds(it) }
         }
         scope.launch {
@@ -1781,6 +1803,7 @@ class MusicService :
 
     private fun handleAudioFocusChange(focusChange: Int) {
         ProblemLog.note("Sound", "audio focus ${BugReport.focusName(focusChange)} (playing=${player.isPlaying})")
+        if (cachedIgnoreAudioFocus) return
         when (focusChange) {
             AudioManager.AUDIOFOCUS_GAIN,
             AudioManager.AUDIOFOCUS_GAIN_TRANSIENT,
@@ -1847,6 +1870,7 @@ class MusicService :
     }
 
     private fun requestAudioFocus(): Boolean {
+        if (cachedIgnoreAudioFocus) return true
         if (hasAudioFocus) return true
 
         audioFocusRequest?.let { request ->
