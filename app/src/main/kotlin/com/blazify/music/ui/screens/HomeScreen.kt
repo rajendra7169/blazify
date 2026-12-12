@@ -625,7 +625,7 @@ fun DailyDiscoverCard(
                         )
                     val messageRes =
                         remember(dailyDiscover.seed.id) {
-                            messages[kotlin.math.abs(dailyDiscover.seed.id.hashCode()) % messages.size]
+                            messages[Math.floorMod(dailyDiscover.seed.id.hashCode(), messages.size)]
                         }
 
                     Text(

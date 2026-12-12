@@ -124,7 +124,6 @@ import com.blazify.music.utils.rememberPreference
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
-import kotlin.math.absoluteValue
 import kotlin.math.cos
 import kotlin.math.sin
 import androidx.compose.material3.IconButton as MaterialIconButton
@@ -1247,7 +1246,8 @@ private fun avatarColor(name: String): Color {
             Color(0xFF5C6BC0),
             Color(0xFFEC407A),
         )
-    return palette[name.hashCode().absoluteValue % palette.size]
+    // floorMod, not absoluteValue: Int.MIN_VALUE stays negative and would index below 0.
+    return palette[Math.floorMod(name.hashCode(), palette.size)]
 }
 
 @Composable

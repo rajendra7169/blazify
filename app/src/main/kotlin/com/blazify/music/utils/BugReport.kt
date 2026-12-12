@@ -125,7 +125,8 @@ object BugReport {
             val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
             val muted = runCatching { am.isStreamMute(AudioManager.STREAM_MUSIC) }.getOrDefault(false)
             appendLine("Media volume: $vol of $max" + if (muted) " (muted)" else "")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // getAudioDevicesForAttributes came in Android 13.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
                 val route = runCatching { am.getAudioDevicesForAttributes(attrs) }.getOrNull().orEmpty()
                 appendLine("Music goes to: " + (route.joinToString { describe(it) }.ifEmpty { "unknown" }))
