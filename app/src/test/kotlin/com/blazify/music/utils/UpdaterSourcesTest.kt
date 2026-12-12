@@ -17,6 +17,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 import org.robolectric.RobolectricTestRunner
 
 /**
@@ -26,6 +27,7 @@ import org.robolectric.RobolectricTestRunner
  */
 // Robolectric, for Android's own org.json — the plain JVM has only stubs of it.
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class UpdaterSourcesTest {
     private val github = "https://github.test/repos/blazify"
     private val home = "https://site.test/blazify/home.json"

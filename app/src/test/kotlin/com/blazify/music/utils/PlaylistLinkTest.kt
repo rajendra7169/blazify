@@ -6,8 +6,10 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import org.robolectric.RobolectricTestRunner
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class PlaylistLinkTest {
     private val ids = listOf("JGwWNGJdvx8", "NJAv_7lHUIU", "tvTRZJ-4EyI")
 
