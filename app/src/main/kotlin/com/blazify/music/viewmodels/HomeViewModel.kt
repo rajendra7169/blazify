@@ -68,10 +68,13 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -1029,6 +1032,26 @@ class HomeViewModel @Inject constructor(
                     }
                 }
             }
+        }
+
+        // Songs played since the year was counted: count again a little after the plays settle,
+        // so the Wrapped card and the year-video button follow without reopening the app.
+        viewModelScope.launch(Dispatchers.IO) {
+            val year = WrappedConstants.year()
+            database
+                .getTotalPlayTimeInRange(WrappedConstants.start(year), WrappedConstants.end(year))
+                .distinctUntilChanged()
+                .drop(1)
+                .collectLatest {
+                    delay(3_000)
+                    if (wrappedManager.state.value.isDataReady) {
+                        try {
+                            wrappedManager.prepare(again = true)
+                        } catch (e: Exception) {
+                            reportException(e)
+                        }
+                    }
+                }
         }
 
         // Listen for cookie changes and reload account data

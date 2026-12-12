@@ -27,6 +27,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
@@ -176,8 +178,17 @@ class WrappedManager(
         }
     }
 
-    suspend fun prepare() {
-        if (_state.value.isDataReady) return
+    /** One count at a time: Home's refresh and the Wrapped page can both ask. */
+    private val counting = Mutex()
+
+    /**
+     * Counts the year. Once counted it is kept, unless [again]: then it is counted afresh while the
+     * old numbers stay on show, so Home's card follows the songs played since the app opened.
+     */
+    suspend fun prepare(again: Boolean = false) = counting.withLock { count(again) }
+
+    private suspend fun count(again: Boolean) {
+        if (_state.value.isDataReady && !again) return
         Timber.tag("WrappedManager").d("Starting Wrapped data preparation")
 
         val year = WrappedConstants.year()
