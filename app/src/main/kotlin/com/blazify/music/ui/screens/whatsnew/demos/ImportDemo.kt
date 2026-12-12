@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -91,8 +92,7 @@ internal fun ImportDemo(
                 val fh = 22f
                 val bw = 50f
                 val fw = DESIGN_W - 32f - bw - 3f
-                drawRoundRect(c.panel.fade(first), Offset(16f * u, fy * u), Size(fw * u, fh * u), CornerRadius(fh / 2f * u))
-                drawRect(c.panel.fade(first), Offset((16f + fw - fh / 2f) * u, fy * u), Size(fh / 2f * u, fh * u))
+                halfPill(c.panel.fade(first), 16f, fy, fw, fh, roundLeft = true, u = u)
                 if (found > 0f) {
                     roundMark(logos[0], 28f, fy + fh / 2f, 6.5f * found.coerceAtMost(1.15f), c.panel, u, first)
                 } else {
@@ -107,17 +107,7 @@ internal fun ImportDemo(
                 val bx = 16f + fw + 3f
                 val ready = seg(t, 0.24f, 0.28f)
                 val tap = press(seg(t, 0.32f, 0.38f))
-                drawRoundRect(
-                    (if (ready > 0.5f) c.accent else c.line).fade(first * (1f - 0.15f * tap)),
-                    Offset(bx * u, fy * u),
-                    Size(bw * u, fh * u),
-                    CornerRadius(fh / 2f * u),
-                )
-                drawRect(
-                    (if (ready > 0.5f) c.accent else c.line).fade(first * (1f - 0.15f * tap)),
-                    Offset(bx * u, fy * u),
-                    Size(fh / 2f * u, fh * u),
-                )
+                halfPill((if (ready > 0.5f) c.accent else c.line).fade(first * (1f - 0.15f * tap)), bx, fy, bw, fh, roundLeft = false, u = u)
                 centredText(measurer, action, bx + bw / 2f, fy + fh / 2f, 7.5f, (if (ready > 0.5f) c.onAccent else c.inkSoft).fade(first), u)
 
                 finger(
@@ -196,6 +186,38 @@ internal fun ImportDemo(
             }
         }
     }
+}
+
+/**
+ * The field (round on the left) or the Import button (round on the right) in one shape, so a
+ * see-through colour has no darker strip where two shapes would overlap. The inner edge keeps a
+ * small corner, as in the dialog.
+ */
+private fun DrawScope.halfPill(
+    color: Color,
+    x: Float,
+    y: Float,
+    w: Float,
+    h: Float,
+    roundLeft: Boolean,
+    u: Float,
+) {
+    if (color.alpha <= 0f) return
+    val round = CornerRadius(h / 2f * u)
+    val inner = CornerRadius(h * 0.14f * u)
+    val path =
+        Path().apply {
+            addRoundRect(
+                RoundRect(
+                    Rect(Offset(x * u, y * u), Size(w * u, h * u)),
+                    topLeft = if (roundLeft) round else inner,
+                    bottomLeft = if (roundLeft) round else inner,
+                    topRight = if (roundLeft) inner else round,
+                    bottomRight = if (roundLeft) inner else round,
+                ),
+            )
+        }
+    drawPath(path, color)
 }
 
 /** One app's mark as a round coin with a thin ring of [ring] around it. */
