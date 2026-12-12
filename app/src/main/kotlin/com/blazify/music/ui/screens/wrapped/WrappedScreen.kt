@@ -173,18 +173,22 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
         }
     }
 
+    val state by manager.state.collectAsStateWithLifecycle()
+    // A year of songs without albums (uploads, singles YouTube lists with none) skips the three
+    // album pages instead of showing 0 albums and "No data available" twice.
+    val noAlbums = state.isDataReady && state.totalAlbums == 0
     val screens =
-        remember {
-            listOf(
+        remember(noAlbums) {
+            listOfNotNull(
                 WrappedScreenType.Welcome,
                 WrappedScreenType.MinutesTease,
                 WrappedScreenType.MinutesReveal,
                 WrappedScreenType.TotalSongs,
                 WrappedScreenType.TopSongReveal,
                 WrappedScreenType.Top5Songs,
-                WrappedScreenType.TotalAlbums,
-                WrappedScreenType.TopAlbumReveal,
-                WrappedScreenType.Top5Albums,
+                WrappedScreenType.TotalAlbums.takeUnless { noAlbums },
+                WrappedScreenType.TopAlbumReveal.takeUnless { noAlbums },
+                WrappedScreenType.Top5Albums.takeUnless { noAlbums },
                 WrappedScreenType.TotalArtists,
                 WrappedScreenType.TopArtistReveal,
                 WrappedScreenType.Top5Artists,
@@ -196,7 +200,6 @@ fun WrappedScreenContent(startWithVideo: Boolean = false) {
     var showVideo by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     androidx.compose.runtime.SideEffect { videoUp.value = showVideo }
     val context = LocalContext.current
-    val state by manager.state.collectAsStateWithLifecycle()
     val isMuted by audioService.isMuted.collectAsStateWithLifecycle()
     val messagePair =
         rememberSaveable(state.totalMinutes, saver = messagePairSaver) {
