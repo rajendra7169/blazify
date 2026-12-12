@@ -15,6 +15,7 @@ import com.blazify.music.models.MediaMetadata
 import com.blazify.music.models.toMediaMetadata
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 
 class YouTubeQueue(
     private var endpoint: WatchEndpoint,
@@ -77,6 +78,8 @@ class YouTubeQueue(
                     )
                 } catch (e: Exception) {
                     lastException = e
+                    // Says why a song ended up playing alone, with nothing to skip to.
+                    Timber.tag("YouTubeQueue").w("Queue request ${attempt + 1} for ${endpoint.videoId ?: endpoint.playlistId} failed: ${e.javaClass.simpleName} ${e.message?.take(120)}")
                     if (
                         e is EmptyRadioQueueException &&
                         endpoint.playlistId?.startsWith("RDAMVM") == true &&

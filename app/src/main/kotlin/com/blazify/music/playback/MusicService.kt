@@ -2198,6 +2198,7 @@ class MusicService :
             player.prepare()
             player.playWhenReady = playWhenReady
         }
+        Timber.tag(TAG).d("playQueue: ${queue.javaClass.simpleName} for ${queue.preloadItem?.id}, restoring=$restoringQueue")
         scope.launch(SilentHandler) {
           try {
             val initialStatus =
@@ -2233,7 +2234,11 @@ class MusicService :
                 Timber.tag(TAG).w("Queue for ${queue.preloadItem?.id ?: "an earlier tap"} answered after a newer one — dropped")
                 return@launch
             }
-            if (queue.preloadItem != null && player.playbackState == STATE_IDLE) return@launch
+            Timber.tag(TAG).d("playQueue: ${initialStatus.items.size} songs for ${queue.preloadItem?.id}, player state ${player.playbackState}")
+            if (queue.preloadItem != null && player.playbackState == STATE_IDLE) {
+                Timber.tag(TAG).w("Queue for ${queue.preloadItem?.id} arrived while the player was idle — not added")
+                return@launch
+            }
             if (initialStatus.title != null) {
                 queueTitle = initialStatus.title
             }
