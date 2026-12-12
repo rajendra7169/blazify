@@ -546,6 +546,8 @@
     <string name="audio_offload">Enable audio offload</string>
     <string name="audio_offload_description">Uses the hardware audio offload path for playback. Disabling this may increase battery usage, but can help if you experience issues with playback or audio post-processing</string>
     <string name="audio_offload_disabled_by_crossfade">Disabled because crossfade is active</string>
+    <string name="ignore_audio_focus">Ignore audio focus</string>
+    <string name="ignore_audio_focus_description">Keep playing music without pausing or ducking during voice calls (such as Snapchat or Discord) or other apps</string>
 
     <!-- Varispeed -->
     <string name="speed">Playback Speed</string>
