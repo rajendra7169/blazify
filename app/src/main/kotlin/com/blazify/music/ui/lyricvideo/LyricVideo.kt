@@ -161,6 +161,19 @@ internal fun outAt(lines: List<VideoLine>, j: Int, seconds: Float) =
 
 internal const val OUT_S = .2f
 
+/**
+ * The line stills and the live preview are taken from: the first one that stays on screen a
+ * while, or -1 when there are none. A part chosen on the song can begin with a line already being
+ * sung; that line started before the video (its start is below 0) and is gone in a moment, and a
+ * still taken from it fell on the first frame, before the words, the song's name and Blazify's
+ * mark have come in.
+ */
+internal fun leadLine(lines: List<VideoLine>, seconds: Float): Int {
+    if (lines.isEmpty()) return -1
+    fun shown(j: Int) = outAt(lines, j, seconds) - inAt(lines, j)
+    return lines.indices.firstOrNull { shown(it) >= .8f } ?: lines.indices.maxBy { shown(it) }
+}
+
 /** The Blazify flame and name, small, in a corner the looks leave free. */
 internal class Mark(
     private val logo: Bitmap,

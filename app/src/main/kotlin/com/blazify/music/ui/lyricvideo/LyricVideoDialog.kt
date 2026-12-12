@@ -297,9 +297,13 @@ private fun LyricVideoDialog(
         }
     val spec = specOf(look)
 
+    // Partway through the first line that stays a while, and never before it (and the song's
+    // name and the mark) have fully come in.
     fun stillTime(d: LyricVideoData): Float {
-        val first = d.lines.firstOrNull() ?: return d.seconds / 2f
-        return (first.start + (first.end - first.start) * .6f).coerceIn(0f, d.seconds)
+        val j = leadLine(d.lines, d.seconds)
+        if (j < 0) return d.seconds / 2f
+        val first = d.lines[j]
+        return (first.start + (first.end - first.start) * .6f).coerceAtLeast(inAt(d.lines, j) + .5f).coerceIn(0f, d.seconds)
     }
 
     fun stillOf(
@@ -889,9 +893,13 @@ private fun LivePreview(
     LaunchedEffect(calm, frameH, data) {
         holder[0] = null
         if (calm) return@LaunchedEffect
-        val first = data.lines.firstOrNull() ?: return@LaunchedEffect
+        // From the first line that stays a while, as the stills (one already being sung when a
+        // chosen part starts is gone in a moment).
+        val lead = leadLine(data.lines, data.seconds)
+        if (lead < 0) return@LaunchedEffect
+        val first = data.lines[lead]
         val from = (first.start - .4f).coerceAtLeast(0f)
-        val to = minOf(data.seconds, (data.lines.getOrNull(2)?.end ?: data.lines.getOrNull(1)?.end ?: first.end) + .4f, from + 9f)
+        val to = minOf(data.seconds, (data.lines.getOrNull(lead + 2)?.end ?: data.lines.getOrNull(lead + 1)?.end ?: first.end) + .4f, from + 9f)
         if (to - from < .5f) return@LaunchedEffect
         val w = 270
         val h = (w * frameH / Timeline.W).toInt()

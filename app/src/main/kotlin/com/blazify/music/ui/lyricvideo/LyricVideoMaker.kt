@@ -126,8 +126,9 @@ internal data class LyricClip(
 
         /**
          * A part of the song the person marked by time, with every line sung in it: a line
-         * already going at the start counts, one starting in the last second does not.
-         * Null when no words fall in it.
+         * already going at the start counts when it goes on for a second or more (the one that
+         * only ends in the moment before the first line, [LEAD_MS], would just flash), one
+         * starting in the last second does not. Null when no words fall in it.
          */
         fun range(
             entries: List<LyricsEntry>,
@@ -142,7 +143,7 @@ internal data class LyricClip(
             val lines =
                 entries.indices.filter { i ->
                     val e = entries[i]
-                    usable(e) && (durationMs <= 0 || e.time < durationMs) && e.time < end - 1_000 && minOf(lineEnd(entries, i), e.time + SUNG_MAX_MS) > start + 500
+                    usable(e) && (durationMs <= 0 || e.time < durationMs) && e.time < end - 1_000 && minOf(lineEnd(entries, i), e.time + SUNG_MAX_MS) > start + 1_000
                 }
             if (lines.isEmpty()) return null
             return LyricClip(start, end, lines)
