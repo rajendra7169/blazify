@@ -491,6 +491,9 @@ class MusicService :
      * BufferOverflowException, even with 3D sound off, since the step passes the sound through then.
      */
     private val playerSpatialProcessors = HashMap<Player, com.blazify.music.eq.audio.SpatialAudioProcessor>()
+    // Each player's equalizer step, so the equalizer stops tuning (and holding) a player once it is gone:
+    // with Crossfade on, a new player is made for every song.
+    private val playerEqProcessors = HashMap<Player, CustomEqualizerAudioProcessor>()
     @Volatile
     private var cachedSpatialSound = com.blazify.music.eq.audio.SpatialSound.OFF
 
@@ -1037,8 +1040,13 @@ class MusicService :
                     runBlocking(Dispatchers.IO) {
                         try {
                             playerCache.removeResource(mediaId)
-                            downloadCache.removeResource(mediaId)
-                            Timber.tag(TAG).d("Cleared player and download cache for $mediaId")
+                            // A finished download is the person's own copy: it stays, and keeps
+                            // playing at the quality it was saved in. Only a partial one is dropped.
+                            val savedLength = androidx.media3.datasource.cache.ContentMetadata.getContentLength(downloadCache.getContentMetadata(mediaId))
+                            if (savedLength <= 0 || !downloadCache.isCached(mediaId, 0, savedLength)) {
+                                downloadCache.removeResource(mediaId)
+                            }
+                            Timber.tag(TAG).d("Cleared player cache for $mediaId")
                         } catch (e: Exception) {
                             Timber.tag(TAG).e(e, "Failed to clear cache for $mediaId")
                         }
@@ -1306,6 +1314,7 @@ class MusicService :
                 playerNormalizationProcessors.remove(player)
                 playerSilenceProcessors.remove(player)
                 playerSpatialProcessors.remove(player)
+                playerEqProcessors.remove(player)?.let { equalizerService.removeAudioProcessor(it) }
                 player.release()
 
                 val newPlayer = createExoPlayer()
@@ -1728,6 +1737,7 @@ class MusicService :
         playerNormalizationProcessors[player] = normalizationProcessor
         playerSilenceProcessors[player] = silenceProcessor
         playerSpatialProcessors[player] = spatialProcessor
+        playerEqProcessors[player] = eqProcessor
 
         if (prefs != null) {
             val offload = prefs[AudioOffload] ?: false
@@ -4179,6 +4189,10 @@ class MusicService :
 
         try {
             playerCache.removeResource(mediaId)
+            // A damaged last-resort copy is kept under its own key: drop it too, or the retry
+            // reads the same broken bytes.
+            playerCache.removeResource(progressiveCacheKey(mediaId))
+            progressiveSongs.remove(mediaId)
             Timber.tag(TAG).d("Cleared player cache for $mediaId")
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Failed to clear player cache for $mediaId")
@@ -4532,6 +4546,7 @@ class MusicService :
                 }
             }?.getOrNull() ?: return null
         if (playback.isLive || playback.isProgressive) return null
+        progressiveSongs.remove(mediaId)
         songUrlCache[mediaId] = playback.streamUrl to System.currentTimeMillis() + (playback.streamExpiresInSeconds * 1000L)
         return playback.streamUrl.toUri()
     }
@@ -4907,6 +4922,7 @@ class MusicService :
             return
         }
 
+        progressiveSongs.remove(nextId)
         songUrlCache[nextId] =
             playback.streamUrl to System.currentTimeMillis() + (playback.streamExpiresInSeconds * 1000L)
         Timber.tag(TAG).d("Warmed next stream: $nextId via ${playback.streamClient}")
@@ -5409,6 +5425,7 @@ class MusicService :
             if (nonNullPlayback.isProgressive) {
                 Timber.tag(TAG).w("$mediaId plays from the last-resort progressive file")
                 progressiveSongs.add(mediaId)
+                bypassCacheForQualityChange.remove(mediaId)
                 currentStreamClient.value = nonNullPlayback.streamClient
                 streamClients[mediaId] = nonNullPlayback.streamClient
                 songUrlCache[mediaId] =
@@ -5933,6 +5950,7 @@ class MusicService :
         playerNormalizationProcessors.remove(player)
         playerSilenceProcessors.remove(player)
         playerSpatialProcessors.remove(player)
+        playerEqProcessors.remove(player)?.let { equalizerService.removeAudioProcessor(it) }
         controllerFuture?.let { MediaController.releaseFuture(it) }
         controllerFuture = null
         player.release()
@@ -6577,6 +6595,7 @@ class MusicService :
             playerNormalizationProcessors.remove(secPlayer)
             playerSilenceProcessors.remove(secPlayer)
             playerSpatialProcessors.remove(secPlayer)
+            playerEqProcessors.remove(secPlayer)?.let { equalizerService.removeAudioProcessor(it) }
             secPlayer.release()
             secondaryPlayer = null
             return
@@ -6683,6 +6702,7 @@ class MusicService :
             playerNormalizationProcessors.remove(it)
             playerSilenceProcessors.remove(it)
             playerSpatialProcessors.remove(it)
+            playerEqProcessors.remove(it)?.let { equalizerService.removeAudioProcessor(it) }
         }
         fadingPlayer?.stop()
         fadingPlayer?.clearMediaItems()
