@@ -88,8 +88,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -113,10 +111,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import com.blazify.music.LocalDatabase
 import com.blazify.music.R
+import com.blazify.music.db.MusicDatabase
 import com.blazify.music.utils.ImportSource
 import com.blazify.music.utils.SpotifyImport
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.sin
 
 /** Each app's own colour, used only for the glow and the songs leaving its mark. */
@@ -185,6 +187,86 @@ fun ImportLogoStack(
 }
 
 /**
+ * The import being made, kept outside the dialog: turning the phone builds the dialog afresh,
+ * and the import carries on (showing what it had so far) instead of being cancelled with it.
+ */
+internal object PlaylistImportRun {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    var running by mutableStateOf(false)
+        private set
+    var done by mutableIntStateOf(0)
+        private set
+    var total by mutableIntStateOf(0)
+        private set
+    var outcome by mutableStateOf<SpotifyImport.Outcome?>(null)
+        private set
+    var failed by mutableStateOf(false)
+    var working by mutableStateOf<ImportSource?>(null)
+        private set
+
+    // Songs that are done (found or not), in the order they finished, and the one most recently
+    // started: four searches run at once, so listing every spinner would push the finished songs,
+    // with their covers and ticks, out of sight before anyone saw them.
+    val finishedSongs = mutableStateListOf<SpotifyImport.Song>()
+    var searching by mutableStateOf<SpotifyImport.Song?>(null)
+        private set
+
+    fun start(
+        from: ImportSource,
+        link: String,
+        database: MusicDatabase,
+    ) {
+        if (running) return
+        working = from
+        running = true
+        failed = false
+        outcome = null
+        done = 0
+        total = 0
+        finishedSongs.clear()
+        searching = null
+        scope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    SpotifyImport.import(from, link, database) { progress ->
+                        // Up to four searches report at once from different threads; the list is
+                        // only ever changed on the main thread, one update after another.
+                        scope.launch {
+                            done = progress.done
+                            total = progress.total
+                            progress.song?.let { song ->
+                                if (song.state == SpotifyImport.SongState.SEARCHING) {
+                                    searching = song
+                                } else {
+                                    finishedSongs.add(song)
+                                    if (searching?.index == song.index) searching = null
+                                }
+                            }
+                        }
+                    }
+                }.onSuccess { outcome = it }
+                    .onFailure { failed = true }
+            } finally {
+                running = false
+            }
+        }
+    }
+
+    /** Forgets a finished import, so the next dialog opens on an empty field. */
+    fun reset() {
+        if (running) return
+        working = null
+        outcome = null
+        failed = false
+        done = 0
+        total = 0
+        finishedSongs.clear()
+        searching = null
+    }
+}
+
+/**
  * Paste a link from another music app, get the playlist here.
  *
  * One field takes a link from any of the apps; which app it is gets read off the link, and its
@@ -199,56 +281,31 @@ fun PlaylistImportDialog(
     onCsv: (() -> Unit)? = null,
 ) {
     val database = LocalDatabase.current
-    val scope = rememberCoroutineScope()
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
+    // A dialog opened afresh (not the same one back after the phone turned) starts clean,
+    // unless an import is still going: then it shows that one.
+    rememberSaveable {
+        if (!PlaylistImportRun.running) PlaylistImportRun.reset()
+        true
+    }
+    val importRun = PlaylistImportRun
     var link by rememberSaveable { mutableStateOf("") }
-    var running by remember { mutableStateOf(false) }
-    var done by remember { mutableIntStateOf(0) }
-    var total by remember { mutableIntStateOf(0) }
-    var outcome by remember { mutableStateOf<SpotifyImport.Outcome?>(null) }
-    var failed by remember { mutableStateOf(false) }
-    var working by remember { mutableStateOf<ImportSource?>(null) }
-    // Songs that are done (found or not), in the order they finished, and the one most recently
-    // started: four searches run at once, so listing every spinner would push the finished songs,
-    // with their covers and ticks, out of sight before anyone saw them.
-    val finishedSongs = remember { mutableStateListOf<SpotifyImport.Song>() }
-    var searching by remember { mutableStateOf<SpotifyImport.Song?>(null) }
+    val running = importRun.running
+    val done = importRun.done
+    val total = importRun.total
+    val failed = importRun.failed
+    val working = importRun.working
+    val finishedSongs = importRun.finishedSongs
+    val searching = importRun.searching
 
     // Which app the link is from is read off the link itself; nothing needs picking first.
     val detected = ImportSource.of(link)
-    val result = outcome
+    val result = importRun.outcome
 
     fun start() {
         val from = ImportSource.of(link) ?: return
-        working = from
-        running = true
-        failed = false
-        done = 0
-        total = 0
-        finishedSongs.clear()
-        searching = null
-        scope.launch(Dispatchers.IO) {
-            SpotifyImport
-                .import(from, link, database) { progress ->
-                    // Up to four searches report at once from different threads; the list is
-                    // only ever changed on the main thread, one update after another.
-                    scope.launch(Dispatchers.Main) {
-                        done = progress.done
-                        total = progress.total
-                        progress.song?.let { song ->
-                            if (song.state == SpotifyImport.SongState.SEARCHING) {
-                                searching = song
-                            } else {
-                                finishedSongs.add(song)
-                                if (searching?.index == song.index) searching = null
-                            }
-                        }
-                    }
-                }.onSuccess { outcome = it }
-                .onFailure { failed = true }
-            running = false
-        }
+        importRun.start(from, link, database)
     }
 
     DefaultDialog(
@@ -362,7 +419,7 @@ fun PlaylistImportDialog(
                         link = link,
                         onLink = {
                             link = it
-                            failed = false
+                            importRun.failed = false
                         },
                         failed = failed,
                         onImport = ::start,

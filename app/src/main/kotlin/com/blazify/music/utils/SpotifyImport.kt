@@ -5,6 +5,7 @@ import com.blazify.innertube.models.SongItem
 import com.blazify.music.db.MusicDatabase
 import com.blazify.music.db.entities.PlaylistEntity
 import com.blazify.music.models.toMediaMetadata
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -146,7 +147,11 @@ object SpotifyImport {
                     missing = missing,
                     mayHaveMore = playlist.mayHaveMore,
                 )
-            }.onFailure { Timber.tag("SpotifyImport").w(it, "import failed") }
+            }.onFailure {
+                // A cancelled import is not a failed one: it stops here, not reported as done.
+                if (it is CancellationException) throw it
+                Timber.tag("SpotifyImport").w(it, "import failed")
+            }
         }
     }
 
@@ -171,7 +176,8 @@ object SpotifyImport {
                         ?.items
                         ?.filterIsInstance<SongItem>()
                         .orEmpty()
-                }.getOrDefault(emptyList())
+                }.onFailure { if (it is CancellationException) throw it }
+                    .getOrDefault(emptyList())
             pickMatch(results, track)?.let { return it }
             if (offered.isEmpty()) offered = results
         }

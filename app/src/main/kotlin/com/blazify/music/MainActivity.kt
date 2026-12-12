@@ -1241,7 +1241,8 @@ class MainActivity : ComponentActivity() {
                     }
 
                 var showAccountDialog by remember { mutableStateOf(false) }
-                var showSpotifyImportDialog by remember { mutableStateOf(false) }
+                // Saved, so the import dialog (and the import it shows) is still there after the phone turns.
+                var showSpotifyImportDialog by rememberSaveable { mutableStateOf(false) }
 
                 val pauseListenHistory by rememberPreference(PauseListenHistoryKey, defaultValue = false)
                 val eventCount by database.eventCount().collectAsStateWithLifecycle(initialValue = 0)
