@@ -90,13 +90,20 @@ internal fun ReportDemo(
             val shown = ease(seg(t, 0.28f, 0.40f)) * reset
             // Copied: the note that nothing else is needed; the lines under it step aside.
             val toast = seg(t, 0.64f, 0.68f) * (1f - seg(t, 0.90f, 0.94f))
-            details.forEachIndexed { i, line ->
-                val a = seg(shown, i * 0.25f, i * 0.25f + 0.5f) * (1f - toast)
-                text(measurer, line, 12f, y + 22f + i * 8.5f, 6.5f, c.inkSoft.fade(a), u, maxWidth = 160f)
-            }
-
-            // The ways to send it.
+            // The ways to send it sit at a fixed height. Languages with long choices wrap them
+            // onto a third row, so the report lines start closer and only those that fit are drawn,
+            // instead of running into Copy.
             val ay = 112f
+            val lineH = 8.5f
+            val roomEnd = ay - 2f
+            val glyphH = 7.5f
+            val top = if (y + 22f + glyphH <= roomEnd) y + 22f else y + 19f
+            details.forEachIndexed { i, line ->
+                val ly = top + i * lineH
+                if (ly + glyphH > roomEnd) return@forEachIndexed
+                val a = seg(shown, i * 0.25f, i * 0.25f + 0.5f) * (1f - toast)
+                text(measurer, line, 12f, ly, 6.5f, c.inkSoft.fade(a), u, maxWidth = 160f)
+            }
             val cp = press(seg(t, 0.58f, 0.64f))
             if (cp > 0f) pill(c.accent.fade(0.12f * cp), 8f, ay - 3f, textWidth(measurer, copy, 8f, u, bold = true) + 10f, 15f, u, radius = 4f)
             text(measurer, copy, 13f, ay, 8f, c.accent.fade(shown), u, bold = true, maxWidth = 130f)
