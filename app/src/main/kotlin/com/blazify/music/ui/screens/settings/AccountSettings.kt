@@ -540,7 +540,11 @@ fun AccountSettings(
     }
 
     if (showDeveloperDialog) {
-        DefaultDialog(onDismiss = { showDeveloperDialog = false }) {
+        // Scrolls, so the card with its apps still fits a phone held sideways.
+        DefaultDialog(
+            onDismiss = { showDeveloperDialog = false },
+            modifier = Modifier.verticalScroll(rememberScrollState()),
+        ) {
             Image(
                 painter = painterResource(R.drawable.developer_photo),
                 contentDescription = null,
@@ -576,7 +580,11 @@ fun AccountSettings(
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(18.dp))
+
+            com.blazify.music.ui.component.DeveloperApps()
+
+            Spacer(Modifier.height(10.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
