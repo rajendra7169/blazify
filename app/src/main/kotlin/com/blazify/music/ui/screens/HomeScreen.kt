@@ -1341,6 +1341,8 @@ fun HomeScreen(
                         // settings, and jumping straight to the login page put
                         // all of that behind a step nobody asked for.
                         onAccountClick = { showAccountDialog = true },
+                        onPlayTogetherClick = { navController.navigate(Screens.ListenTogether.route) },
+                        isInListenTogetherRoom = listenTogetherManager?.isInRoom == true,
                         onSettingsClick = { navController.navigate("settings") },
                         onSearchClick = {
                             navController.navigate(Screens.Search.route)

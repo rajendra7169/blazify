@@ -48,6 +48,7 @@ import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.R
 import com.blazify.music.constants.AudioNormalizationKey
 import com.blazify.music.constants.AudioOffload
+import com.blazify.music.constants.IgnoreAudioFocusKey
 import com.blazify.music.constants.AudioTrackPlaybackParamsKey
 import com.blazify.music.constants.AudioQuality
 import com.blazify.music.constants.AudioQualityKey
@@ -185,6 +186,11 @@ fun PlayerSettings(
 
     val (audioOffload, onAudioOffloadChange) = rememberPreference(
         key = AudioOffload,
+        defaultValue = false
+    )
+
+    val (ignoreAudioFocus, onIgnoreAudioFocusChange) = rememberPreference(
+        key = IgnoreAudioFocusKey,
         defaultValue = false
     )
 
@@ -648,6 +654,29 @@ fun PlayerSettings(
                         )
                     },
                     onClick = { if (!crossfadeEnabled) onAudioOffloadChange(!audioOffload) }
+                ))
+                add(Material3SettingsItem(
+                    icon = painterResource(R.drawable.volume_up),
+                    title = { Text(stringResource(R.string.ignore_audio_focus)) },
+                    description = {
+                        Text(stringResource(R.string.ignore_audio_focus_description))
+                    },
+                    trailingContent = {
+                        Switch(
+                            checked = ignoreAudioFocus,
+                            onCheckedChange = onIgnoreAudioFocusChange,
+                            thumbContent = {
+                                Icon(
+                                    painter = painterResource(
+                                        id = if (ignoreAudioFocus) R.drawable.check else R.drawable.close
+                                    ),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                                )
+                            }
+                        )
+                    },
+                    onClick = { onIgnoreAudioFocusChange(!ignoreAudioFocus) }
                 ))
                 add(Material3SettingsItem(
                     icon = painterResource(R.drawable.graphic_eq),

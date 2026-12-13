@@ -216,6 +216,13 @@ sealed class ListenTogetherEvent {
         val code: String,
         val message: String,
     ) : ListenTogetherEvent()
+
+    data class AdminTrackAction(
+        val fromUserId: String,
+        val fromUsername: String,
+        val trackInfo: TrackInfo,
+        val action: String,
+    ) : ListenTogetherEvent()
 }
 
 /**
@@ -288,6 +295,10 @@ class ListenTogetherClient
         // Blocked usernames (internal list for privacy)
         private val _blockedUsernames = MutableStateFlow<Set<String>>(emptySet())
         val blockedUsernames: StateFlow<Set<String>> = _blockedUsernames.asStateFlow()
+
+        // Room admin user IDs (managed by the current host)
+        private val _adminUserIds = MutableStateFlow<Set<String>>(emptySet())
+        val adminUserIds: StateFlow<Set<String>> = _adminUserIds.asStateFlow()
 
         private val _logs = MutableStateFlow<List<LogEntry>>(emptyList())
         val logs: StateFlow<List<LogEntry>> = _logs.asStateFlow()
@@ -1418,6 +1429,26 @@ class ListenTogetherClient
                                 return
                             }
 
+                            val marker = payload.trackInfo.suggestedBy
+                            if (AdminTrackActions.isAdminAction(marker)) {
+                                if (payload.fromUserId in _adminUserIds.value) {
+                                    log(LogLevel.INFO, "Admin track action", "${payload.fromUsername}: ${payload.trackInfo.title} ($marker)")
+                                    val cleanTrack = payload.trackInfo.copy(suggestedBy = payload.fromUsername)
+                                    emitEvent(
+                                        ListenTogetherEvent.AdminTrackAction(
+                                            fromUserId = payload.fromUserId,
+                                            fromUsername = payload.fromUsername,
+                                            trackInfo = cleanTrack,
+                                            action = marker!!,
+                                        ),
+                                    )
+                                } else {
+                                    log(LogLevel.WARNING, "Non-admin track change rejected", "User: ${payload.fromUsername}")
+                                    rejectSuggestion(payload.suggestionId, AdminTrackActions.NOT_ADMIN_REJECT_REASON)
+                                }
+                                return
+                            }
+
                             log(LogLevel.INFO, "Suggestion received", "${payload.fromUsername}: ${payload.trackInfo.title}")
 
                             // Check if auto-approval of suggestions is enabled
@@ -1461,7 +1492,11 @@ class ListenTogetherClient
                             NotificationManagerCompat.from(context).cancel(notifId)
                         }
 
-                        // For guests, optionally notify via events
+                        if (payload.reason == AdminTrackActions.NOT_ADMIN_REJECT_REASON) {
+                            scope.launch(Dispatchers.Main) {
+                                Toast.makeText(context, context.getString(R.string.only_admins_can_change_music), Toast.LENGTH_SHORT).show()
+                            }
+                        }
                     }
 
                     MessageTypes.ERROR -> {
@@ -1805,6 +1840,22 @@ class ListenTogetherClient
                 return
             }
             sendMessage(MessageTypes.BUFFER_READY, BufferReadyPayload(sanitizedTrackId))
+        }
+
+        /**
+         * Grant or revoke admin permission for a user in the room (host only).
+         */
+        fun setUserAdmin(
+            userId: String,
+            isAdmin: Boolean,
+        ) {
+            if (_role.value != RoomRole.HOST) return
+            _adminUserIds.value =
+                if (isAdmin) {
+                    _adminUserIds.value + userId
+                } else {
+                    _adminUserIds.value - userId
+                }
         }
 
         /**

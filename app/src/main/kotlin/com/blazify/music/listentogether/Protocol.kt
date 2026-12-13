@@ -72,6 +72,27 @@ object PlaybackActions {
 }
 
 /**
+ * Markers encoded in [TrackInfo.suggestedBy] when a room admin requests a track change.
+ */
+object AdminTrackActions {
+    const val PLAY = "__admin_play__"
+    const val PLAY_NEXT = "__admin_next__"
+    const val ADD_TO_QUEUE = "__admin_queue__"
+    const val TOGGLE_PLAY_PAUSE = "__admin_play_pause__"
+    const val SKIP_NEXT = "__admin_skip_next__"
+    const val SKIP_PREV = "__admin_skip_prev__"
+    const val NOT_ADMIN_REJECT_REASON = "__not_room_admin__"
+
+    fun isAdminAction(marker: String?): Boolean =
+        marker == PLAY ||
+            marker == PLAY_NEXT ||
+            marker == ADD_TO_QUEUE ||
+            marker == TOGGLE_PLAY_PAUSE ||
+            marker == SKIP_NEXT ||
+            marker == SKIP_PREV
+}
+
+/**
  * Track information
  */
 @Serializable

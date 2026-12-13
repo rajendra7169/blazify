@@ -51,6 +51,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Format
+import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
@@ -150,6 +151,7 @@ import com.blazify.music.constants.EnableSongCacheKey
 import com.blazify.music.constants.MaxSongCacheSizeKey
 import com.blazify.music.constants.HideExplicitKey
 import com.blazify.music.constants.HideVideoSongsKey
+import com.blazify.music.constants.IgnoreAudioFocusKey
 import com.blazify.music.constants.HiddenSongIdsKey
 import com.blazify.music.constants.BlockedArtistsKey
 import com.blazify.music.constants.PodcastSpeedsKey
@@ -209,6 +211,7 @@ import com.blazify.music.extensions.metadata
 import com.blazify.music.extensions.setOffloadEnabled
 import com.blazify.music.extensions.toEnum
 import com.blazify.music.extensions.toMediaItem
+import com.blazify.music.listentogether.AdminTrackActions
 import com.blazify.music.extensions.toPersistQueue
 import com.blazify.music.extensions.toQueue
 import com.blazify.music.lyrics.BetterLyricsClient
@@ -335,6 +338,7 @@ class MusicService :
     private var lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
     private var wasPlayingBeforeAudioFocusLoss = false
     private var hasAudioFocus = false
+    private var cachedIgnoreAudioFocus = false
     private var reentrantFocusGain = false
     private var wasPlayingBeforeVolumeMute = false
     private var isPausedByVolumeMute = false
@@ -903,7 +907,7 @@ class MusicService :
         }
         mediaSession =
             MediaLibrarySession
-                .Builder(this, player, mediaLibrarySessionCallback)
+                .Builder(this, createMediaSessionPlayer(player), mediaLibrarySessionCallback)
                 .setSessionActivity(
                     PendingIntent.getActivity(
                         this,
@@ -1274,10 +1278,19 @@ class MusicService :
             dataStore.data.map { it[AudioOffload] ?: false },
             dataStore.data.map { it[CrossfadeEnabledKey] ?: false },
             dataStore.data.map { it[SpatialSoundKey].toEnum(com.blazify.music.eq.audio.SpatialSound.OFF) },
-        ) { offloadPref, crossfadeEnabled, spatial ->
+            dataStore.data.map { it[IgnoreAudioFocusKey] ?: false },
+        ) { offloadPref, crossfadeEnabled, spatial, ignoreAudioFocus ->
             // Force disable offload if crossfade is enabled to prevent volume ramp issues; 3D sound needs the
-            // app's own sound path too, which offload skips.
-            if (crossfadeEnabled || spatial != com.blazify.music.eq.audio.SpatialSound.OFF) false else offloadPref
+            // app's own sound path too, which offload skips; VoIP/call mixing also requires software mixing.
+            if (crossfadeEnabled ||
+                spatial != com.blazify.music.eq.audio.SpatialSound.OFF ||
+                ignoreAudioFocus ||
+                audioManager.mode == AudioManager.MODE_IN_COMMUNICATION
+            ) {
+                false
+            } else {
+                offloadPref
+            }
         }.distinctUntilChanged()
             .collectLatest(scope) { useOffload ->
                 player.setOffloadEnabled(useOffload)
@@ -1539,6 +1552,17 @@ class MusicService :
             dataStore.data.map { it[SaveDataOnMobileKey] ?: true }.distinctUntilChanged().collect { YTPlayerUtils.saveDataOnMobile = it }
         }
         scope.launch {
+            dataStore.data.map { it[IgnoreAudioFocusKey] ?: false }.distinctUntilChanged().collect { ignore ->
+                cachedIgnoreAudioFocus = ignore
+                if (ignore) {
+                    audioFocusVolumeMultiplier.value = 1f
+                    wasPlayingBeforeAudioFocusLoss = false
+                    applyEffectiveVolume()
+                    abandonAudioFocus()
+                }
+            }
+        }
+        scope.launch {
             dataStore.data.map { it[PodcastSpeedsKey].orEmpty() }.distinctUntilChanged().collect { podcastSpeeds = decodePodcastSpeeds(it) }
         }
         scope.launch {
@@ -1781,6 +1805,7 @@ class MusicService :
 
     private fun handleAudioFocusChange(focusChange: Int) {
         ProblemLog.note("Sound", "audio focus ${BugReport.focusName(focusChange)} (playing=${player.isPlaying})")
+        if (cachedIgnoreAudioFocus) return
         when (focusChange) {
             AudioManager.AUDIOFOCUS_GAIN,
             AudioManager.AUDIOFOCUS_GAIN_TRANSIENT,
@@ -1847,6 +1872,7 @@ class MusicService :
     }
 
     private fun requestAudioFocus(): Boolean {
+        if (cachedIgnoreAudioFocus) return true
         if (hasAudioFocus) return true
 
         audioFocusRequest?.let { request ->
@@ -3198,6 +3224,70 @@ class MusicService :
      * Seeks to saved position if available.
      */
     private fun inListenTogetherRoom() = ::listenTogetherManager.isInitialized && listenTogetherManager.isInRoom
+
+    private fun createMediaSessionPlayer(delegate: ExoPlayer): Player =
+        object : ForwardingPlayer(delegate) {
+            private fun currentRoomMetadata(): com.blazify.music.models.MediaMetadata? =
+                delegate.currentMetadata ?: delegate.currentMediaItem?.metadata
+
+            private fun forwardAdminAction(action: String): Boolean {
+                if (!inListenTogetherRoom() || listenTogetherManager.isHost) return false
+                currentRoomMetadata()?.let { metadata ->
+                    listenTogetherManager.requestRoomTrackAction(metadata, action)
+                }
+                return true
+            }
+
+            override fun play() {
+                if (inListenTogetherRoom() && !listenTogetherManager.isHost) {
+                    if (!delegate.playWhenReady) {
+                        forwardAdminAction(AdminTrackActions.TOGGLE_PLAY_PAUSE)
+                    }
+                    return
+                }
+                super.play()
+            }
+
+            override fun pause() {
+                if (inListenTogetherRoom() && !listenTogetherManager.isHost) {
+                    if (delegate.playWhenReady) {
+                        forwardAdminAction(AdminTrackActions.TOGGLE_PLAY_PAUSE)
+                    }
+                    return
+                }
+                super.pause()
+            }
+
+            override fun setPlayWhenReady(playWhenReady: Boolean) {
+                if (inListenTogetherRoom() && !listenTogetherManager.isHost) {
+                    if (delegate.playWhenReady != playWhenReady) {
+                        forwardAdminAction(AdminTrackActions.TOGGLE_PLAY_PAUSE)
+                    }
+                    return
+                }
+                super.setPlayWhenReady(playWhenReady)
+            }
+
+            override fun seekToNext() {
+                if (forwardAdminAction(AdminTrackActions.SKIP_NEXT)) return
+                super.seekToNext()
+            }
+
+            override fun seekToNextMediaItem() {
+                if (forwardAdminAction(AdminTrackActions.SKIP_NEXT)) return
+                super.seekToNextMediaItem()
+            }
+
+            override fun seekToPrevious() {
+                if (forwardAdminAction(AdminTrackActions.SKIP_PREV)) return
+                super.seekToPrevious()
+            }
+
+            override fun seekToPreviousMediaItem() {
+                if (forwardAdminAction(AdminTrackActions.SKIP_PREV)) return
+                super.seekToPreviousMediaItem()
+            }
+        }
 
     /**
      * Podcast speed per show: an episode plays at the speed last chosen for its show,

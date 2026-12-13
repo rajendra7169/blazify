@@ -61,6 +61,24 @@ internal fun <T> upcomingQueueItems(
     currentIndex: Int,
 ): List<T> = if (currentIndex in queue.indices) queue.drop(currentIndex + 1) else emptyList()
 
+internal fun mergePendingSyncOnTrackLoad(
+    existingPending: SyncStatePayload?,
+    currentTrack: TrackInfo,
+    defaultIsPlaying: Boolean,
+    defaultPosition: Long,
+    defaultLastUpdate: Long,
+): SyncStatePayload {
+    if (existingPending != null && existingPending.currentTrack?.id == currentTrack.id) {
+        return existingPending
+    }
+    return SyncStatePayload(
+        currentTrack = currentTrack,
+        isPlaying = defaultIsPlaying,
+        position = defaultPosition,
+        lastUpdate = defaultLastUpdate,
+    )
+}
+
 /**
  * Manager that bridges the Listen Together WebSocket client with the music player.
  * Handles syncing playback actions between connected users.
@@ -116,6 +134,7 @@ class ListenTogetherManager
 
         // Track active sync job to cancel it if a better update arrives
         private var activeSyncJob: Job? = null
+        private var bufferTimeoutJob: Job? = null
         private var driftCorrectionJob: Job? = null
         private var driftBasePlaybackParameters: PlaybackParameters? = null
         private var driftAppliedPlaybackParameters: PlaybackParameters? = null
@@ -147,6 +166,7 @@ class ListenTogetherManager
         val events = client.events
         val blockedUsernames = client.blockedUsernames
         val pendingSuggestions = client.pendingSuggestions
+        val adminUserIds = client.adminUserIds
 
         val isInRoom: Boolean get() = client.isInRoom
         val isHost: Boolean get() = client.isHost
@@ -236,7 +256,8 @@ class ListenTogetherManager
                         if (trackId == lastSyncedTrackId) return
 
                         // Get metadata and send track change
-                        player.currentMetadata?.let { metadata ->
+                        val metadata = player.currentMetadata ?: mediaItem.metadata
+                        if (metadata != null) {
                             lastSyncedTrackId = trackId
                             // Reset play state tracking since server resets IsPlaying on track change
                             lastSyncedIsPlaying = false
@@ -254,9 +275,11 @@ class ListenTogetherManager
                                     position = player.currentPosition,
                                 )
                             }
-                        } ?: Timber
-                            .tag(TAG)
-                            .w("onMediaItemTransition: metadata not ready for $trackId; lastSyncedTrackId unchanged")
+                        } else {
+                            Timber
+                                .tag(TAG)
+                                .w("onMediaItemTransition: metadata not ready for $trackId; lastSyncedTrackId unchanged")
+                        }
                     } catch (e: Exception) {
                         Timber.tag(TAG).e(e, "Error in onMediaItemTransition")
                     }
@@ -302,6 +325,7 @@ class ListenTogetherManager
                     playerListenerRegistered = false
                 }
                 oldConnection?.shouldBlockPlaybackChanges = null
+                oldConnection?.onRoomGuestTrackAction = null
                 oldConnection?.onSkipPrevious = null
                 oldConnection?.onSkipNext = null
                 oldConnection?.onRestartSong = null
@@ -315,6 +339,11 @@ class ListenTogetherManager
                 connection?.shouldBlockPlaybackChanges = {
                     // Block if we're in a room as a guest (not host)
                     isInRoom && !isHost
+                }
+                connection?.onRoomGuestTrackAction = { metadata, action ->
+                    if (isInRoom && !isHost) {
+                        requestRoomTrackAction(metadata, action)
+                    }
                 }
 
                 // Add listener if in room
@@ -691,6 +720,10 @@ class ListenTogetherManager
                     cleanup()
                 }
 
+                is ListenTogetherEvent.AdminTrackAction -> {
+                    handleAdminTrackAction(event)
+                }
+
                 else -> { /* Other events handled by UI */ }
             }
         }
@@ -707,6 +740,8 @@ class ListenTogetherManager
             stopHeartbeat()
             stopVolumeSyncObservation()
             cancelDriftCorrection()
+            bufferTimeoutJob?.cancel()
+            bufferTimeoutJob = null
             // Note: Don't clear shouldBlockPlaybackChanges callback - it checks isInRoom dynamically
             lastSyncedIsPlaying = null
             lastSyncedTrackId = null
@@ -773,6 +808,40 @@ class ListenTogetherManager
             connection.service.playerVolume.value = target
         }
 
+        private fun scheduleBufferTimeout(trackId: String, generation: Int) {
+            bufferTimeoutJob?.cancel()
+            bufferTimeoutJob =
+                scope.launch {
+                    delay(5000L)
+                    if (bufferingTrackId != trackId || currentTrackGeneration != generation) return@launch
+                    Timber.tag(TAG).w("BufferComplete timeout for track $trackId — falling back to sync/play")
+                    val pending = pendingSyncState
+                    bufferingTrackId = null
+                    bufferCompleteReceivedForTrack = null
+                    if (pending != null && pending.currentTrack?.id == trackId) {
+                        val connection = playerConnection
+                        if (connection != null && pending.isPlaying) {
+                            isSyncing = true
+                            val targetPos =
+                                client.positionAtServerTime(
+                                    pending.position,
+                                    pending.lastUpdate.takeIf { it > 0L },
+                                    pending.isPlaying,
+                                )
+                            if (kotlin.math.abs(connection.player.currentPosition - targetPos) > SOFT_SYNC_THRESHOLD_MS) {
+                                connection.seekTo(targetPos)
+                            }
+                            connection.play()
+                            startDriftCorrection(connection, trackId, pending.position, pending.lastUpdate.takeIf { it > 0L })
+                            delay(200)
+                            isSyncing = false
+                        }
+                        pendingSyncState = null
+                    } else if (isInRoom && !isHost) {
+                        client.requestSync()
+                    }
+                }
+        }
         private fun cancelDriftCorrection() {
             driftCorrectionGeneration++
             driftCorrectionJob?.cancel()
@@ -978,6 +1047,8 @@ class ListenTogetherManager
             bufferingTrackId = null
             pendingSyncState = null
             bufferCompleteReceivedForTrack = null
+            bufferTimeoutJob?.cancel()
+            bufferTimeoutJob = null
         }
 
         /**
@@ -1560,6 +1631,7 @@ class ListenTogetherManager
                         canonicalPlaybackQueue(currentTrack, queue.orEmpty())
                             .map { it.toMediaMetadata().toMediaItem() }
                     player.setMediaItems(mediaItems, 0, initialPosition)
+                    player.prepare()
 
                     connection.seekTo(initialPosition)
 
@@ -1600,17 +1672,21 @@ class ListenTogetherManager
                         pendingSyncState = null
                         bufferingTrackId = null
                         bufferCompleteReceivedForTrack = null
+                        bufferTimeoutJob?.cancel()
+                        bufferTimeoutJob = null
                     } else {
-                        // Normal sync: pause, store pending, send buffer_ready
+                        // Normal sync: pause, store pending (preserving any PLAY/PAUSE/SEEK that arrived while queued), send buffer_ready
                         connection.pause()
                         pendingSyncState =
-                            SyncStatePayload(
+                            mergePendingSyncOnTrackLoad(
+                                existingPending = pendingSyncState,
                                 currentTrack = currentTrack,
-                                isPlaying = isPlaying,
-                                position = position,
-                                lastUpdate = effectiveAtServerTime ?: 0L,
+                                defaultIsPlaying = isPlaying,
+                                defaultPosition = position,
+                                defaultLastUpdate = effectiveAtServerTime ?: 0L,
                             )
                         applyPendingSyncIfReady()
+                        scheduleBufferTimeout(currentTrack.id, generation)
                         client.sendBufferReady(currentTrack.id)
                     }
                 } catch (e: Exception) {
@@ -2020,6 +2096,80 @@ class ListenTogetherManager
         fun suggestTrack(track: TrackInfo) = client.suggestTrack(track)
 
         /**
+         * Grant or revoke admin permission for a room member (host only).
+         */
+        fun setUserAdmin(
+            userId: String,
+            isAdmin: Boolean,
+        ) = client.setUserAdmin(userId, isAdmin)
+
+        /**
+         * Forward a track action from a room member/admin to the host.
+         */
+        fun requestRoomTrackAction(
+            metadata: MediaMetadata,
+            action: String,
+        ) {
+            if (!isInRoom || isHost) return
+            val durationMs = if (metadata.duration > 0) metadata.duration.toLong() * 1000 else 180000L
+            val trackInfo =
+                TrackInfo(
+                    id = metadata.id,
+                    title = metadata.title,
+                    artist = metadata.artists.joinToArtistString(getArtistSeparator(context)) { it.name },
+                    album = metadata.album?.title,
+                    duration = durationMs,
+                    thumbnail = metadata.thumbnailUrl,
+                    suggestedBy = action,
+                )
+            client.suggestTrack(trackInfo)
+        }
+
+        private fun handleAdminTrackAction(event: ListenTogetherEvent.AdminTrackAction) {
+            if (!isHost) return
+            val connection = playerConnection ?: return
+            val metadata = event.trackInfo.toMediaMetadata()
+            scope.launch(Dispatchers.Main) {
+                when (event.action) {
+                    AdminTrackActions.PLAY -> {
+                        Timber.tag(TAG).d("Executing admin PLAY from ${event.fromUsername}: ${metadata.title}")
+                        connection.playQueue(
+                            YouTubeQueue(
+                                endpoint = WatchEndpoint(videoId = event.trackInfo.id),
+                                preloadItem = metadata,
+                            ),
+                        )
+                    }
+
+                    AdminTrackActions.PLAY_NEXT -> {
+                        Timber.tag(TAG).d("Executing admin PLAY_NEXT from ${event.fromUsername}: ${metadata.title}")
+                        connection.playNext(metadata.toMediaItem())
+                    }
+
+                    AdminTrackActions.ADD_TO_QUEUE -> {
+                        Timber.tag(TAG).d("Executing admin ADD_TO_QUEUE from ${event.fromUsername}: ${metadata.title}")
+                        connection.addToQueue(metadata.toMediaItem())
+                    }
+
+                    AdminTrackActions.TOGGLE_PLAY_PAUSE -> {
+                        Timber.tag(TAG).d("Executing admin TOGGLE_PLAY_PAUSE from ${event.fromUsername}")
+                        connection.togglePlayPause()
+                    }
+
+                    AdminTrackActions.SKIP_NEXT -> {
+                        Timber.tag(TAG).d("Executing admin SKIP_NEXT from ${event.fromUsername}")
+                        connection.seekToNext()
+                    }
+
+                    AdminTrackActions.SKIP_PREV -> {
+                        Timber.tag(TAG).d("Executing admin SKIP_PREV from ${event.fromUsername}")
+                        connection.seekToPrevious()
+                    }
+                }
+            }
+        }
+
+        /**
          * Approve a suggestion (host only)
          */
         fun approveSuggestion(suggestionId: String) {
@@ -2067,7 +2217,16 @@ class ListenTogetherManager
                             if (player.playWhenReady && player.playbackState == Player.STATE_READY) {
                                 val pos = player.currentPosition
                                 val beatTrackId = player.currentMediaItem?.mediaId
+                                if (beatTrackId != null && beatTrackId != lastSyncedTrackId) {
+                                    (player.currentMetadata ?: player.currentMediaItem?.metadata)?.let { metadata ->
+                                        Timber.tag(TAG).d("Host heartbeat: syncing missed track change $beatTrackId")
+                                        lastSyncedTrackId = beatTrackId
+                                        lastSyncedIsPlaying = false
+                                        sendTrackChangeInternal(metadata)
+                                    }
+                                }
                                 Timber.tag(TAG).d("Host heartbeat: sending PLAY at pos $pos track=$beatTrackId")
+                                lastSyncedIsPlaying = true
                                 client.sendPlaybackAction(
                                     PlaybackActions.PLAY,
                                     trackId = beatTrackId,
