@@ -1539,4 +1539,12 @@
     <string name="report_problem_hide">隐藏详情</string>
     <string name="report_problem_copied">报告已复制。粘贴到你的消息里就行，不需要别的。</string>
     <string name="report_problem_paste_in_issue">报告已复制。请粘贴到描述框中。</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">任何歌词</annotation>都能做成视频</string>
+    <string name="whats_new_any_lyrics_desc">没有时间轴的歌词（比如大多数尼泊尔语和印地语歌曲）也能做成视频。移动片段，直到文字和演唱对上。</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> 一点即开</string>
+    <string name="whats_new_wrapped_button_desc">问候卡片上的 Wrapped 按钮会打开你的这一年；现在关闭 Wrapped 卡片前会先询问。</string>
+    <string name="whats_new_report_language_title">用<annotation type="accent">你的语言</annotation>报告问题</string>
+    <string name="whats_new_report_language_desc">出了什么问题、会发送哪些内容，现已支持 59 种语言。</string>
+    <string name="whats_new_long_words_title">媒体库容得下<annotation type="accent">长单词</annotation></string>
+    <string name="whats_new_long_words_desc">在俄语等单词较长的语言中，“导入”按钮会缩短以放得下，标题也不会再从单词中间断开。</string>
 </resources>

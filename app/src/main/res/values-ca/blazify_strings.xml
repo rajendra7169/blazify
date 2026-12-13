@@ -1563,4 +1563,12 @@
     <string name="report_problem_hide">Amaga els detalls</string>
     <string name="report_problem_copied">S\'ha copiat l\'informe. Enganxa\'l al missatge, no cal res més.</string>
     <string name="report_problem_paste_in_issue">S\'ha copiat l\'informe. Enganxa\'l al quadre de descripció.</string>
+    <string name="whats_new_any_lyrics_title">Un vídeo amb <annotation type="accent">qualsevol lletra</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Les lletres sense sincronització, com la majoria de cançons en nepalès i hindi, també poden ser un vídeo. Mou el fragment fins que les paraules coincideixin amb el cant.</string>
+    <string name="whats_new_wrapped_button_title">La <annotation type="accent">Recopilació</annotation> a un toc</string>
+    <string name="whats_new_wrapped_button_desc">El botó Recopilació de la targeta de salutació obre el teu any, i tancar la targeta de la Recopilació ara demana confirmació.</string>
+    <string name="whats_new_report_language_title">Informa d\'un problema <annotation type="accent">en la teva llengua</annotation></string>
+    <string name="whats_new_report_language_desc">Què ha fallat i què s\'envia ara està en 59 llengües.</string>
+    <string name="whats_new_long_words_title">La biblioteca encaixa <annotation type="accent">paraules llargues</annotation></string>
+    <string name="whats_new_long_words_desc">En rus i altres llengües llargues, el botó Importa s\'escurça per cabre i els títols ja no es tallen al mig d\'una paraula.</string>
 </resources>

@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">ਵੇਰਵੇ ਲੁਕਾਓ</string>
     <string name="report_problem_copied">ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ। ਇਸਨੂੰ ਆਪਣੇ ਸੁਨੇਹੇ ਵਿੱਚ ਪੇਸਟ ਕਰੋ, ਹੋਰ ਕੁਝ ਨਹੀਂ ਚਾਹੀਦਾ।</string>
     <string name="report_problem_paste_in_issue">ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ। ਇਸਨੂੰ ਡਿਸਕ੍ਰਿਪਸ਼ਨ ਬਾਕਸ ਵਿੱਚ ਪੇਸਟ ਕਰੋ।</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">ਕਿਸੇ ਵੀ ਬੋਲਾਂ</annotation> ਤੋਂ ਵੀਡੀਓ</string>
+    <string name="whats_new_any_lyrics_desc">ਬਿਨਾਂ ਟਾਈਮਿੰਗ ਵਾਲੇ ਬੋਲ, ਜਿਵੇਂ ਜ਼ਿਆਦਾਤਰ ਨੇਪਾਲੀ ਅਤੇ ਹਿੰਦੀ ਗੀਤਾਂ ਦੇ, ਹੁਣ ਵੀਡੀਓ ਵੀ ਬਣ ਸਕਦੇ ਹਨ। ਹਿੱਸੇ ਨੂੰ ਉਦੋਂ ਤੱਕ ਖਿਸਕਾਓ ਜਦੋਂ ਤੱਕ ਸ਼ਬਦ ਗਾਇਕੀ ਨਾਲ ਮੇਲ ਨਾ ਖਾਣ।</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ਬੱਸ ਇੱਕ ਟੈਪ ਦੂਰ</string>
+    <string name="whats_new_wrapped_button_desc">ਗ੍ਰੀਟਿੰਗ ਕਾਰਡ ’ਤੇ Wrapped ਬਟਨ ਤੁਹਾਡਾ ਸਾਲ ਖੋਲ੍ਹਦਾ ਹੈ, ਅਤੇ Wrapped ਕਾਰਡ ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹੁਣ ਪੁੱਛਿਆ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="whats_new_report_language_title">ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ <annotation type="accent">ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ</annotation></string>
+    <string name="whats_new_report_language_desc">ਕੀ ਗੜਬੜ ਹੋਈ ਅਤੇ ਕੀ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ, ਇਹ ਹੁਣ 59 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਹੈ।</string>
+    <string name="whats_new_long_words_title">ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ <annotation type="accent">ਲੰਬੇ ਸ਼ਬਦ</annotation> ਵੀ ਫਿੱਟ</string>
+    <string name="whats_new_long_words_desc">ਰੂਸੀ ਅਤੇ ਲੰਬੇ ਸ਼ਬਦਾਂ ਵਾਲੀਆਂ ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ, ਇੰਪੋਰਟ ਬਟਨ ਫਿੱਟ ਹੋਣ ਲਈ ਛੋਟਾ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸਿਰਲੇਖ ਹੁਣ ਸ਼ਬਦ ਦੇ ਵਿਚਕਾਰੋਂ ਨਹੀਂ ਟੁੱਟਦੇ।</string>
 </resources>

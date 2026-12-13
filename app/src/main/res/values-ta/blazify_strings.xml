@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">விவரங்களை மறை</string>
     <string name="report_problem_copied">அறிக்கை நகலெடுக்கப்பட்டது. உங்கள் செய்தியில் ஒட்டுங்கள், வேறு எதுவும் தேவையில்லை.</string>
     <string name="report_problem_paste_in_issue">அறிக்கை நகலெடுக்கப்பட்டது. அதை விளக்கப் பெட்டியில் (Description) ஒட்டுங்கள்.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">எந்தப் பாடல் வரிகளிலிருந்தும்</annotation> வீடியோ</string>
+    <string name="whats_new_any_lyrics_desc">பெரும்பாலான நேபாளி, இந்தி பாடல்களைப் போல நேரம் குறிக்கப்படாத வரிகளும் இப்போது வீடியோவாக மாறலாம். சொற்கள் பாடலுடன் பொருந்தும் வரை பகுதியை நகர்த்துங்கள்.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ஒரே தட்டலில்</string>
+    <string name="whats_new_wrapped_button_desc">வாழ்த்து அட்டையில் உள்ள Wrapped பொத்தான் உங்கள் ஆண்டைத் திறக்கும். Wrapped அட்டையை மூடும்போது இப்போது முதலில் கேட்கும்.</string>
+    <string name="whats_new_report_language_title"><annotation type="accent">உங்கள் மொழியில்</annotation> சிக்கலைப் புகாரளியுங்கள்</string>
+    <string name="whats_new_report_language_desc">என்ன தவறு நடந்தது, என்ன அனுப்பப்படுகிறது என்பவை இப்போது 59 மொழிகளில் உள்ளன.</string>
+    <string name="whats_new_long_words_title">நூலகத்தில் <annotation type="accent">நீண்ட சொற்களுக்கும்</annotation> இடம்</string>
+    <string name="whats_new_long_words_desc">ரஷ்ய மொழி போன்ற நீண்ட சொற்கள் கொண்ட மொழிகளில், இறக்குமதி பொத்தான் பொருந்தும்படி சுருங்குகிறது; தலைப்புகள் இனி சொல்லின் நடுவில் உடையாது.</string>
 </resources>

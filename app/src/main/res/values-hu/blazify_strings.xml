@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Részletek elrejtése</string>
     <string name="report_problem_copied">Jelentés másolva. Illeszd be az üzenetedbe, más nem kell.</string>
     <string name="report_problem_paste_in_issue">Jelentés másolva. Illeszd be a leírás mezőbe.</string>
+    <string name="whats_new_any_lyrics_title">Videó <annotation type="accent">bármilyen dalszövegből</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Az időzítés nélküli dalszövegekből, mint a legtöbb nepáli és hindi dalé, is lehet videó. Mozgasd a részt, amíg a szavak egyeznek az énekkel.</string>
+    <string name="whats_new_wrapped_button_title">A <annotation type="accent">Wrapped</annotation> egy koppintásra van</string>
+    <string name="whats_new_wrapped_button_desc">Az üdvözlőkártyán lévő Wrapped gomb megnyitja az évedet, a Wrapped kártya bezárása pedig most előbb rákérdez.</string>
+    <string name="whats_new_report_language_title">Hibajelentés <annotation type="accent">a saját nyelveden</annotation></string>
+    <string name="whats_new_report_language_desc">Hogy mi romlott el, és mi lesz elküldve, most már 59 nyelven olvasható.</string>
+    <string name="whats_new_long_words_title">A könyvtárban elférnek a <annotation type="accent">hosszú szavak</annotation></string>
+    <string name="whats_new_long_words_desc">Oroszul és más hosszú szavas nyelveken az Importálás gomb rövidebb lesz, hogy elférjen, és a címek már nem törnek meg egy szó közepén.</string>
 </resources>

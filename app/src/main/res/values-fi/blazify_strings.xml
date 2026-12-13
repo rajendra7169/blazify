@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Piilota tiedot</string>
     <string name="report_problem_copied">Raportti kopioitu. Liitä se viestiisi, muuta ei tarvita.</string>
     <string name="report_problem_paste_in_issue">Raportti kopioitu. Liitä se kuvauskenttään.</string>
+    <string name="whats_new_any_lyrics_title">Video <annotation type="accent">mistä tahansa sanoituksesta</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Ajoittamattomista sanoituksista, kuten useimmissa nepalilaisissa ja hindinkielisissä kappaleissa, voi nyt myös tehdä videon. Siirrä kohtaa, kunnes sanat osuvat lauluun.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> yhden napautuksen päässä</string>
+    <string name="whats_new_wrapped_button_desc">Tervehdyskortin Wrapped-painike avaa vuotesi, ja Wrapped-kortin sulkeminen kysyy nyt ensin.</string>
+    <string name="whats_new_report_language_title">Ilmoita ongelmasta <annotation type="accent">omalla kielelläsi</annotation></string>
+    <string name="whats_new_report_language_desc">Mikä meni vikaan ja mitä lähetetään on nyt 59 kielellä.</string>
+    <string name="whats_new_long_words_title">Kirjasto mahduttaa <annotation type="accent">pitkät sanat</annotation></string>
+    <string name="whats_new_long_words_desc">Venäjässä ja muissa pitkien sanojen kielissä Tuo-painike lyhenee mahtuakseen, eivätkä otsikot enää katkea keskeltä sanaa.</string>
 </resources>

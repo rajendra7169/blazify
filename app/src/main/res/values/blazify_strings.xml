@@ -1626,6 +1626,14 @@
     <string name="whats_new_card_position">%1$d of %2$d</string>
     <string name="whats_new_preview_popup" translatable="false">Show the popup (debug builds only)</string>
 
+    <string name="whats_new_any_lyrics_title">A video from <annotation type="accent">any lyrics</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Lyrics without timing, like most Nepali and Hindi songs, can become a video too. Move the part until the words match the singing.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> is one tap away</string>
+    <string name="whats_new_wrapped_button_desc">The Wrapped button on the greeting card opens your year, and closing the Wrapped card now asks first.</string>
+    <string name="whats_new_report_language_title">Report a problem <annotation type="accent">in your language</annotation></string>
+    <string name="whats_new_report_language_desc">What went wrong and what gets sent are now in 59 languages.</string>
+    <string name="whats_new_long_words_title">Library fits <annotation type="accent">long words</annotation></string>
+    <string name="whats_new_long_words_desc">In Russian and other long languages, the Import button shortens to fit and titles no longer break in the middle of a word.</string>
     <string name="whats_new_lyric_video_title">Lyrics as a <annotation type="accent">video</annotation></string>
     <string name="whats_new_lyric_video_desc">Tap Make video on the lyrics, choose the part, then style the words or set them on your photos. Tap the words to move or resize them.</string>
     <string name="whats_new_android_auto_title">Better in the <annotation type="accent">car</annotation></string>

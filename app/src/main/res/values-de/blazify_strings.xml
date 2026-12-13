@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Details ausblenden</string>
     <string name="report_problem_copied">Bericht kopiert. Füg ihn in deine Nachricht ein, mehr ist nicht nötig.</string>
     <string name="report_problem_paste_in_issue">Bericht kopiert. Füg ihn in das Beschreibungsfeld ein.</string>
+    <string name="whats_new_any_lyrics_title">Ein Video aus <annotation type="accent">jedem Songtext</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Songtexte ohne Timing, wie bei den meisten nepalesischen und Hindi-Songs, werden jetzt auch zum Video. Verschiebe den Teil, bis die Wörter zum Gesang passen.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ist nur einen Tipp entfernt</string>
+    <string name="whats_new_wrapped_button_desc">Der Wrapped-Button auf der Begrüßungskarte öffnet dein Jahr, und beim Schließen der Wrapped-Karte wird jetzt erst nachgefragt.</string>
+    <string name="whats_new_report_language_title">Problem melden <annotation type="accent">in deiner Sprache</annotation></string>
+    <string name="whats_new_report_language_desc">Was schiefgelaufen ist und was gesendet wird, gibt es jetzt in 59 Sprachen.</string>
+    <string name="whats_new_long_words_title">Die Mediathek passt sich <annotation type="accent">langen Wörtern</annotation> an</string>
+    <string name="whats_new_long_words_desc">Auf Russisch und in anderen Sprachen mit langen Wörtern wird der Importieren-Button passend gekürzt, und Titel brechen nicht mehr mitten im Wort um.</string>
 </resources>

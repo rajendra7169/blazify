@@ -1575,4 +1575,12 @@
     <string name="report_problem_hide">Скрыть подробности</string>
     <string name="report_problem_copied">Отчёт скопирован. Вставьте его в сообщение, больше ничего не нужно.</string>
     <string name="report_problem_paste_in_issue">Отчёт скопирован. Вставьте его в поле описания.</string>
+    <string name="whats_new_any_lyrics_title">Видео из <annotation type="accent">любого текста</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Тексты без синхронизации, как у большинства песен на непальском и хинди, тоже можно превратить в видео. Сдвигайте фрагмент, пока слова не совпадут с пением.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> — в одно касание</string>
+    <string name="whats_new_wrapped_button_desc">Кнопка Wrapped на карточке приветствия открывает ваш год, а при закрытии карточки Wrapped теперь сначала появляется вопрос.</string>
+    <string name="whats_new_report_language_title">Сообщить о проблеме <annotation type="accent">на вашем языке</annotation></string>
+    <string name="whats_new_report_language_desc">Что пошло не так и что отправляется — теперь на 59 языках.</string>
+    <string name="whats_new_long_words_title">В библиотеке хватает места <annotation type="accent">длинным словам</annotation></string>
+    <string name="whats_new_long_words_desc">В русском и других языках с длинными словами кнопка «Импортировать» сокращается, чтобы поместиться, а названия больше не разрываются посреди слова.</string>
 </resources>

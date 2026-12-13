@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Ayrıntıları gizle</string>
     <string name="report_problem_copied">Rapor kopyalandı. Mesajınıza yapıştırın, başka bir şey gerekmez.</string>
     <string name="report_problem_paste_in_issue">Rapor kopyalandı. Açıklama kutusuna yapıştırın.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">Her şarkı sözünden</annotation> video</string>
+    <string name="whats_new_any_lyrics_desc">Çoğu Nepalce ve Hintçe şarkı gibi zamanlaması olmayan sözler de artık videoya dönüşebilir. Sözler şarkıyla eşleşene kadar bölümü kaydır.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> bir dokunuş uzağında</string>
+    <string name="whats_new_wrapped_button_desc">Karşılama kartındaki Wrapped düğmesi yılını açar, Wrapped kartını kapatırken de artık önce sorulur.</string>
+    <string name="whats_new_report_language_title">Sorunu <annotation type="accent">kendi dilinde</annotation> bildir</string>
+    <string name="whats_new_report_language_desc">Neyin yanlış gittiği ve neyin gönderildiği artık 59 dilde.</string>
+    <string name="whats_new_long_words_title">Kütüphanede <annotation type="accent">uzun kelimelere</annotation> yer var</string>
+    <string name="whats_new_long_words_desc">Rusça ve uzun kelimeli diğer dillerde İçe aktar düğmesi sığmak için kısalır ve başlıklar artık kelimenin ortasında bölünmez.</string>
 </resources>

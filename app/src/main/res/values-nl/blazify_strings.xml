@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Details verbergen</string>
     <string name="report_problem_copied">Rapport gekopieerd. Plak het in je bericht, meer is niet nodig.</string>
     <string name="report_problem_paste_in_issue">Rapport gekopieerd. Plak het in het beschrijvingsveld.</string>
+    <string name="whats_new_any_lyrics_title">Een video van <annotation type="accent">elke songtekst</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Songteksten zonder timing, zoals bij de meeste Nepalese en Hindi nummers, kunnen nu ook een video worden. Verschuif het stuk tot de woorden bij de zang passen.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> met één tik</string>
+    <string name="whats_new_wrapped_button_desc">De Wrapped-knop op de begroetingskaart opent je jaar, en bij het sluiten van de Wrapped-kaart wordt nu eerst gevraagd of je het zeker weet.</string>
+    <string name="whats_new_report_language_title">Meld een probleem <annotation type="accent">in je eigen taal</annotation></string>
+    <string name="whats_new_report_language_desc">Wat er misging en wat er wordt verstuurd, staat nu in 59 talen.</string>
+    <string name="whats_new_long_words_title">Ruimte voor <annotation type="accent">lange woorden</annotation> in de bibliotheek</string>
+    <string name="whats_new_long_words_desc">In het Russisch en andere talen met lange woorden wordt de knop Importeren korter zodat hij past, en titels breken niet meer midden in een woord af.</string>
 </resources>

@@ -1539,4 +1539,12 @@
     <string name="report_problem_hide">ซ่อนรายละเอียด</string>
     <string name="report_problem_copied">คัดลอกรายงานแล้ว วางลงในข้อความของคุณได้เลย ไม่ต้องใส่อะไรเพิ่ม</string>
     <string name="report_problem_paste_in_issue">คัดลอกรายงานแล้ว วางลงในช่องคำอธิบาย</string>
+    <string name="whats_new_any_lyrics_title">วิดีโอจาก<annotation type="accent">เนื้อเพลงใดก็ได้</annotation></string>
+    <string name="whats_new_any_lyrics_desc">เนื้อเพลงที่ไม่มีจังหวะเวลา เช่นเพลงเนปาลและฮินดีส่วนใหญ่ ก็ทำเป็นวิดีโอได้แล้ว เลื่อนท่อนจนกว่าคำจะตรงกับเสียงร้อง</string>
+    <string name="whats_new_wrapped_button_title">เปิด<annotation type="accent">สรุปการฟัง</annotation>ได้ในแตะเดียว</string>
+    <string name="whats_new_wrapped_button_desc">ปุ่มสรุปการฟังบนการ์ดทักทายจะเปิดปีของคุณ และตอนนี้การปิดการ์ดสรุปการฟังจะถามก่อน</string>
+    <string name="whats_new_report_language_title">รายงานปัญหา<annotation type="accent">เป็นภาษาของคุณ</annotation></string>
+    <string name="whats_new_report_language_desc">สิ่งที่ผิดพลาดและสิ่งที่จะถูกส่ง ตอนนี้มีให้ใน 59 ภาษาแล้ว</string>
+    <string name="whats_new_long_words_title">คลังเพลงรองรับ<annotation type="accent">คำยาว</annotation></string>
+    <string name="whats_new_long_words_desc">ในภาษารัสเซียและภาษาอื่นที่มีคำยาว ปุ่มนำเข้าจะย่อให้พอดี และชื่อจะไม่ถูกตัดกลางคำอีกต่อไป</string>
 </resources>

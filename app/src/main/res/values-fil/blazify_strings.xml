@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Itago ang mga detalye</string>
     <string name="report_problem_copied">Nakopya ang report. I-paste ito sa mensahe mo, wala nang ibang kailangan.</string>
     <string name="report_problem_paste_in_issue">Nakopya ang report. I-paste ito sa kahon ng paglalarawan.</string>
+    <string name="whats_new_any_lyrics_title">Video mula sa <annotation type="accent">anumang lyrics</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Pwede na ring gawing video ang lyrics na walang timing, gaya ng karamihan sa mga kantang Nepali at Hindi. Ilipat ang bahagi hanggang tumugma ang mga salita sa pagkanta.</string>
+    <string name="whats_new_wrapped_button_title">Isang tap na lang ang <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_button_desc">Binubuksan ng Wrapped button sa greeting card ang taon mo, at nagtatanong muna ngayon bago isara ang Wrapped card.</string>
+    <string name="whats_new_report_language_title">Mag-report ng problema <annotation type="accent">sa iyong wika</annotation></string>
+    <string name="whats_new_report_language_desc">Nasa 59 na wika na ang kung ano ang nagkamali at kung ano ang ipinapadala.</string>
+    <string name="whats_new_long_words_title">Kasya na sa Library ang <annotation type="accent">mahahabang salita</annotation></string>
+    <string name="whats_new_long_words_desc">Sa Russian at iba pang wikang mahahaba ang salita, umiikli ang I-import button para magkasya, at hindi na nahahati ang mga pamagat sa gitna ng salita.</string>
 </resources>

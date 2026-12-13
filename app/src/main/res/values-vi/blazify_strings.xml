@@ -1539,4 +1539,12 @@
     <string name="report_problem_hide">Ẩn chi tiết</string>
     <string name="report_problem_copied">Đã sao chép báo cáo. Chỉ cần dán vào tin nhắn của bạn, không cần thêm gì.</string>
     <string name="report_problem_paste_in_issue">Đã sao chép báo cáo. Hãy dán vào ô mô tả.</string>
+    <string name="whats_new_any_lyrics_title">Video từ <annotation type="accent">mọi lời bài hát</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Lời không có mốc thời gian, như phần lớn bài hát tiếng Nepal và tiếng Hindi, giờ cũng thành video được. Di chuyển đoạn cho đến khi chữ khớp với giọng hát.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> chỉ cách một chạm</string>
+    <string name="whats_new_wrapped_button_desc">Nút Wrapped trên thẻ lời chào mở năm của bạn, và khi đóng thẻ Wrapped, ứng dụng giờ sẽ hỏi trước.</string>
+    <string name="whats_new_report_language_title">Báo cáo sự cố <annotation type="accent">bằng ngôn ngữ của bạn</annotation></string>
+    <string name="whats_new_report_language_desc">Phần chọn sự cố và nội dung được gửi đi giờ đã có 59 ngôn ngữ.</string>
+    <string name="whats_new_long_words_title">Thư viện hiển thị gọn <annotation type="accent">từ dài</annotation></string>
+    <string name="whats_new_long_words_desc">Trong tiếng Nga và các ngôn ngữ có từ dài khác, nút Nhập sẽ thu gọn cho vừa và tiêu đề không còn bị ngắt giữa chừng một từ.</string>
 </resources>

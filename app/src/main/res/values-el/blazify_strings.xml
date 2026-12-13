@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Απόκρυψη λεπτομερειών</string>
     <string name="report_problem_copied">Η αναφορά αντιγράφηκε. Επικολλήστε την στο μήνυμά σας, δεν χρειάζεται τίποτε άλλο.</string>
     <string name="report_problem_paste_in_issue">Η αναφορά αντιγράφηκε. Επικολλήστε την στο πεδίο της περιγραφής.</string>
+    <string name="whats_new_any_lyrics_title">Βίντεο από <annotation type="accent">οποιουσδήποτε στίχους</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Στίχοι χωρίς συγχρονισμό, όπως στα περισσότερα νεπαλέζικα και χίντι τραγούδια, μπορούν κι αυτοί να γίνουν βίντεο. Μετακινήστε το κομμάτι μέχρι οι λέξεις να ταιριάξουν με το τραγούδι.</string>
+    <string name="whats_new_wrapped_button_title">Το <annotation type="accent">Wrapped</annotation> με ένα πάτημα</string>
+    <string name="whats_new_wrapped_button_desc">Το κουμπί Wrapped στην κάρτα χαιρετισμού ανοίγει τη χρονιά σας, και το κλείσιμο της κάρτας Wrapped τώρα ζητά πρώτα επιβεβαίωση.</string>
+    <string name="whats_new_report_language_title">Αναφορά προβλήματος <annotation type="accent">στη γλώσσα σας</annotation></string>
+    <string name="whats_new_report_language_desc">Τι πήγε στραβά και τι αποστέλλεται είναι πλέον σε 59 γλώσσες.</string>
+    <string name="whats_new_long_words_title">Η βιβλιοθήκη χωράει <annotation type="accent">μεγάλες λέξεις</annotation></string>
+    <string name="whats_new_long_words_desc">Στα ρωσικά και σε άλλες γλώσσες με μεγάλες λέξεις, το κουμπί Εισαγωγή μικραίνει για να χωρέσει και οι τίτλοι δεν κόβονται πια στη μέση μιας λέξης.</string>
 </resources>

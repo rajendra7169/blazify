@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Dölj detaljerna</string>
     <string name="report_problem_copied">Rapporten har kopierats. Klistra in den i ditt meddelande, inget mer behövs.</string>
     <string name="report_problem_paste_in_issue">Rapporten har kopierats. Klistra in den i beskrivningsrutan.</string>
+    <string name="whats_new_any_lyrics_title">En video av <annotation type="accent">vilken låttext som helst</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Låttexter utan tidsangivelse, som de flesta nepalesiska och hindispråkiga låtar, kan också bli en video. Flytta delen tills orden stämmer med sången.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> är ett tryck bort</string>
+    <string name="whats_new_wrapped_button_desc">Wrapped-knappen på hälsningskortet öppnar ditt år, och när du stänger Wrapped-kortet frågar appen nu först.</string>
+    <string name="whats_new_report_language_title">Rapportera ett problem <annotation type="accent">på ditt språk</annotation></string>
+    <string name="whats_new_report_language_desc">Vad som gick fel och vad som skickas finns nu på 59 språk.</string>
+    <string name="whats_new_long_words_title">Biblioteket rymmer <annotation type="accent">långa ord</annotation></string>
+    <string name="whats_new_long_words_desc">På ryska och andra språk med långa ord kortas Importera-knappen så att den får plats, och titlar bryts inte längre mitt i ett ord.</string>
 </resources>

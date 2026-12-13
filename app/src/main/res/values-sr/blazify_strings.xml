@@ -1563,4 +1563,12 @@
     <string name="report_problem_hide">Сакриј детаље</string>
     <string name="report_problem_copied">Извештај је копиран. Налепи га у своју поруку, ништа друго није потребно.</string>
     <string name="report_problem_paste_in_issue">Извештај је копиран. Налепи га у поље за опис.</string>
+    <string name="whats_new_any_lyrics_title">Видео од <annotation type="accent">било ког текста</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Текстови без тајминга, као код већине непалских и хинди песама, сада могу постати видео. Помери део док се речи не поклопе са певањем.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> на један додир</string>
+    <string name="whats_new_wrapped_button_desc">Дугме Wrapped на картици поздрава отвара твоју годину, а затварање картице Wrapped сада прво тражи потврду.</string>
+    <string name="whats_new_report_language_title">Пријави проблем <annotation type="accent">на свом језику</annotation></string>
+    <string name="whats_new_report_language_desc">Шта није у реду и шта се шаље сада је на 59 језика.</string>
+    <string name="whats_new_long_words_title">Библиотека прима <annotation type="accent">дуге речи</annotation></string>
+    <string name="whats_new_long_words_desc">На руском и другим језицима са дугим речима, дугме Увези се скраћује да стане, а наслови се више не ломе усред речи.</string>
 </resources>

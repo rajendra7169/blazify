@@ -102,6 +102,44 @@ object WhatsNewCatalog {
     val releases: List<WhatsNewRelease> =
         listOf(
             WhatsNewRelease(
+                version = "9.22.0",
+                entries =
+                    listOf(
+                        FeatureEntry(
+                            id = "any_lyrics_video",
+                            heading = R.string.whats_new_any_lyrics_title,
+                            description = R.string.whats_new_any_lyrics_desc,
+                            demo = DemoId.LYRIC_VIDEO,
+                            icon = R.drawable.lyric_movie,
+                            kind = FeatureKind.IMPROVED,
+                        ),
+                        FeatureEntry(
+                            id = "wrapped_button",
+                            heading = R.string.whats_new_wrapped_button_title,
+                            description = R.string.whats_new_wrapped_button_desc,
+                            demo = DemoId.WRAPPED,
+                            icon = R.drawable.celebration,
+                            kind = FeatureKind.IMPROVED,
+                        ),
+                        FeatureEntry(
+                            id = "report_language",
+                            heading = R.string.whats_new_report_language_title,
+                            description = R.string.whats_new_report_language_desc,
+                            demo = DemoId.REPORT,
+                            icon = R.drawable.translate,
+                            kind = FeatureKind.IMPROVED,
+                        ),
+                        FeatureEntry(
+                            id = "long_words",
+                            heading = R.string.whats_new_long_words_title,
+                            description = R.string.whats_new_long_words_desc,
+                            demo = DemoId.TAP_ICON,
+                            icon = R.drawable.library_music,
+                            kind = FeatureKind.FIXED,
+                        ),
+                    ),
+            ),
+            WhatsNewRelease(
                 version = "9.21.0",
                 entries =
                     listOf(

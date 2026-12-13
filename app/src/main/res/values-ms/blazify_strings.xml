@@ -1539,4 +1539,12 @@
     <string name="report_problem_hide">Sembunyikan butiran</string>
     <string name="report_problem_copied">Laporan disalin. Tampal dalam mesej anda, tiada apa-apa lagi diperlukan.</string>
     <string name="report_problem_paste_in_issue">Laporan disalin. Tampal ke dalam kotak penerangan.</string>
+    <string name="whats_new_any_lyrics_title">Video daripada <annotation type="accent">sebarang lirik</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Lirik tanpa pemasaan, seperti kebanyakan lagu Nepal dan Hindi, kini boleh dijadikan video juga. Alihkan bahagian itu sehingga perkataan sepadan dengan nyanyian.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> hanya satu ketikan</string>
+    <string name="whats_new_wrapped_button_desc">Butang Wrapped pada kad ucapan membuka tahun anda, dan menutup kad Wrapped kini bertanya dahulu.</string>
+    <string name="whats_new_report_language_title">Laporkan masalah <annotation type="accent">dalam bahasa anda</annotation></string>
+    <string name="whats_new_report_language_desc">Apa yang tidak kena dan apa yang dihantar kini tersedia dalam 59 bahasa.</string>
+    <string name="whats_new_long_words_title">Pustaka kini memuatkan <annotation type="accent">perkataan panjang</annotation></string>
+    <string name="whats_new_long_words_desc">Dalam bahasa Rusia dan bahasa lain yang perkataannya panjang, butang Import memendek supaya muat dan tajuk tidak lagi terputus di tengah perkataan.</string>
 </resources>

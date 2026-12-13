@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Ocultar os detalles</string>
     <string name="report_problem_copied">Informe copiado. Pégao na túa mensaxe, non fai falta nada máis.</string>
     <string name="report_problem_paste_in_issue">Informe copiado. Pégao na caixa de descrición.</string>
+    <string name="whats_new_any_lyrics_title">Un vídeo con <annotation type="accent">calquera letra</annotation></string>
+    <string name="whats_new_any_lyrics_desc">As letras sen sincronización, como a maioría das cancións en nepalí e hindi, tamén poden ser un vídeo. Move o fragmento ata que as palabras coincidan co canto.</string>
+    <string name="whats_new_wrapped_button_title">O <annotation type="accent">Resumo</annotation> a un toque</string>
+    <string name="whats_new_wrapped_button_desc">O botón Resumo da tarxeta de saúdo abre o teu ano, e pechar a tarxeta do Resumo agora pide confirmación.</string>
+    <string name="whats_new_report_language_title">Informa dun problema <annotation type="accent">na túa lingua</annotation></string>
+    <string name="whats_new_report_language_desc">Que fallou e que se envía xa está en 59 linguas.</string>
+    <string name="whats_new_long_words_title">A biblioteca admite <annotation type="accent">palabras longas</annotation></string>
+    <string name="whats_new_long_words_desc">En ruso e noutras linguas con palabras longas, o botón Importar acúrtase para caber e os títulos xa non se parten no medio dunha palabra.</string>
 </resources>

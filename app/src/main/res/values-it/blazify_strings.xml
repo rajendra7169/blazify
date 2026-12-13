@@ -1558,4 +1558,12 @@
     <string name="report_problem_hide">Nascondi i dettagli</string>
     <string name="report_problem_copied">Segnalazione copiata. Incollala nel tuo messaggio, non serve altro.</string>
     <string name="report_problem_paste_in_issue">Segnalazione copiata. Incollala nella casella della descrizione.</string>
+    <string name="whats_new_any_lyrics_title">Un video da <annotation type="accent">qualsiasi testo</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Anche i testi senza tempi, come quelli della maggior parte delle canzoni nepalesi e hindi, possono diventare un video. Sposta la parte finché le parole non seguono il canto.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> è a un tocco</string>
+    <string name="whats_new_wrapped_button_desc">Il pulsante Wrapped sulla scheda di benvenuto apre il tuo anno, e chiudere la scheda Wrapped ora chiede prima conferma.</string>
+    <string name="whats_new_report_language_title">Segnala un problema <annotation type="accent">nella tua lingua</annotation></string>
+    <string name="whats_new_report_language_desc">Cosa è andato storto e cosa viene inviato ora sono in 59 lingue.</string>
+    <string name="whats_new_long_words_title">La libreria accoglie <annotation type="accent">le parole lunghe</annotation></string>
+    <string name="whats_new_long_words_desc">In russo e in altre lingue con parole lunghe, il pulsante Importa si accorcia per starci e i titoli non vanno più a capo a metà parola.</string>
 </resources>

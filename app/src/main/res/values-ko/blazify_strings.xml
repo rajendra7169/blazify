@@ -1539,4 +1539,12 @@
     <string name="report_problem_hide">세부정보 숨기기</string>
     <string name="report_problem_copied">보고서가 복사되었습니다. 메시지에 붙여넣기만 하면 됩니다.</string>
     <string name="report_problem_paste_in_issue">보고서가 복사되었습니다. 설명란에 붙여넣으세요.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">어떤 가사로도</annotation> 동영상을</string>
+    <string name="whats_new_any_lyrics_desc">대부분의 네팔어·힌디어 노래처럼 타이밍이 없는 가사도 이제 동영상으로 만들 수 있어요. 가사가 노래와 맞을 때까지 구간을 옮겨 보세요.</string>
+    <string name="whats_new_wrapped_button_title">탭 한 번으로 <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_button_desc">인사 카드의 Wrapped 버튼으로 나의 한 해를 열 수 있고, 이제 Wrapped 카드를 닫기 전에 먼저 물어봐요.</string>
+    <string name="whats_new_report_language_title"><annotation type="accent">내 언어로</annotation> 문제 신고</string>
+    <string name="whats_new_report_language_desc">무엇이 잘못됐는지, 무엇이 전송되는지 이제 59개 언어로 보여요.</string>
+    <string name="whats_new_long_words_title">보관함에 <annotation type="accent">긴 단어</annotation>도 쏙</string>
+    <string name="whats_new_long_words_desc">러시아어처럼 단어가 긴 언어에서도 가져오기 버튼이 알맞게 줄어들고, 제목이 단어 중간에서 끊기지 않아요.</string>
 </resources>

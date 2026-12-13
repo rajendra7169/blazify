@@ -1563,4 +1563,12 @@
     <string name="report_problem_hide">Ascunde detaliile</string>
     <string name="report_problem_copied">Raport copiat. Lipește-l în mesajul tău, nu mai e nevoie de nimic altceva.</string>
     <string name="report_problem_paste_in_issue">Raport copiat. Lipește-l în caseta de descriere.</string>
+    <string name="whats_new_any_lyrics_title">Un video din <annotation type="accent">orice versuri</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Versurile fără sincronizare, ca la majoritatea pieselor nepaleze și hindi, pot deveni și ele un video. Mută fragmentul până când cuvintele se potrivesc cu cântecul.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> e la o atingere distanță</string>
+    <string name="whats_new_wrapped_button_desc">Butonul Wrapped de pe cardul de salut îți deschide anul, iar închiderea cardului Wrapped cere acum mai întâi confirmarea.</string>
+    <string name="whats_new_report_language_title">Raportează o problemă <annotation type="accent">în limba ta</annotation></string>
+    <string name="whats_new_report_language_desc">Ce nu a mers și ce se trimite sunt acum în 59 de limbi.</string>
+    <string name="whats_new_long_words_title">Biblioteca are loc pentru <annotation type="accent">cuvinte lungi</annotation></string>
+    <string name="whats_new_long_words_desc">În rusă și în alte limbi cu cuvinte lungi, butonul Importă se scurtează ca să încapă, iar titlurile nu se mai rup în mijlocul unui cuvânt.</string>
 </resources>

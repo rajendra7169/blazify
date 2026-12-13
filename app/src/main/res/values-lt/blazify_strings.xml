@@ -1575,4 +1575,12 @@
     <string name="report_problem_hide">Slėpti informaciją</string>
     <string name="report_problem_copied">Ataskaita nukopijuota. Įklijuokite ją į savo žinutę, daugiau nieko nereikia.</string>
     <string name="report_problem_paste_in_issue">Ataskaita nukopijuota. Įklijuokite ją į aprašymo laukelį.</string>
+    <string name="whats_new_any_lyrics_title">Vaizdo įrašas iš <annotation type="accent">bet kokių dainų žodžių</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Dainų žodžiai be laiko žymų, kaip daugumos dainų nepalų ir hindi kalbomis, dabar irgi gali tapti vaizdo įrašu. Perkelkite dalį, kol žodžiai sutaps su dainavimu.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> – vienu bakstelėjimu</string>
+    <string name="whats_new_wrapped_button_desc">Wrapped mygtukas pasveikinimo kortelėje atveria jūsų metus, o uždarant Wrapped kortelę dabar pirmiausia klausiama.</string>
+    <string name="whats_new_report_language_title">Praneškite apie problemą <annotation type="accent">savo kalba</annotation></string>
+    <string name="whats_new_report_language_desc">Kas nutiko ne taip ir kas siunčiama, dabar rodoma 59 kalbomis.</string>
+    <string name="whats_new_long_words_title">Bibliotekoje telpa <annotation type="accent">ilgi žodžiai</annotation></string>
+    <string name="whats_new_long_words_desc">Rusų ir kitose ilgų žodžių kalbose mygtukas Importuoti sutrumpėja, kad tilptų, o pavadinimai nebekeliami į kitą eilutę žodžio viduryje.</string>
 </resources>

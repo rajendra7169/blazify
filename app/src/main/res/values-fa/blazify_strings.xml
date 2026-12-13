@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">پنهان کردن جزئیات</string>
     <string name="report_problem_copied">گزارش کپی شد. آن را در پیامتان بچسبانید، چیز دیگری لازم نیست.</string>
     <string name="report_problem_paste_in_issue">گزارش کپی شد. آن را در کادر توضیحات بچسبانید.</string>
+    <string name="whats_new_any_lyrics_title">ویدیو از <annotation type="accent">هر متن ترانه‌ای</annotation></string>
+    <string name="whats_new_any_lyrics_desc">متن ترانه بدون زمان‌بندی، مثل بیشتر آهنگ‌های نپالی و هندی، هم می‌تواند ویدیو شود. بخش را جابه‌جا کنید تا کلمات با خواندن هماهنگ شوند.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> با یک ضربه</string>
+    <string name="whats_new_wrapped_button_desc">دکمه Wrapped روی کارت خوشامد سال شما را باز می‌کند و بستن کارت Wrapped حالا اول تأیید می‌خواهد.</string>
+    <string name="whats_new_report_language_title">گزارش مشکل <annotation type="accent">به زبان خودتان</annotation></string>
+    <string name="whats_new_report_language_desc">اینکه چه مشکلی پیش آمده و چه چیزی ارسال می‌شود، حالا به 59 زبان است.</string>
+    <string name="whats_new_long_words_title">کتابخانه <annotation type="accent">کلمات بلند</annotation> را جا می‌دهد</string>
+    <string name="whats_new_long_words_desc">در روسی و زبان‌های دیگر با کلمات بلند، دکمه وارد کردن کوتاه می‌شود تا جا شود و عنوان‌ها دیگر وسط کلمه نمی‌شکنند.</string>
 </resources>

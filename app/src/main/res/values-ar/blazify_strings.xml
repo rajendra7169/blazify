@@ -1597,4 +1597,12 @@
     <string name="report_problem_hide">إخفاء التفاصيل</string>
     <string name="report_problem_copied">تم نسخ التقرير. الصقه في رسالتك، ولا حاجة لأي شيء آخر.</string>
     <string name="report_problem_paste_in_issue">تم نسخ التقرير. الصقه في مربع الوصف.</string>
+    <string name="whats_new_any_lyrics_title">فيديو من <annotation type="accent">أي كلمات</annotation></string>
+    <string name="whats_new_any_lyrics_desc">الكلمات بلا توقيت، مثل معظم الأغاني النيبالية والهندية، يمكن أن تصبح فيديو أيضًا. حرّك المقطع حتى تطابق الكلمات الغناء.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> على بُعد نقرة واحدة</string>
+    <string name="whats_new_wrapped_button_desc">زر Wrapped على بطاقة الترحيب يفتح عامك، وإغلاق بطاقة Wrapped يطلب التأكيد أولًا الآن.</string>
+    <string name="whats_new_report_language_title">الإبلاغ عن مشكلة <annotation type="accent">بلغتك</annotation></string>
+    <string name="whats_new_report_language_desc">خيارات ما حدث من خطأ وما يُرسَل متاحة الآن بـ 59 لغة.</string>
+    <string name="whats_new_long_words_title">المكتبة تتسع <annotation type="accent">للكلمات الطويلة</annotation></string>
+    <string name="whats_new_long_words_desc">في الروسية واللغات ذات الكلمات الطويلة، يتقلص زر الاستيراد ليتسع، ولم تعد العناوين تنقسم في منتصف الكلمة.</string>
 </resources>

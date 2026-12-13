@@ -1539,4 +1539,12 @@
     <string name="report_problem_hide">詳細を隠す</string>
     <string name="report_problem_copied">レポートをコピーしました。メッセージに貼り付けるだけで大丈夫です。</string>
     <string name="report_problem_paste_in_issue">レポートをコピーしました。説明欄に貼り付けてください。</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">どんな歌詞でも</annotation>動画に</string>
+    <string name="whats_new_any_lyrics_desc">ネパール語やヒンディー語の多くの曲のような、タイミングのない歌詞も動画にできます。言葉が歌声に合うまでパートを動かしてください。</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation>にワンタップで</string>
+    <string name="whats_new_wrapped_button_desc">あいさつカードの Wrapped ボタンであなたの一年を開けます。Wrapped カードを閉じるときは、先に確認されるようになりました。</string>
+    <string name="whats_new_report_language_title"><annotation type="accent">あなたの言語で</annotation>問題を報告</string>
+    <string name="whats_new_report_language_desc">何が起きたか、何が送信されるかが59の言語で表示されるようになりました。</string>
+    <string name="whats_new_long_words_title">ライブラリが<annotation type="accent">長い単語</annotation>に対応</string>
+    <string name="whats_new_long_words_desc">ロシア語など単語の長い言語でも、インポートボタンが収まるように短くなり、タイトルが単語の途中で改行されなくなりました。</string>
 </resources>

@@ -1749,4 +1749,12 @@
     <string name="year_video_step_minutes">Compter vos minutes</string>
     <string name="year_video_step_song">Tirage n° %1$d · %2$s</string>
     <string name="year_video_step_five">Faites votre top 5</string>
+    <string name="whats_new_any_lyrics_title">Une vidéo à partir de <annotation type="accent">n\'importe quelles paroles</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Les paroles non synchronisées, comme pour la plupart des chansons népalaises et hindi, peuvent aussi devenir une vidéo. Déplacez le passage jusqu\'à ce que les mots suivent le chant.</string>
+    <string name="whats_new_wrapped_button_title">La <annotation type="accent">Rétrospective</annotation> en un geste</string>
+    <string name="whats_new_wrapped_button_desc">Le bouton Rétrospective de la carte d\'accueil ouvre votre année, et fermer la carte Rétrospective demande désormais confirmation.</string>
+    <string name="whats_new_report_language_title">Signaler un problème <annotation type="accent">dans votre langue</annotation></string>
+    <string name="whats_new_report_language_desc">Ce qui ne va pas et ce qui est envoyé sont désormais disponibles en 59 langues.</string>
+    <string name="whats_new_long_words_title">La bibliothèque gère <annotation type="accent">les mots longs</annotation></string>
+    <string name="whats_new_long_words_desc">En russe et dans d\'autres langues aux mots longs, le bouton Importer se raccourcit pour tenir, et les titres ne se coupent plus au milieu d\'un mot.</string>
 </resources>

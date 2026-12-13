@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">వివరాలను దాచండి</string>
     <string name="report_problem_copied">నివేదిక కాపీ అయింది. మీ మెసేజ్‌లో పేస్ట్ చేయండి, ఇంకేమీ అవసరం లేదు.</string>
     <string name="report_problem_paste_in_issue">నివేదిక కాపీ అయింది. దాన్ని డిస్క్రిప్షన్ బాక్స్‌లో పేస్ట్ చేయండి.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">ఏ సాహిత్యం నుండైనా</annotation> వీడియో</string>
+    <string name="whats_new_any_lyrics_desc">చాలా నేపాలీ, హిందీ పాటల లాగా టైమింగ్ లేని సాహిత్యం కూడా ఇప్పుడు వీడియోగా మారవచ్చు. పదాలు పాటతో సరిపోయే వరకు భాగాన్ని జరపండి.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ఒక్క ట్యాప్ దూరంలో</string>
+    <string name="whats_new_wrapped_button_desc">గ్రీటింగ్ కార్డ్‌లోని Wrapped బటన్ మీ సంవత్సరాన్ని తెరుస్తుంది, Wrapped కార్డ్‌ను మూసేటప్పుడు ఇప్పుడు ముందుగా అడుగుతుంది.</string>
+    <string name="whats_new_report_language_title"><annotation type="accent">మీ భాషలో</annotation> సమస్యను నివేదించండి</string>
+    <string name="whats_new_report_language_desc">ఏమి తప్పు జరిగింది, ఏమి పంపబడుతుంది అనేవి ఇప్పుడు 59 భాషల్లో ఉన్నాయి.</string>
+    <string name="whats_new_long_words_title">లైబ్రరీలో <annotation type="accent">పొడవైన పదాలకూ</annotation> చోటు</string>
+    <string name="whats_new_long_words_desc">రష్యన్ వంటి పొడవైన పదాలున్న భాషల్లో, దిగుమతి బటన్ సరిపోయేలా కుదించబడుతుంది, శీర్షికలు ఇక పదం మధ్యలో విరగవు.</string>
 </resources>

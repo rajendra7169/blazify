@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">जानकारी छिपाएँ</string>
     <string name="report_problem_copied">रिपोर्ट कॉपी हो गई। इसे अपने मैसेज में पेस्ट करें, और कुछ नहीं चाहिए।</string>
     <string name="report_problem_paste_in_issue">रिपोर्ट कॉपी हो गई। इसे डिस्क्रिप्शन बॉक्स में पेस्ट करें।</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">किसी भी बोल</annotation> से वीडियो</string>
+    <string name="whats_new_any_lyrics_desc">बिना टाइमिंग वाले बोल, जैसे ज़्यादातर नेपाली और हिंदी गानों के, अब वीडियो भी बन सकते हैं। हिस्से को तब तक खिसकाएँ जब तक शब्द गायन से मेल न खाएँ।</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> बस एक टैप दूर</string>
+    <string name="whats_new_wrapped_button_desc">स्वागत कार्ड पर Wrapped बटन आपका साल खोलता है, और Wrapped कार्ड बंद करने से पहले अब पूछा जाता है।</string>
+    <string name="whats_new_report_language_title">समस्या की रिपोर्ट <annotation type="accent">आपकी भाषा में</annotation></string>
+    <string name="whats_new_report_language_desc">क्या गड़बड़ हुई और क्या भेजा जाता है, यह अब 59 भाषाओं में है।</string>
+    <string name="whats_new_long_words_title">संग्रह में <annotation type="accent">लंबे शब्द</annotation> भी फ़िट</string>
+    <string name="whats_new_long_words_desc">रूसी और लंबे शब्दों वाली दूसरी भाषाओं में, इंपोर्ट बटन जगह के हिसाब से छोटा हो जाता है और शीर्षक अब शब्द के बीच में नहीं टूटते।</string>
 </resources>

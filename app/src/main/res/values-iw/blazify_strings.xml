@@ -1563,4 +1563,12 @@
     <string name="report_problem_hide">הסתר את הפרטים</string>
     <string name="report_problem_copied">הדוח הועתק. הדבק אותו בהודעה שלך, לא צריך שום דבר נוסף.</string>
     <string name="report_problem_paste_in_issue">הדוח הועתק. הדבק אותו בתיבת התיאור.</string>
+    <string name="whats_new_any_lyrics_title">סרטון <annotation type="accent">מכל מילות שיר</annotation></string>
+    <string name="whats_new_any_lyrics_desc">גם מילים בלי תזמון, כמו ברוב השירים בנפאלית ובהינדית, יכולות להפוך לסרטון. הזז את הקטע עד שהמילים יתאימו לשירה.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">הסיכום השנתי</annotation> במרחק הקשה אחת</string>
+    <string name="whats_new_wrapped_button_desc">כפתור הסיכום השנתי בכרטיס הברכה פותח את השנה שלך, וסגירת כרטיס הסיכום השנתי שואלת עכשיו קודם.</string>
+    <string name="whats_new_report_language_title">דיווח על בעיה <annotation type="accent">בשפה שלך</annotation></string>
+    <string name="whats_new_report_language_desc">מה השתבש ומה נשלח מוצגים עכשיו ב-59 שפות.</string>
+    <string name="whats_new_long_words_title">הספרייה מסתדרת עם <annotation type="accent">מילים ארוכות</annotation></string>
+    <string name="whats_new_long_words_desc">ברוסית ובשפות אחרות עם מילים ארוכות, כפתור הייבוא מתקצר כדי להיכנס, וכותרות כבר לא נשברות באמצע מילה.</string>
 </resources>

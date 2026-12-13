@@ -1562,4 +1562,12 @@
     <string name="report_problem_hide">Ocultar os detalhes</string>
     <string name="report_problem_copied">Relatório copiado. Cole na sua mensagem, não precisa de mais nada.</string>
     <string name="report_problem_paste_in_issue">Relatório copiado. Cole no campo de descrição.</string>
+    <string name="whats_new_any_lyrics_title">Um vídeo a partir de <annotation type="accent">qualquer letra</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Letras sem sincronia, como a maioria das músicas nepalesas e hindis, também podem virar vídeo. Mova o trecho até as palavras baterem com o canto.</string>
+    <string name="whats_new_wrapped_button_title">O <annotation type="accent">Wrapped</annotation> está a um toque</string>
+    <string name="whats_new_wrapped_button_desc">O botão Wrapped no card de saudação abre o seu ano, e fechar o cartão do Wrapped agora pede confirmação antes.</string>
+    <string name="whats_new_report_language_title">Relatar um problema <annotation type="accent">no seu idioma</annotation></string>
+    <string name="whats_new_report_language_desc">O que deu errado e o que é enviado agora estão em 59 idiomas.</string>
+    <string name="whats_new_long_words_title">Biblioteca se ajusta a <annotation type="accent">palavras longas</annotation></string>
+    <string name="whats_new_long_words_desc">Em russo e outros idiomas com palavras longas, o botão Importar encurta para caber e os títulos não quebram mais no meio da palavra.</string>
 </resources>

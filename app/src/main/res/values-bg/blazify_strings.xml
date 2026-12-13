@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">Скрий подробностите</string>
     <string name="report_problem_copied">Докладът е копиран. Поставете го в съобщението си, нищо друго не е нужно.</string>
     <string name="report_problem_paste_in_issue">Докладът е копиран. Поставете го в полето за описание.</string>
+    <string name="whats_new_any_lyrics_title">Видео от <annotation type="accent">всеки текст</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Текстове без синхронизация, като повечето непалски и хинди песни, също могат да станат видео. Местете частта, докато думите съвпаднат с пеенето.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> е на едно докосване</string>
+    <string name="whats_new_wrapped_button_desc">Бутонът Wrapped на поздравителната карта отваря вашата година, а затварянето на картата Wrapped вече иска потвърждение.</string>
+    <string name="whats_new_report_language_title">Съобщете за проблем <annotation type="accent">на своя език</annotation></string>
+    <string name="whats_new_report_language_desc">Какво се е объркало и какво се изпраща вече е на 59 езика.</string>
+    <string name="whats_new_long_words_title">Библиотеката побира <annotation type="accent">дълги думи</annotation></string>
+    <string name="whats_new_long_words_desc">На руски и други езици с дълги думи бутонът Импортирай се съкращава, за да се събере, а заглавията вече не се пренасят по средата на думата.</string>
 </resources>

@@ -1575,4 +1575,12 @@
     <string name="report_problem_hide">Сховати подробиці</string>
     <string name="report_problem_copied">Звіт скопійовано. Вставте його в повідомлення, більше нічого не потрібно.</string>
     <string name="report_problem_paste_in_issue">Звіт скопійовано. Вставте його в поле опису.</string>
+    <string name="whats_new_any_lyrics_title">Відео з <annotation type="accent">будь-якого тексту</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Тексти без синхронізації, як у більшості пісень мовами непалі та гінді, теж можуть стати відео. Посувайте фрагмент, доки слова не збігатимуться зі співом.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Підсумки</annotation> в один дотик</string>
+    <string name="whats_new_wrapped_button_desc">Кнопка Підсумки на картці привітання відкриває ваш рік, а під час закриття картки Підсумків тепер спершу з\'являється запитання.</string>
+    <string name="whats_new_report_language_title">Повідомте про проблему <annotation type="accent">своєю мовою</annotation></string>
+    <string name="whats_new_report_language_desc">Що пішло не так і що надсилається — тепер 59 мовами.</string>
+    <string name="whats_new_long_words_title">Бібліотека вміщує <annotation type="accent">довгі слова</annotation></string>
+    <string name="whats_new_long_words_desc">У російській та інших мовах із довгими словами кнопка «Імпортувати» скорочується, щоб поміститися, а назви більше не розриваються посеред слова.</string>
 </resources>

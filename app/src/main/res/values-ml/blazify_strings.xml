@@ -1551,4 +1551,12 @@
     <string name="report_problem_hide">വിശദാംശങ്ങൾ മറയ്ക്കുക</string>
     <string name="report_problem_copied">റിപ്പോർട്ട് പകർത്തി. നിങ്ങളുടെ മെസേജിൽ പേസ്റ്റ് ചെയ്യുക, മറ്റൊന്നും വേണ്ട.</string>
     <string name="report_problem_paste_in_issue">റിപ്പോർട്ട് പകർത്തി. ഇത് ഡിസ്ക്രിപ്ഷൻ ബോക്സിൽ പേസ്റ്റ് ചെയ്യുക.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">ഏത് വരികളിൽ നിന്നും</annotation> ഒരു വീഡിയോ</string>
+    <string name="whats_new_any_lyrics_desc">മിക്ക നേപ്പാളി, ഹിന്ദി പാട്ടുകളിലേതും പോലെ സമയക്രമമില്ലാത്ത വരികളും ഇനി വീഡിയോ ആക്കാം. വാക്കുകൾ പാട്ടുമായി ഒത്തുവരുന്നതുവരെ ഭാഗം നീക്കുക.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ഒറ്റ ടാപ്പ് അകലെ</string>
+    <string name="whats_new_wrapped_button_desc">ഗ്രീറ്റിംഗ് കാർഡിലെ Wrapped ബട്ടൺ നിങ്ങളുടെ വർഷം തുറക്കുന്നു, Wrapped കാർഡ് അടയ്ക്കുമ്പോൾ ഇപ്പോൾ ആദ്യം ചോദിക്കും.</string>
+    <string name="whats_new_report_language_title">പ്രശ്നം <annotation type="accent">നിങ്ങളുടെ ഭാഷയിൽ</annotation> റിപ്പോർട്ട് ചെയ്യുക</string>
+    <string name="whats_new_report_language_desc">എന്താണ് തെറ്റിയത്, എന്താണ് അയയ്ക്കുന്നത് എന്നിവ ഇപ്പോൾ 59 ഭാഷകളിൽ ലഭ്യമാണ്.</string>
+    <string name="whats_new_long_words_title">ലൈബ്രറിയിൽ <annotation type="accent">നീണ്ട വാക്കുകളും</annotation> ഒതുങ്ങും</string>
+    <string name="whats_new_long_words_desc">റഷ്യൻ പോലുള്ള നീണ്ട വാക്കുകളുള്ള ഭാഷകളിൽ, ഇമ്പോർട്ട് ബട്ടൺ ഒതുങ്ങാൻ ചെറുതാകും, തലക്കെട്ടുകൾ ഇനി വാക്കിന്റെ നടുവിൽ മുറിയില്ല.</string>
 </resources>

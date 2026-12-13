@@ -1575,4 +1575,12 @@
     <string name="report_problem_hide">Skrýt podrobnosti</string>
     <string name="report_problem_copied">Hlášení zkopírováno. Vložte ho do zprávy, nic dalšího není potřeba.</string>
     <string name="report_problem_paste_in_issue">Hlášení zkopírováno. Vložte ho do pole s popisem.</string>
+    <string name="whats_new_any_lyrics_title">Video z <annotation type="accent">jakéhokoli textu</annotation></string>
+    <string name="whats_new_any_lyrics_desc">I texty bez časování, jako u většiny nepálských a hindských písní, se teď dají proměnit ve video. Posouvejte část, dokud slova nesedí se zpěvem.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> na jedno klepnutí</string>
+    <string name="whats_new_wrapped_button_desc">Tlačítko Wrapped na uvítací kartě otevře váš rok a zavření karty Wrapped se teď nejdřív zeptá.</string>
+    <string name="whats_new_report_language_title">Nahlaste problém <annotation type="accent">ve svém jazyce</annotation></string>
+    <string name="whats_new_report_language_desc">Co se pokazilo a co se odesílá, je teď v 59 jazycích.</string>
+    <string name="whats_new_long_words_title">Knihovna zvládne <annotation type="accent">dlouhá slova</annotation></string>
+    <string name="whats_new_long_words_desc">V ruštině a dalších jazycích s dlouhými slovy se tlačítko Importovat zkrátí, aby se vešlo, a názvy se už nelámou uprostřed slova.</string>
 </resources>

@@ -1563,4 +1563,12 @@
     <string name="report_problem_hide">Sakrij detalje</string>
     <string name="report_problem_copied">Izveštaj je kopiran. Nalepi ga u svoju poruku, ništa drugo nije potrebno.</string>
     <string name="report_problem_paste_in_issue">Izveštaj je kopiran. Nalepi ga u polje za opis.</string>
+    <string name="whats_new_any_lyrics_title">Video od <annotation type="accent">bilo kog teksta</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Tekstovi bez tajminga, kao kod većine nepalskih i hindi pesama, takođe mogu postati video. Pomeraj deo dok se reči ne poklope sa pevanjem.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> je na jedan dodir</string>
+    <string name="whats_new_wrapped_button_desc">Dugme Wrapped na kartici sa pozdravom otvara tvoju godinu, a zatvaranje kartice Wrapped sada prvo traži potvrdu.</string>
+    <string name="whats_new_report_language_title">Prijavi problem <annotation type="accent">na svom jeziku</annotation></string>
+    <string name="whats_new_report_language_desc">Šta nije u redu i šta se šalje sada je na 59 jezika.</string>
+    <string name="whats_new_long_words_title">Biblioteka prima <annotation type="accent">duge reči</annotation></string>
+    <string name="whats_new_long_words_desc">Na ruskom i drugim jezicima sa dugim rečima, dugme Uvezi se skraćuje da stane, a naslovi se više ne lome usred reči.</string>
 </resources>

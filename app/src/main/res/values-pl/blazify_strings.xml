@@ -1575,4 +1575,12 @@
     <string name="report_problem_hide">Ukryj szczegóły</string>
     <string name="report_problem_copied">Raport skopiowany. Wklej go do wiadomości, nic więcej nie trzeba.</string>
     <string name="report_problem_paste_in_issue">Raport skopiowany. Wklej go w pole opisu.</string>
+    <string name="whats_new_any_lyrics_title">Wideo z <annotation type="accent">każdego tekstu</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Teksty bez synchronizacji, jak w większości piosenek nepalskich i hindi, też mogą stać się wideo. Przesuń fragment, aż słowa zgrają się ze śpiewem.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> na jedno dotknięcie</string>
+    <string name="whats_new_wrapped_button_desc">Przycisk Wrapped na karcie powitalnej otwiera twój rok, a zamknięcie karty Wrapped najpierw prosi o potwierdzenie.</string>
+    <string name="whats_new_report_language_title">Zgłoś problem <annotation type="accent">w swoim języku</annotation></string>
+    <string name="whats_new_report_language_desc">To, co poszło nie tak, i to, co zostanie wysłane, jest teraz dostępne w 59 językach.</string>
+    <string name="whats_new_long_words_title">Biblioteka mieści <annotation type="accent">długie słowa</annotation></string>
+    <string name="whats_new_long_words_desc">W rosyjskim i innych językach z długimi słowami przycisk Importuj skraca się, by się zmieścić, a tytuły nie łamią się już w środku słowa.</string>
 </resources>
