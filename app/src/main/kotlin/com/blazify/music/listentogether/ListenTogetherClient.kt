@@ -709,7 +709,8 @@ class ListenTogetherClient
                 Request
                     .Builder()
                     .url(getServerUrl())
-                    .header("User-Agent", context.packageName)
+                    // Always identify as com.blazify.music so debug builds (.debug suffix) are accepted by the server.
+                    .header("User-Agent", "com.blazify.music")
                     .build()
 
             webSocket =
