@@ -207,6 +207,13 @@ fun ListenTogetherScreen(
         }
     }
 
+    LaunchedEffect(isJoiningRoom) {
+        if (isJoiningRoom) {
+            delay(60_000)
+            isJoiningRoom = false
+        }
+    }
+
     LaunchedEffect(listenTogetherManager) {
         listenTogetherManager.events.collect { event ->
             when (event) {
@@ -244,6 +251,17 @@ fun ListenTogetherScreen(
                             event.message
                         }
                     Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+                }
+
+                is ListenTogetherEvent.ConnectionError -> {
+                    isCreatingRoom = false
+                    isJoiningRoom = false
+                    joinErrorMessage = event.error
+                }
+
+                is ListenTogetherEvent.Disconnected -> {
+                    isCreatingRoom = false
+                    isJoiningRoom = false
                 }
 
                 else -> {}
@@ -321,7 +339,6 @@ fun ListenTogetherScreen(
             isCreatingRoom = true
             isJoiningRoom = false
             joinErrorMessage = null
-            listenTogetherManager.connect()
             listenTogetherManager.createRoom(finalUsername)
         } else {
             Toast.makeText(context, R.string.error_username_empty, Toast.LENGTH_SHORT).show()
@@ -334,7 +351,6 @@ fun ListenTogetherScreen(
             isJoiningRoom = true
             isCreatingRoom = false
             joinErrorMessage = null
-            listenTogetherManager.connect()
             listenTogetherManager.joinRoom(roomCodeInput, finalUsername)
         } else {
             Toast.makeText(context, R.string.error_username_empty, Toast.LENGTH_SHORT).show()

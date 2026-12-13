@@ -692,6 +692,14 @@ class ListenTogetherClient
                 return
             }
 
+            if (webSocket != null) {
+                try {
+                    webSocket?.close(1000, "Replacing connection")
+                } catch (_: Exception) {
+                }
+                webSocket = null
+            }
+
             _connectionState.value = ConnectionState.CONNECTING
             serverClock.reset()
             evaluateBackgroundDisconnectPolicy("connect")
@@ -712,6 +720,7 @@ class ListenTogetherClient
                             webSocket: WebSocket,
                             response: Response,
                         ) {
+                            if (webSocket !== this@ListenTogetherClient.webSocket) return
                             log(LogLevel.INFO, "Connected to server")
                             _connectionState.value = ConnectionState.CONNECTED
                             reconnectAttempts = 0
@@ -732,6 +741,7 @@ class ListenTogetherClient
                             webSocket: WebSocket,
                             bytes: okio.ByteString,
                         ) {
+                            if (webSocket !== this@ListenTogetherClient.webSocket) return
                             // Handle binary protobuf messages
                             handleMessage(bytes.toByteArray())
                         }
@@ -741,6 +751,7 @@ class ListenTogetherClient
                             code: Int,
                             reason: String,
                         ) {
+                            if (webSocket !== this@ListenTogetherClient.webSocket) return
                             log(LogLevel.INFO, "Server closing connection", "Code: $code, Reason: $reason")
                             webSocket.close(1000, null)
                         }
@@ -750,6 +761,7 @@ class ListenTogetherClient
                             code: Int,
                             reason: String,
                         ) {
+                            if (webSocket !== this@ListenTogetherClient.webSocket) return
                             log(LogLevel.INFO, "Connection closed", "Code: $code, Reason: $reason")
                             handleDisconnect()
                         }
@@ -759,6 +771,7 @@ class ListenTogetherClient
                             t: Throwable,
                             response: Response?,
                         ) {
+                            if (webSocket !== this@ListenTogetherClient.webSocket) return
                             log(LogLevel.ERROR, "Connection failure", t.message)
                             handleConnectionFailure(t)
                         }
@@ -1666,11 +1679,13 @@ class ListenTogetherClient
                 pendingAction = PendingAction.CreateRoom(username)
                 evaluateBackgroundDisconnectPolicy("create_room_queued")
                 if (_connectionState.value == ConnectionState.DISCONNECTED ||
-                    _connectionState.value == ConnectionState.ERROR
+                    _connectionState.value == ConnectionState.ERROR ||
+                    _connectionState.value == ConnectionState.RECONNECTING
                 ) {
+                    reconnectAttempts = 0
                     connect()
                 }
-                // If CONNECTING or RECONNECTING, the action will be executed when connected
+                // If CONNECTING, the action will be executed when connected
             }
         }
 
@@ -1699,11 +1714,13 @@ class ListenTogetherClient
                 pendingAction = PendingAction.JoinRoom(roomCode, username)
                 evaluateBackgroundDisconnectPolicy("join_room_queued")
                 if (_connectionState.value == ConnectionState.DISCONNECTED ||
-                    _connectionState.value == ConnectionState.ERROR
+                    _connectionState.value == ConnectionState.ERROR ||
+                    _connectionState.value == ConnectionState.RECONNECTING
                 ) {
+                    reconnectAttempts = 0
                     connect()
                 }
-                // If CONNECTING or RECONNECTING, the action will be executed when connected
+                // If CONNECTING, the action will be executed when connected
             }
         }
 
