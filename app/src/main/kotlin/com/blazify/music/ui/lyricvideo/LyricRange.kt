@@ -230,6 +230,7 @@ internal fun RangePanel(
                 commit(from, to)
             }
         }
+        if (request.estimated) Hint(stringResource(R.string.lyric_range_estimated))
         Hint(stringResource(R.string.lyric_range_hint))
     }
 }

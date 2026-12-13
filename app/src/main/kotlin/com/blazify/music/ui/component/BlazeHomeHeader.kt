@@ -300,52 +300,31 @@ fun BlazeHomeHeader(
                 }
             }
 
-            // Small and quiet in the card's corner, in front of her: a W for Wrapped that turns
-            // into the share mark and back, so it says what it is without words. Still on
-            // phones that keep motion down.
+            // In the card's corner, in front of her: a "Wrapped 2026" pill in the Blaze amber, so
+            // the year's recap reads as what it is at a glance (a bare share mark did not).
             onWrappedVideoClick?.let { onClick ->
-                val calm = com.blazify.music.ui.screens.wrapped.components.rememberCalmMotion()
-                var showW by remember { mutableStateOf(false) }
-                if (!calm) {
-                    LaunchedEffect(Unit) {
-                        while (true) {
-                            kotlinx.coroutines.delay(2600)
-                            showW = !showW
-                        }
-                    }
-                }
-                val label = stringResource(R.string.wrapped_share_video)
-                val ink = onCard.copy(alpha = 0.8f)
+                val label = stringResource(R.string.wrapped_group_title) + " " +
+                    com.blazify.music.ui.screens.wrapped.WrappedConstants.year()
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(10.dp)
-                        .size(30.dp)
+                        .height(30.dp)
                         .clip(CircleShape)
-                        .background(buttonFill.copy(alpha = 0.6f))
+                        .background(Brush.horizontalGradient(listOf(BlazeThemeColor, BlazeGradientEnd)))
                         .clickable(onClick = onClick)
-                        .semantics {
-                            contentDescription = label
-                            role = Role.Button
-                        },
+                        .semantics { role = Role.Button }
+                        .padding(horizontal = 12.dp),
                 ) {
-                    androidx.compose.animation.AnimatedContent(
-                        targetState = showW && !calm,
-                        transitionSpec = {
-                            (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(380)) +
-                                androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(380), initialScale = 0.5f)) togetherWith
-                                (androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(220)) +
-                                    androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(220), targetScale = 0.5f))
-                        },
-                        label = "wrappedMark",
-                    ) { w ->
-                        if (w) {
-                            Text("W", color = ink, fontSize = 14.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold)
-                        } else {
-                            Icon(painterResource(R.drawable.share), contentDescription = null, tint = ink, modifier = Modifier.size(15.dp))
-                        }
-                    }
+                    Text(
+                        text = label,
+                        color = Color(0xFF1A0E00),
+                        fontSize = 13.sp,
+                        lineHeight = 13.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        maxLines = 1,
+                    )
                 }
             }
         }

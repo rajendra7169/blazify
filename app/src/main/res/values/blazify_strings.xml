@@ -666,6 +666,9 @@
     <string name="wrapped_card_top_artist">%1$s on top</string>
     <string name="wrapped_card_video">Video</string>
     <string name="wrapped_card_hide">Hide Wrapped for this year</string>
+    <string name="wrapped_hide_confirm_title">Hide Wrapped for this year?</string>
+    <string name="wrapped_hide_confirm_body">The Wrapped card goes from Home until next December. You can bring it back in Settings › Content › Show Wrapped card.</string>
+    <string name="wrapped_hide_confirm_yes">Hide</string>
     <string name="wrapped_thank_you">Thank you for listening!</string>
     <string name="wrapped_special_thanks">Made with ❤️ for music lovers</string>
     <string name="wrapped_close">Close Wrapped</string>
@@ -1832,6 +1835,7 @@
     <string name="lyric_range_stop">Stop</string>
     <string name="lyric_range_no_words">No words in this part. Move it over the lyrics.</string>
     <string name="lyric_range_hint">Drag an end to change it, or the middle to move it. Up to 60 s.</string>
+    <string name="lyric_range_estimated">These lyrics have no timing, so the lines are spread over the song. Move the part until the words match the singing.</string>
     <plurals name="lyric_range_lines">
         <item quantity="one">%d line</item>
         <item quantity="other">%d lines</item>
