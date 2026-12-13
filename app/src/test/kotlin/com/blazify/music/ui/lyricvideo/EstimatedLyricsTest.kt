@@ -25,7 +25,7 @@ class EstimatedLyricsTest {
         timed!!
         assertEquals(song.size, timed.size)
         assertEquals(song.map { it.text }, timed.map { it.text })
-        assertTrue(timed.first().time >= 361_000L * 0.08 - 1)
+        assertTrue(timed.first().time >= 12_000L)
         assertTrue(timed.all { it.time in 1 until 361_000L })
         assertTrue(timed.zipWithNext().all { (a, b) -> a.time <= b.time })
         assertTrue(LyricClip.synced(timed))

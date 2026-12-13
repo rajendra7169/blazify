@@ -76,26 +76,25 @@ internal data class LyricClip(
         fun synced(entries: List<LyricsEntry>) = entries.count { it.time > 0 } >= 4
 
         /**
-         * Plain lyrics (most Nepali and Hindi songs have only these) carry no times, so their
-         * lines are spread evenly over the song, from just after the intro to just before the end.
-         * The words then follow the song roughly rather than to the beat, and the person can move
-         * the part until they match. Null for a song too short or with too few lines to spread.
+         * Plain lyrics (most Nepali and Hindi songs have only these) carry no times, so each line
+         * gets the time the lyrics screen already shows it at: the lines spread over the sung
+         * part of the song (past a ~10% intro, capped at 12 s, and before a ~7% outro), a little
+         * after the estimate so a line never shows before it is sung. The words follow the song
+         * roughly rather than to the beat, and the person can move the part until they match.
+         * Null for a song too short or with too few lines to spread.
          */
         fun estimated(
             entries: List<LyricsEntry>,
             durationMs: Long,
+            lagMs: Long = 900L,
         ): List<LyricsEntry>? {
             if (durationMs < 30_000) return null
-            val count = entries.count { usable(it) }
-            if (count < 4) return null
-            val from = durationMs * 0.08
-            val step = durationMs * 0.84 / count
-            var k = 0
-            return entries.map { e ->
-                // A line with no words takes the time of the next sung one, so times never go back.
-                val time = (from + step * k).toLong()
-                if (usable(e)) k++
-                e.copy(time = time, words = null)
+            if (entries.count { usable(it) } < 4) return null
+            val introMs = (durationMs * 0.10f).toLong().coerceAtMost(12_000L)
+            val outroMs = (durationMs * 0.07f).toLong()
+            val span = (durationMs - introMs - outroMs).coerceAtLeast(1L)
+            return entries.mapIndexed { i, e ->
+                e.copy(time = introMs + lagMs + span * i / entries.size, words = null)
             }
         }
 

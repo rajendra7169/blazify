@@ -7,6 +7,7 @@
 package com.blazify.music.ui.component
 
 import androidx.media3.common.C
+import androidx.compose.runtime.produceState
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
@@ -274,12 +275,26 @@ fun ExperimentalLyrics(
     val isSynced = remember(lines) { lines.firstOrNull() === LyricsEntry.HEAD_LYRICS_ENTRY }
     // The lines a lyric video can use: synced ones as they are, plain ones spread over the song.
     // Null when there is nothing to make a video from.
-    val videoDurationMs = (mediaMetadata?.duration ?: 0).coerceAtLeast(0) * 1000L
+    // The song's length: from its details, or from the player once it knows (a song opened
+    // from search can come without one).
+    val playerDurationMs by produceState(0L, mediaMetadata?.id) {
+        value = 0L
+        while (true) {
+            val d = playerConnection.player.duration
+            if (d != C.TIME_UNSET && d > 0) {
+                value = d
+                break
+            }
+            delay(500)
+        }
+    }
+    val videoDurationMs = playerDurationMs.takeIf { it > 0 }
+        ?: ((mediaMetadata?.duration ?: 0).coerceAtLeast(0) * 1000L)
     val videoEntries: List<LyricsEntry>? = remember(lines, isSynced, videoDurationMs) {
         when {
             lines.isEmpty() -> null
             isSynced -> lines.toList().takeIf { com.blazify.music.ui.lyricvideo.LyricClip.synced(it) }
-            else -> com.blazify.music.ui.lyricvideo.LyricClip.estimated(lines.toList(), videoDurationMs)
+            else -> com.blazify.music.ui.lyricvideo.LyricClip.estimated(lines.toList(), videoDurationMs, PLAIN_LYRIC_LAG_MS)
         }
     }
 
@@ -940,7 +955,7 @@ fun ExperimentalLyrics(
                                 title = meta.title,
                                 artist = meta.artists.joinToString { it.name },
                                 thumbnailUrl = meta.thumbnailUrl,
-                                durationMs = meta.duration.coerceAtLeast(0) * 1000L,
+                                durationMs = videoDurationMs,
                                 entries = timed,
                                 selected = selectedIndices.sorted(),
                                 estimated = !isSynced,
@@ -987,7 +1002,7 @@ fun ExperimentalLyrics(
                             title = meta.title,
                             artist = meta.artists.joinToString { it.name },
                             thumbnailUrl = meta.thumbnailUrl,
-                            durationMs = meta.duration.coerceAtLeast(0) * 1000L,
+                            durationMs = videoDurationMs,
                             entries = all,
                             selected = listOf(first, last).distinct(),
                             direct = true,
