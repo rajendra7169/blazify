@@ -175,4 +175,8 @@
     <string name="report_problem_email">Saada e-kirjana</string>
     <string name="report_problem_open">Ava probleemide loend</string>
     <string name="report_problem_copy">Kopeeri lõikelauale</string>
+    <string name="developer_more_apps">Veel minu äppe</string>
+    <string name="developer_app_blazix">Reklaamivabad videod, võrguta ja hüpikaknas</string>
+    <string name="developer_app_blazbuds">Juhi oma juhtmevabu kõrvaklappe</string>
+    <string name="developer_app_fitevo">Fitness, toit ja treeningud AI abil</string>
 </resources>

@@ -539,6 +539,10 @@
     <string name="developer_bio">Blazify kuriu vienas ir atvirai. Viskas prasidėjo, nes norėjau muzikos grotuvo, kuris atrodytų taip, kaip, mano manymu, turėtų atrodyti, o žmonės vis prašė manęs kopijos. Į kiekvieną versiją daugiausia patenka tai, ką žmonės man praneša kaip neveikiantį ar trūkstamą.</string>
     <string name="developer_website">Svetainė</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Daugiau mano programėlių</string>
+    <string name="developer_app_blazix">Vaizdo įrašai be reklamų, neprisijungus ir lange</string>
+    <string name="developer_app_blazbuds">Belaidžių ausinių valdymas</string>
+    <string name="developer_app_fitevo">Sportas, mityba ir treniruotės su DI</string>
     <string name="sleep_timer_stop_music_after">Sustabdyti muziką po</string>
     <string name="sleep_timer_start">PRADĖTI</string>
     <string name="sleep_timer_reset">IŠ NAUJO</string>

@@ -1005,6 +1005,10 @@
     <string name="developer_bio">Dezvolt Blazify singur, la vedere. Totul a început pentru că îmi doream un player de muzică ce arată așa cum credeam eu că ar trebui, iar oamenii tot îmi cereau o copie. Ce intră în fiecare versiune este, în mare parte, ceea ce oamenii îmi spun că nu merge sau că lipsește.</string>
     <string name="developer_website">Site web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Alte aplicații de-ale mele</string>
+    <string name="developer_app_blazix">Videoclipuri fără reclame, offline și într-o fereastră</string>
+    <string name="developer_app_blazbuds">Controlează-ți căștile wireless</string>
+    <string name="developer_app_fitevo">Fitness, mâncare și antrenamente cu AI</string>
     <string name="sleep_timer_stop_music_after">Oprește muzica după</string>
     <string name="sleep_timer_start">PORNEȘTE</string>
     <string name="sleep_timer_reset">RESETEAZĂ</string>

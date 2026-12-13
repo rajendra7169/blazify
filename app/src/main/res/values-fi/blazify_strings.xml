@@ -311,6 +311,10 @@
     <string name="developer_bio">Teen Blazifyä yksin ja avoimesti. Kaikki alkoi siitä, että halusin musiikkisoittimen, joka näyttäisi siltä kuin mielestäni kuuluu, ja ihmiset pyysivät minulta kopiota yhä uudelleen. Jokaiseen versioon päätyy enimmäkseen se, minkä ihmiset kertovat olevan rikki tai puuttuvan.</string>
     <string name="developer_website">Verkkosivusto</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Muita sovelluksiani</string>
+    <string name="developer_app_blazix">Videoita ilman mainoksia, offline ja ikkunassa</string>
+    <string name="developer_app_blazbuds">Ohjaa langattomia kuulokkeitasi</string>
+    <string name="developer_app_fitevo">Kuntoilu, ruoka ja treenit tekoälyllä</string>
     <string name="current_version">Nykyinen versio</string>
     <string name="version_format">Versio: %s</string>
     <string name="update_settings">Päivitysasetukset</string>

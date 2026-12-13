@@ -23,4 +23,8 @@
     <string name="import_playlist_other">Anderi Apps</string>
     <string name="import_playlist_other_where">Exportier d Playlist us dere App (old mit ere Siite wie TuneMyMusic) als CSV-Datei und nimm denn Iistellige › Sichere und widerherstelle › CSV-Playlist importiere.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music und anderi: exportier d Playlist als CSV-Datei und wääl si da us</string>
+    <string name="developer_more_apps">No meh Apps vo mir</string>
+    <string name="developer_app_blazix">Videos ooni Wärbig, offline und im Fänschterli</string>
+    <string name="developer_app_blazbuds">Dini kabellose Ohrhörer stüüre</string>
+    <string name="developer_app_fitevo">Fitness, Ässe und Training mit KI</string>
     </resources>

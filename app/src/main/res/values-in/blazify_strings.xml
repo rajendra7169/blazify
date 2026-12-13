@@ -945,6 +945,10 @@
     <string name="developer_bio">Saya membuat Blazify sendiri, secara terbuka. Awalnya karena saya ingin pemutar musik yang tampilannya seperti yang saya bayangkan, dan orang-orang terus meminta salinannya. Isi tiap versi kebanyakan berasal dari hal yang orang laporkan rusak atau kurang.</string>
     <string name="developer_website">Situs web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Aplikasi saya lainnya</string>
+    <string name="developer_app_blazix">Video tanpa iklan, offline dan di popup</string>
+    <string name="developer_app_blazbuds">Kendalikan earbud nirkabel Anda</string>
+    <string name="developer_app_fitevo">Kebugaran, makanan, dan latihan dengan AI</string>
     <string name="sleep_timer_stop_music_after">Hentikan musik setelah</string>
     <string name="sleep_timer_start">MULAI</string>
     <string name="sleep_timer_reset">ULANGI</string>

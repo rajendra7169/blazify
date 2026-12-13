@@ -427,6 +427,10 @@
     <string name="developer_bio">Ik bouw Blazify in mijn eentje, in het openbaar. Het begon omdat ik een muziekspeler wilde die eruitzag zoals ik vond dat het hoorde, en mensen vroegen me steeds om een kopie. Wat er in elke versie komt, is vooral wat mensen me vertellen dat kapot is of ontbreekt.</string>
     <string name="developer_website">Website</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Meer apps van mij</string>
+    <string name="developer_app_blazix">Video\'s zonder reclame, offline en in een pop-up</string>
+    <string name="developer_app_blazbuds">Je draadloze oordopjes bedienen</string>
+    <string name="developer_app_fitevo">Fitness, voeding en workouts met AI</string>
     <string name="current_version">Huidige versie</string>
     <string name="version_format">Versie: %s</string>
     <string name="update_settings">Update-instellingen</string>

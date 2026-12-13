@@ -316,6 +316,10 @@
     <string name="developer_bio">Mag-isa kong ginagawa ang Blazify, nang bukas sa publiko. Nagsimula ito dahil gusto ko ng music player na ganito ang hitsura sa tingin ko, at paulit-ulit akong hinihingan ng kopya ng mga tao. Ang laman ng bawat bersyon ay kadalasang mula sa sinasabi ng mga tao na sira o kulang.</string>
     <string name="developer_website">Website</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Iba pang app na gawa ko</string>
+    <string name="developer_app_blazix">Mga video na walang ad, offline at nasa popup</string>
+    <string name="developer_app_blazbuds">Kontrolin ang iyong wireless earbuds</string>
+    <string name="developer_app_fitevo">Fitness, pagkain at workout gamit ang AI</string>
     <string name="current_version">Kasalukuyang bersyon</string>
     <string name="version_format">Bersyon: %s</string>
     <string name="update_settings">Mga setting ng update</string>

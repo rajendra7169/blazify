@@ -319,6 +319,10 @@
     <string name="developer_bio">Saya membina Blazify sendiri, secara terbuka. Ia bermula kerana saya mahukan pemain muzik yang rupanya seperti yang saya rasa sepatutnya, dan orang ramai terus meminta salinannya. Apa yang dimasukkan dalam setiap versi kebanyakannya ialah apa yang orang beritahu saya rosak atau tiada.</string>
     <string name="developer_website">Laman web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Lagi aplikasi saya</string>
+    <string name="developer_app_blazix">Video tanpa iklan, luar talian dan dalam tetingkap</string>
+    <string name="developer_app_blazbuds">Kawal fon telinga tanpa wayar anda</string>
+    <string name="developer_app_fitevo">Kecergasan, makanan dan senaman dengan AI</string>
     <string name="current_version">Versi semasa</string>
     <string name="version_format">Versi: %s</string>
     <string name="update_settings">Tetapan kemas kini</string>

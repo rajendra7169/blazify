@@ -845,6 +845,10 @@
     <string name="developer_bio">Faig Blazify tot sol, de manera oberta. Va començar perquè volia un reproductor de música que tingués l\'aspecte que jo creia que havia de tenir, i la gent no parava de demanar-me\'n una còpia. El que entra a cada versió és sobretot el que la gent em diu que falla o que hi falta.</string>
     <string name="developer_website">Lloc web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Més aplicacions meves</string>
+    <string name="developer_app_blazix">Vídeos sense anuncis, sense connexió i en finestra</string>
+    <string name="developer_app_blazbuds">Controla els teus auriculars sense fil</string>
+    <string name="developer_app_fitevo">Fitnes, menjar i entrenaments amb IA</string>
     <string name="sleep_timer_stop_music_after">Atura la música d\'aquí a</string>
     <string name="sleep_timer_start">INICIA</string>
     <string name="sleep_timer_reset">REINICIA</string>

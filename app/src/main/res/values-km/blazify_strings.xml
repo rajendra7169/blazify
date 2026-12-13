@@ -55,4 +55,8 @@
     <string name="report_problem_email">ផ្ញើជាអ៊ីមែល</string>
     <string name="report_problem_open">បើកកន្លែងតាមដានបញ្ហា</string>
     <string name="report_problem_copy">ចម្លងទៅក្ដារតម្បៀតខ្ទាស់</string>
+    <string name="developer_more_apps">កម្មវិធីផ្សេងទៀតរបស់ខ្ញុំ</string>
+    <string name="developer_app_blazix">វីដេអូគ្មានពាណិជ្ជកម្ម អហ្វឡាញ និងក្នុងផ្ទាំងតូច</string>
+    <string name="developer_app_blazbuds">គ្រប់គ្រងកាសឥតខ្សែរបស់អ្នក</string>
+    <string name="developer_app_fitevo">ហាត់ប្រាណ អាហារ និងលំហាត់ជាមួយ AI</string>
 </resources>

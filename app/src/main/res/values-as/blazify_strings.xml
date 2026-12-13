@@ -84,4 +84,8 @@
     <string name="report_problem_email">ইমেইল হিচাপে পঠিয়াওক</string>
     <string name="report_problem_open">ইছ্যু ট্ৰেকাৰ খোলক</string>
     <string name="report_problem_copy">ক্লিপব\'ৰ্ডলৈ কপি কৰক</string>
+    <string name="developer_more_apps">মোৰ আন এপসমূহ</string>
+    <string name="developer_app_blazix">বিজ্ঞাপন নোহোৱা ভিডিঅ\', অফলাইন আৰু পপআপত</string>
+    <string name="developer_app_blazbuds">আপোনাৰ ৱায়াৰলেছ ইয়াৰবাড নিয়ন্ত্ৰণ কৰক</string>
+    <string name="developer_app_fitevo">AIৰ সৈতে ফিটনেছ, খাদ্য আৰু ব্যায়াম</string>
 </resources>

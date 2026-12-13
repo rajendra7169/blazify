@@ -320,6 +320,10 @@
     <string name="developer_bio">Jeg lager Blazify på egen hånd, helt åpent. Det startet fordi jeg ville ha en musikkspiller som så ut slik jeg mente en burde se ut, og folk ba meg stadig om en kopi. Det som havner i hver versjon, er stort sett det folk forteller meg er ødelagt eller mangler.</string>
     <string name="developer_website">Nettsted</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Flere apper fra meg</string>
+    <string name="developer_app_blazix">Videoer uten reklame, frakoblet og i eget vindu</string>
+    <string name="developer_app_blazbuds">Styr de trådløse øreproppene dine</string>
+    <string name="developer_app_fitevo">Trening, mat og økter med KI</string>
     <string name="current_version">Gjeldende versjon</string>
     <string name="version_format">Versjon: %s</string>
     <string name="update_settings">Oppdateringsinnstillinger</string>

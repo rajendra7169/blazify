@@ -40,4 +40,8 @@
     <string name="report_problem_email">Sūtīt e-pastā</string>
     <string name="report_problem_open">Atvērt problēmu sarakstu</string>
     <string name="report_problem_copy">Kopēt starpliktuvē</string>
+    <string name="developer_more_apps">Vēl manas lietotnes</string>
+    <string name="developer_app_blazix">Video bez reklāmām, bezsaistē un logā</string>
+    <string name="developer_app_blazbuds">Bezvadu austiņu vadība</string>
+    <string name="developer_app_fitevo">Fitness, uzturs un treniņi ar MI</string>
 </resources>

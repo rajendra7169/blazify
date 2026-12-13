@@ -989,6 +989,10 @@
     <string name="developer_bio">ผมสร้าง Blazify ด้วยตัวเองคนเดียวแบบเปิดเผยต่อสาธารณะ ทุกอย่างเริ่มจากที่ผมอยากได้เครื่องเล่นเพลงที่หน้าตาเป็นแบบที่ผมคิดว่าควรจะเป็น แล้วก็มีคนมาขอใช้อยู่เรื่อย ๆ สิ่งที่ใส่ลงไปในแต่ละเวอร์ชันส่วนใหญ่มาจากสิ่งที่ผู้คนบอกผมว่าเสียหรือยังขาดอยู่</string>
     <string name="developer_website">เว็บไซต์</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">แอปอื่น ๆ ของผม</string>
+    <string name="developer_app_blazix">วิดีโอไม่มีโฆษณา ดูออฟไลน์และในหน้าต่างลอย</string>
+    <string name="developer_app_blazbuds">ควบคุมหูฟังไร้สาย</string>
+    <string name="developer_app_fitevo">ฟิตเนส อาหาร และการออกกำลังกายด้วย AI</string>
     <string name="sleep_timer_stop_music_after">หยุดเพลงหลังจาก</string>
     <string name="sleep_timer_start">เริ่ม</string>
     <string name="sleep_timer_reset">รีเซ็ต</string>

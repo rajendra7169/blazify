@@ -311,6 +311,10 @@
     <string name="developer_bio">ഞാൻ Blazify ഒറ്റയ്ക്ക്, തുറന്ന രീതിയിൽ നിർമ്മിക്കുന്നു. ഒരു മ്യൂസിക് പ്ലെയർ എങ്ങനെ കാണപ്പെടണമെന്ന് ഞാൻ കരുതിയോ അതുപോലൊന്ന് വേണമെന്ന് തോന്നിയതുകൊണ്ടാണ് ഇത് തുടങ്ങിയത്, പിന്നെ ആളുകൾ ഒരു കോപ്പി ചോദിച്ചുകൊണ്ടേയിരുന്നു. ഓരോ പതിപ്പിലും വരുന്നത് പ്രധാനമായും എന്താണ് തകരാറിലായതെന്നോ ഇല്ലാത്തതെന്നോ ആളുകൾ പറയുന്നവയാണ്.</string>
     <string name="developer_website">വെബ്സൈറ്റ്</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">എന്റെ മറ്റ് ആപ്പുകൾ</string>
+    <string name="developer_app_blazix">പരസ്യമില്ലാത്ത വീഡിയോ, ഓഫ്‌ലൈനായും പോപ്പപ്പിലും</string>
+    <string name="developer_app_blazbuds">വയർലെസ് ഇയർബഡുകൾ നിയന്ത്രിക്കുക</string>
+    <string name="developer_app_fitevo">AI ഉപയോഗിച്ച് ഫിറ്റ്നസ്, ഭക്ഷണം, വർക്കൗട്ട്</string>
     <string name="current_version">നിലവിലെ പതിപ്പ്</string>
     <string name="version_format">പതിപ്പ്: %s</string>
     <string name="update_settings">അപ്‌ഡേറ്റ് ക്രമീകരണങ്ങൾ</string>

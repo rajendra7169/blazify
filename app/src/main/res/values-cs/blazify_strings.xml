@@ -1013,6 +1013,10 @@
     <string name="developer_bio">Blazify vyvíjím sám a otevřeně. Začalo to tím, že jsem chtěl hudební přehrávač, který vypadá tak, jak si myslím, že by měl, a lidé se mě pořád ptali na kopii. Do každé verze jde hlavně to, o čem mi lidé napíšou, že nefunguje nebo chybí.</string>
     <string name="developer_website">Web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Další moje aplikace</string>
+    <string name="developer_app_blazix">Videa bez reklam, offline i v okně</string>
+    <string name="developer_app_blazbuds">Ovládání bezdrátových sluchátek</string>
+    <string name="developer_app_fitevo">Fitness, jídlo a cvičení s AI</string>
     <string name="sleep_timer_stop_music_after">Zastavit hudbu za</string>
     <string name="sleep_timer_start">SPUSTIT</string>
     <string name="sleep_timer_reset">OBNOVIT</string>

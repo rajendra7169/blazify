@@ -334,6 +334,10 @@
     <string name="developer_bio">Blazify را خودم و به‌صورت متن‌باز می‌سازم. از آنجا شروع شد که می‌خواستم پخش‌کننده موسیقی‌ای داشته باشم که همان‌طور باشد که فکر می‌کردم باید باشد، و مردم مدام از من نسخه‌ای از آن می‌خواستند. آنچه در هر نسخه می‌آید بیشتر همان چیزهایی است که مردم می‌گویند خراب است یا کم است.</string>
     <string name="developer_website">وب‌سایت</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">برنامه‌های دیگر من</string>
+    <string name="developer_app_blazix">ویدیو بدون تبلیغ، آفلاین و در پنجرهٔ شناور</string>
+    <string name="developer_app_blazbuds">کنترل هدفون‌های بی‌سیم</string>
+    <string name="developer_app_fitevo">تناسب اندام، تغذیه و تمرین با هوش مصنوعی</string>
     <string name="current_version">نسخه فعلی</string>
     <string name="version_format">نسخه: %s</string>
     <string name="update_settings">تنظیمات به‌روزرسانی</string>

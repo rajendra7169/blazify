@@ -93,4 +93,8 @@
     <string name="report_problem_email">Адправіць лістом</string>
     <string name="report_problem_open">Адкрыць трэкер праблем</string>
     <string name="report_problem_copy">Скапіяваць у буфер абмену</string>
+    <string name="developer_more_apps">Іншыя мае праграмы</string>
+    <string name="developer_app_blazix">Відэа без рэкламы, афлайн і ў акенцы</string>
+    <string name="developer_app_blazbuds">Кіраванне бесправаднымі навушнікамі</string>
+    <string name="developer_app_fitevo">Фітнес, ежа і трэніроўкі з ШІ</string>
 </resources>

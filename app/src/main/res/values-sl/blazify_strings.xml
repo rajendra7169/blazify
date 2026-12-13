@@ -305,4 +305,8 @@
     <string name="report_problem_email">Pošlji po e-pošti</string>
     <string name="report_problem_open">Odpri sledilnik težav</string>
     <string name="report_problem_copy">Kopiraj v odložišče</string>
+    <string name="developer_more_apps">Še več mojih aplikacij</string>
+    <string name="developer_app_blazix">Videi brez oglasov, brez povezave in v oknu</string>
+    <string name="developer_app_blazbuds">Upravljaj brezžične slušalke</string>
+    <string name="developer_app_fitevo">Fitnes, prehrana in vadba z UI</string>
 </resources>

@@ -271,4 +271,8 @@
     <string name="report_problem_email">Dërgoje me email</string>
     <string name="report_problem_open">Hap listën e problemeve</string>
     <string name="report_problem_copy">Kopjoje në kujtesën e fragmenteve</string>
+    <string name="developer_more_apps">Më shumë aplikacione nga unë</string>
+    <string name="developer_app_blazix">Video pa reklama, offline dhe në dritare</string>
+    <string name="developer_app_blazbuds">Kontrollo kufjet e tua pa tel</string>
+    <string name="developer_app_fitevo">Fitnes, ushqim dhe stërvitje me AI</string>
 </resources>

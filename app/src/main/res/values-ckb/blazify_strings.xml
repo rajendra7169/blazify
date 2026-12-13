@@ -84,4 +84,8 @@
     <string name="report_problem_email">وەک ئیمەیڵ بینێرە</string>
     <string name="report_problem_open">لیستی کێشەکان بکەرەوە</string>
     <string name="report_problem_copy">کۆپی بکە بۆ کلیپبۆرد</string>
+    <string name="developer_more_apps">ئەپەکانی تری من</string>
+    <string name="developer_app_blazix">ڤیدیۆی بێ ڕیکلام، بێ ئینتەرنێت و لە پەنجەرەیەکی بچووکدا</string>
+    <string name="developer_app_blazbuds">ئێربەدە بێتەلەکانت کۆنترۆڵ بکە</string>
+    <string name="developer_app_fitevo">وەرزش، خۆراک و ڕاهێنان بە AI</string>
 </resources>

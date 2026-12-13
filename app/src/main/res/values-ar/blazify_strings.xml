@@ -859,6 +859,10 @@
     <string name="developer_bio">أطوّر Blazify بمفردي وبشكل مفتوح. بدأت الفكرة لأنني أردت مشغّل موسيقى يبدو كما تخيلته، وظل الناس يطلبون مني نسخة منه. معظم ما يدخل في كل إصدار هو ما يخبرني الناس بأنه معطّل أو ناقص.</string>
     <string name="developer_website">الموقع الإلكتروني</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">تطبيقات أخرى من صنعي</string>
+    <string name="developer_app_blazix">فيديو بلا إعلانات، دون اتصال وفي نافذة عائمة</string>
+    <string name="developer_app_blazbuds">التحكم في سماعاتك اللاسلكية</string>
+    <string name="developer_app_fitevo">لياقة وطعام وتمارين بالذكاء الاصطناعي</string>
     <string name="sleep_timer_stop_music_after">إيقاف الموسيقى بعد</string>
     <string name="sleep_timer_start">بدء</string>
     <string name="sleep_timer_reset">إعادة الضبط</string>

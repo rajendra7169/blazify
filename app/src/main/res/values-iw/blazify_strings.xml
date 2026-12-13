@@ -794,6 +794,10 @@
     <string name="developer_bio">אני בונה את Blazify לבד, בקוד פתוח. זה התחיל כי רציתי נגן מוזיקה שנראה כמו שלדעתי נגן צריך להיראות, ואנשים המשיכו לבקש ממני עותק. מה שנכנס לכל גרסה הוא בעיקר מה שאנשים מספרים לי שלא עובד או שחסר.</string>
     <string name="developer_website">אתר</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">עוד אפליקציות שלי</string>
+    <string name="developer_app_blazix">סרטונים בלי פרסומות, אופליין ובחלון צף</string>
+    <string name="developer_app_blazbuds">שליטה באוזניות האלחוטיות שלך</string>
+    <string name="developer_app_fitevo">כושר, תזונה ואימונים עם AI</string>
     <string name="sleep_timer_stop_music_after">עצור את המוזיקה אחרי</string>
     <string name="sleep_timer_start">התחל</string>
     <string name="sleep_timer_reset">איפוס</string>

@@ -320,6 +320,10 @@
     <string name="developer_bio">Blazify-ı tək özüm, açıq şəkildə hazırlayıram. Hər şey ona görə başladı ki, mənim düşündüyüm kimi görünən musiqi pleyeri istəyirdim, insanlar da məndən onun surətini istəməyə başladılar. Hər versiyaya daxil olanlar əsasən insanların mənə xarab və ya çatışmayan dediyi şeylərdir.</string>
     <string name="developer_website">Veb sayt</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Mənim digər tətbiqlərim</string>
+    <string name="developer_app_blazix">Reklamsız videolar, oflayn və kiçik pəncərədə</string>
+    <string name="developer_app_blazbuds">Simsiz qulaqlıqlarını idarə et</string>
+    <string name="developer_app_fitevo">Süni intellektlə fitnes, qida və məşqlər</string>
     <string name="current_version">Cari versiya</string>
     <string name="version_format">Versiya: %s</string>
     <string name="update_settings">Yeniləmə ayarları</string>

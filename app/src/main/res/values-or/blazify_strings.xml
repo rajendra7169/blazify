@@ -59,4 +59,8 @@
     <string name="report_problem_email">ଇମେଲ ଭାବେ ପଠାନ୍ତୁ</string>
     <string name="report_problem_open">ଇସୁ ଟ୍ରାକର ଖୋଲନ୍ତୁ</string>
     <string name="report_problem_copy">କ୍ଲିପବୋର୍ଡକୁ କପି କରନ୍ତୁ</string>
+    <string name="developer_more_apps">ମୋର ଆହୁରି ଆପ୍</string>
+    <string name="developer_app_blazix">ବିଜ୍ଞାପନ ବିନା ଭିଡିଓ, ଅଫଲାଇନ ଓ ପପଅପରେ</string>
+    <string name="developer_app_blazbuds">ଆପଣଙ୍କ ୱାୟରଲେସ ଇୟରବଡ୍ସ ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ</string>
+    <string name="developer_app_fitevo">AI ସହ ଫିଟନେସ, ଖାଦ୍ୟ ଓ ବ୍ୟାୟାମ</string>
 </resources>

@@ -99,4 +99,8 @@
     <string name="report_problem_email">ඊමේල් එකක් ලෙස යවන්න</string>
     <string name="report_problem_open">ගැටලු ට්‍රැකර් එක විවෘත කරන්න</string>
     <string name="report_problem_copy">ක්ලිප්බෝඩ් එකට කොපි කරන්න</string>
+    <string name="developer_more_apps">මගේ තවත් ඇප්</string>
+    <string name="developer_app_blazix">දැන්වීම් නැති වීඩියෝ, ඕෆ්ලයින් සහ පොප්අප් එකේ</string>
+    <string name="developer_app_blazbuds">ඔබේ රැහැන් රහිත ඉයර්බඩ් පාලනය කරන්න</string>
+    <string name="developer_app_fitevo">AI සමඟ ෆිට්නස්, ආහාර සහ ව්‍යායාම</string>
 </resources>

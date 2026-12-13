@@ -311,6 +311,10 @@
     <string name="developer_bio">Blazify правим сам, јавно. Почело је зато што сам желео музички плејер који изгледа онако како мислим да треба, а људи су ме стално питали за копију. Шта улази у сваку верзију углавном зависи од тога шта ми људи кажу да не ради или недостаје.</string>
     <string name="developer_website">Веб-сајт</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Још мојих апликација</string>
+    <string name="developer_app_blazix">Видео без реклама, офлајн и у малом прозору</string>
+    <string name="developer_app_blazbuds">Управљај бежичним слушалицама</string>
+    <string name="developer_app_fitevo">Фитнес, исхрана и тренинзи уз AI</string>
     <string name="current_version">Тренутна верзија</string>
     <string name="version_format">Верзија: %s</string>
     <string name="update_settings">Подешавања ажурирања</string>

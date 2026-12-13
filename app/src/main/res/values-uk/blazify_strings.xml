@@ -755,6 +755,10 @@
     <string name="developer_bio">Я створюю Blazify сам і відкрито. Усе почалося з того, що я хотів музичний плеєр, який виглядає так, як, на мою думку, має виглядати плеєр, а люди постійно просили в мене копію. До кожної версії здебільшого потрапляє те, про що люди кажуть, що воно зламане або його бракує.</string>
     <string name="developer_website">Вебсайт</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Інші мої застосунки</string>
+    <string name="developer_app_blazix">Відео без реклами, офлайн і у вікні</string>
+    <string name="developer_app_blazbuds">Керування бездротовими навушниками</string>
+    <string name="developer_app_fitevo">Фітнес, харчування й тренування з ШІ</string>
     <string name="sleep_timer_stop_music_after">Зупинити музику через</string>
     <string name="sleep_timer_start">СТАРТ</string>
     <string name="sleep_timer_reset">СКИНУТИ</string>

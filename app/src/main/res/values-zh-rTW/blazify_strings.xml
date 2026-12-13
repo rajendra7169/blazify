@@ -894,6 +894,10 @@
     <string name="developer_bio">我獨自開發 Blazify，而且完全公開。起因是我想要一個符合我心目中樣子的音樂播放器，而大家一直向我要一份。每個版本加入的內容，大多是大家告訴我哪裡壞了或缺了什麼。</string>
     <string name="developer_website">網站</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">我的更多應用程式</string>
+    <string name="developer_app_blazix">無廣告影片，可離線、可小視窗播放</string>
+    <string name="developer_app_blazbuds">控制你的無線耳機</string>
+    <string name="developer_app_fitevo">AI 助力健身、飲食與訓練</string>
     <string name="sleep_timer_stop_music_after">在此時間後停止音樂</string>
     <string name="sleep_timer_start">開始</string>
     <string name="sleep_timer_reset">重設</string>

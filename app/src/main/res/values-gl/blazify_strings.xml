@@ -956,6 +956,10 @@
     <string name="developer_bio">Desenvolvo Blazify eu só, en aberto. Comezou porque quería un reprodutor de música co aspecto que eu pensaba que debía ter, e a xente non paraba de pedirme unha copia. O que entra en cada versión é sobre todo o que a xente me di que está roto ou que falta.</string>
     <string name="developer_website">Sitio web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Máis apps miñas</string>
+    <string name="developer_app_blazix">Vídeos sen anuncios, sen conexión e nunha xanela</string>
+    <string name="developer_app_blazbuds">Controlar os teus auriculares sen fíos</string>
+    <string name="developer_app_fitevo">Fitness, comida e adestramentos con IA</string>
     <string name="top_length">Lonxitude da miña lista de máis escoitadas</string>
     <string name="history_duration">Duración do historial</string>
     <string name="information">Información</string>

@@ -949,6 +949,10 @@
     <string name="developer_bio">A Blazifyt egyedül, nyíltan fejlesztem. Azért kezdtem bele, mert olyan zenelejátszót szerettem volna, amely úgy néz ki, ahogy szerintem egy zenelejátszónak kell, és az emberek folyton kértek belőle egy példányt. Az egyes verziókba főleg az kerül, amiről az emberek jelzik, hogy hibás vagy hiányzik.</string>
     <string name="developer_website">Weboldal</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">További alkalmazásaim</string>
+    <string name="developer_app_blazix">Videók reklám nélkül, offline és lebegő ablakban</string>
+    <string name="developer_app_blazbuds">Vezeték nélküli fülhallgatók vezérlése</string>
+    <string name="developer_app_fitevo">Fitnesz, étkezés és edzés AI-jal</string>
     <string name="sleep_timer_stop_music_after">Zene leállítása ennyi idő után</string>
     <string name="sleep_timer_start">INDÍTÁS</string>
     <string name="sleep_timer_reset">VISSZAÁLLÍTÁS</string>

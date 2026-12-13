@@ -351,4 +351,8 @@
     <string name="report_problem_email">Send det som e-post</string>
     <string name="report_problem_open">Opna feilsporinga</string>
     <string name="report_problem_copy">Kopier det til utklippstavla</string>
+    <string name="developer_more_apps">Fleire appar frå meg</string>
+    <string name="developer_app_blazix">Videoar utan reklame, fråkopla og i eige vindauge</string>
+    <string name="developer_app_blazbuds">Styr dei trådlause øyreproppane dine</string>
+    <string name="developer_app_fitevo">Trening, mat og økter med KI</string>
 </resources>

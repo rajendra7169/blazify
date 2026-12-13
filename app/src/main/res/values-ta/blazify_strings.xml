@@ -316,6 +316,10 @@
     <string name="developer_bio">நான் Blazify ஐ தனியாக, வெளிப்படையாக உருவாக்குகிறேன். ஒரு மியூசிக் பிளேயர் எப்படி இருக்க வேண்டும் என்று நான் நினைத்தேனோ அப்படி ஒன்றை விரும்பியதால் இது தொடங்கியது, மக்கள் எனக்கும் ஒரு காப்பி வேண்டும் என்று கேட்டுக்கொண்டே இருந்தார்கள். ஒவ்வொரு பதிப்பிலும் வருவது பெரும்பாலும் எது உடைந்துள்ளது அல்லது எது இல்லை என்று மக்கள் சொல்வதுதான்.</string>
     <string name="developer_website">இணையதளம்</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">என் மற்ற ஆப்கள்</string>
+    <string name="developer_app_blazix">விளம்பரமில்லா வீடியோ, ஆஃப்லைனிலும் பாப்அப்பிலும்</string>
+    <string name="developer_app_blazbuds">வயர்லெஸ் இயர்பட்களைக் கட்டுப்படுத்து</string>
+    <string name="developer_app_fitevo">AI உடன் உடற்பயிற்சி, உணவு, வொர்க்அவுட்</string>
     <string name="current_version">தற்போதைய பதிப்பு</string>
     <string name="version_format">பதிப்பு: %s</string>
     <string name="update_settings">புதுப்பிப்பு அமைப்புகள்</string>

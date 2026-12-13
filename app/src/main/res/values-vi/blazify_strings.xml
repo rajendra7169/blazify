@@ -945,6 +945,10 @@
     <string name="developer_bio">Tôi tự phát triển Blazify một mình và công khai. Mọi thứ bắt đầu vì tôi muốn có một trình phát nhạc trông đúng như tôi nghĩ, và mọi người cứ xin tôi một bản. Những gì có trong mỗi phiên bản phần lớn là những điều mọi người báo với tôi là bị lỗi hoặc còn thiếu.</string>
     <string name="developer_website">Trang web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Ứng dụng khác của tôi</string>
+    <string name="developer_app_blazix">Video không quảng cáo, ngoại tuyến và cửa sổ nổi</string>
+    <string name="developer_app_blazbuds">Điều khiển tai nghe không dây</string>
+    <string name="developer_app_fitevo">Thể hình, ăn uống và tập luyện với AI</string>
     <string name="sleep_timer_stop_music_after">Dừng nhạc sau</string>
     <string name="sleep_timer_start">BẮT ĐẦU</string>
     <string name="sleep_timer_reset">ĐẶT LẠI</string>

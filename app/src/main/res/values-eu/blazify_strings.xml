@@ -562,4 +562,8 @@
     <string name="report_problem_email">Bidali posta elektroniko gisa</string>
     <string name="report_problem_open">Ireki arazoen jarraipena</string>
     <string name="report_problem_copy">Kopiatu arbelera</string>
+    <string name="developer_more_apps">Nire aplikazio gehiago</string>
+    <string name="developer_app_blazix">Iragarkirik gabeko bideoak, lineaz kanpo eta leihoan</string>
+    <string name="developer_app_blazbuds">Kontrolatu zure entzungailu hari gabeak</string>
+    <string name="developer_app_fitevo">Fitnessa, janaria eta entrenamenduak AArekin</string>
 </resources>

@@ -952,6 +952,10 @@
     <string name="developer_bio">Blazify\'ı tek başıma ve açık kaynak olarak geliştiriyorum. Olması gerektiğini düşündüğüm gibi görünen bir müzik çalar istediğim için başladı ve insanlar sürekli bir kopyasını istedi. Her sürüme giren şeyler çoğunlukla insanların bana bozuk ya da eksik olduğunu söylediği şeyler.</string>
     <string name="developer_website">Web sitesi</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Diğer uygulamalarım</string>
+    <string name="developer_app_blazix">Reklamsız videolar, çevrimdışı ve açılır pencerede</string>
+    <string name="developer_app_blazbuds">Kablosuz kulaklıklarını yönet</string>
+    <string name="developer_app_fitevo">Yapay zekâyla fitness, beslenme ve antrenman</string>
     <string name="sleep_timer_stop_music_after">Müziği şu süreden sonra durdur</string>
     <string name="sleep_timer_start">BAŞLAT</string>
     <string name="sleep_timer_reset">SIFIRLA</string>

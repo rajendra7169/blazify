@@ -944,6 +944,10 @@
     <string name="developer_bio">আমি Blazify একা, সবার সামনে খোলাখুলিভাবে তৈরি করি। এটি শুরু হয়েছিল কারণ আমি এমন একটি মিউজিক প্লেয়ার চেয়েছিলাম যেটি দেখতে আমার মনের মতো হবে, আর মানুষ বারবার আমার কাছে একটা কপি চাইছিল। প্রতিটি ভার্সনে যা আসে, তার বেশিরভাগই সেই জিনিস যা মানুষ আমাকে জানায় যে কাজ করছে না বা নেই।</string>
     <string name="developer_website">ওয়েবসাইট</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">আমার আরও অ্যাপ</string>
+    <string name="developer_app_blazix">বিজ্ঞাপন ছাড়া ভিডিও, অফলাইনে ও পপআপে</string>
+    <string name="developer_app_blazbuds">আপনার ওয়্যারলেস ইয়ারবাড নিয়ন্ত্রণ করুন</string>
+    <string name="developer_app_fitevo">AI দিয়ে ফিটনেস, খাবার ও ব্যায়াম</string>
     <string name="sleep_timer_stop_music_after">এতক্ষণ পরে গান বন্ধ করুন</string>
     <string name="sleep_timer_start">শুরু</string>
     <string name="sleep_timer_reset">রিসেট</string>

@@ -311,6 +311,10 @@
     <string name="developer_bio">ਮੈਂ Blazify ਇਕੱਲਾ, ਖੁੱਲ੍ਹੇਆਮ ਬਣਾਉਂਦਾ ਹਾਂ। ਇਹ ਇਸ ਲਈ ਸ਼ੁਰੂ ਹੋਇਆ ਕਿਉਂਕਿ ਮੈਨੂੰ ਅਜਿਹਾ ਸੰਗੀਤ ਪਲੇਅਰ ਚਾਹੀਦਾ ਸੀ ਜੋ ਉਵੇਂ ਦਿਖੇ ਜਿਵੇਂ ਮੈਂ ਸੋਚਦਾ ਸੀ, ਅਤੇ ਲੋਕ ਮੈਥੋਂ ਇਸ ਦੀ ਕਾਪੀ ਮੰਗਦੇ ਰਹੇ। ਹਰ ਸੰਸਕਰਣ ਵਿੱਚ ਜ਼ਿਆਦਾਤਰ ਉਹੀ ਆਉਂਦਾ ਹੈ ਜੋ ਲੋਕ ਮੈਨੂੰ ਦੱਸਦੇ ਹਨ ਕਿ ਖ਼ਰਾਬ ਜਾਂ ਗਾਇਬ ਹੈ।</string>
     <string name="developer_website">ਵੈੱਬਸਾਈਟ</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">ਮੇਰੀਆਂ ਹੋਰ ਐਪਾਂ</string>
+    <string name="developer_app_blazix">ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ ਵੀਡੀਓ, ਆਫ਼ਲਾਈਨ ਅਤੇ ਪੌਪਅੱਪ ਵਿੱਚ</string>
+    <string name="developer_app_blazbuds">ਆਪਣੇ ਵਾਇਰਲੈੱਸ ਈਅਰਬਡ ਕੰਟਰੋਲ ਕਰੋ</string>
+    <string name="developer_app_fitevo">AI ਨਾਲ ਫਿਟਨੈੱਸ, ਖਾਣਾ ਅਤੇ ਕਸਰਤ</string>
     <string name="current_version">ਮੌਜੂਦਾ ਸੰਸਕਰਣ</string>
     <string name="version_format">ਸੰਸਕਰਣ: %s</string>
     <string name="update_settings">ਅੱਪਡੇਟ ਸੈਟਿੰਗਾਂ</string>

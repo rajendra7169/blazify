@@ -321,6 +321,10 @@
     <string name="developer_bio">నేను Blazifyని ఒంటరిగా, బహిరంగంగా రూపొందిస్తున్నాను. నేను అనుకున్నట్లుగా కనిపించే మ్యూజిక్ ప్లేయర్ కావాలని మొదలుపెట్టాను, ఆ తర్వాత చాలా మంది కాపీ అడుగుతూ వచ్చారు. ప్రతి వెర్షన్‌లో వచ్చేవి ఎక్కువగా ప్రజలు పని చేయడం లేదని లేదా లేవని చెప్పేవే.</string>
     <string name="developer_website">వెబ్‌సైట్</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">నా మరిన్ని యాప్‌లు</string>
+    <string name="developer_app_blazix">ప్రకటనలు లేని వీడియోలు, ఆఫ్‌లైన్‌లో, పాప్‌అప్‌లో</string>
+    <string name="developer_app_blazbuds">మీ వైర్‌లెస్ ఇయర్‌బడ్స్‌ను నియంత్రించండి</string>
+    <string name="developer_app_fitevo">AIతో ఫిట్‌నెస్, ఆహారం, వర్కౌట్‌లు</string>
     <string name="current_version">ప్రస్తుత వెర్షన్</string>
     <string name="version_format">వెర్షన్: %s</string>
     <string name="update_settings">అప్‌డేట్ సెట్టింగ్‌లు</string>

@@ -274,6 +274,10 @@
     <string name="developer_bio">मैं Blazify अकेले और खुले तौर पर बनाता हूँ। यह इसलिए शुरू हुआ क्योंकि मुझे ऐसा म्यूज़िक प्लेयर चाहिए था जो वैसा दिखे जैसा मुझे लगता था कि उसे दिखना चाहिए, और लोग बार-बार मुझसे इसकी कॉपी माँगते रहे। हर वर्शन में ज़्यादातर वही चीज़ें आती हैं जिनके बारे में लोग बताते हैं कि वे खराब हैं या कम हैं।</string>
     <string name="developer_website">वेबसाइट</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">मेरे और ऐप</string>
+    <string name="developer_app_blazix">बिना विज्ञापन वीडियो, ऑफ़लाइन और पॉपअप में</string>
+    <string name="developer_app_blazbuds">अपने वायरलेस ईयरबड्स कंट्रोल करें</string>
+    <string name="developer_app_fitevo">AI के साथ फ़िटनेस, खाना और वर्कआउट</string>
     <string name="current_version">मौजूदा वर्शन</string>
     <string name="version_format">वर्शन: %s</string>
     <string name="update_settings">अपडेट सेटिंग</string>

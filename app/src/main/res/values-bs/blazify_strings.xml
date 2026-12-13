@@ -142,4 +142,8 @@
     <string name="report_problem_email">Pošalji e-mailom</string>
     <string name="report_problem_open">Otvori praćenje problema</string>
     <string name="report_problem_copy">Kopiraj u međuspremnik</string>
+    <string name="developer_more_apps">Još mojih aplikacija</string>
+    <string name="developer_app_blazix">Video bez reklama, offline i u malom prozoru</string>
+    <string name="developer_app_blazbuds">Upravljaj bežičnim slušalicama</string>
+    <string name="developer_app_fitevo">Fitness, ishrana i treninzi uz AI</string>
 </resources>

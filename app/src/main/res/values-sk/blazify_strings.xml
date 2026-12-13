@@ -485,6 +485,10 @@
     <string name="developer_bio">Blazify vyvíjam sám a otvorene. Začalo to tým, že som chcel hudobný prehrávač, ktorý vyzerá tak, ako by podľa mňa mal, a ľudia ma stále prosili o kópiu. Do každej verzie ide hlavne to, čo mi ľudia napíšu, že je pokazené alebo chýba.</string>
     <string name="developer_website">Webová stránka</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Ďalšie moje aplikácie</string>
+    <string name="developer_app_blazix">Videá bez reklám, offline aj v okne</string>
+    <string name="developer_app_blazbuds">Ovládanie bezdrôtových slúchadiel</string>
+    <string name="developer_app_fitevo">Fitness, jedlo a cvičenie s AI</string>
     <string name="current_version">Aktuálna verzia</string>
     <string name="version_format">Verzia: %s</string>
     <string name="update_settings">Nastavenia aktualizácií</string>

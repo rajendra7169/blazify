@@ -50,4 +50,8 @@
     <string name="report_problem_email">Stuur dit as \'n e-pos</string>
     <string name="report_problem_open">Maak die probleemlys oop</string>
     <string name="report_problem_copy">Kopieer dit na die knipbord</string>
+    <string name="developer_more_apps">Meer apps deur my</string>
+    <string name="developer_app_blazix">Video\'s sonder advertensies, aflyn en in \'n venster</string>
+    <string name="developer_app_blazbuds">Beheer jou draadlose oorfone</string>
+    <string name="developer_app_fitevo">Fiksheid, kos en oefeninge met KI</string>
 </resources>

@@ -967,6 +967,10 @@
     <string name="developer_bio">Sviluppo Blazify da solo, alla luce del sole. È nato perché volevo un lettore musicale fatto come pensavo dovesse essere, e le persone continuavano a chiedermene una copia. Ciò che entra in ogni versione è soprattutto ciò che le persone mi segnalano come rotto o mancante.</string>
     <string name="developer_website">Sito web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Altre mie app</string>
+    <string name="developer_app_blazix">Video senza pubblicità, offline e in finestra</string>
+    <string name="developer_app_blazbuds">Controlla i tuoi auricolari wireless</string>
+    <string name="developer_app_fitevo">Fitness, cibo e allenamenti con l\'IA</string>
     <string name="sleep_timer_stop_music_after">Ferma la musica dopo</string>
     <string name="sleep_timer_start">AVVIA</string>
     <string name="sleep_timer_reset">AZZERA</string>

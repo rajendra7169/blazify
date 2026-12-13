@@ -868,6 +868,10 @@
     <string name="developer_bio">Blazify는 저 혼자서, 공개적으로 만들고 있습니다. 제가 생각하는 모습의 음악 플레이어를 갖고 싶어서 시작했는데, 사람들이 계속 사본을 달라고 했습니다. 각 버전에 들어가는 내용은 대부분 사람들이 고장 났거나 빠졌다고 알려 준 것들입니다.</string>
     <string name="developer_website">웹사이트</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">제가 만든 다른 앱</string>
+    <string name="developer_app_blazix">광고 없는 동영상, 오프라인과 팝업 재생</string>
+    <string name="developer_app_blazbuds">무선 이어폰 제어</string>
+    <string name="developer_app_fitevo">AI로 피트니스, 식단, 운동 관리</string>
     <string name="sleep_timer_stop_music_after">음악 정지까지</string>
     <string name="sleep_timer_start">시작</string>
     <string name="sleep_timer_reset">초기화</string>
