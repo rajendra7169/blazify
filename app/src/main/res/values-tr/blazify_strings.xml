@@ -952,6 +952,10 @@
     <string name="developer_bio">Blazify\'ı tek başıma ve açık kaynak olarak geliştiriyorum. Olması gerektiğini düşündüğüm gibi görünen bir müzik çalar istediğim için başladı ve insanlar sürekli bir kopyasını istedi. Her sürüme giren şeyler çoğunlukla insanların bana bozuk ya da eksik olduğunu söylediği şeyler.</string>
     <string name="developer_website">Web sitesi</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Diğer uygulamalarım</string>
+    <string name="developer_app_blazix">Reklamsız videolar, çevrimdışı ve açılır pencerede</string>
+    <string name="developer_app_blazbuds">Kablosuz kulaklıklarını yönet</string>
+    <string name="developer_app_fitevo">Yapay zekâyla fitness, beslenme ve antrenman</string>
     <string name="sleep_timer_stop_music_after">Müziği şu süreden sonra durdur</string>
     <string name="sleep_timer_start">BAŞLAT</string>
     <string name="sleep_timer_reset">SIFIRLA</string>
@@ -1060,7 +1064,7 @@
     <string name="romanize_languages_title">Latin harflerine çevrilecek diller</string>
     <string name="report_problem">Sorun bildir</string>
     <string name="hint_report_problem">Bir şey çalışmıyor mu? Bana anlatın</string>
-    <string name="report_problem_body">Ne olduğunu anlatın; aşağıdaki ayrıntılarla birlikte gönderilecek, böylece kimsenin hangi sürümü kullandığınızı sormasına gerek kalmaz.</string>
+    <string name="report_problem_body">Hiçbir şey yazmanıza gerek yok. Rapor, sürümünüzü ve telefonunuzu, sesin şu anki ayarlarını ve uygulamanın son kayıtlarını içerir; böylece sorun yalnızca bundan bulunabilir. Bağlantılar ve hesaplar dahil edilmez ve siz göndermedikçe hiçbir şey gönderilmez.</string>
     <string name="report_problem_email">E-posta olarak gönder</string>
     <string name="report_problem_open">Sorun takipçisini aç</string>
     <string name="report_problem_copy">Panoya kopyala</string>
@@ -1541,4 +1545,22 @@
     <string name="wrapped_msg_20_reveal">Sunucularımız senin için **%d dakika** fazla mesai yaptı.</string>
     <string name="wrapped_msg_fallback_tease">Galiba saymayı şaşırdık!</string>
     <string name="wrapped_msg_fallback_reveal">Ama kesinlikle **%d dakika** müzik dinledin.</string>
+    <string name="report_problem_what">Sorun ne?</string>
+    <string name="report_kind_no_sound">Ses yok</string>
+    <string name="report_kind_wont_play">Şarkılar çalmıyor</string>
+    <string name="report_kind_stops">Kendi kendine duruyor veya atlıyor</string>
+    <string name="report_kind_crash">Uygulama kapanıyor veya donuyor</string>
+    <string name="report_kind_other">Başka bir şey</string>
+    <string name="report_problem_show">Gönderilen her şeyi gör</string>
+    <string name="report_problem_hide">Ayrıntıları gizle</string>
+    <string name="report_problem_copied">Rapor kopyalandı. Mesajınıza yapıştırın, başka bir şey gerekmez.</string>
+    <string name="report_problem_paste_in_issue">Rapor kopyalandı. Açıklama kutusuna yapıştırın.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">Her şarkı sözünden</annotation> video</string>
+    <string name="whats_new_any_lyrics_desc">Çoğu Nepalce ve Hintçe şarkı gibi zamanlaması olmayan sözler de artık videoya dönüşebilir. Sözler şarkıyla eşleşene kadar bölümü kaydır.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> bir dokunuş uzağında</string>
+    <string name="whats_new_wrapped_button_desc">Karşılama kartındaki Wrapped düğmesi yılını açar, Wrapped kartını kapatırken de artık önce sorulur.</string>
+    <string name="whats_new_report_language_title">Sorunu <annotation type="accent">kendi dilinde</annotation> bildir</string>
+    <string name="whats_new_report_language_desc">Neyin yanlış gittiği ve neyin gönderildiği artık 59 dilde.</string>
+    <string name="whats_new_long_words_title">Kütüphanede <annotation type="accent">uzun kelimelere</annotation> yer var</string>
+    <string name="whats_new_long_words_desc">Rusça ve uzun kelimeli diğer dillerde İçe aktar düğmesi sığmak için kısalır ve başlıklar artık kelimenin ortasında bölünmez.</string>
 </resources>

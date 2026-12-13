@@ -311,6 +311,10 @@
     <string name="developer_bio">ਮੈਂ Blazify ਇਕੱਲਾ, ਖੁੱਲ੍ਹੇਆਮ ਬਣਾਉਂਦਾ ਹਾਂ। ਇਹ ਇਸ ਲਈ ਸ਼ੁਰੂ ਹੋਇਆ ਕਿਉਂਕਿ ਮੈਨੂੰ ਅਜਿਹਾ ਸੰਗੀਤ ਪਲੇਅਰ ਚਾਹੀਦਾ ਸੀ ਜੋ ਉਵੇਂ ਦਿਖੇ ਜਿਵੇਂ ਮੈਂ ਸੋਚਦਾ ਸੀ, ਅਤੇ ਲੋਕ ਮੈਥੋਂ ਇਸ ਦੀ ਕਾਪੀ ਮੰਗਦੇ ਰਹੇ। ਹਰ ਸੰਸਕਰਣ ਵਿੱਚ ਜ਼ਿਆਦਾਤਰ ਉਹੀ ਆਉਂਦਾ ਹੈ ਜੋ ਲੋਕ ਮੈਨੂੰ ਦੱਸਦੇ ਹਨ ਕਿ ਖ਼ਰਾਬ ਜਾਂ ਗਾਇਬ ਹੈ।</string>
     <string name="developer_website">ਵੈੱਬਸਾਈਟ</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">ਮੇਰੀਆਂ ਹੋਰ ਐਪਾਂ</string>
+    <string name="developer_app_blazix">ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ ਵੀਡੀਓ, ਆਫ਼ਲਾਈਨ ਅਤੇ ਪੌਪਅੱਪ ਵਿੱਚ</string>
+    <string name="developer_app_blazbuds">ਆਪਣੇ ਵਾਇਰਲੈੱਸ ਈਅਰਬਡ ਕੰਟਰੋਲ ਕਰੋ</string>
+    <string name="developer_app_fitevo">AI ਨਾਲ ਫਿਟਨੈੱਸ, ਖਾਣਾ ਅਤੇ ਕਸਰਤ</string>
     <string name="current_version">ਮੌਜੂਦਾ ਸੰਸਕਰਣ</string>
     <string name="version_format">ਸੰਸਕਰਣ: %s</string>
     <string name="update_settings">ਅੱਪਡੇਟ ਸੈਟਿੰਗਾਂ</string>
@@ -1160,7 +1164,7 @@
     <string name="romanize_languages_title">ਰੋਮਨ ਵਿੱਚ ਬਦਲਣ ਵਾਲੀਆਂ ਭਾਸ਼ਾਵਾਂ</string>
     <string name="report_problem">ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ</string>
     <string name="hint_report_problem">ਕੁਝ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ? ਮੈਨੂੰ ਦੱਸੋ</string>
-    <string name="report_problem_body">ਦੱਸੋ ਕਿ ਕੀ ਹੋਇਆ ਅਤੇ ਇਹ ਹੇਠਲੇ ਵੇਰਵਿਆਂ ਨਾਲ ਭੇਜਿਆ ਜਾਵੇਗਾ, ਤਾਂ ਜੋ ਕਿਸੇ ਨੂੰ ਤੁਹਾਥੋਂ ਪੁੱਛਣਾ ਨਾ ਪਵੇ ਕਿ ਤੁਸੀਂ ਕਿਹੜੇ ਸੰਸਕਰਣ ’ਤੇ ਹੋ।</string>
+    <string name="report_problem_body">ਤੁਹਾਨੂੰ ਕੁਝ ਵੀ ਲਿਖਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਰਿਪੋਰਟ ਵਿੱਚ ਤੁਹਾਡਾ ਸੰਸਕਰਣ ਅਤੇ ਫ਼ੋਨ, ਇਸ ਵੇਲੇ ਸਾਊਂਡ ਕਿਵੇਂ ਸੈੱਟ ਹੈ ਅਤੇ ਐਪ ਦਾ ਹਾਲੀਆ ਲੌਗ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਜੋ ਸਿਰਫ਼ ਇਸੇ ਤੋਂ ਸਮੱਸਿਆ ਲੱਭੀ ਜਾ ਸਕੇ। ਲਿੰਕ ਅਤੇ ਖਾਤੇ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ, ਅਤੇ ਜਦ ਤੱਕ ਤੁਸੀਂ ਨਾ ਭੇਜੋ, ਕੁਝ ਵੀ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
     <string name="report_problem_email">ਈਮੇਲ ਵਜੋਂ ਭੇਜੋ</string>
     <string name="report_problem_open">ਸਮੱਸਿਆ ਟ੍ਰੈਕਰ ਖੋਲ੍ਹੋ</string>
     <string name="report_problem_copy">ਕਲਿੱਪਬੋਰਡ ’ਤੇ ਕਾਪੀ ਕਰੋ</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">%1$d ਹੋਰ ਖਾਤਾ</item>
         <item quantity="other">%1$d ਹੋਰ ਖਾਤੇ</item>
     </plurals>
+    <string name="report_problem_what">ਕੀ ਗੜਬੜ ਹੈ?</string>
+    <string name="report_kind_no_sound">ਆਵਾਜ਼ ਨਹੀਂ ਆ ਰਹੀ</string>
+    <string name="report_kind_wont_play">ਗੀਤ ਨਹੀਂ ਚੱਲ ਰਹੇ</string>
+    <string name="report_kind_stops">ਆਪਣੇ ਆਪ ਰੁਕ ਜਾਂਦਾ ਹੈ ਜਾਂ ਸਕਿੱਪ ਹੋ ਜਾਂਦਾ ਹੈ</string>
+    <string name="report_kind_crash">ਐਪ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ ਜਾਂ ਅਟਕ ਜਾਂਦੀ ਹੈ</string>
+    <string name="report_kind_other">ਕੁਝ ਹੋਰ</string>
+    <string name="report_problem_show">ਜੋ ਕੁਝ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਉਹ ਸਭ ਵੇਖੋ</string>
+    <string name="report_problem_hide">ਵੇਰਵੇ ਲੁਕਾਓ</string>
+    <string name="report_problem_copied">ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ। ਇਸਨੂੰ ਆਪਣੇ ਸੁਨੇਹੇ ਵਿੱਚ ਪੇਸਟ ਕਰੋ, ਹੋਰ ਕੁਝ ਨਹੀਂ ਚਾਹੀਦਾ।</string>
+    <string name="report_problem_paste_in_issue">ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ। ਇਸਨੂੰ ਡਿਸਕ੍ਰਿਪਸ਼ਨ ਬਾਕਸ ਵਿੱਚ ਪੇਸਟ ਕਰੋ।</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">ਕਿਸੇ ਵੀ ਬੋਲਾਂ</annotation> ਤੋਂ ਵੀਡੀਓ</string>
+    <string name="whats_new_any_lyrics_desc">ਬਿਨਾਂ ਟਾਈਮਿੰਗ ਵਾਲੇ ਬੋਲ, ਜਿਵੇਂ ਜ਼ਿਆਦਾਤਰ ਨੇਪਾਲੀ ਅਤੇ ਹਿੰਦੀ ਗੀਤਾਂ ਦੇ, ਹੁਣ ਵੀਡੀਓ ਵੀ ਬਣ ਸਕਦੇ ਹਨ। ਹਿੱਸੇ ਨੂੰ ਉਦੋਂ ਤੱਕ ਖਿਸਕਾਓ ਜਦੋਂ ਤੱਕ ਸ਼ਬਦ ਗਾਇਕੀ ਨਾਲ ਮੇਲ ਨਾ ਖਾਣ।</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ਬੱਸ ਇੱਕ ਟੈਪ ਦੂਰ</string>
+    <string name="whats_new_wrapped_button_desc">ਗ੍ਰੀਟਿੰਗ ਕਾਰਡ ’ਤੇ Wrapped ਬਟਨ ਤੁਹਾਡਾ ਸਾਲ ਖੋਲ੍ਹਦਾ ਹੈ, ਅਤੇ Wrapped ਕਾਰਡ ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹੁਣ ਪੁੱਛਿਆ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="whats_new_report_language_title">ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ <annotation type="accent">ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ</annotation></string>
+    <string name="whats_new_report_language_desc">ਕੀ ਗੜਬੜ ਹੋਈ ਅਤੇ ਕੀ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ, ਇਹ ਹੁਣ 59 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਹੈ।</string>
+    <string name="whats_new_long_words_title">ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ <annotation type="accent">ਲੰਬੇ ਸ਼ਬਦ</annotation> ਵੀ ਫਿੱਟ</string>
+    <string name="whats_new_long_words_desc">ਰੂਸੀ ਅਤੇ ਲੰਬੇ ਸ਼ਬਦਾਂ ਵਾਲੀਆਂ ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ, ਇੰਪੋਰਟ ਬਟਨ ਫਿੱਟ ਹੋਣ ਲਈ ਛੋਟਾ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸਿਰਲੇਖ ਹੁਣ ਸ਼ਬਦ ਦੇ ਵਿਚਕਾਰੋਂ ਨਹੀਂ ਟੁੱਟਦੇ।</string>
 </resources>

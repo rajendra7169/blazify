@@ -311,6 +311,10 @@
     <string name="developer_bio">ഞാൻ Blazify ഒറ്റയ്ക്ക്, തുറന്ന രീതിയിൽ നിർമ്മിക്കുന്നു. ഒരു മ്യൂസിക് പ്ലെയർ എങ്ങനെ കാണപ്പെടണമെന്ന് ഞാൻ കരുതിയോ അതുപോലൊന്ന് വേണമെന്ന് തോന്നിയതുകൊണ്ടാണ് ഇത് തുടങ്ങിയത്, പിന്നെ ആളുകൾ ഒരു കോപ്പി ചോദിച്ചുകൊണ്ടേയിരുന്നു. ഓരോ പതിപ്പിലും വരുന്നത് പ്രധാനമായും എന്താണ് തകരാറിലായതെന്നോ ഇല്ലാത്തതെന്നോ ആളുകൾ പറയുന്നവയാണ്.</string>
     <string name="developer_website">വെബ്സൈറ്റ്</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">എന്റെ മറ്റ് ആപ്പുകൾ</string>
+    <string name="developer_app_blazix">പരസ്യമില്ലാത്ത വീഡിയോ, ഓഫ്‌ലൈനായും പോപ്പപ്പിലും</string>
+    <string name="developer_app_blazbuds">വയർലെസ് ഇയർബഡുകൾ നിയന്ത്രിക്കുക</string>
+    <string name="developer_app_fitevo">AI ഉപയോഗിച്ച് ഫിറ്റ്നസ്, ഭക്ഷണം, വർക്കൗട്ട്</string>
     <string name="current_version">നിലവിലെ പതിപ്പ്</string>
     <string name="version_format">പതിപ്പ്: %s</string>
     <string name="update_settings">അപ്‌ഡേറ്റ് ക്രമീകരണങ്ങൾ</string>
@@ -1160,7 +1164,7 @@
     <string name="romanize_languages_title">റോമനൈസ് ചെയ്യേണ്ട ഭാഷകൾ</string>
     <string name="report_problem">ഒരു പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="hint_report_problem">എന്തെങ്കിലും പ്രവർത്തിക്കുന്നില്ലേ? എന്നോട് പറയൂ</string>
-    <string name="report_problem_body">എന്താണ് സംഭവിച്ചതെന്ന് വിവരിക്കുക, അത് താഴെയുള്ള വിശദാംശങ്ങളോടൊപ്പം അയയ്ക്കും, അതിനാൽ നിങ്ങൾ ഏത് പതിപ്പിലാണെന്ന് ആർക്കും ചോദിക്കേണ്ടി വരില്ല.</string>
+    <string name="report_problem_body">നിങ്ങൾ ഒന്നും എഴുതേണ്ടതില്ല. റിപ്പോർട്ടിൽ നിങ്ങളുടെ പതിപ്പും ഫോണും, ഇപ്പോൾ ശബ്ദം എങ്ങനെ സജ്ജീകരിച്ചിരിക്കുന്നു എന്നതും, ആപ്പിന്റെ സമീപകാല ലോഗും ഉണ്ടാകും, അതിനാൽ ഇതിൽ നിന്ന് മാത്രം പ്രശ്നം കണ്ടെത്താനാകും. ലിങ്കുകളും അക്കൗണ്ടുകളും ഉൾപ്പെടുത്തില്ല, നിങ്ങൾ അയയ്ക്കാതെ ഒന്നും അയയ്ക്കില്ല.</string>
     <string name="report_problem_email">ഇമെയിലായി അയയ്ക്കുക</string>
     <string name="report_problem_open">ഇഷ്യൂ ട്രാക്കർ തുറക്കുക</string>
     <string name="report_problem_copy">ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">%1$d അക്കൗണ്ട് കൂടി</item>
         <item quantity="other">%1$d അക്കൗണ്ടുകൾ കൂടി</item>
     </plurals>
+    <string name="report_problem_what">എന്താണ് പ്രശ്നം?</string>
+    <string name="report_kind_no_sound">ശബ്ദം വരുന്നില്ല</string>
+    <string name="report_kind_wont_play">പാട്ടുകൾ പ്ലേ ആകുന്നില്ല</string>
+    <string name="report_kind_stops">തനിയെ നിൽക്കുന്നു അല്ലെങ്കിൽ സ്കിപ്പ് ആകുന്നു</string>
+    <string name="report_kind_crash">ആപ്പ് അടയുന്നു അല്ലെങ്കിൽ ഹാങ്ങ് ആകുന്നു</string>
+    <string name="report_kind_other">മറ്റെന്തെങ്കിലും</string>
+    <string name="report_problem_show">അയയ്ക്കുന്നതെല്ലാം കാണുക</string>
+    <string name="report_problem_hide">വിശദാംശങ്ങൾ മറയ്ക്കുക</string>
+    <string name="report_problem_copied">റിപ്പോർട്ട് പകർത്തി. നിങ്ങളുടെ മെസേജിൽ പേസ്റ്റ് ചെയ്യുക, മറ്റൊന്നും വേണ്ട.</string>
+    <string name="report_problem_paste_in_issue">റിപ്പോർട്ട് പകർത്തി. ഇത് ഡിസ്ക്രിപ്ഷൻ ബോക്സിൽ പേസ്റ്റ് ചെയ്യുക.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">ഏത് വരികളിൽ നിന്നും</annotation> ഒരു വീഡിയോ</string>
+    <string name="whats_new_any_lyrics_desc">മിക്ക നേപ്പാളി, ഹിന്ദി പാട്ടുകളിലേതും പോലെ സമയക്രമമില്ലാത്ത വരികളും ഇനി വീഡിയോ ആക്കാം. വാക്കുകൾ പാട്ടുമായി ഒത്തുവരുന്നതുവരെ ഭാഗം നീക്കുക.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ഒറ്റ ടാപ്പ് അകലെ</string>
+    <string name="whats_new_wrapped_button_desc">ഗ്രീറ്റിംഗ് കാർഡിലെ Wrapped ബട്ടൺ നിങ്ങളുടെ വർഷം തുറക്കുന്നു, Wrapped കാർഡ് അടയ്ക്കുമ്പോൾ ഇപ്പോൾ ആദ്യം ചോദിക്കും.</string>
+    <string name="whats_new_report_language_title">പ്രശ്നം <annotation type="accent">നിങ്ങളുടെ ഭാഷയിൽ</annotation> റിപ്പോർട്ട് ചെയ്യുക</string>
+    <string name="whats_new_report_language_desc">എന്താണ് തെറ്റിയത്, എന്താണ് അയയ്ക്കുന്നത് എന്നിവ ഇപ്പോൾ 59 ഭാഷകളിൽ ലഭ്യമാണ്.</string>
+    <string name="whats_new_long_words_title">ലൈബ്രറിയിൽ <annotation type="accent">നീണ്ട വാക്കുകളും</annotation> ഒതുങ്ങും</string>
+    <string name="whats_new_long_words_desc">റഷ്യൻ പോലുള്ള നീണ്ട വാക്കുകളുള്ള ഭാഷകളിൽ, ഇമ്പോർട്ട് ബട്ടൺ ഒതുങ്ങാൻ ചെറുതാകും, തലക്കെട്ടുകൾ ഇനി വാക്കിന്റെ നടുവിൽ മുറിയില്ല.</string>
 </resources>

@@ -320,6 +320,10 @@
     <string name="developer_bio">Blazify-ı tək özüm, açıq şəkildə hazırlayıram. Hər şey ona görə başladı ki, mənim düşündüyüm kimi görünən musiqi pleyeri istəyirdim, insanlar da məndən onun surətini istəməyə başladılar. Hər versiyaya daxil olanlar əsasən insanların mənə xarab və ya çatışmayan dediyi şeylərdir.</string>
     <string name="developer_website">Veb sayt</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Mənim digər tətbiqlərim</string>
+    <string name="developer_app_blazix">Reklamsız videolar, oflayn və kiçik pəncərədə</string>
+    <string name="developer_app_blazbuds">Simsiz qulaqlıqlarını idarə et</string>
+    <string name="developer_app_fitevo">Süni intellektlə fitnes, qida və məşqlər</string>
     <string name="current_version">Cari versiya</string>
     <string name="version_format">Versiya: %s</string>
     <string name="update_settings">Yeniləmə ayarları</string>
@@ -1169,7 +1173,7 @@
     <string name="romanize_languages_title">Latınlaşdırılacaq dillər</string>
     <string name="report_problem">Problem bildir</string>
     <string name="hint_report_problem">Nəsə işləmir? Mənə deyin</string>
-    <string name="report_problem_body">Nə baş verdiyini təsvir edin, aşağıdakı təfərrüatlarla birlikdə göndəriləcək, beləliklə heç kim sizdən hansı versiyada olduğunuzu soruşmalı olmayacaq.</string>
+    <string name="report_problem_body">Heç nə yazmağınız lazım deyil. Hesabatda versiyanız və telefonunuz, səsin hazırkı ayarları və tətbiqin son jurnalı var, belə ki, problemi yalnız ondan tapmaq olar. Linklər və hesablar daxil edilmir və siz göndərməsəniz, heç nə göndərilmir.</string>
     <string name="report_problem_email">E-poçt kimi göndər</string>
     <string name="report_problem_open">Problem izləyicisini aç</string>
     <string name="report_problem_copy">Mübadilə buferinə kopyala</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">Daha %1$d hesab</item>
         <item quantity="other">Daha %1$d hesab</item>
     </plurals>
+    <string name="report_problem_what">Nə problem var?</string>
+    <string name="report_kind_no_sound">Səs yoxdur</string>
+    <string name="report_kind_wont_play">Mahnılar çalınmır</string>
+    <string name="report_kind_stops">Öz-özünə dayanır və ya keçir</string>
+    <string name="report_kind_crash">Tətbiq bağlanır və ya donur</string>
+    <string name="report_kind_other">Başqa bir şey</string>
+    <string name="report_problem_show">Göndərilən hər şeyi göstər</string>
+    <string name="report_problem_hide">Təfərrüatları gizlət</string>
+    <string name="report_problem_copied">Hesabat kopyalandı. Onu mesajınıza yapışdırın, başqa heç nə lazım deyil.</string>
+    <string name="report_problem_paste_in_issue">Hesabat kopyalandı. Onu təsvir xanasına yapışdırın.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">İstənilən sözlərdən</annotation> video</string>
+    <string name="whats_new_any_lyrics_desc">Nepal və hind mahnılarının çoxu kimi zamanlaması olmayan sözlər də videoya çevrilə bilər. Sözlər oxunuşa uyğun gələnə qədər hissəni sürüşdürün.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> bir toxunuş uzaqlığında</string>
+    <string name="whats_new_wrapped_button_desc">Salamlama kartındakı Wrapped düyməsi ilinizi açır, Wrapped kartını bağlamaq isə indi əvvəlcə təsdiq soruşur.</string>
+    <string name="whats_new_report_language_title">Problemi <annotation type="accent">öz dilinizdə</annotation> bildirin</string>
+    <string name="whats_new_report_language_desc">Nəyin səhv getdiyi və nəyin göndərildiyi indi 59 dildədir.</string>
+    <string name="whats_new_long_words_title">Kitabxana <annotation type="accent">uzun sözlərə</annotation> sığır</string>
+    <string name="whats_new_long_words_desc">Rus və digər uzun sözlü dillərdə İdxal düyməsi sığmaq üçün qısalır, başlıqlar isə artıq sözün ortasında bölünmür.</string>
 </resources>

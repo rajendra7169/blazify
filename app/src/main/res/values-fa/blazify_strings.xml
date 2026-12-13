@@ -334,6 +334,10 @@
     <string name="developer_bio">Blazify را خودم و به‌صورت متن‌باز می‌سازم. از آنجا شروع شد که می‌خواستم پخش‌کننده موسیقی‌ای داشته باشم که همان‌طور باشد که فکر می‌کردم باید باشد، و مردم مدام از من نسخه‌ای از آن می‌خواستند. آنچه در هر نسخه می‌آید بیشتر همان چیزهایی است که مردم می‌گویند خراب است یا کم است.</string>
     <string name="developer_website">وب‌سایت</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">برنامه‌های دیگر من</string>
+    <string name="developer_app_blazix">ویدیو بدون تبلیغ، آفلاین و در پنجرهٔ شناور</string>
+    <string name="developer_app_blazbuds">کنترل هدفون‌های بی‌سیم</string>
+    <string name="developer_app_fitevo">تناسب اندام، تغذیه و تمرین با هوش مصنوعی</string>
     <string name="current_version">نسخه فعلی</string>
     <string name="version_format">نسخه: %s</string>
     <string name="update_settings">تنظیمات به‌روزرسانی</string>
@@ -1173,7 +1177,7 @@
     <string name="romanize_languages_title">زبان‌های قابل لاتین‌نویسی</string>
     <string name="report_problem">گزارش مشکل</string>
     <string name="hint_report_problem">چیزی کار نمی‌کند؟ به من بگویید</string>
-    <string name="report_problem_body">توضیح دهید چه اتفاقی افتاد؛ همراه جزئیات زیر فرستاده می‌شود تا کسی لازم نباشد بپرسد از چه نسخه‌ای استفاده می‌کنید.</string>
+    <string name="report_problem_body">لازم نیست چیزی بنویسید. گزارش شامل نسخه و گوشی شما، تنظیمات فعلی صدا و لاگ اخیر برنامه است، پس مشکل را می‌توان فقط از روی همین پیدا کرد. پیوندها و حساب‌ها حذف می‌شوند و تا خودتان نفرستید، چیزی فرستاده نمی‌شود.</string>
     <string name="report_problem_email">ارسال با ایمیل</string>
     <string name="report_problem_open">باز کردن فهرست مشکلات</string>
     <string name="report_problem_copy">کپی در کلیپ‌بورد</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">%1$d حساب دیگر</item>
         <item quantity="other">%1$d حساب دیگر</item>
     </plurals>
+    <string name="report_problem_what">مشکل چیست؟</string>
+    <string name="report_kind_no_sound">صدا نمی‌آید</string>
+    <string name="report_kind_wont_play">آهنگ‌ها پخش نمی‌شوند</string>
+    <string name="report_kind_stops">خودبه‌خود متوقف می‌شود یا رد می‌شود</string>
+    <string name="report_kind_crash">برنامه بسته می‌شود یا هنگ می‌کند</string>
+    <string name="report_kind_other">چیز دیگری</string>
+    <string name="report_problem_show">دیدن همهٔ چیزهایی که فرستاده می‌شود</string>
+    <string name="report_problem_hide">پنهان کردن جزئیات</string>
+    <string name="report_problem_copied">گزارش کپی شد. آن را در پیامتان بچسبانید، چیز دیگری لازم نیست.</string>
+    <string name="report_problem_paste_in_issue">گزارش کپی شد. آن را در کادر توضیحات بچسبانید.</string>
+    <string name="whats_new_any_lyrics_title">ویدیو از <annotation type="accent">هر متن ترانه‌ای</annotation></string>
+    <string name="whats_new_any_lyrics_desc">متن ترانه بدون زمان‌بندی، مثل بیشتر آهنگ‌های نپالی و هندی، هم می‌تواند ویدیو شود. بخش را جابه‌جا کنید تا کلمات با خواندن هماهنگ شوند.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> با یک ضربه</string>
+    <string name="whats_new_wrapped_button_desc">دکمه Wrapped روی کارت خوشامد سال شما را باز می‌کند و بستن کارت Wrapped حالا اول تأیید می‌خواهد.</string>
+    <string name="whats_new_report_language_title">گزارش مشکل <annotation type="accent">به زبان خودتان</annotation></string>
+    <string name="whats_new_report_language_desc">اینکه چه مشکلی پیش آمده و چه چیزی ارسال می‌شود، حالا به 59 زبان است.</string>
+    <string name="whats_new_long_words_title">کتابخانه <annotation type="accent">کلمات بلند</annotation> را جا می‌دهد</string>
+    <string name="whats_new_long_words_desc">در روسی و زبان‌های دیگر با کلمات بلند، دکمه وارد کردن کوتاه می‌شود تا جا شود و عنوان‌ها دیگر وسط کلمه نمی‌شکنند.</string>
 </resources>

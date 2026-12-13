@@ -7,6 +7,7 @@
 package com.blazify.music.ui.component
 
 import androidx.media3.common.C
+import androidx.compose.runtime.produceState
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
@@ -272,6 +273,30 @@ fun ExperimentalLyrics(
     // the view model only puts the head entry in front when timestamps were parsed. Anything
     // else gets the scroll that follows playback progress instead of waiting for a line time.
     val isSynced = remember(lines) { lines.firstOrNull() === LyricsEntry.HEAD_LYRICS_ENTRY }
+    // The lines a lyric video can use: synced ones as they are, plain ones spread over the song.
+    // Null when there is nothing to make a video from.
+    // The song's length: from its details, or from the player once it knows (a song opened
+    // from search can come without one).
+    val playerDurationMs by produceState(0L, mediaMetadata?.id) {
+        value = 0L
+        while (true) {
+            val d = playerConnection.player.duration
+            if (d != C.TIME_UNSET && d > 0) {
+                value = d
+                break
+            }
+            delay(500)
+        }
+    }
+    val videoDurationMs = playerDurationMs.takeIf { it > 0 }
+        ?: ((mediaMetadata?.duration ?: 0).coerceAtLeast(0) * 1000L)
+    val videoEntries: List<LyricsEntry>? = remember(lines, isSynced, videoDurationMs) {
+        when {
+            lines.isEmpty() -> null
+            isSynced -> lines.toList().takeIf { com.blazify.music.ui.lyricvideo.LyricClip.synced(it) }
+            else -> com.blazify.music.ui.lyricvideo.LyricClip.estimated(lines.toList(), videoDurationMs, PLAIN_LYRIC_LAG_MS)
+        }
+    }
 
     // For PLAIN (un-timestamped) lyrics we drive the scroll from playback progress.
     // Weight each line by how much text it carries (long lines linger, short ones
@@ -921,17 +946,19 @@ fun ExperimentalLyrics(
                     shareDialogData = Triple(text, mediaMetadata?.title ?: "", mediaMetadata?.artists?.joinToString { it.name } ?: "")
                     // The lines themselves, for a lyric video: it needs their times, not just words.
                     val meta = mediaMetadata
+                    // Lyrics that came with times, or plain ones with their lines spread over the song.
+                    val timed = videoEntries
                     lyricVideoRequest =
-                        // Only lyrics that really came with times: plain ones carry stand-in times past the song's end.
-                        if (meta != null && isSynced && com.blazify.music.ui.lyricvideo.LyricClip.synced(lines)) {
+                        if (meta != null && timed != null) {
                             com.blazify.music.ui.lyricvideo.LyricVideoRequest(
                                 id = meta.id,
                                 title = meta.title,
                                 artist = meta.artists.joinToString { it.name },
                                 thumbnailUrl = meta.thumbnailUrl,
-                                durationMs = meta.duration.coerceAtLeast(0) * 1000L,
-                                entries = lines.toList(),
+                                durationMs = videoDurationMs,
+                                entries = timed,
                                 selected = selectedIndices.sorted(),
+                                estimated = !isSynced,
                             )
                         } else {
                             null
@@ -944,8 +971,9 @@ fun ExperimentalLyrics(
 
         // The source picker — top-centre of the lyrics pane, and gone in full screen,
         // which is the one place somebody asked for nothing but the words.
-        // Make video sits beside it, only for lyrics that really came with times.
-        val canMakeVideo = isSynced && com.blazify.music.ui.lyricvideo.LyricClip.synced(lines)
+        // Make video sits beside it, for every song with lyrics: plain ones get their lines
+        // spread over the song (see videoEntries).
+        val canMakeVideo = videoEntries != null
         AnimatedVisibility(
             visible = !isFullScreen && !isSelectionModeActive && (!isGuest || canMakeVideo) &&
                 lyrics != null && lyrics != LYRICS_NOT_FOUND && mediaMetadata != null,
@@ -961,7 +989,7 @@ fun ExperimentalLyrics(
                 if (canMakeVideo) {
                     LyricsMakeVideoButton(onClick = {
                         val meta = mediaMetadata ?: return@LyricsMakeVideoButton
-                        val all = lines.toList()
+                        val all = videoEntries ?: return@LyricsMakeVideoButton
                         fun usable(i: Int) = com.blazify.music.ui.lyricvideo.LyricClip.usable(all[i])
                         // From the line being sung (or the first one) on, about 15 s of the song.
                         val first = activeLineIndices.filter { it in all.indices && usable(it) }.minOrNull()
@@ -974,10 +1002,11 @@ fun ExperimentalLyrics(
                             title = meta.title,
                             artist = meta.artists.joinToString { it.name },
                             thumbnailUrl = meta.thumbnailUrl,
-                            durationMs = meta.duration.coerceAtLeast(0) * 1000L,
+                            durationMs = videoDurationMs,
                             entries = all,
                             selected = listOf(first, last).distinct(),
                             direct = true,
+                            estimated = !isSynced,
                         )
                         lyricVideoRequest?.let { com.blazify.music.ui.lyricvideo.LyricVideoSessions.open(context, it) }
                     })

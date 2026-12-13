@@ -945,6 +945,10 @@
     <string name="developer_bio">Saya membuat Blazify sendiri, secara terbuka. Awalnya karena saya ingin pemutar musik yang tampilannya seperti yang saya bayangkan, dan orang-orang terus meminta salinannya. Isi tiap versi kebanyakan berasal dari hal yang orang laporkan rusak atau kurang.</string>
     <string name="developer_website">Situs web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Aplikasi saya lainnya</string>
+    <string name="developer_app_blazix">Video tanpa iklan, offline dan di popup</string>
+    <string name="developer_app_blazbuds">Kendalikan earbud nirkabel Anda</string>
+    <string name="developer_app_fitevo">Kebugaran, makanan, dan latihan dengan AI</string>
     <string name="sleep_timer_stop_music_after">Hentikan musik setelah</string>
     <string name="sleep_timer_start">MULAI</string>
     <string name="sleep_timer_reset">ULANGI</string>
@@ -1053,7 +1057,7 @@
     <string name="romanize_languages_title">Bahasa yang diromanisasi</string>
     <string name="report_problem">Laporkan masalah</string>
     <string name="hint_report_problem">Ada yang tidak berfungsi? Ceritakan kepada saya</string>
-    <string name="report_problem_body">Jelaskan apa yang terjadi dan laporan akan dikirim bersama detail di bawah, jadi tidak ada yang perlu menanyakan versi yang Anda pakai.</string>
+    <string name="report_problem_body">Anda tidak perlu menulis apa pun. Laporan ini berisi versi dan ponsel Anda, pengaturan suara saat ini, serta log terbaru aplikasi, jadi masalahnya bisa ditemukan dari laporan ini saja. Tautan dan akun tidak disertakan, dan tidak ada yang dikirim kecuali Anda sendiri yang mengirimnya.</string>
     <string name="report_problem_email">Kirim lewat email</string>
     <string name="report_problem_open">Buka pelacak masalah</string>
     <string name="report_problem_copy">Salin ke papan klip</string>
@@ -1529,4 +1533,22 @@
     <string name="wrapped_msg_20_reveal">Anda membuat server kami lembur selama **%d menit**.</string>
     <string name="wrapped_msg_fallback_tease">Sepertinya kami lupa hitungannya!</string>
     <string name="wrapped_msg_fallback_reveal">Tapi Anda pasti sudah mendengarkan **%d menit** musik.</string>
+    <string name="report_problem_what">Apa masalahnya?</string>
+    <string name="report_kind_no_sound">Tidak ada suara</string>
+    <string name="report_kind_wont_play">Lagu tidak mau diputar</string>
+    <string name="report_kind_stops">Berhenti atau melewati lagu sendiri</string>
+    <string name="report_kind_crash">Aplikasi tertutup atau macet</string>
+    <string name="report_kind_other">Masalah lain</string>
+    <string name="report_problem_show">Lihat semua yang dikirim</string>
+    <string name="report_problem_hide">Sembunyikan detail</string>
+    <string name="report_problem_copied">Laporan disalin. Tempel di pesan Anda, tidak perlu yang lain.</string>
+    <string name="report_problem_paste_in_issue">Laporan disalin. Tempel di kotak deskripsi.</string>
+    <string name="whats_new_any_lyrics_title">Video dari <annotation type="accent">lirik apa pun</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Lirik tanpa waktu, seperti sebagian besar lagu Nepal dan Hindi, kini juga bisa jadi video. Geser bagiannya sampai kata-katanya pas dengan nyanyiannya.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> tinggal satu ketukan</string>
+    <string name="whats_new_wrapped_button_desc">Tombol Wrapped di kartu sapaan membuka tahun Anda, dan menutup kartu Wrapped kini meminta konfirmasi dulu.</string>
+    <string name="whats_new_report_language_title">Laporkan masalah <annotation type="accent">dalam bahasa Anda</annotation></string>
+    <string name="whats_new_report_language_desc">Apa yang salah dan apa yang dikirim kini tersedia dalam 59 bahasa.</string>
+    <string name="whats_new_long_words_title">Pustaka muat <annotation type="accent">kata-kata panjang</annotation></string>
+    <string name="whats_new_long_words_desc">Dalam bahasa Rusia dan bahasa lain dengan kata-kata panjang, tombol Impor menyusut agar muat dan judul tidak lagi terpotong di tengah kata.</string>
 </resources>

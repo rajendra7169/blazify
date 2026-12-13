@@ -989,6 +989,10 @@
     <string name="developer_bio">ผมสร้าง Blazify ด้วยตัวเองคนเดียวแบบเปิดเผยต่อสาธารณะ ทุกอย่างเริ่มจากที่ผมอยากได้เครื่องเล่นเพลงที่หน้าตาเป็นแบบที่ผมคิดว่าควรจะเป็น แล้วก็มีคนมาขอใช้อยู่เรื่อย ๆ สิ่งที่ใส่ลงไปในแต่ละเวอร์ชันส่วนใหญ่มาจากสิ่งที่ผู้คนบอกผมว่าเสียหรือยังขาดอยู่</string>
     <string name="developer_website">เว็บไซต์</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">แอปอื่น ๆ ของผม</string>
+    <string name="developer_app_blazix">วิดีโอไม่มีโฆษณา ดูออฟไลน์และในหน้าต่างลอย</string>
+    <string name="developer_app_blazbuds">ควบคุมหูฟังไร้สาย</string>
+    <string name="developer_app_fitevo">ฟิตเนส อาหาร และการออกกำลังกายด้วย AI</string>
     <string name="sleep_timer_stop_music_after">หยุดเพลงหลังจาก</string>
     <string name="sleep_timer_start">เริ่ม</string>
     <string name="sleep_timer_reset">รีเซ็ต</string>
@@ -1151,7 +1155,7 @@
     <string name="romanize_languages_title">ภาษาที่จะถอดเสียง</string>
     <string name="report_problem">รายงานปัญหา</string>
     <string name="hint_report_problem">มีอะไรใช้งานไม่ได้? บอกผมได้เลย</string>
-    <string name="report_problem_body">อธิบายสิ่งที่เกิดขึ้น แล้วข้อความจะถูกส่งไปพร้อมรายละเอียดด้านล่าง จะได้ไม่ต้องมีใครถามว่าคุณใช้เวอร์ชันไหน</string>
+    <string name="report_problem_body">คุณไม่ต้องเขียนอะไรเลย รายงานมีเวอร์ชันและโทรศัพท์ของคุณ การตั้งค่าเสียงตอนนี้ และบันทึกล่าสุดของแอป จึงหาปัญหาเจอได้จากรายงานนี้อย่างเดียว ลิงก์และบัญชีจะไม่ถูกใส่ไว้ และจะไม่มีอะไรถูกส่งออกไปจนกว่าคุณจะส่งเอง</string>
     <string name="report_problem_email">ส่งทางอีเมล</string>
     <string name="report_problem_open">เปิดระบบติดตามปัญหา</string>
     <string name="report_problem_copy">คัดลอกไปยังคลิปบอร์ด</string>
@@ -1529,4 +1533,22 @@
     <string name="wrapped_msg_20_reveal">คุณทำให้เซิร์ฟเวอร์ทำงานล่วงเวลาไป **%d นาที**</string>
     <string name="wrapped_msg_fallback_tease">ดูเหมือนเรานับไม่ไหวแล้ว!</string>
     <string name="wrapped_msg_fallback_reveal">แต่คุณฟังเพลงไปแล้ว **%d นาที** แน่นอน</string>
+    <string name="report_problem_what">มีปัญหาอะไร?</string>
+    <string name="report_kind_no_sound">ไม่มีเสียง</string>
+    <string name="report_kind_wont_play">เพลงไม่เล่น</string>
+    <string name="report_kind_stops">หยุดหรือข้ามเพลงเอง</string>
+    <string name="report_kind_crash">แอปปิดเองหรือค้าง</string>
+    <string name="report_kind_other">ปัญหาอื่นๆ</string>
+    <string name="report_problem_show">ดูทุกอย่างที่จะถูกส่ง</string>
+    <string name="report_problem_hide">ซ่อนรายละเอียด</string>
+    <string name="report_problem_copied">คัดลอกรายงานแล้ว วางลงในข้อความของคุณได้เลย ไม่ต้องใส่อะไรเพิ่ม</string>
+    <string name="report_problem_paste_in_issue">คัดลอกรายงานแล้ว วางลงในช่องคำอธิบาย</string>
+    <string name="whats_new_any_lyrics_title">วิดีโอจาก<annotation type="accent">เนื้อเพลงใดก็ได้</annotation></string>
+    <string name="whats_new_any_lyrics_desc">เนื้อเพลงที่ไม่มีจังหวะเวลา เช่นเพลงเนปาลและฮินดีส่วนใหญ่ ก็ทำเป็นวิดีโอได้แล้ว เลื่อนท่อนจนกว่าคำจะตรงกับเสียงร้อง</string>
+    <string name="whats_new_wrapped_button_title">เปิด<annotation type="accent">สรุปการฟัง</annotation>ได้ในแตะเดียว</string>
+    <string name="whats_new_wrapped_button_desc">ปุ่มสรุปการฟังบนการ์ดทักทายจะเปิดปีของคุณ และตอนนี้การปิดการ์ดสรุปการฟังจะถามก่อน</string>
+    <string name="whats_new_report_language_title">รายงานปัญหา<annotation type="accent">เป็นภาษาของคุณ</annotation></string>
+    <string name="whats_new_report_language_desc">สิ่งที่ผิดพลาดและสิ่งที่จะถูกส่ง ตอนนี้มีให้ใน 59 ภาษาแล้ว</string>
+    <string name="whats_new_long_words_title">คลังเพลงรองรับ<annotation type="accent">คำยาว</annotation></string>
+    <string name="whats_new_long_words_desc">ในภาษารัสเซียและภาษาอื่นที่มีคำยาว ปุ่มนำเข้าจะย่อให้พอดี และชื่อจะไม่ถูกตัดกลางคำอีกต่อไป</string>
 </resources>

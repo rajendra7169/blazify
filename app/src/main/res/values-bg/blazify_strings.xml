@@ -609,6 +609,10 @@
     <string name="developer_bio">Създавам Blazify сам и открито. Всичко започна, защото исках музикален плейър, който изглежда така, както смятах, че трябва, а хората продължаваха да ме молят за копие. Това, което влиза във всяка версия, е най-вече онова, за което хората ми казват, че е счупено или липсва.</string>
     <string name="developer_website">Уебсайт</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Още мои приложения</string>
+    <string name="developer_app_blazix">Видео без реклами, офлайн и в малък прозорец</string>
+    <string name="developer_app_blazbuds">Управлявай безжичните си слушалки</string>
+    <string name="developer_app_fitevo">Фитнес, храна и тренировки с AI</string>
     <string name="sleep_timer_stop_music_after">Спри музиката след</string>
     <string name="sleep_timer_start">СТАРТ</string>
     <string name="sleep_timer_reset">НУЛИРАЙ</string>
@@ -1181,7 +1185,7 @@
     <string name="romanize_languages_title">Езици за романизиране</string>
     <string name="report_problem">Съобщи за проблем</string>
     <string name="hint_report_problem">Нещо не работи? Разкажете ми</string>
-    <string name="report_problem_body">Опишете какво се случи и описанието ще бъде изпратено с данните по-долу, така че никой няма да трябва да ви пита коя версия използвате.</string>
+    <string name="report_problem_body">Не е нужно да пишете нищо. Докладът съдържа вашата версия и телефон, текущите настройки на звука и последния журнал на приложението, така че проблемът може да бъде открит само от него. Връзките и профилите не се включват и нищо не се изпраща, докато сами не го изпратите.</string>
     <string name="report_problem_email">Изпрати като имейл</string>
     <string name="report_problem_open">Отвори системата за проблеми</string>
     <string name="report_problem_copy">Копирай в клипборда</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">Още %1$d акаунт</item>
         <item quantity="other">Още %1$d акаунта</item>
     </plurals>
+    <string name="report_problem_what">Какъв е проблемът?</string>
+    <string name="report_kind_no_sound">Няма звук</string>
+    <string name="report_kind_wont_play">Песните не се пускат</string>
+    <string name="report_kind_stops">Музиката спира или прескача сама</string>
+    <string name="report_kind_crash">Приложението се затваря или забива</string>
+    <string name="report_kind_other">Нещо друго</string>
+    <string name="report_problem_show">Виж всичко, което се изпраща</string>
+    <string name="report_problem_hide">Скрий подробностите</string>
+    <string name="report_problem_copied">Докладът е копиран. Поставете го в съобщението си, нищо друго не е нужно.</string>
+    <string name="report_problem_paste_in_issue">Докладът е копиран. Поставете го в полето за описание.</string>
+    <string name="whats_new_any_lyrics_title">Видео от <annotation type="accent">всеки текст</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Текстове без синхронизация, като повечето непалски и хинди песни, също могат да станат видео. Местете частта, докато думите съвпаднат с пеенето.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> е на едно докосване</string>
+    <string name="whats_new_wrapped_button_desc">Бутонът Wrapped на поздравителната карта отваря вашата година, а затварянето на картата Wrapped вече иска потвърждение.</string>
+    <string name="whats_new_report_language_title">Съобщете за проблем <annotation type="accent">на своя език</annotation></string>
+    <string name="whats_new_report_language_desc">Какво се е объркало и какво се изпраща вече е на 59 езика.</string>
+    <string name="whats_new_long_words_title">Библиотеката побира <annotation type="accent">дълги думи</annotation></string>
+    <string name="whats_new_long_words_desc">На руски и други езици с дълги думи бутонът Импортирай се съкращава, за да се събере, а заглавията вече не се пренасят по средата на думата.</string>
 </resources>

@@ -25,8 +25,16 @@ def readable(body):
     body = (body or "").strip()
     if body.startswith("<div") and "</div>" in body:
         body = body[body.index("</div>") + len("</div>"):].strip()
+    # Feature-card pictures (<p align="center"><img …></p>) are for the release page; the app
+    # cannot draw HTML, so it would show the tags as text.
+    while body.startswith("<p") and "</p>" in body:
+        body = body[body.index("</p>") + len("</p>"):].strip()
     while body.startswith("---"):
         body = body[3:].strip()
+    # The checksum box is HTML too, and a checksum means nothing inside the app it describes.
+    while "<details>" in body and "</details>" in body:
+        a = body.index("<details>")
+        body = (body[:a].rstrip() + "\n\n" + body[body.index("</details>", a) + len("</details>"):].lstrip()).strip()
     return body
 
 

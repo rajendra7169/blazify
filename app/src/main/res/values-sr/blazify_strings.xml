@@ -311,6 +311,10 @@
     <string name="developer_bio">Blazify правим сам, јавно. Почело је зато што сам желео музички плејер који изгледа онако како мислим да треба, а људи су ме стално питали за копију. Шта улази у сваку верзију углавном зависи од тога шта ми људи кажу да не ради или недостаје.</string>
     <string name="developer_website">Веб-сајт</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Још мојих апликација</string>
+    <string name="developer_app_blazix">Видео без реклама, офлајн и у малом прозору</string>
+    <string name="developer_app_blazbuds">Управљај бежичним слушалицама</string>
+    <string name="developer_app_fitevo">Фитнес, исхрана и тренинзи уз AI</string>
     <string name="current_version">Тренутна верзија</string>
     <string name="version_format">Верзија: %s</string>
     <string name="update_settings">Подешавања ажурирања</string>
@@ -1160,7 +1164,7 @@
     <string name="romanize_languages_title">Језици за латинизацију</string>
     <string name="report_problem">Пријави проблем</string>
     <string name="hint_report_problem">Нешто не ради? Реци ми</string>
-    <string name="report_problem_body">Опиши шта се десило и биће послато уз детаље испод, тако да нико не мора да те пита коју верзију користиш.</string>
+    <string name="report_problem_body">Не мораш ништа да пишеш. Извештај садржи твоју верзију и телефон, тренутна подешавања звука и недавни лог апликације, тако да се проблем може пронаћи само из њега. Линкови и налози се изостављају, а ништа се не шаље док га ти не пошаљеш.</string>
     <string name="report_problem_email">Пошаљи као имејл</string>
     <string name="report_problem_open">Отвори листу пријављених проблема</string>
     <string name="report_problem_copy">Копирај у међуспремник</string>
@@ -1553,4 +1557,22 @@
         <item quantity="few">Још %1$d налога</item>
         <item quantity="other">Још %1$d налога</item>
     </plurals>
+    <string name="report_problem_what">Шта није у реду?</string>
+    <string name="report_kind_no_sound">Нема звука</string>
+    <string name="report_kind_wont_play">Песме се не пуштају</string>
+    <string name="report_kind_stops">Само стаје или прескаче</string>
+    <string name="report_kind_crash">Апликација се затвара или замрзава</string>
+    <string name="report_kind_other">Нешто друго</string>
+    <string name="report_problem_show">Погледај све што се шаље</string>
+    <string name="report_problem_hide">Сакриј детаље</string>
+    <string name="report_problem_copied">Извештај је копиран. Налепи га у своју поруку, ништа друго није потребно.</string>
+    <string name="report_problem_paste_in_issue">Извештај је копиран. Налепи га у поље за опис.</string>
+    <string name="whats_new_any_lyrics_title">Видео од <annotation type="accent">било ког текста</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Текстови без тајминга, као код већине непалских и хинди песама, сада могу постати видео. Помери део док се речи не поклопе са певањем.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> на један додир</string>
+    <string name="whats_new_wrapped_button_desc">Дугме Wrapped на картици поздрава отвара твоју годину, а затварање картице Wrapped сада прво тражи потврду.</string>
+    <string name="whats_new_report_language_title">Пријави проблем <annotation type="accent">на свом језику</annotation></string>
+    <string name="whats_new_report_language_desc">Шта није у реду и шта се шаље сада је на 59 језика.</string>
+    <string name="whats_new_long_words_title">Библиотека прима <annotation type="accent">дуге речи</annotation></string>
+    <string name="whats_new_long_words_desc">На руском и другим језицима са дугим речима, дугме Увези се скраћује да стане, а наслови се више не ломе усред речи.</string>
 </resources>

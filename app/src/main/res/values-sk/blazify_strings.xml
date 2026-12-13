@@ -485,6 +485,10 @@
     <string name="developer_bio">Blazify vyvíjam sám a otvorene. Začalo to tým, že som chcel hudobný prehrávač, ktorý vyzerá tak, ako by podľa mňa mal, a ľudia ma stále prosili o kópiu. Do každej verzie ide hlavne to, čo mi ľudia napíšu, že je pokazené alebo chýba.</string>
     <string name="developer_website">Webová stránka</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Ďalšie moje aplikácie</string>
+    <string name="developer_app_blazix">Videá bez reklám, offline aj v okne</string>
+    <string name="developer_app_blazbuds">Ovládanie bezdrôtových slúchadiel</string>
+    <string name="developer_app_fitevo">Fitness, jedlo a cvičenie s AI</string>
     <string name="current_version">Aktuálna verzia</string>
     <string name="version_format">Verzia: %s</string>
     <string name="update_settings">Nastavenia aktualizácií</string>
@@ -1189,7 +1193,7 @@
     <string name="romanize_languages_title">Jazyky na romanizáciu</string>
     <string name="report_problem">Nahlásiť problém</string>
     <string name="hint_report_problem">Niečo nefunguje? Napíšte mi o tom</string>
-    <string name="report_problem_body">Popíšte, čo sa stalo, a odošle sa to spolu s údajmi nižšie, takže sa vás nikto nebude musieť pýtať, akú verziu máte.</string>
+    <string name="report_problem_body">Nemusíte nič písať. Hlásenie obsahuje vašu verziu a telefón, aktuálne nastavenie zvuku a nedávny záznam aplikácie, takže sa z neho samotného dá problém nájsť. Odkazy a účty sú vynechané a nič sa neodošle, kým to sami neodošlete.</string>
     <string name="report_problem_email">Odoslať e-mailom</string>
     <string name="report_problem_open">Otvoriť systém hlásenia chýb</string>
     <string name="report_problem_copy">Skopírovať do schránky</string>
@@ -1565,4 +1569,22 @@
         <item quantity="many">Ešte %1$d účtu</item>
         <item quantity="other">Ešte %1$d účtov</item>
     </plurals>
+    <string name="report_problem_what">Čo je zle?</string>
+    <string name="report_kind_no_sound">Žiadny zvuk</string>
+    <string name="report_kind_wont_play">Skladby sa neprehrávajú</string>
+    <string name="report_kind_stops">Hudba sa sama zastavuje alebo preskakuje</string>
+    <string name="report_kind_crash">Aplikácia sa zatvára alebo zamŕza</string>
+    <string name="report_kind_other">Niečo iné</string>
+    <string name="report_problem_show">Zobraziť všetko, čo sa odošle</string>
+    <string name="report_problem_hide">Skryť podrobnosti</string>
+    <string name="report_problem_copied">Hlásenie skopírované. Vložte ho do správy, nič iné netreba.</string>
+    <string name="report_problem_paste_in_issue">Hlásenie skopírované. Vložte ho do poľa s popisom.</string>
+    <string name="whats_new_any_lyrics_title">Video z <annotation type="accent">akéhokoľvek textu</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Aj texty bez časovania, ako pri väčšine nepálskych a hindských piesní, sa môžu stať videom. Posúvajte časť, kým slová nesedia so spevom.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> na jedno ťuknutie</string>
+    <string name="whats_new_wrapped_button_desc">Tlačidlo Wrapped na uvítacej karte otvorí váš rok a pri zatváraní karty Wrapped sa aplikácia teraz najprv opýta.</string>
+    <string name="whats_new_report_language_title">Nahlásiť problém <annotation type="accent">vo svojom jazyku</annotation></string>
+    <string name="whats_new_report_language_desc">Čo sa pokazilo a čo sa odosiela je teraz v 59 jazykoch.</string>
+    <string name="whats_new_long_words_title">Knižnica zvládne <annotation type="accent">dlhé slová</annotation></string>
+    <string name="whats_new_long_words_desc">V ruštine a ďalších jazykoch s dlhými slovami sa tlačidlo Importovať skráti, aby sa zmestilo, a názvy sa už nelámu v strede slova.</string>
 </resources>

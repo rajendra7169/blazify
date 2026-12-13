@@ -68,4 +68,24 @@
     <string name="import_playlist_other">ئەپەکانی تر</string>
     <string name="import_playlist_other_where">لیستەکە وەک فایلی CSV لەو ئەپەوە (یان لە ماڵپەڕێکی وەک TuneMyMusic) هەناردە بکە، پاشان ڕێکخستنەکان › پاشەکەوت و گەڕاندنەوە › هاوردەکردنی لیستی CSV بەکاربهێنە.</string>
     <string name="import_playlist_other_desc">Tidal، Amazon Music و ئەوانی تر: لیستەکە وەک فایلی CSV هەناردە بکە و لێرە هەڵیبژێرە</string>
+    <string name="report_problem">ڕاپۆرتکردنی کێشە</string>
+    <string name="hint_report_problem">شتێک کار ناکات؟ پێم بڵێ</string>
+    <string name="report_problem_body">پێویست ناکات هیچ بنووسیت. ڕاپۆرتەکە وەشان و مۆبایلەکەت، ڕێکخستنی ئێستای دەنگ و تۆماری ئەم دواییەی ئەپەکە لەخۆ دەگرێت، بۆیە تەنها لەو ڕێگەیەوە کێشەکە دەدۆزرێتەوە. بەستەر و هەژمارەکان لادەبرێن، و هیچ شتێک نانێردرێت تا خۆت نەینێریت.</string>
+    <string name="report_problem_what">کێشەکە چییە؟</string>
+    <string name="report_kind_no_sound">دەنگ نییە</string>
+    <string name="report_kind_wont_play">گۆرانییەکان لێنادرێن</string>
+    <string name="report_kind_stops">خۆی دەوەستێت یان باز دەدات</string>
+    <string name="report_kind_crash">ئەپەکە دادەخرێت یان گیر دەخوات</string>
+    <string name="report_kind_other">شتێکی تر</string>
+    <string name="report_problem_show">هەموو ئەوەی دەنێردرێت ببینە</string>
+    <string name="report_problem_hide">وردەکارییەکان بشارەوە</string>
+    <string name="report_problem_copied">ڕاپۆرتەکە کۆپی کرا. لە نامەکەتدا دایبنێ، هیچی تر پێویست نییە.</string>
+    <string name="report_problem_paste_in_issue">ڕاپۆرتەکە کۆپی کرا. لە خانەی وەسفەکەدا دایبنێ.</string>
+    <string name="report_problem_email">وەک ئیمەیڵ بینێرە</string>
+    <string name="report_problem_open">لیستی کێشەکان بکەرەوە</string>
+    <string name="report_problem_copy">کۆپی بکە بۆ کلیپبۆرد</string>
+    <string name="developer_more_apps">ئەپەکانی تری من</string>
+    <string name="developer_app_blazix">ڤیدیۆی بێ ڕیکلام، بێ ئینتەرنێت و لە پەنجەرەیەکی بچووکدا</string>
+    <string name="developer_app_blazbuds">ئێربەدە بێتەلەکانت کۆنترۆڵ بکە</string>
+    <string name="developer_app_fitevo">وەرزش، خۆراک و ڕاهێنان بە AI</string>
 </resources>

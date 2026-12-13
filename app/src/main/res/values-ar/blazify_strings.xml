@@ -859,6 +859,10 @@
     <string name="developer_bio">أطوّر Blazify بمفردي وبشكل مفتوح. بدأت الفكرة لأنني أردت مشغّل موسيقى يبدو كما تخيلته، وظل الناس يطلبون مني نسخة منه. معظم ما يدخل في كل إصدار هو ما يخبرني الناس بأنه معطّل أو ناقص.</string>
     <string name="developer_website">الموقع الإلكتروني</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">تطبيقات أخرى من صنعي</string>
+    <string name="developer_app_blazix">فيديو بلا إعلانات، دون اتصال وفي نافذة عائمة</string>
+    <string name="developer_app_blazbuds">التحكم في سماعاتك اللاسلكية</string>
+    <string name="developer_app_fitevo">لياقة وطعام وتمارين بالذكاء الاصطناعي</string>
     <string name="sleep_timer_stop_music_after">إيقاف الموسيقى بعد</string>
     <string name="sleep_timer_start">بدء</string>
     <string name="sleep_timer_reset">إعادة الضبط</string>
@@ -1086,7 +1090,7 @@
     <string name="romanize_languages_title">اللغات المراد كتابتها بالحروف اللاتينية</string>
     <string name="report_problem">الإبلاغ عن مشكلة</string>
     <string name="hint_report_problem">هل هناك شيء لا يعمل؟ أخبرني</string>
-    <string name="report_problem_body">صِف ما حدث، وسيُرسل مع التفاصيل أدناه حتى لا يضطر أحد لسؤالك عن الإصدار الذي تستخدمه.</string>
+    <string name="report_problem_body">لا تحتاج إلى كتابة أي شيء. يتضمن التقرير إصدارك وهاتفك، وإعدادات الصوت الحالية، والسجل الأخير للتطبيق، لذا يمكن العثور على المشكلة منه وحده. تُستبعد الروابط والحسابات، ولا يُرسل أي شيء ما لم ترسله أنت.</string>
     <string name="report_problem_email">إرساله بالبريد الإلكتروني</string>
     <string name="report_problem_open">فتح متتبّع المشكلات</string>
     <string name="report_problem_copy">نسخه إلى الحافظة</string>
@@ -1587,4 +1591,22 @@
     <string name="wrapped_msg_20_reveal">جعلت خوادمنا تعمل وقتًا إضافيًا لمدة **%d دقيقة**.</string>
     <string name="wrapped_msg_fallback_tease">يبدو أننا فقدنا العدّ!</string>
     <string name="wrapped_msg_fallback_reveal">لكنك بالتأكيد استمعت إلى **%d دقيقة** من الموسيقى.</string>
+    <string name="report_problem_what">ما المشكلة؟</string>
+    <string name="report_kind_no_sound">لا يوجد صوت</string>
+    <string name="report_kind_wont_play">الأغاني لا تعمل</string>
+    <string name="report_kind_stops">يتوقف أو يتخطى من تلقاء نفسه</string>
+    <string name="report_kind_crash">التطبيق يُغلق أو يتجمّد</string>
+    <string name="report_kind_other">شيء آخر</string>
+    <string name="report_problem_show">عرض كل ما سيُرسل</string>
+    <string name="report_problem_hide">إخفاء التفاصيل</string>
+    <string name="report_problem_copied">تم نسخ التقرير. الصقه في رسالتك، ولا حاجة لأي شيء آخر.</string>
+    <string name="report_problem_paste_in_issue">تم نسخ التقرير. الصقه في مربع الوصف.</string>
+    <string name="whats_new_any_lyrics_title">فيديو من <annotation type="accent">أي كلمات</annotation></string>
+    <string name="whats_new_any_lyrics_desc">الكلمات بلا توقيت، مثل معظم الأغاني النيبالية والهندية، يمكن أن تصبح فيديو أيضًا. حرّك المقطع حتى تطابق الكلمات الغناء.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> على بُعد نقرة واحدة</string>
+    <string name="whats_new_wrapped_button_desc">زر Wrapped على بطاقة الترحيب يفتح عامك، وإغلاق بطاقة Wrapped يطلب التأكيد أولًا الآن.</string>
+    <string name="whats_new_report_language_title">الإبلاغ عن مشكلة <annotation type="accent">بلغتك</annotation></string>
+    <string name="whats_new_report_language_desc">خيارات ما حدث من خطأ وما يُرسَل متاحة الآن بـ 59 لغة.</string>
+    <string name="whats_new_long_words_title">المكتبة تتسع <annotation type="accent">للكلمات الطويلة</annotation></string>
+    <string name="whats_new_long_words_desc">في الروسية واللغات ذات الكلمات الطويلة، يتقلص زر الاستيراد ليتسع، ولم تعد العناوين تنقسم في منتصف الكلمة.</string>
 </resources>

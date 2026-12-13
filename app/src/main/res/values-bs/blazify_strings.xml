@@ -126,4 +126,24 @@
     <string name="import_playlist_other">Druge aplikacije</string>
     <string name="import_playlist_other_where">Izvezite playlistu kao CSV datoteku iz te aplikacije (ili preko stranice kao što je TuneMyMusic), a zatim koristite Podešavanja › Rezervne kopije i povratak › Uvoz playlista iz \"csv\" formata.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music i druge: izvezite playlistu kao CSV datoteku i odaberite je ovdje</string>
+    <string name="report_problem">Prijavi problem</string>
+    <string name="hint_report_problem">Nešto ne radi? Javite mi</string>
+    <string name="report_problem_body">Ne morate ništa pisati. Izvještaj sadrži vašu verziju i telefon, trenutne postavke zvuka i nedavni zapisnik aplikacije, tako da se problem može pronaći samo iz njega. Linkovi i računi su izostavljeni i ništa se ne šalje dok to sami ne pošaljete.</string>
+    <string name="report_problem_what">Šta ne valja?</string>
+    <string name="report_kind_no_sound">Nema zvuka</string>
+    <string name="report_kind_wont_play">Pjesme se ne reproduciraju</string>
+    <string name="report_kind_stops">Muzika se sama zaustavlja ili preskače</string>
+    <string name="report_kind_crash">Aplikacija se zatvara ili zamrzava</string>
+    <string name="report_kind_other">Nešto drugo</string>
+    <string name="report_problem_show">Prikaži sve što se šalje</string>
+    <string name="report_problem_hide">Sakrij detalje</string>
+    <string name="report_problem_copied">Izvještaj kopiran. Zalijepite ga u poruku, ništa drugo nije potrebno.</string>
+    <string name="report_problem_paste_in_issue">Izvještaj kopiran. Zalijepite ga u polje za opis.</string>
+    <string name="report_problem_email">Pošalji e-mailom</string>
+    <string name="report_problem_open">Otvori praćenje problema</string>
+    <string name="report_problem_copy">Kopiraj u međuspremnik</string>
+    <string name="developer_more_apps">Još mojih aplikacija</string>
+    <string name="developer_app_blazix">Video bez reklama, offline i u malom prozoru</string>
+    <string name="developer_app_blazbuds">Upravljaj bežičnim slušalicama</string>
+    <string name="developer_app_fitevo">Fitness, ishrana i treninzi uz AI</string>
 </resources>

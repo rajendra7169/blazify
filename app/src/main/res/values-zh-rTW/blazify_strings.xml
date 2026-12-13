@@ -894,6 +894,10 @@
     <string name="developer_bio">我獨自開發 Blazify，而且完全公開。起因是我想要一個符合我心目中樣子的音樂播放器，而大家一直向我要一份。每個版本加入的內容，大多是大家告訴我哪裡壞了或缺了什麼。</string>
     <string name="developer_website">網站</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">我的更多應用程式</string>
+    <string name="developer_app_blazix">無廣告影片，可離線、可小視窗播放</string>
+    <string name="developer_app_blazbuds">控制你的無線耳機</string>
+    <string name="developer_app_fitevo">AI 助力健身、飲食與訓練</string>
     <string name="sleep_timer_stop_music_after">在此時間後停止音樂</string>
     <string name="sleep_timer_start">開始</string>
     <string name="sleep_timer_reset">重設</string>
@@ -1053,7 +1057,7 @@
     <string name="romanize_languages_title">要轉成羅馬拼音的語言</string>
     <string name="report_problem">回報問題</string>
     <string name="hint_report_problem">有什麼不正常嗎？告訴我</string>
-    <string name="report_problem_body">描述發生了什麼事，它會連同下方的詳細資料一起送出，這樣就沒人需要再問你用的是哪個版本。</string>
+    <string name="report_problem_body">你不需要寫任何內容。報告包含你的版本和手機資訊、目前的聲音設定以及應用程式最近的日誌，光靠它就能找出問題。連結和帳號不會包含在內，只有你親自送出，才會送出任何內容。</string>
     <string name="report_problem_email">用電子郵件寄出</string>
     <string name="report_problem_open">開啟問題追蹤頁面</string>
     <string name="report_problem_copy">複製到剪貼簿</string>
@@ -1529,4 +1533,22 @@
     <string name="wrapped_msg_20_reveal">你讓伺服器加班了 **%d 分鐘**。</string>
     <string name="wrapped_msg_fallback_tease">我們好像數不清了！</string>
     <string name="wrapped_msg_fallback_reveal">但你確實聽了 **%d 分鐘**的音樂。</string>
+    <string name="report_problem_what">出了什麼問題？</string>
+    <string name="report_kind_no_sound">沒有聲音</string>
+    <string name="report_kind_wont_play">歌曲無法播放</string>
+    <string name="report_kind_stops">自動停止或跳過</string>
+    <string name="report_kind_crash">應用程式閃退或卡住</string>
+    <string name="report_kind_other">其他問題</string>
+    <string name="report_problem_show">查看所有會送出的內容</string>
+    <string name="report_problem_hide">隱藏詳細資料</string>
+    <string name="report_problem_copied">報告已複製。貼到你的訊息裡就好，不需要其他內容。</string>
+    <string name="report_problem_paste_in_issue">報告已複製。請貼到說明欄位中。</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">任何歌詞</annotation>都能做成影片</string>
+    <string name="whats_new_any_lyrics_desc">沒有時間軸的歌詞（像是大多數尼泊爾語和印地語歌曲）也能做成影片。移動段落，直到文字和演唱對上。</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> 一點即開</string>
+    <string name="whats_new_wrapped_button_desc">問候卡片上的 Wrapped 按鈕會開啟你的這一年；現在關閉 Wrapped 卡片前會先詢問。</string>
+    <string name="whats_new_report_language_title">用<annotation type="accent">你的語言</annotation>回報問題</string>
+    <string name="whats_new_report_language_desc">出了什麼問題、會送出哪些內容，現已支援 59 種語言。</string>
+    <string name="whats_new_long_words_title">媒體庫容得下<annotation type="accent">長單字</annotation></string>
+    <string name="whats_new_long_words_desc">在俄語等單字較長的語言中，「匯入」按鈕會縮短以放得下，標題也不會再從單字中間斷開。</string>
 </resources>

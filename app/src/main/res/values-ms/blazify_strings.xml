@@ -319,6 +319,10 @@
     <string name="developer_bio">Saya membina Blazify sendiri, secara terbuka. Ia bermula kerana saya mahukan pemain muzik yang rupanya seperti yang saya rasa sepatutnya, dan orang ramai terus meminta salinannya. Apa yang dimasukkan dalam setiap versi kebanyakannya ialah apa yang orang beritahu saya rosak atau tiada.</string>
     <string name="developer_website">Laman web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Lagi aplikasi saya</string>
+    <string name="developer_app_blazix">Video tanpa iklan, luar talian dan dalam tetingkap</string>
+    <string name="developer_app_blazbuds">Kawal fon telinga tanpa wayar anda</string>
+    <string name="developer_app_fitevo">Kecergasan, makanan dan senaman dengan AI</string>
     <string name="current_version">Versi semasa</string>
     <string name="version_format">Versi: %s</string>
     <string name="update_settings">Tetapan kemas kini</string>
@@ -1168,7 +1172,7 @@
     <string name="romanize_languages_title">Bahasa untuk dirumikan</string>
     <string name="report_problem">Laporkan masalah</string>
     <string name="hint_report_problem">Ada yang tidak berfungsi? Beritahu saya</string>
-    <string name="report_problem_body">Terangkan apa yang berlaku dan ia akan dihantar bersama butiran di bawah, jadi tiada siapa perlu bertanya versi yang anda gunakan.</string>
+    <string name="report_problem_body">Anda tidak perlu menulis apa-apa. Laporan ini mengandungi versi dan telefon anda, tetapan bunyi semasa serta log terkini aplikasi, jadi masalahnya boleh ditemui daripada laporan ini sahaja. Pautan dan akaun tidak disertakan, dan tiada apa-apa dihantar melainkan anda sendiri yang menghantarnya.</string>
     <string name="report_problem_email">Hantar sebagai e-mel</string>
     <string name="report_problem_open">Buka penjejak isu</string>
     <string name="report_problem_copy">Salin ke papan keratan</string>
@@ -1529,4 +1533,22 @@
     <plurals name="accounts_more_saved">
         <item quantity="other">%1$d akaun lagi</item>
     </plurals>
+    <string name="report_problem_what">Apa masalahnya?</string>
+    <string name="report_kind_no_sound">Tiada bunyi</string>
+    <string name="report_kind_wont_play">Lagu tidak dapat dimainkan</string>
+    <string name="report_kind_stops">Berhenti atau langkau sendiri</string>
+    <string name="report_kind_crash">Aplikasi tertutup atau membeku</string>
+    <string name="report_kind_other">Masalah lain</string>
+    <string name="report_problem_show">Lihat semua yang dihantar</string>
+    <string name="report_problem_hide">Sembunyikan butiran</string>
+    <string name="report_problem_copied">Laporan disalin. Tampal dalam mesej anda, tiada apa-apa lagi diperlukan.</string>
+    <string name="report_problem_paste_in_issue">Laporan disalin. Tampal ke dalam kotak penerangan.</string>
+    <string name="whats_new_any_lyrics_title">Video daripada <annotation type="accent">sebarang lirik</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Lirik tanpa pemasaan, seperti kebanyakan lagu Nepal dan Hindi, kini boleh dijadikan video juga. Alihkan bahagian itu sehingga perkataan sepadan dengan nyanyian.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> hanya satu ketikan</string>
+    <string name="whats_new_wrapped_button_desc">Butang Wrapped pada kad ucapan membuka tahun anda, dan menutup kad Wrapped kini bertanya dahulu.</string>
+    <string name="whats_new_report_language_title">Laporkan masalah <annotation type="accent">dalam bahasa anda</annotation></string>
+    <string name="whats_new_report_language_desc">Apa yang tidak kena dan apa yang dihantar kini tersedia dalam 59 bahasa.</string>
+    <string name="whats_new_long_words_title">Pustaka kini memuatkan <annotation type="accent">perkataan panjang</annotation></string>
+    <string name="whats_new_long_words_desc">Dalam bahasa Rusia dan bahasa lain yang perkataannya panjang, butang Import memendek supaya muat dan tajuk tidak lagi terputus di tengah perkataan.</string>
 </resources>

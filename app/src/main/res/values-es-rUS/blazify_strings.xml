@@ -907,6 +907,10 @@
     <string name="developer_bio">Desarrollo Blazify por mi cuenta y en abierto. Empezó porque quería un reproductor de música con el aspecto que yo creía que debía tener, y la gente no dejaba de pedirme una copia. Lo que entra en cada versión es sobre todo lo que la gente me cuenta que falla o que falta.</string>
     <string name="developer_website">Sitio web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Otras apps mías</string>
+    <string name="developer_app_blazix">Videos sin anuncios, sin conexión y en ventana</string>
+    <string name="developer_app_blazbuds">Controlar tus audífonos inalámbricos</string>
+    <string name="developer_app_fitevo">Fitness, comida y entrenamientos con IA</string>
     <string name="sleep_timer_stop_music_after">Detener la música tras</string>
     <string name="sleep_timer_start">INICIAR</string>
     <string name="sleep_timer_reset">REINICIAR</string>
@@ -1067,7 +1071,7 @@
     <string name="romanize_languages_title">Idiomas que romanizar</string>
     <string name="report_problem">Reportar un problema</string>
     <string name="hint_report_problem">¿Algo no funciona? Cuéntamelo</string>
-    <string name="report_problem_body">Describe lo que ha pasado y se enviará con los detalles de abajo, para que nadie tenga que preguntarte qué versión usas.</string>
+    <string name="report_problem_body">No necesitas escribir nada. El reporte incluye tu versión y tu modelo de teléfono, cómo está configurado el sonido ahora mismo y el registro reciente de la app, así que basta con él para encontrar el problema. Los enlaces y las cuentas quedan fuera, y no se envía nada a menos que lo envíes tú.</string>
     <string name="report_problem_email">Enviarlo por correo</string>
     <string name="report_problem_open">Abrir el gestor de incidencias</string>
     <string name="report_problem_copy">Copiarlo al portapapeles</string>
@@ -1552,4 +1556,22 @@
     <string name="wrapped_msg_20_reveal">Pusiste a nuestros servidores a hacer horas extra durante **%d minutos**.</string>
     <string name="wrapped_msg_fallback_tease">¡Parece que perdimos la cuenta!</string>
     <string name="wrapped_msg_fallback_reveal">Pero seguro escuchaste **%d minutos** de música.</string>
+    <string name="report_problem_what">¿Qué falla?</string>
+    <string name="report_kind_no_sound">Sin sonido</string>
+    <string name="report_kind_wont_play">Las canciones no se reproducen</string>
+    <string name="report_kind_stops">Se detiene o salta sola</string>
+    <string name="report_kind_crash">La app se cierra o se congela</string>
+    <string name="report_kind_other">Otra cosa</string>
+    <string name="report_problem_show">Ver todo lo que se envía</string>
+    <string name="report_problem_hide">Ocultar los detalles</string>
+    <string name="report_problem_copied">Reporte copiado. Pégalo en tu mensaje, no hace falta nada más.</string>
+    <string name="report_problem_paste_in_issue">Reporte copiado. Pégalo en el cuadro de descripción.</string>
+    <string name="whats_new_any_lyrics_title">Un video con <annotation type="accent">cualquier letra</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Las letras sin sincronizar, como las de la mayoría de canciones en nepalí e hindi, también pueden ser un video. Mueve la parte hasta que las palabras coincidan con el canto.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> a un toque</string>
+    <string name="whats_new_wrapped_button_desc">El botón Wrapped de la tarjeta de saludo abre tu año, y cerrar la tarjeta de Wrapped ahora pide confirmación.</string>
+    <string name="whats_new_report_language_title">Reporta un problema <annotation type="accent">en tu idioma</annotation></string>
+    <string name="whats_new_report_language_desc">Qué salió mal y qué se envía ya está en 59 idiomas.</string>
+    <string name="whats_new_long_words_title">La biblioteca admite <annotation type="accent">palabras largas</annotation></string>
+    <string name="whats_new_long_words_desc">En ruso y otros idiomas con palabras largas, el botón Importar se acorta para caber y los títulos ya no se cortan a mitad de palabra.</string>
 </resources>

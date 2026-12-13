@@ -128,4 +128,8 @@
     <string name="import_playlist_other">Lezot app</string>
     <string name="import_playlist_other_where">Export playlist la kouma enn fisie CSV depi sa app la (ouswa enn sit kouma TuneMyMusic), apre servi Paramet › Backup ek restore › Import enn playlist CSV.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music ek lezot: export playlist la kouma enn fisie CSV ek swazir li isi</string>
+    <string name="developer_more_apps">Lezot app ki mo finn fer</string>
+    <string name="developer_app_blazix">Vidéo san reklam, offline ek dan enn pti fenet</string>
+    <string name="developer_app_blazbuds">Kontrol ou bann earbuds san fil</string>
+    <string name="developer_app_fitevo">Fitness, manze ek lexersis avek AI</string>
 </resources>

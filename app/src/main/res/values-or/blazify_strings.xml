@@ -43,4 +43,24 @@
     <string name="import_playlist_other">ଅନ୍ୟ ଆପ</string>
     <string name="import_playlist_other_where">ସେହି ଆପରୁ (କିମ୍ବା TuneMyMusic ପରି ସାଇଟରୁ) ପ୍ଲେଲିଷ୍ଟକୁ CSV ଫାଇଲ ଭାବେ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ, ତା’ପରେ ସେଟିଂସ › ବ୍ୟାକଅପ ଓ ରିଷ୍ଟୋର › CSV ପ୍ଲେଲିଷ୍ଟ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ ବ୍ୟବହାର କରନ୍ତୁ।</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music ଓ ଅନ୍ୟାନ୍ୟ: ପ୍ଲେଲିଷ୍ଟକୁ CSV ଫାଇଲ ଭାବେ ଏକ୍ସପୋର୍ଟ କରି ଏଠାରେ ବାଛନ୍ତୁ</string>
+    <string name="report_problem">ସମସ୍ୟା ଜଣାନ୍ତୁ</string>
+    <string name="hint_report_problem">କିଛି କାମ କରୁନାହିଁ? ମୋତେ କୁହନ୍ତୁ</string>
+    <string name="report_problem_body">ଆପଣଙ୍କୁ କିଛି ଲେଖିବାକୁ ପଡ଼ିବ ନାହିଁ। ରିପୋର୍ଟରେ ଆପଣଙ୍କ ଭର୍ସନ ଓ ଫୋନ, ଏବେ ସାଉଣ୍ଡ କିପରି ସେଟ ହୋଇଛି ଏବଂ ଆପର ସାମ୍ପ୍ରତିକ ଲଗ ରହିଥାଏ, ତେଣୁ କେବଳ ଏଥିରୁ ସମସ୍ୟା ଖୋଜିହେବ। ଲିଙ୍କ ଓ ଆକାଉଣ୍ଟ ବାଦ ଦିଆଯାଏ, ଏବଂ ଆପଣ ନ ପଠାଇଲେ କିଛି ପଠାଯାଏ ନାହିଁ।</string>
+    <string name="report_problem_what">କ’ଣ ସମସ୍ୟା?</string>
+    <string name="report_kind_no_sound">ଶବ୍ଦ ଆସୁନାହିଁ</string>
+    <string name="report_kind_wont_play">ଗୀତ ବାଜୁନାହିଁ</string>
+    <string name="report_kind_stops">ନିଜେ ନିଜେ ରହିଯାଏ କିମ୍ବା ସ୍କିପ ହୁଏ</string>
+    <string name="report_kind_crash">ଆପ ବନ୍ଦ ହୋଇଯାଏ କିମ୍ବା ହ୍ୟାଙ୍ଗ ହୁଏ</string>
+    <string name="report_kind_other">ଅନ୍ୟ କିଛି</string>
+    <string name="report_problem_show">ଯାହା ସବୁ ପଠାଯାଏ ଦେଖନ୍ତୁ</string>
+    <string name="report_problem_hide">ବିବରଣୀ ଲୁଚାନ୍ତୁ</string>
+    <string name="report_problem_copied">ରିପୋର୍ଟ କପି ହେଲା। ଆପଣଙ୍କ ମେସେଜରେ ପେଷ୍ଟ କରନ୍ତୁ, ଆଉ କିଛି ଦରକାର ନାହିଁ।</string>
+    <string name="report_problem_paste_in_issue">ରିପୋର୍ଟ କପି ହେଲା। ଏହାକୁ ଡିସ୍କ୍ରିପସନ ବକ୍ସରେ ପେଷ୍ଟ କରନ୍ତୁ।</string>
+    <string name="report_problem_email">ଇମେଲ ଭାବେ ପଠାନ୍ତୁ</string>
+    <string name="report_problem_open">ଇସୁ ଟ୍ରାକର ଖୋଲନ୍ତୁ</string>
+    <string name="report_problem_copy">କ୍ଲିପବୋର୍ଡକୁ କପି କରନ୍ତୁ</string>
+    <string name="developer_more_apps">ମୋର ଆହୁରି ଆପ୍</string>
+    <string name="developer_app_blazix">ବିଜ୍ଞାପନ ବିନା ଭିଡିଓ, ଅଫଲାଇନ ଓ ପପଅପରେ</string>
+    <string name="developer_app_blazbuds">ଆପଣଙ୍କ ୱାୟରଲେସ ଇୟରବଡ୍ସ ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ</string>
+    <string name="developer_app_fitevo">AI ସହ ଫିଟନେସ, ଖାଦ୍ୟ ଓ ବ୍ୟାୟାମ</string>
 </resources>

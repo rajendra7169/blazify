@@ -206,7 +206,7 @@ import com.blazify.music.ui.component.BottomSheetPage
 import com.blazify.music.ui.component.LocalBottomSheetPageState
 import com.blazify.music.ui.component.LocalMenuState
 import com.blazify.music.ui.component.BottomSheetState
-import com.blazify.music.ui.component.ImportLogoStack
+import com.blazify.music.ui.component.LibraryImportButton
 import com.blazify.music.ui.component.PlaylistImportDialog
 import com.blazify.music.ui.component.rememberBottomSheetState
 import com.blazify.music.ui.player.PLAYER_DESIGN_GALLERY_ROUTE
@@ -224,6 +224,8 @@ import com.blazify.music.ui.screens.settings.DarkMode
 import com.blazify.music.ui.screens.settings.NavigationTab
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import com.blazify.music.ui.theme.BlazeGradientEnd
 import com.blazify.music.ui.theme.BlazeThemeColor
@@ -1373,7 +1375,17 @@ class MainActivity : ComponentActivity() {
                                 enter = fadeIn(animationSpec = tween(durationMillis = 300)),
                                 exit = fadeOut(animationSpec = tween(durationMillis = 200)),
                             ) {
-                                Row {
+                                // Its width lets the Library's Import capsule know how much room the title leaves.
+                                BoxWithConstraints {
+                                    val topBarWidth = maxWidth - (if (showRail) NavigationBarHeight else 0.dp)
+                                    val topBarTitle = currentTitleRes?.let { stringResource(it) } ?: ""
+                                    val titleMeasurer = rememberTextMeasurer()
+                                    val titleStyle = MaterialTheme.typography.titleLarge
+                                    val titleWidth = with(LocalDensity.current) {
+                                        remember(topBarTitle, titleStyle) {
+                                            titleMeasurer.measure(topBarTitle, titleStyle, maxLines = 1).size.width
+                                        }.toDp()
+                                    }
                                     TopAppBar(
                                         title = {
                                             if (navBackStackEntry?.destination?.route == Screens.Home.route) {
@@ -1390,8 +1402,10 @@ class MainActivity : ComponentActivity() {
                                                 )
                                             } else {
                                                 Text(
-                                                    text = currentTitleRes?.let { stringResource(it) } ?: "",
-                                                    style = MaterialTheme.typography.titleLarge,
+                                                    text = topBarTitle,
+                                                    style = titleStyle,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis,
                                                 )
                                             }
                                         },
@@ -1400,32 +1414,11 @@ class MainActivity : ComponentActivity() {
                                             // thing people come here to do; Blaze Together keeps
                                             // its place on every other screen.
                                             if (currentRoute == Screens.Library.route) {
-                                                TextButton(
+                                                // Title inset, a gap, the account button and the bar's end padding.
+                                                LibraryImportButton(
+                                                    maxWidth = topBarWidth - titleWidth - 16.dp - 16.dp - 48.dp - 4.dp,
                                                     onClick = { showSpotifyImportDialog = true },
-                                                    shape = CircleShape,
-                                                    // A quiet capsule behind it, so it reads as
-                                                    // something to press rather than a label.
-                                                    colors =
-                                                        ButtonDefaults.textButtonColors(
-                                                            containerColor =
-                                                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f),
-                                                        ),
-                                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                                                    modifier = Modifier.height(34.dp),
-                                                ) {
-                                                    // Every app a playlist can come from, so it is
-                                                    // plain at a glance what can be brought in.
-                                                    ImportLogoStack(
-                                                        size = 18.dp,
-                                                        ring = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                                    )
-                                                    Spacer(Modifier.width(8.dp))
-                                                    Text(
-                                                        text = stringResource(R.string.import_playlist),
-                                                        style = MaterialTheme.typography.labelLarge,
-                                                        maxLines = 1,
-                                                    )
-                                                }
+                                                )
                                             } else {
                                                 TextButton(
                                                     onClick = { navController.navigate("listen_together_from_topbar") },

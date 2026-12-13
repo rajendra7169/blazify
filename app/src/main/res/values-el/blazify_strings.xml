@@ -489,6 +489,10 @@
     <string name="developer_bio">Φτιάχνω το Blazify μόνος μου, ανοιχτά. Ξεκίνησε επειδή ήθελα ένα πρόγραμμα αναπαραγωγής μουσικής που να δείχνει όπως πίστευα ότι πρέπει, και οι άνθρωποι συνέχιζαν να μου ζητούν ένα αντίγραφο. Ό,τι μπαίνει σε κάθε έκδοση είναι κυρίως όσα μου λένε οι άνθρωποι ότι χαλάνε ή λείπουν.</string>
     <string name="developer_website">Ιστότοπος</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Περισσότερες εφαρμογές μου</string>
+    <string name="developer_app_blazix">Βίντεο χωρίς διαφημίσεις, εκτός σύνδεσης και σε παράθυρο</string>
+    <string name="developer_app_blazbuds">Έλεγχος ασύρματων ακουστικών</string>
+    <string name="developer_app_fitevo">Γυμναστική, διατροφή και προπονήσεις με AI</string>
     <string name="current_version">Τρέχουσα έκδοση</string>
     <string name="version_format">Έκδοση: %s</string>
     <string name="update_settings">Ρυθμίσεις ενημερώσεων</string>
@@ -1159,7 +1163,7 @@
     <string name="romanize_languages_title">Γλώσσες για λατινοποίηση</string>
     <string name="report_problem">Αναφορά προβλήματος</string>
     <string name="hint_report_problem">Κάτι δεν λειτουργεί; Πείτε μου</string>
-    <string name="report_problem_body">Περιγράψτε τι συνέβη και θα σταλεί μαζί με τις παρακάτω λεπτομέρειες, ώστε να μη χρειαστεί να σας ρωτήσει κανείς ποια έκδοση έχετε.</string>
+    <string name="report_problem_body">Δεν χρειάζεται να γράψετε τίποτα. Η αναφορά περιέχει την έκδοση και το τηλέφωνό σας, πώς είναι ρυθμισμένος ο ήχος αυτή τη στιγμή και το πρόσφατο αρχείο καταγραφής της εφαρμογής, ώστε το πρόβλημα να βρεθεί μόνο από αυτήν. Οι σύνδεσμοι και οι λογαριασμοί παραλείπονται και δεν αποστέλλεται τίποτα αν δεν το στείλετε εσείς.</string>
     <string name="report_problem_email">Αποστολή ως email</string>
     <string name="report_problem_open">Άνοιγμα του συστήματος αναφορών</string>
     <string name="report_problem_copy">Αντιγραφή στο πρόχειρο</string>
@@ -1541,4 +1545,22 @@
     <string name="wrapped_msg_20_reveal">Οι διακομιστές μας έκαναν υπερωρίες για **%d λεπτά**.</string>
     <string name="wrapped_msg_fallback_tease">Φαίνεται ότι χάσαμε το μέτρημα!</string>
     <string name="wrapped_msg_fallback_reveal">Σίγουρα όμως ακούσατε **%d λεπτά** μουσική.</string>
+    <string name="report_problem_what">Τι δεν πάει καλά;</string>
+    <string name="report_kind_no_sound">Δεν βγαίνει ήχος</string>
+    <string name="report_kind_wont_play">Τα τραγούδια δεν παίζουν</string>
+    <string name="report_kind_stops">Σταματά ή προσπερνά μόνο του</string>
+    <string name="report_kind_crash">Η εφαρμογή κλείνει ή κολλάει</string>
+    <string name="report_kind_other">Κάτι άλλο</string>
+    <string name="report_problem_show">Δείτε όλα όσα αποστέλλονται</string>
+    <string name="report_problem_hide">Απόκρυψη λεπτομερειών</string>
+    <string name="report_problem_copied">Η αναφορά αντιγράφηκε. Επικολλήστε την στο μήνυμά σας, δεν χρειάζεται τίποτε άλλο.</string>
+    <string name="report_problem_paste_in_issue">Η αναφορά αντιγράφηκε. Επικολλήστε την στο πεδίο της περιγραφής.</string>
+    <string name="whats_new_any_lyrics_title">Βίντεο από <annotation type="accent">οποιουσδήποτε στίχους</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Στίχοι χωρίς συγχρονισμό, όπως στα περισσότερα νεπαλέζικα και χίντι τραγούδια, μπορούν κι αυτοί να γίνουν βίντεο. Μετακινήστε το κομμάτι μέχρι οι λέξεις να ταιριάξουν με το τραγούδι.</string>
+    <string name="whats_new_wrapped_button_title">Το <annotation type="accent">Wrapped</annotation> με ένα πάτημα</string>
+    <string name="whats_new_wrapped_button_desc">Το κουμπί Wrapped στην κάρτα χαιρετισμού ανοίγει τη χρονιά σας, και το κλείσιμο της κάρτας Wrapped τώρα ζητά πρώτα επιβεβαίωση.</string>
+    <string name="whats_new_report_language_title">Αναφορά προβλήματος <annotation type="accent">στη γλώσσα σας</annotation></string>
+    <string name="whats_new_report_language_desc">Τι πήγε στραβά και τι αποστέλλεται είναι πλέον σε 59 γλώσσες.</string>
+    <string name="whats_new_long_words_title">Η βιβλιοθήκη χωράει <annotation type="accent">μεγάλες λέξεις</annotation></string>
+    <string name="whats_new_long_words_desc">Στα ρωσικά και σε άλλες γλώσσες με μεγάλες λέξεις, το κουμπί Εισαγωγή μικραίνει για να χωρέσει και οι τίτλοι δεν κόβονται πια στη μέση μιας λέξης.</string>
 </resources>

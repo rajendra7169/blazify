@@ -1013,6 +1013,10 @@
     <string name="developer_bio">Blazify vyvíjím sám a otevřeně. Začalo to tím, že jsem chtěl hudební přehrávač, který vypadá tak, jak si myslím, že by měl, a lidé se mě pořád ptali na kopii. Do každé verze jde hlavně to, o čem mi lidé napíšou, že nefunguje nebo chybí.</string>
     <string name="developer_website">Web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Další moje aplikace</string>
+    <string name="developer_app_blazix">Videa bez reklam, offline i v okně</string>
+    <string name="developer_app_blazbuds">Ovládání bezdrátových sluchátek</string>
+    <string name="developer_app_fitevo">Fitness, jídlo a cvičení s AI</string>
     <string name="sleep_timer_stop_music_after">Zastavit hudbu za</string>
     <string name="sleep_timer_start">SPUSTIT</string>
     <string name="sleep_timer_reset">OBNOVIT</string>
@@ -1175,7 +1179,7 @@
     <string name="romanize_languages_title">Jazyky k přepisu do latinky</string>
     <string name="report_problem">Nahlásit problém</string>
     <string name="hint_report_problem">Něco nefunguje? Napište mi o tom</string>
-    <string name="report_problem_body">Popište, co se stalo, a zpráva se odešle s níže uvedenými podrobnostmi, takže se vás nikdo nemusí ptát, jakou verzi máte.</string>
+    <string name="report_problem_body">Nemusíte nic psát. Hlášení obsahuje vaši verzi a telefon, aktuální nastavení zvuku a nedávný protokol aplikace, takže z něj samotného lze problém najít. Odkazy a účty jsou vynechány a nic se neodešle, dokud to sami neodešlete.</string>
     <string name="report_problem_email">Odeslat e-mailem</string>
     <string name="report_problem_open">Otevřít systém hlášení chyb</string>
     <string name="report_problem_copy">Zkopírovat do schránky</string>
@@ -1565,4 +1569,22 @@
     <string name="wrapped_msg_20_reveal">Naše servery kvůli vám jely přesčas – **%d min**.</string>
     <string name="wrapped_msg_fallback_tease">Asi jsme se v počítání ztratili!</string>
     <string name="wrapped_msg_fallback_reveal">Ale hudbu jste poslouchali určitě **%d min**.</string>
+    <string name="report_problem_what">Co je špatně?</string>
+    <string name="report_kind_no_sound">Žádný zvuk</string>
+    <string name="report_kind_wont_play">Skladby se nepřehrávají</string>
+    <string name="report_kind_stops">Hudba se sama zastavuje nebo přeskakuje</string>
+    <string name="report_kind_crash">Aplikace se zavírá nebo zamrzá</string>
+    <string name="report_kind_other">Něco jiného</string>
+    <string name="report_problem_show">Zobrazit vše, co se odešle</string>
+    <string name="report_problem_hide">Skrýt podrobnosti</string>
+    <string name="report_problem_copied">Hlášení zkopírováno. Vložte ho do zprávy, nic dalšího není potřeba.</string>
+    <string name="report_problem_paste_in_issue">Hlášení zkopírováno. Vložte ho do pole s popisem.</string>
+    <string name="whats_new_any_lyrics_title">Video z <annotation type="accent">jakéhokoli textu</annotation></string>
+    <string name="whats_new_any_lyrics_desc">I texty bez časování, jako u většiny nepálských a hindských písní, se teď dají proměnit ve video. Posouvejte část, dokud slova nesedí se zpěvem.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> na jedno klepnutí</string>
+    <string name="whats_new_wrapped_button_desc">Tlačítko Wrapped na uvítací kartě otevře váš rok a zavření karty Wrapped se teď nejdřív zeptá.</string>
+    <string name="whats_new_report_language_title">Nahlaste problém <annotation type="accent">ve svém jazyce</annotation></string>
+    <string name="whats_new_report_language_desc">Co se pokazilo a co se odesílá, je teď v 59 jazycích.</string>
+    <string name="whats_new_long_words_title">Knihovna zvládne <annotation type="accent">dlouhá slova</annotation></string>
+    <string name="whats_new_long_words_desc">V ruštině a dalších jazycích s dlouhými slovy se tlačítko Importovat zkrátí, aby se vešlo, a názvy se už nelámou uprostřed slova.</string>
 </resources>

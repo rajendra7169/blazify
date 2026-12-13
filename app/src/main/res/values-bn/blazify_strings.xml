@@ -944,6 +944,10 @@
     <string name="developer_bio">আমি Blazify একা, সবার সামনে খোলাখুলিভাবে তৈরি করি। এটি শুরু হয়েছিল কারণ আমি এমন একটি মিউজিক প্লেয়ার চেয়েছিলাম যেটি দেখতে আমার মনের মতো হবে, আর মানুষ বারবার আমার কাছে একটা কপি চাইছিল। প্রতিটি ভার্সনে যা আসে, তার বেশিরভাগই সেই জিনিস যা মানুষ আমাকে জানায় যে কাজ করছে না বা নেই।</string>
     <string name="developer_website">ওয়েবসাইট</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">আমার আরও অ্যাপ</string>
+    <string name="developer_app_blazix">বিজ্ঞাপন ছাড়া ভিডিও, অফলাইনে ও পপআপে</string>
+    <string name="developer_app_blazbuds">আপনার ওয়্যারলেস ইয়ারবাড নিয়ন্ত্রণ করুন</string>
+    <string name="developer_app_fitevo">AI দিয়ে ফিটনেস, খাবার ও ব্যায়াম</string>
     <string name="sleep_timer_stop_music_after">এতক্ষণ পরে গান বন্ধ করুন</string>
     <string name="sleep_timer_start">শুরু</string>
     <string name="sleep_timer_reset">রিসেট</string>
@@ -1159,7 +1163,7 @@
     <string name="romanize_languages_title">যেসব ভাষা রোমান অক্ষরে দেখাবে</string>
     <string name="report_problem">সমস্যা জানান</string>
     <string name="hint_report_problem">কিছু কাজ করছে না? আমাকে জানান</string>
-    <string name="report_problem_body">কী হয়েছে লিখুন, এটি নিচের তথ্যসহ পাঠানো হবে, যাতে আপনি কোন ভার্সনে আছেন তা কাউকে জিজ্ঞেস করতে না হয়।</string>
+    <string name="report_problem_body">আপনাকে কিছুই লিখতে হবে না। রিপোর্টে আপনার ভার্সন ও ফোন, এখন সাউন্ড কীভাবে সেট করা আছে এবং অ্যাপের সাম্প্রতিক লগ থাকে, তাই শুধু এটা থেকেই সমস্যাটা খুঁজে পাওয়া যায়। লিঙ্ক ও অ্যাকাউন্ট বাদ রাখা হয়, আর আপনি না পাঠালে কিছুই পাঠানো হয় না।</string>
     <string name="report_problem_email">ইমেইল হিসেবে পাঠান</string>
     <string name="report_problem_open">ইস্যু ট্র্যাকার খুলুন</string>
     <string name="report_problem_copy">ক্লিপবোর্ডে কপি করুন</string>
@@ -1541,4 +1545,22 @@
     <string name="wrapped_msg_20_reveal">আপনি আমাদের সার্ভারকে **%d মিনিট** ওভারটাইম খাটিয়েছেন।</string>
     <string name="wrapped_msg_fallback_tease">মনে হচ্ছে হিসাব গুলিয়ে ফেলেছি!</string>
     <string name="wrapped_msg_fallback_reveal">তবে আপনি নিশ্চিতভাবেই **%d মিনিট** গান শুনেছেন।</string>
+    <string name="report_problem_what">কী সমস্যা?</string>
+    <string name="report_kind_no_sound">শব্দ আসছে না</string>
+    <string name="report_kind_wont_play">গান চলছে না</string>
+    <string name="report_kind_stops">নিজে থেকেই থেমে যায় বা স্কিপ করে</string>
+    <string name="report_kind_crash">অ্যাপ বন্ধ হয়ে যায় বা আটকে যায়</string>
+    <string name="report_kind_other">অন্য কিছু</string>
+    <string name="report_problem_show">যা যা পাঠানো হয় সব দেখুন</string>
+    <string name="report_problem_hide">বিস্তারিত লুকান</string>
+    <string name="report_problem_copied">রিপোর্ট কপি হয়েছে। আপনার মেসেজে পেস্ট করুন, আর কিছু লাগবে না।</string>
+    <string name="report_problem_paste_in_issue">রিপোর্ট কপি হয়েছে। এটি ডেসক্রিপশন বক্সে পেস্ট করুন।</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">যেকোনো লিরিক্স</annotation> থেকে ভিডিও</string>
+    <string name="whats_new_any_lyrics_desc">টাইমিং ছাড়া লিরিক্স, যেমন বেশিরভাগ নেপালি ও হিন্দি গান, এখন ভিডিও হতে পারে। শব্দগুলো গানের সাথে না মেলা পর্যন্ত অংশটি সরান।</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> এখন এক ট্যাপেই</string>
+    <string name="whats_new_wrapped_button_desc">গ্রিটিং কার্ডের Wrapped বোতাম আপনার বছরটি খোলে, আর Wrapped কার্ড বন্ধ করার আগে এখন জিজ্ঞেস করা হয়।</string>
+    <string name="whats_new_report_language_title"><annotation type="accent">আপনার ভাষায়</annotation> সমস্যা জানান</string>
+    <string name="whats_new_report_language_desc">কী ভুল হয়েছে আর কী পাঠানো হয়, সবই এখন 59টি ভাষায়।</string>
+    <string name="whats_new_long_words_title">লাইব্রেরিতে <annotation type="accent">লম্বা শব্দ</annotation> আঁটে</string>
+    <string name="whats_new_long_words_desc">রুশ ও অন্যান্য লম্বা শব্দের ভাষায় ইমপোর্ট বোতাম জায়গামতো ছোট হয়, আর শিরোনাম আর শব্দের মাঝখানে ভাঙে না।</string>
 </resources>

@@ -335,4 +335,24 @@
     <string name="import_playlist_other">Andre appar</string>
     <string name="import_playlist_other_where">Eksporter spelelista som ei CSV-fil frå den appen (eller via ei nettside som TuneMyMusic), og bruk så Innstillingar › Tryggleikskopiering og atteroppretting › Importer csv-speleliste.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music og andre: eksporter spelelista som ei CSV-fil og vel ho her</string>
+    <string name="report_problem">Rapporter eit problem</string>
+    <string name="hint_report_problem">Er det noko som ikkje verkar? Fortel meg om det</string>
+    <string name="report_problem_body">Du treng ikkje skriva noko. Rapporten inneheld versjonen og telefonmodellen din, korleis lyden er sett opp no og den siste loggen til appen, slik at problemet kan finnast berre ut frå rapporten. Lenkjer og kontoar er utelatne, og ingenting vert sendt med mindre du sender det sjølv.</string>
+    <string name="report_problem_what">Kva er gale?</string>
+    <string name="report_kind_no_sound">Ingen lyd</string>
+    <string name="report_kind_wont_play">Songar vert ikkje spela av</string>
+    <string name="report_kind_stops">Stoppar eller hoppar over av seg sjølv</string>
+    <string name="report_kind_crash">Appen lukkar seg eller frys</string>
+    <string name="report_kind_other">Noko anna</string>
+    <string name="report_problem_show">Sjå alt som vert sendt</string>
+    <string name="report_problem_hide">Gøym detaljane</string>
+    <string name="report_problem_copied">Rapporten er kopiert. Lim han inn i meldinga di, meir trengst ikkje.</string>
+    <string name="report_problem_paste_in_issue">Rapporten er kopiert. Lim han inn i skildringsfeltet.</string>
+    <string name="report_problem_email">Send det som e-post</string>
+    <string name="report_problem_open">Opna feilsporinga</string>
+    <string name="report_problem_copy">Kopier det til utklippstavla</string>
+    <string name="developer_more_apps">Fleire appar frå meg</string>
+    <string name="developer_app_blazix">Videoar utan reklame, fråkopla og i eige vindauge</string>
+    <string name="developer_app_blazbuds">Styr dei trådlause øyreproppane dine</string>
+    <string name="developer_app_fitevo">Trening, mat og økter med KI</string>
 </resources>

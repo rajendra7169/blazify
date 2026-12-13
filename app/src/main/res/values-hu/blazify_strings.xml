@@ -949,6 +949,10 @@
     <string name="developer_bio">A Blazifyt egyedül, nyíltan fejlesztem. Azért kezdtem bele, mert olyan zenelejátszót szerettem volna, amely úgy néz ki, ahogy szerintem egy zenelejátszónak kell, és az emberek folyton kértek belőle egy példányt. Az egyes verziókba főleg az kerül, amiről az emberek jelzik, hogy hibás vagy hiányzik.</string>
     <string name="developer_website">Weboldal</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">További alkalmazásaim</string>
+    <string name="developer_app_blazix">Videók reklám nélkül, offline és lebegő ablakban</string>
+    <string name="developer_app_blazbuds">Vezeték nélküli fülhallgatók vezérlése</string>
+    <string name="developer_app_fitevo">Fitnesz, étkezés és edzés AI-jal</string>
     <string name="sleep_timer_stop_music_after">Zene leállítása ennyi idő után</string>
     <string name="sleep_timer_start">INDÍTÁS</string>
     <string name="sleep_timer_reset">VISSZAÁLLÍTÁS</string>
@@ -1159,7 +1163,7 @@
     <string name="romanize_languages_title">Latin betűs átírás nyelvei</string>
     <string name="report_problem">Probléma jelentése</string>
     <string name="hint_report_problem">Valami nem működik? Írd meg nekem</string>
-    <string name="report_problem_body">Írd le, mi történt, és az alábbi részletekkel együtt lesz elküldve, így senkinek sem kell megkérdeznie, melyik verziót használod.</string>
+    <string name="report_problem_body">Semmit sem kell írnod. A jelentés tartalmazza a verziódat és a telefonodat, a hang jelenlegi beállításait és az alkalmazás friss naplóját, így a probléma pusztán ebből is megtalálható. A linkek és fiókok kimaradnak, és semmi nem kerül elküldésre, amíg te el nem küldöd.</string>
     <string name="report_problem_email">Küldés e-mailben</string>
     <string name="report_problem_open">Hibakövető megnyitása</string>
     <string name="report_problem_copy">Másolás a vágólapra</string>
@@ -1541,4 +1545,22 @@
     <string name="wrapped_msg_20_reveal">Szervereink **%d percen** át túlóráztak.</string>
     <string name="wrapped_msg_fallback_tease">Úgy tűnik, belezavarodtunk a számolásba!</string>
     <string name="wrapped_msg_fallback_reveal">De biztosan hallgatott **%d perc** zenét.</string>
+    <string name="report_problem_what">Mi a gond?</string>
+    <string name="report_kind_no_sound">Nincs hang</string>
+    <string name="report_kind_wont_play">A dalok nem indulnak el</string>
+    <string name="report_kind_stops">Magától megáll vagy továbbugrik</string>
+    <string name="report_kind_crash">Az alkalmazás bezáródik vagy lefagy</string>
+    <string name="report_kind_other">Valami más</string>
+    <string name="report_problem_show">Minden elküldött adat megtekintése</string>
+    <string name="report_problem_hide">Részletek elrejtése</string>
+    <string name="report_problem_copied">Jelentés másolva. Illeszd be az üzenetedbe, más nem kell.</string>
+    <string name="report_problem_paste_in_issue">Jelentés másolva. Illeszd be a leírás mezőbe.</string>
+    <string name="whats_new_any_lyrics_title">Videó <annotation type="accent">bármilyen dalszövegből</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Az időzítés nélküli dalszövegekből, mint a legtöbb nepáli és hindi dalé, is lehet videó. Mozgasd a részt, amíg a szavak egyeznek az énekkel.</string>
+    <string name="whats_new_wrapped_button_title">A <annotation type="accent">Wrapped</annotation> egy koppintásra van</string>
+    <string name="whats_new_wrapped_button_desc">Az üdvözlőkártyán lévő Wrapped gomb megnyitja az évedet, a Wrapped kártya bezárása pedig most előbb rákérdez.</string>
+    <string name="whats_new_report_language_title">Hibajelentés <annotation type="accent">a saját nyelveden</annotation></string>
+    <string name="whats_new_report_language_desc">Hogy mi romlott el, és mi lesz elküldve, most már 59 nyelven olvasható.</string>
+    <string name="whats_new_long_words_title">A könyvtárban elférnek a <annotation type="accent">hosszú szavak</annotation></string>
+    <string name="whats_new_long_words_desc">Oroszul és más hosszú szavas nyelveken az Importálás gomb rövidebb lesz, hogy elférjen, és a címek már nem törnek meg egy szó közepén.</string>
 </resources>

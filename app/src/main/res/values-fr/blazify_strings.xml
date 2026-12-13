@@ -959,6 +959,10 @@
     <string name="developer_bio">Je développe Blazify seul, en open source. Tout a commencé parce que je voulais un lecteur de musique qui ressemble à ce que j\'imaginais, et les gens n\'arrêtaient pas de m\'en demander une copie. Ce qui entre dans chaque version, c\'est surtout ce que les gens me signalent comme cassé ou manquant.</string>
     <string name="developer_website">Site web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Mes autres applis</string>
+    <string name="developer_app_blazix">Vidéos sans pub, hors ligne et en fenêtre</string>
+    <string name="developer_app_blazbuds">Contrôler vos écouteurs sans fil</string>
+    <string name="developer_app_fitevo">Forme, nutrition et entraînements par IA</string>
     <string name="sleep_timer_stop_music_after">Arrêter la musique après</string>
     <string name="sleep_timer_start">DÉMARRER</string>
     <string name="sleep_timer_reset">RÉINITIALISER</string>
@@ -1375,15 +1379,15 @@
     <string name="star_prompt_body_short">Une étoile sur GitHub aide d’autres personnes à le trouver. Gratuit et sans pub.</string>
     <string name="import_spotify_csv_tip">Pour la liste entière, exportez-la en fichier CSV (Exportify le fait avec votre propre connexion Spotify), puis utilisez Paramètres › Sauvegarde et restauration › Importer une playlist CSV.</string>
     <string name="import_playlist_any">Collez le lien d\'une playlist Spotify, Apple Music, YouTube Music, JioSaavn, Deezer ou Gaana.</string>
-    <string name="import_playlist_paste">Coller le lien</string>
+    <string name="import_playlist_paste">Collez le lien</string>
     <string name="import_playlist_how">Dans l\'autre app, ouvrez la playlist, appuyez sur Partager, puis sur Copier le lien. Elle doit être publique.</string>
     <string name="import_playlist_found">Lien %1$s. Appuyez sur Importer pour la récupérer.</string>
     <string name="import_playlist_unknown">Ce n\'est pas un lien de playlist ou d\'album d\'une de ces apps.</string>
     <string name="import_playlist_checked">%1$d sur %2$d vérifiés</string>
-    <string name="import_playlist_cut">%1$s ne partage que les %2$d premiers titres de cette liste, la suite n\'a donc pas été importée.</string>
-    <string name="import_playlist_other">Autres apps</string>
-    <string name="import_playlist_other_where">Exportez la playlist en fichier CSV depuis cette app (ou un site comme TuneMyMusic), puis utilisez Paramètres › Sauvegarde et restauration › Importer une playlist CSV.</string>
-    <string name="import_playlist_other_desc">Tidal, Amazon Music et d\'autres : exportez la playlist en fichier CSV et choisissez-la ici</string>
+    <string name="import_playlist_cut">%1$s ne partage que les %2$d premiers titres de cette liste ; tout ce qui vient après n\'a donc pas été importé.</string>
+    <string name="import_playlist_other">Autres applications</string>
+    <string name="import_playlist_other_where">Exportez la playlist au format CSV depuis cette application (ou un site comme TuneMyMusic), puis sélectionnez Paramètres › Sauvegarde et restauration › Importer une playlist CSV.</string>
+    <string name="import_playlist_other_desc">Tidal, Amazon Music et autres : exportez la playlist au format CSV et sélectionnez-la ici</string>
     <string name="festival_greeting_halloween">Joyeux Halloween !</string>
     <string name="star_prompt_already">Déjà ajouté aux favoris</string>
     <string name="update_prompt_title">Blazify %s est arrivé</string>
@@ -1749,4 +1753,12 @@
     <string name="year_video_step_minutes">Compter vos minutes</string>
     <string name="year_video_step_song">Tirage n° %1$d · %2$s</string>
     <string name="year_video_step_five">Faites votre top 5</string>
+    <string name="whats_new_any_lyrics_title">Une vidéo à partir de <annotation type="accent">n\'importe quelles paroles</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Les paroles non synchronisées, comme pour la plupart des chansons népalaises et hindi, peuvent aussi devenir une vidéo. Déplacez le passage jusqu\'à ce que les mots suivent le chant.</string>
+    <string name="whats_new_wrapped_button_title">La <annotation type="accent">Rétrospective</annotation> en un geste</string>
+    <string name="whats_new_wrapped_button_desc">Le bouton Rétrospective de la carte d\'accueil ouvre votre année, et fermer la carte Rétrospective demande désormais confirmation.</string>
+    <string name="whats_new_report_language_title">Signaler un problème <annotation type="accent">dans votre langue</annotation></string>
+    <string name="whats_new_report_language_desc">Ce qui ne va pas et ce qui est envoyé sont désormais disponibles en 59 langues.</string>
+    <string name="whats_new_long_words_title">La bibliothèque gère <annotation type="accent">les mots longs</annotation></string>
+    <string name="whats_new_long_words_desc">En russe et dans d\'autres langues aux mots longs, le bouton Importer se raccourcit pour tenir, et les titres ne se coupent plus au milieu d\'un mot.</string>
 </resources>

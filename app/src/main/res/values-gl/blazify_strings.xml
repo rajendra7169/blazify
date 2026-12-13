@@ -956,6 +956,10 @@
     <string name="developer_bio">Desenvolvo Blazify eu só, en aberto. Comezou porque quería un reprodutor de música co aspecto que eu pensaba que debía ter, e a xente non paraba de pedirme unha copia. O que entra en cada versión é sobre todo o que a xente me di que está roto ou que falta.</string>
     <string name="developer_website">Sitio web</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Máis apps miñas</string>
+    <string name="developer_app_blazix">Vídeos sen anuncios, sen conexión e nunha xanela</string>
+    <string name="developer_app_blazbuds">Controlar os teus auriculares sen fíos</string>
+    <string name="developer_app_fitevo">Fitness, comida e adestramentos con IA</string>
     <string name="top_length">Lonxitude da miña lista de máis escoitadas</string>
     <string name="history_duration">Duración do historial</string>
     <string name="information">Información</string>
@@ -1185,7 +1189,7 @@
     <string name="romanize_languages_title">Idiomas para romanizar</string>
     <string name="report_problem">Informar dun problema</string>
     <string name="hint_report_problem">Algo non funciona? Cóntamo</string>
-    <string name="report_problem_body">Describe o que pasou e enviarase cos detalles de abaixo, para que ninguén teña que preguntarche que versión usas.</string>
+    <string name="report_problem_body">Non tes que escribir nada. O informe inclúe a túa versión e o modelo do teléfono, como está configurado o son agora mesmo e o rexistro recente da app, para que o problema se poida atopar só con el. As ligazóns e as contas quedan fóra, e non se envía nada a menos que o envíes ti.</string>
     <string name="report_problem_email">Enviar por correo electrónico</string>
     <string name="report_problem_open">Abrir o rexistro de incidencias</string>
     <string name="report_problem_copy">Copiar no portapapeis</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">%1$d conta máis</item>
         <item quantity="other">%1$d contas máis</item>
     </plurals>
+    <string name="report_problem_what">Que falla?</string>
+    <string name="report_kind_no_sound">Sen son</string>
+    <string name="report_kind_wont_play">As cancións non se reproducen</string>
+    <string name="report_kind_stops">Detense ou salta soa</string>
+    <string name="report_kind_crash">A app péchase ou bloquéase</string>
+    <string name="report_kind_other">Outra cousa</string>
+    <string name="report_problem_show">Ver todo o que se envía</string>
+    <string name="report_problem_hide">Ocultar os detalles</string>
+    <string name="report_problem_copied">Informe copiado. Pégao na túa mensaxe, non fai falta nada máis.</string>
+    <string name="report_problem_paste_in_issue">Informe copiado. Pégao na caixa de descrición.</string>
+    <string name="whats_new_any_lyrics_title">Un vídeo con <annotation type="accent">calquera letra</annotation></string>
+    <string name="whats_new_any_lyrics_desc">As letras sen sincronización, como a maioría das cancións en nepalí e hindi, tamén poden ser un vídeo. Move o fragmento ata que as palabras coincidan co canto.</string>
+    <string name="whats_new_wrapped_button_title">O <annotation type="accent">Resumo</annotation> a un toque</string>
+    <string name="whats_new_wrapped_button_desc">O botón Resumo da tarxeta de saúdo abre o teu ano, e pechar a tarxeta do Resumo agora pide confirmación.</string>
+    <string name="whats_new_report_language_title">Informa dun problema <annotation type="accent">na túa lingua</annotation></string>
+    <string name="whats_new_report_language_desc">Que fallou e que se envía xa está en 59 linguas.</string>
+    <string name="whats_new_long_words_title">A biblioteca admite <annotation type="accent">palabras longas</annotation></string>
+    <string name="whats_new_long_words_desc">En ruso e noutras linguas con palabras longas, o botón Importar acúrtase para caber e os títulos xa non se parten no medio dunha palabra.</string>
 </resources>

@@ -755,6 +755,10 @@
     <string name="developer_bio">Я створюю Blazify сам і відкрито. Усе почалося з того, що я хотів музичний плеєр, який виглядає так, як, на мою думку, має виглядати плеєр, а люди постійно просили в мене копію. До кожної версії здебільшого потрапляє те, про що люди кажуть, що воно зламане або його бракує.</string>
     <string name="developer_website">Вебсайт</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Інші мої застосунки</string>
+    <string name="developer_app_blazix">Відео без реклами, офлайн і у вікні</string>
+    <string name="developer_app_blazbuds">Керування бездротовими навушниками</string>
+    <string name="developer_app_fitevo">Фітнес, харчування й тренування з ШІ</string>
     <string name="sleep_timer_stop_music_after">Зупинити музику через</string>
     <string name="sleep_timer_start">СТАРТ</string>
     <string name="sleep_timer_reset">СКИНУТИ</string>
@@ -1175,7 +1179,7 @@
     <string name="romanize_languages_title">Мови для романізації</string>
     <string name="report_problem">Повідомити про проблему</string>
     <string name="hint_report_problem">Щось не працює? Розкажіть мені</string>
-    <string name="report_problem_body">Опишіть, що сталося, і це буде надіслано разом із подробицями нижче, тож нікому не доведеться питати, яка у вас версія.</string>
+    <string name="report_problem_body">Нічого писати не потрібно. У звіті є ваша версія і телефон, поточні налаштування звуку та нещодавні логи застосунку, тож проблему можна знайти лише за ним. Посилання й облікові записи не включаються, і нічого не надсилається, доки ви самі це не надішлете.</string>
     <string name="report_problem_email">Надіслати електронним листом</string>
     <string name="report_problem_open">Відкрити трекер проблем</string>
     <string name="report_problem_copy">Скопіювати в буфер обміну</string>
@@ -1565,4 +1569,22 @@
     <string name="wrapped_msg_20_reveal">Наші сервери працювали понаднормово **%d хв**.</string>
     <string name="wrapped_msg_fallback_tease">Здається, ми збилися з ліку!</string>
     <string name="wrapped_msg_fallback_reveal">Але ви точно слухали музику **%d хв**.</string>
+    <string name="report_problem_what">Що не так?</string>
+    <string name="report_kind_no_sound">Немає звуку</string>
+    <string name="report_kind_wont_play">Пісні не відтворюються</string>
+    <string name="report_kind_stops">Музика сама зупиняється або перескакує</string>
+    <string name="report_kind_crash">Застосунок закривається або зависає</string>
+    <string name="report_kind_other">Інше</string>
+    <string name="report_problem_show">Показати все, що надсилається</string>
+    <string name="report_problem_hide">Сховати подробиці</string>
+    <string name="report_problem_copied">Звіт скопійовано. Вставте його в повідомлення, більше нічого не потрібно.</string>
+    <string name="report_problem_paste_in_issue">Звіт скопійовано. Вставте його в поле опису.</string>
+    <string name="whats_new_any_lyrics_title">Відео з <annotation type="accent">будь-якого тексту</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Тексти без синхронізації, як у більшості пісень мовами непалі та гінді, теж можуть стати відео. Посувайте фрагмент, доки слова не збігатимуться зі співом.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Підсумки</annotation> в один дотик</string>
+    <string name="whats_new_wrapped_button_desc">Кнопка Підсумки на картці привітання відкриває ваш рік, а під час закриття картки Підсумків тепер спершу з\'являється запитання.</string>
+    <string name="whats_new_report_language_title">Повідомте про проблему <annotation type="accent">своєю мовою</annotation></string>
+    <string name="whats_new_report_language_desc">Що пішло не так і що надсилається — тепер 59 мовами.</string>
+    <string name="whats_new_long_words_title">Бібліотека вміщує <annotation type="accent">довгі слова</annotation></string>
+    <string name="whats_new_long_words_desc">У російській та інших мовах із довгими словами кнопка «Імпортувати» скорочується, щоб поміститися, а назви більше не розриваються посеред слова.</string>
 </resources>

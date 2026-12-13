@@ -539,6 +539,10 @@
     <string name="developer_bio">Blazify kuriu vienas ir atvirai. Viskas prasidėjo, nes norėjau muzikos grotuvo, kuris atrodytų taip, kaip, mano manymu, turėtų atrodyti, o žmonės vis prašė manęs kopijos. Į kiekvieną versiją daugiausia patenka tai, ką žmonės man praneša kaip neveikiantį ar trūkstamą.</string>
     <string name="developer_website">Svetainė</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Daugiau mano programėlių</string>
+    <string name="developer_app_blazix">Vaizdo įrašai be reklamų, neprisijungus ir lange</string>
+    <string name="developer_app_blazbuds">Belaidžių ausinių valdymas</string>
+    <string name="developer_app_fitevo">Sportas, mityba ir treniruotės su DI</string>
     <string name="sleep_timer_stop_music_after">Sustabdyti muziką po</string>
     <string name="sleep_timer_start">PRADĖTI</string>
     <string name="sleep_timer_reset">IŠ NAUJO</string>
@@ -1189,7 +1193,7 @@
     <string name="romanize_languages_title">Romanizuojamos kalbos</string>
     <string name="report_problem">Pranešti apie problemą</string>
     <string name="hint_report_problem">Kažkas neveikia? Papasakokite man</string>
-    <string name="report_problem_body">Aprašykite, kas nutiko, ir tai bus išsiųsta kartu su toliau pateikta informacija, kad niekam nereikėtų klausti, kokią versiją naudojate.</string>
+    <string name="report_problem_body">Jums nieko nereikia rašyti. Ataskaitoje yra jūsų versija ir telefonas, dabartiniai garso nustatymai ir naujausias programėlės žurnalas, todėl problemą galima rasti vien iš jos. Nuorodos ir paskyros neįtraukiamos, ir niekas nesiunčiama, kol patys to neišsiųsite.</string>
     <string name="report_problem_email">Siųsti el. paštu</string>
     <string name="report_problem_open">Atidaryti problemų sekimo sistemą</string>
     <string name="report_problem_copy">Kopijuoti į iškarpinę</string>
@@ -1565,4 +1569,22 @@
         <item quantity="many">Dar %1$d paskyros</item>
         <item quantity="other">Dar %1$d paskyrų</item>
     </plurals>
+    <string name="report_problem_what">Kas negerai?</string>
+    <string name="report_kind_no_sound">Nėra garso</string>
+    <string name="report_kind_wont_play">Dainos negroja</string>
+    <string name="report_kind_stops">Savaime sustoja arba praleidžia</string>
+    <string name="report_kind_crash">Programėlė užsidaro arba užstringa</string>
+    <string name="report_kind_other">Kažkas kita</string>
+    <string name="report_problem_show">Rodyti viską, kas siunčiama</string>
+    <string name="report_problem_hide">Slėpti informaciją</string>
+    <string name="report_problem_copied">Ataskaita nukopijuota. Įklijuokite ją į savo žinutę, daugiau nieko nereikia.</string>
+    <string name="report_problem_paste_in_issue">Ataskaita nukopijuota. Įklijuokite ją į aprašymo laukelį.</string>
+    <string name="whats_new_any_lyrics_title">Vaizdo įrašas iš <annotation type="accent">bet kokių dainų žodžių</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Dainų žodžiai be laiko žymų, kaip daugumos dainų nepalų ir hindi kalbomis, dabar irgi gali tapti vaizdo įrašu. Perkelkite dalį, kol žodžiai sutaps su dainavimu.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> – vienu bakstelėjimu</string>
+    <string name="whats_new_wrapped_button_desc">Wrapped mygtukas pasveikinimo kortelėje atveria jūsų metus, o uždarant Wrapped kortelę dabar pirmiausia klausiama.</string>
+    <string name="whats_new_report_language_title">Praneškite apie problemą <annotation type="accent">savo kalba</annotation></string>
+    <string name="whats_new_report_language_desc">Kas nutiko ne taip ir kas siunčiama, dabar rodoma 59 kalbomis.</string>
+    <string name="whats_new_long_words_title">Bibliotekoje telpa <annotation type="accent">ilgi žodžiai</annotation></string>
+    <string name="whats_new_long_words_desc">Rusų ir kitose ilgų žodžių kalbose mygtukas Importuoti sutrumpėja, kad tilptų, o pavadinimai nebekeliami į kitą eilutę žodžio viduryje.</string>
 </resources>

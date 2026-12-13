@@ -311,6 +311,10 @@
     <string name="developer_bio">Teen Blazifyä yksin ja avoimesti. Kaikki alkoi siitä, että halusin musiikkisoittimen, joka näyttäisi siltä kuin mielestäni kuuluu, ja ihmiset pyysivät minulta kopiota yhä uudelleen. Jokaiseen versioon päätyy enimmäkseen se, minkä ihmiset kertovat olevan rikki tai puuttuvan.</string>
     <string name="developer_website">Verkkosivusto</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Muita sovelluksiani</string>
+    <string name="developer_app_blazix">Videoita ilman mainoksia, offline ja ikkunassa</string>
+    <string name="developer_app_blazbuds">Ohjaa langattomia kuulokkeitasi</string>
+    <string name="developer_app_fitevo">Kuntoilu, ruoka ja treenit tekoälyllä</string>
     <string name="current_version">Nykyinen versio</string>
     <string name="version_format">Versio: %s</string>
     <string name="update_settings">Päivitysasetukset</string>
@@ -1160,7 +1164,7 @@
     <string name="romanize_languages_title">Latinisoitavat kielet</string>
     <string name="report_problem">Ilmoita ongelmasta</string>
     <string name="hint_report_problem">Eikö jokin toimi? Kerro siitä minulle</string>
-    <string name="report_problem_body">Kuvaile, mitä tapahtui, niin se lähetetään alla olevien tietojen kanssa, eikä kenenkään tarvitse kysyä, mikä versio sinulla on.</string>
+    <string name="report_problem_body">Sinun ei tarvitse kirjoittaa mitään. Raportissa on versiosi ja puhelimesi malli, nykyiset ääniasetukset ja sovelluksen viimeaikainen loki, joten ongelma löytyy pelkästään sen avulla. Linkit ja tilit jätetään pois, eikä mitään lähetetä, ellet lähetä sitä itse.</string>
     <string name="report_problem_email">Lähetä sähköpostina</string>
     <string name="report_problem_open">Avaa ongelmanseuranta</string>
     <string name="report_problem_copy">Kopioi leikepöydälle</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">%1$d muu tili</item>
         <item quantity="other">%1$d muuta tiliä</item>
     </plurals>
+    <string name="report_problem_what">Mikä on vialla?</string>
+    <string name="report_kind_no_sound">Ei ääntä</string>
+    <string name="report_kind_wont_play">Kappaleet eivät soi</string>
+    <string name="report_kind_stops">Pysähtyy tai hyppää yli itsestään</string>
+    <string name="report_kind_crash">Sovellus sulkeutuu tai jumiutuu</string>
+    <string name="report_kind_other">Jokin muu</string>
+    <string name="report_problem_show">Näytä kaikki, mitä lähetetään</string>
+    <string name="report_problem_hide">Piilota tiedot</string>
+    <string name="report_problem_copied">Raportti kopioitu. Liitä se viestiisi, muuta ei tarvita.</string>
+    <string name="report_problem_paste_in_issue">Raportti kopioitu. Liitä se kuvauskenttään.</string>
+    <string name="whats_new_any_lyrics_title">Video <annotation type="accent">mistä tahansa sanoituksesta</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Ajoittamattomista sanoituksista, kuten useimmissa nepalilaisissa ja hindinkielisissä kappaleissa, voi nyt myös tehdä videon. Siirrä kohtaa, kunnes sanat osuvat lauluun.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> yhden napautuksen päässä</string>
+    <string name="whats_new_wrapped_button_desc">Tervehdyskortin Wrapped-painike avaa vuotesi, ja Wrapped-kortin sulkeminen kysyy nyt ensin.</string>
+    <string name="whats_new_report_language_title">Ilmoita ongelmasta <annotation type="accent">omalla kielelläsi</annotation></string>
+    <string name="whats_new_report_language_desc">Mikä meni vikaan ja mitä lähetetään on nyt 59 kielellä.</string>
+    <string name="whats_new_long_words_title">Kirjasto mahduttaa <annotation type="accent">pitkät sanat</annotation></string>
+    <string name="whats_new_long_words_desc">Venäjässä ja muissa pitkien sanojen kielissä Tuo-painike lyhenee mahtuakseen, eivätkä otsikot enää katkea keskeltä sanaa.</string>
 </resources>

@@ -952,6 +952,10 @@
     <string name="developer_bio">Ich entwickle Blazify allein und offen. Angefangen hat es, weil ich einen Musikplayer wollte, der so aussieht, wie ich es mir vorgestellt habe, und immer mehr Leute nach einer Kopie gefragt haben. In jede Version kommt vor allem das, was mir Leute als kaputt oder fehlend melden.</string>
     <string name="developer_website">Website</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Weitere Apps von mir</string>
+    <string name="developer_app_blazix">Videos ohne Werbung, offline und im Pop-up</string>
+    <string name="developer_app_blazbuds">Kabellose Ohrhörer steuern</string>
+    <string name="developer_app_fitevo">Fitness, Ernährung und Training mit KI</string>
     <string name="sleep_timer_stop_music_after">Musik stoppen nach</string>
     <string name="sleep_timer_start">STARTEN</string>
     <string name="sleep_timer_reset">ZURÜCKSETZEN</string>
@@ -1060,7 +1064,7 @@
     <string name="romanize_languages_title">Zu romanisierende Sprachen</string>
     <string name="report_problem">Problem melden</string>
     <string name="hint_report_problem">Funktioniert etwas nicht? Erzähl es mir</string>
-    <string name="report_problem_body">Beschreibe, was passiert ist. Die Meldung wird mit den Details unten gesendet, damit niemand nach deiner Version fragen muss.</string>
+    <string name="report_problem_body">Du musst nichts schreiben. Der Bericht enthält deine Version und dein Handymodell, wie der Ton gerade eingestellt ist, und das aktuelle Protokoll der App, sodass sich das Problem allein daraus finden lässt. Links und Konten bleiben außen vor, und nichts wird gesendet, solange du es nicht selbst sendest.</string>
     <string name="report_problem_email">Per E-Mail senden</string>
     <string name="report_problem_open">Issue-Tracker öffnen</string>
     <string name="report_problem_copy">In die Zwischenablage kopieren</string>
@@ -1541,4 +1545,22 @@
     <string name="wrapped_msg_20_reveal">Du hast unsere Server **%d Minuten** lang Überstunden schieben lassen.</string>
     <string name="wrapped_msg_fallback_tease">Sieht aus, als hätten wir uns verzählt!</string>
     <string name="wrapped_msg_fallback_reveal">Aber du hast definitiv **%d Minuten** Musik gehört.</string>
+    <string name="report_problem_what">Was ist das Problem?</string>
+    <string name="report_kind_no_sound">Kein Ton</string>
+    <string name="report_kind_wont_play">Songs werden nicht abgespielt</string>
+    <string name="report_kind_stops">Stoppt oder springt von selbst weiter</string>
+    <string name="report_kind_crash">App schließt sich oder hängt</string>
+    <string name="report_kind_other">Etwas anderes</string>
+    <string name="report_problem_show">Alles ansehen, was gesendet wird</string>
+    <string name="report_problem_hide">Details ausblenden</string>
+    <string name="report_problem_copied">Bericht kopiert. Füg ihn in deine Nachricht ein, mehr ist nicht nötig.</string>
+    <string name="report_problem_paste_in_issue">Bericht kopiert. Füg ihn in das Beschreibungsfeld ein.</string>
+    <string name="whats_new_any_lyrics_title">Ein Video aus <annotation type="accent">jedem Songtext</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Songtexte ohne Timing, wie bei den meisten nepalesischen und Hindi-Songs, werden jetzt auch zum Video. Verschiebe den Teil, bis die Wörter zum Gesang passen.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ist nur einen Tipp entfernt</string>
+    <string name="whats_new_wrapped_button_desc">Der Wrapped-Button auf der Begrüßungskarte öffnet dein Jahr, und beim Schließen der Wrapped-Karte wird jetzt erst nachgefragt.</string>
+    <string name="whats_new_report_language_title">Problem melden <annotation type="accent">in deiner Sprache</annotation></string>
+    <string name="whats_new_report_language_desc">Was schiefgelaufen ist und was gesendet wird, gibt es jetzt in 59 Sprachen.</string>
+    <string name="whats_new_long_words_title">Die Mediathek passt sich <annotation type="accent">langen Wörtern</annotation> an</string>
+    <string name="whats_new_long_words_desc">Auf Russisch und in anderen Sprachen mit langen Wörtern wird der Importieren-Button passend gekürzt, und Titel brechen nicht mehr mitten im Wort um.</string>
 </resources>

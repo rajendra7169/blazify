@@ -48,6 +48,8 @@ class LyricVideoRequest(
     val selected: List<Int>,
     /** Opened straight from the lyrics screen: starts on choosing the part of the song. */
     val direct: Boolean = false,
+    /** The lyrics came without times, and [entries] carry times spread over the song by [LyricClip.estimated]. */
+    val estimated: Boolean = false,
 )
 
 /** The stretch of the song a lyric video covers and the lines it shows. */
@@ -72,6 +74,29 @@ internal data class LyricClip(
 
         /** True when the lyrics carry times, so a video can follow them. */
         fun synced(entries: List<LyricsEntry>) = entries.count { it.time > 0 } >= 4
+
+        /**
+         * Plain lyrics (most Nepali and Hindi songs have only these) carry no times, so each line
+         * gets the time the lyrics screen already shows it at: the lines spread over the sung
+         * part of the song (past a ~10% intro, capped at 12 s, and before a ~7% outro), a little
+         * after the estimate so a line never shows before it is sung. The words follow the song
+         * roughly rather than to the beat, and the person can move the part until they match.
+         * Null for a song too short or with too few lines to spread.
+         */
+        fun estimated(
+            entries: List<LyricsEntry>,
+            durationMs: Long,
+            lagMs: Long = 900L,
+        ): List<LyricsEntry>? {
+            if (durationMs < 30_000) return null
+            if (entries.count { usable(it) } < 4) return null
+            val introMs = (durationMs * 0.10f).toLong().coerceAtMost(12_000L)
+            val outroMs = (durationMs * 0.07f).toLong()
+            val span = (durationMs - introMs - outroMs).coerceAtLeast(1L)
+            return entries.mapIndexed { i, e ->
+                e.copy(time = introMs + lagMs + span * i / entries.size, words = null)
+            }
+        }
 
         /**
          * From the first picked line to the end of the last, with the lines in between, kept to

@@ -794,6 +794,10 @@
     <string name="developer_bio">אני בונה את Blazify לבד, בקוד פתוח. זה התחיל כי רציתי נגן מוזיקה שנראה כמו שלדעתי נגן צריך להיראות, ואנשים המשיכו לבקש ממני עותק. מה שנכנס לכל גרסה הוא בעיקר מה שאנשים מספרים לי שלא עובד או שחסר.</string>
     <string name="developer_website">אתר</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">עוד אפליקציות שלי</string>
+    <string name="developer_app_blazix">סרטונים בלי פרסומות, אופליין ובחלון צף</string>
+    <string name="developer_app_blazbuds">שליטה באוזניות האלחוטיות שלך</string>
+    <string name="developer_app_fitevo">כושר, תזונה ואימונים עם AI</string>
     <string name="sleep_timer_stop_music_after">עצור את המוזיקה אחרי</string>
     <string name="sleep_timer_start">התחל</string>
     <string name="sleep_timer_reset">איפוס</string>
@@ -1167,7 +1171,7 @@
     <string name="romanize_languages_title">שפות לתעתיק לטיני</string>
     <string name="report_problem">דווח על בעיה</string>
     <string name="hint_report_problem">משהו לא עובד? ספר לי על זה</string>
-    <string name="report_problem_body">תאר מה קרה, וזה יישלח יחד עם הפרטים שלמטה, כך שאף אחד לא יצטרך לשאול באיזו גרסה אתה משתמש.</string>
+    <string name="report_problem_body">אין צורך לכתוב כלום. הדוח כולל את הגרסה והטלפון שלך, את הגדרות הצליל הנוכחיות ואת היומן האחרון של האפליקציה, כך שאפשר למצוא את הבעיה ממנו בלבד. קישורים וחשבונות לא נכללים, ושום דבר לא נשלח אלא אם אתה שולח אותו.</string>
     <string name="report_problem_email">שלח באימייל</string>
     <string name="report_problem_open">פתח את מעקב הבעיות</string>
     <string name="report_problem_copy">העתק ללוח</string>
@@ -1553,4 +1557,22 @@
     <string name="wrapped_msg_20_reveal">גרמתם לשרתים שלנו לעבוד שעות נוספות, **%d דקות**.</string>
     <string name="wrapped_msg_fallback_tease">נראה שאיבדנו את הספירה!</string>
     <string name="wrapped_msg_fallback_reveal">אבל בטוח הקשבתם ל-**%d דקות** של מוזיקה.</string>
+    <string name="report_problem_what">מה הבעיה?</string>
+    <string name="report_kind_no_sound">אין צליל</string>
+    <string name="report_kind_wont_play">שירים לא מתנגנים</string>
+    <string name="report_kind_stops">נעצר או מדלג מעצמו</string>
+    <string name="report_kind_crash">האפליקציה נסגרת או נתקעת</string>
+    <string name="report_kind_other">משהו אחר</string>
+    <string name="report_problem_show">הצג את כל מה שנשלח</string>
+    <string name="report_problem_hide">הסתר את הפרטים</string>
+    <string name="report_problem_copied">הדוח הועתק. הדבק אותו בהודעה שלך, לא צריך שום דבר נוסף.</string>
+    <string name="report_problem_paste_in_issue">הדוח הועתק. הדבק אותו בתיבת התיאור.</string>
+    <string name="whats_new_any_lyrics_title">סרטון <annotation type="accent">מכל מילות שיר</annotation></string>
+    <string name="whats_new_any_lyrics_desc">גם מילים בלי תזמון, כמו ברוב השירים בנפאלית ובהינדית, יכולות להפוך לסרטון. הזז את הקטע עד שהמילים יתאימו לשירה.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">הסיכום השנתי</annotation> במרחק הקשה אחת</string>
+    <string name="whats_new_wrapped_button_desc">כפתור הסיכום השנתי בכרטיס הברכה פותח את השנה שלך, וסגירת כרטיס הסיכום השנתי שואלת עכשיו קודם.</string>
+    <string name="whats_new_report_language_title">דיווח על בעיה <annotation type="accent">בשפה שלך</annotation></string>
+    <string name="whats_new_report_language_desc">מה השתבש ומה נשלח מוצגים עכשיו ב-59 שפות.</string>
+    <string name="whats_new_long_words_title">הספרייה מסתדרת עם <annotation type="accent">מילים ארוכות</annotation></string>
+    <string name="whats_new_long_words_desc">ברוסית ובשפות אחרות עם מילים ארוכות, כפתור הייבוא מתקצר כדי להיכנס, וכותרות כבר לא נשברות באמצע מילה.</string>
 </resources>

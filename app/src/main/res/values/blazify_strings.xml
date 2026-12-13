@@ -353,6 +353,10 @@
     <string name="developer_bio">I build Blazify on my own, in the open. It began because I wanted a music player that looked the way I thought one should, and people kept asking me for a copy. What goes into each version is mostly what people tell me is broken or missing.</string>
     <string name="developer_website">Website</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">More apps by me</string>
+    <string name="developer_app_blazix">Videos with no ads, offline and in a popup</string>
+    <string name="developer_app_blazbuds">Control your wireless earbuds</string>
+    <string name="developer_app_fitevo">Fitness, food and workouts with AI</string>
     <string name="developer_website_url" translatable="false">https://rajendrapandey.info.np</string>
     <string name="developer_github_url" translatable="false">https://github.com/rajendra7169</string>
     <string name="blazify_repo_url" translatable="false">https://github.com/rajendra7169/blazify</string>
@@ -668,6 +672,9 @@
     <string name="wrapped_card_top_artist">%1$s on top</string>
     <string name="wrapped_card_video">Video</string>
     <string name="wrapped_card_hide">Hide Wrapped for this year</string>
+    <string name="wrapped_hide_confirm_title">Hide Wrapped for this year?</string>
+    <string name="wrapped_hide_confirm_body">The Wrapped card goes from Home until next December. You can bring it back in Settings › Content › Show Wrapped card.</string>
+    <string name="wrapped_hide_confirm_yes">Hide</string>
     <string name="wrapped_thank_you">Thank you for listening!</string>
     <string name="wrapped_special_thanks">Made with ❤️ for music lovers</string>
     <string name="wrapped_close">Close Wrapped</string>
@@ -1625,6 +1632,14 @@
     <string name="whats_new_card_position">%1$d of %2$d</string>
     <string name="whats_new_preview_popup" translatable="false">Show the popup (debug builds only)</string>
 
+    <string name="whats_new_any_lyrics_title">A video from <annotation type="accent">any lyrics</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Lyrics without timing, like most Nepali and Hindi songs, can become a video too. Move the part until the words match the singing.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> is one tap away</string>
+    <string name="whats_new_wrapped_button_desc">The Wrapped button on the greeting card opens your year, and closing the Wrapped card now asks first.</string>
+    <string name="whats_new_report_language_title">Report a problem <annotation type="accent">in your language</annotation></string>
+    <string name="whats_new_report_language_desc">What went wrong and what gets sent are now in 59 languages.</string>
+    <string name="whats_new_long_words_title">Library fits <annotation type="accent">long words</annotation></string>
+    <string name="whats_new_long_words_desc">In Russian and other long languages, the Import button shortens to fit and titles no longer break in the middle of a word.</string>
     <string name="whats_new_lyric_video_title">Lyrics as a <annotation type="accent">video</annotation></string>
     <string name="whats_new_lyric_video_desc">Tap Make video on the lyrics, choose the part, then style the words or set them on your photos. Tap the words to move or resize them.</string>
     <string name="whats_new_android_auto_title">Better in the <annotation type="accent">car</annotation></string>
@@ -1834,6 +1849,7 @@
     <string name="lyric_range_stop">Stop</string>
     <string name="lyric_range_no_words">No words in this part. Move it over the lyrics.</string>
     <string name="lyric_range_hint">Drag an end to change it, or the middle to move it. Up to 60 s.</string>
+    <string name="lyric_range_estimated">These lyrics have no timing, so the lines are spread over the song. Move the part until the words match the singing.</string>
     <plurals name="lyric_range_lines">
         <item quantity="one">%d line</item>
         <item quantity="other">%d lines</item>

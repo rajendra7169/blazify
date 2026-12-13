@@ -18,6 +18,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -168,6 +172,20 @@ internal fun RangePanel(
     }
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // First, where it can't be missed: plain lyrics only follow the song roughly.
+        if (request.estimated) {
+            Text(
+                stringResource(R.string.lyric_range_estimated),
+                color = cs.onSecondaryContainer,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(cs.secondaryContainer)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+        }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.weight(1f)) {
                 Text(
@@ -219,7 +237,7 @@ internal fun RangePanel(
                 }
             },
         )
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
             Nudge(stringResource(R.string.lyric_range_start), Modifier.weight(1f)) { d ->
                 setStart(from + d)
                 commit(from, to)
@@ -244,10 +262,14 @@ private fun Nudge(
 ) {
     val less = stringResource(R.string.lyric_range_earlier, label)
     val more = stringResource(R.string.lyric_range_later, label)
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.weight(1f, fill = false))
-        Choice("−1 s", false, Modifier.semantics { contentDescription = less }) { onNudge(-1_000) }
-        Choice("+1 s", false, Modifier.semantics { contentDescription = more }) { onNudge(1_000) }
+    // The label on its own line above its two buttons: beside them it was squeezed until the
+    // word broke ("Sta/rt") on a phone with a larger text size.
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, maxLines = 1)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Choice("−1 s", false, Modifier.semantics { contentDescription = less }) { onNudge(-1_000) }
+            Choice("+1 s", false, Modifier.semantics { contentDescription = more }) { onNudge(1_000) }
+        }
     }
 }
 

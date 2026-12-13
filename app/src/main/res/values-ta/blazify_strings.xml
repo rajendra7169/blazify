@@ -316,6 +316,10 @@
     <string name="developer_bio">நான் Blazify ஐ தனியாக, வெளிப்படையாக உருவாக்குகிறேன். ஒரு மியூசிக் பிளேயர் எப்படி இருக்க வேண்டும் என்று நான் நினைத்தேனோ அப்படி ஒன்றை விரும்பியதால் இது தொடங்கியது, மக்கள் எனக்கும் ஒரு காப்பி வேண்டும் என்று கேட்டுக்கொண்டே இருந்தார்கள். ஒவ்வொரு பதிப்பிலும் வருவது பெரும்பாலும் எது உடைந்துள்ளது அல்லது எது இல்லை என்று மக்கள் சொல்வதுதான்.</string>
     <string name="developer_website">இணையதளம்</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">என் மற்ற ஆப்கள்</string>
+    <string name="developer_app_blazix">விளம்பரமில்லா வீடியோ, ஆஃப்லைனிலும் பாப்அப்பிலும்</string>
+    <string name="developer_app_blazbuds">வயர்லெஸ் இயர்பட்களைக் கட்டுப்படுத்து</string>
+    <string name="developer_app_fitevo">AI உடன் உடற்பயிற்சி, உணவு, வொர்க்அவுட்</string>
     <string name="current_version">தற்போதைய பதிப்பு</string>
     <string name="version_format">பதிப்பு: %s</string>
     <string name="update_settings">புதுப்பிப்பு அமைப்புகள்</string>
@@ -1165,7 +1169,7 @@
     <string name="romanize_languages_title">ரோமனாக்க வேண்டிய மொழிகள்</string>
     <string name="report_problem">சிக்கலைப் புகாரளி</string>
     <string name="hint_report_problem">ஏதாவது வேலை செய்யவில்லையா? என்னிடம் சொல்லுங்கள்</string>
-    <string name="report_problem_body">என்ன நடந்தது என்று விவரியுங்கள், அது கீழே உள்ள விவரங்களுடன் அனுப்பப்படும், எனவே நீங்கள் எந்தப் பதிப்பில் உள்ளீர்கள் என்று யாரும் கேட்க வேண்டியதில்லை.</string>
+    <string name="report_problem_body">நீங்கள் எதுவும் எழுத வேண்டியதில்லை. அறிக்கையில் உங்கள் பதிப்பு, ஃபோன், இப்போது ஒலி எப்படி அமைக்கப்பட்டுள்ளது, ஆப்பின் சமீபத்திய பதிவு ஆகியவை இருக்கும், எனவே இதை வைத்தே சிக்கலைக் கண்டறிய முடியும். இணைப்புகளும் கணக்குகளும் சேர்க்கப்படாது, நீங்கள் அனுப்பாத வரை எதுவும் அனுப்பப்படாது.</string>
     <string name="report_problem_email">மின்னஞ்சலாக அனுப்பு</string>
     <string name="report_problem_open">சிக்கல் டிராக்கரைத் திற</string>
     <string name="report_problem_copy">கிளிப்போர்டுக்கு நகலெடு</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">மேலும் %1$d கணக்கு</item>
         <item quantity="other">மேலும் %1$d கணக்குகள்</item>
     </plurals>
+    <string name="report_problem_what">என்ன சிக்கல்?</string>
+    <string name="report_kind_no_sound">ஒலி வரவில்லை</string>
+    <string name="report_kind_wont_play">பாடல்கள் இயங்கவில்லை</string>
+    <string name="report_kind_stops">தானாகவே நின்றுவிடுகிறது அல்லது ஸ்கிப் ஆகிறது</string>
+    <string name="report_kind_crash">ஆப் மூடிவிடுகிறது அல்லது ஹேங் ஆகிறது</string>
+    <string name="report_kind_other">வேறு ஏதாவது</string>
+    <string name="report_problem_show">அனுப்பப்படும் அனைத்தையும் பார்</string>
+    <string name="report_problem_hide">விவரங்களை மறை</string>
+    <string name="report_problem_copied">அறிக்கை நகலெடுக்கப்பட்டது. உங்கள் செய்தியில் ஒட்டுங்கள், வேறு எதுவும் தேவையில்லை.</string>
+    <string name="report_problem_paste_in_issue">அறிக்கை நகலெடுக்கப்பட்டது. அதை விளக்கப் பெட்டியில் (Description) ஒட்டுங்கள்.</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">எந்தப் பாடல் வரிகளிலிருந்தும்</annotation> வீடியோ</string>
+    <string name="whats_new_any_lyrics_desc">பெரும்பாலான நேபாளி, இந்தி பாடல்களைப் போல நேரம் குறிக்கப்படாத வரிகளும் இப்போது வீடியோவாக மாறலாம். சொற்கள் பாடலுடன் பொருந்தும் வரை பகுதியை நகர்த்துங்கள்.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> ஒரே தட்டலில்</string>
+    <string name="whats_new_wrapped_button_desc">வாழ்த்து அட்டையில் உள்ள Wrapped பொத்தான் உங்கள் ஆண்டைத் திறக்கும். Wrapped அட்டையை மூடும்போது இப்போது முதலில் கேட்கும்.</string>
+    <string name="whats_new_report_language_title"><annotation type="accent">உங்கள் மொழியில்</annotation> சிக்கலைப் புகாரளியுங்கள்</string>
+    <string name="whats_new_report_language_desc">என்ன தவறு நடந்தது, என்ன அனுப்பப்படுகிறது என்பவை இப்போது 59 மொழிகளில் உள்ளன.</string>
+    <string name="whats_new_long_words_title">நூலகத்தில் <annotation type="accent">நீண்ட சொற்களுக்கும்</annotation> இடம்</string>
+    <string name="whats_new_long_words_desc">ரஷ்ய மொழி போன்ற நீண்ட சொற்கள் கொண்ட மொழிகளில், இறக்குமதி பொத்தான் பொருந்தும்படி சுருங்குகிறது; தலைப்புகள் இனி சொல்லின் நடுவில் உடையாது.</string>
 </resources>

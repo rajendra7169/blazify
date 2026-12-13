@@ -712,15 +712,10 @@ fun HomeScreen(
     val shouldShowWrappedCard by viewModel.showWrappedCard.collectAsStateWithLifecycle()
     val wrappedState by viewModel.wrappedManager.state.collectAsStateWithLifecycle()
     val isWrappedDataReady = wrappedState.isDataReady
-    // The greeting card's year-video button opens the video maker right here, over Home.
+    // The greeting card's Wrapped pill opens Wrapped, which ends on the year video.
     val showWrappedVideoButton by viewModel.showWrappedVideoButton.collectAsStateWithLifecycle()
-    var showYearVideo by rememberSaveable { mutableStateOf(false) }
-    if (showYearVideo) {
-        com.blazify.music.ui.screens.wrapped.share.YearVideoDialog(
-            state = wrappedState,
-            onDismiss = { showYearVideo = false },
-        )
-    }
+    // The Wrapped card's ✕ asks first: once hidden it stays gone for the year.
+    var confirmHideWrapped by remember { mutableStateOf(false) }
 
     val isLoggedIn =
         remember(innerTubeCookie) {
@@ -855,6 +850,25 @@ fun HomeScreen(
     }
 
     val foundInSettings = stringResource(R.string.found_in_settings_content)
+    if (confirmHideWrapped) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmHideWrapped = false },
+            title = { Text(stringResource(R.string.wrapped_hide_confirm_title)) },
+            text = { Text(stringResource(R.string.wrapped_hide_confirm_body)) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = {
+                    confirmHideWrapped = false
+                    viewModel.hideWrappedCard()
+                    scope.launch { snackbarHostState.showSnackbar(foundInSettings) }
+                }) { Text(stringResource(R.string.wrapped_hide_confirm_yes)) }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { confirmHideWrapped = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
+    }
 
     LaunchedEffect(scrollToTop?.value) {
         if (scrollToTop?.value == true) {
@@ -1403,7 +1417,7 @@ fun HomeScreen(
                                 null
                             },
                         onWrappedVideoClick = if (showWrappedVideoButton) {
-                            { showYearVideo = true }
+                            { navController.navigate("wrapped") }
                         } else {
                             null
                         },
@@ -1622,10 +1636,7 @@ fun HomeScreen(
                                 topArtist = wrappedState.topArtists.firstOrNull()?.artist?.name,
                                 onOpen = { navController.navigate("wrapped") },
                                 onVideo = { navController.navigate("wrapped?video=true") },
-                                onHide = {
-                                    viewModel.hideWrappedCard()
-                                    scope.launch { snackbarHostState.showSnackbar(foundInSettings) }
-                                },
+                                onHide = { confirmHideWrapped = true },
                             )
                         }
                     }

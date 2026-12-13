@@ -289,4 +289,24 @@
     <string name="import_playlist_other">Druge aplikacije</string>
     <string name="import_playlist_other_where">Seznam predvajanja izvozite kot datoteko CSV iz te aplikacije (ali prek spletnega mesta, kot je TuneMyMusic), nato uporabite Nastavitve › Varnostno kopiranje in obnovitev › Uvoz seznamov predvajanja \"csv\".</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music in drugi: seznam predvajanja izvozite kot datoteko CSV in ga izberite tukaj</string>
+    <string name="report_problem">Prijavi težavo</string>
+    <string name="hint_report_problem">Nekaj ne deluje? Povejte mi</string>
+    <string name="report_problem_body">Ničesar vam ni treba napisati. Poročilo vsebuje vašo različico in telefon, trenutne nastavitve zvoka in nedavni dnevnik aplikacije, zato je težavo mogoče najti že samo iz njega. Povezave in računi so izpuščeni in nič se ne pošlje, dokler tega ne pošljete sami.</string>
+    <string name="report_problem_what">Kaj je narobe?</string>
+    <string name="report_kind_no_sound">Ni zvoka</string>
+    <string name="report_kind_wont_play">Skladbe se ne predvajajo</string>
+    <string name="report_kind_stops">Glasba se sama ustavlja ali preskakuje</string>
+    <string name="report_kind_crash">Aplikacija se zapira ali zamrzne</string>
+    <string name="report_kind_other">Nekaj drugega</string>
+    <string name="report_problem_show">Prikaži vse, kar se pošlje</string>
+    <string name="report_problem_hide">Skrij podrobnosti</string>
+    <string name="report_problem_copied">Poročilo kopirano. Prilepite ga v sporočilo, nič drugega ni treba.</string>
+    <string name="report_problem_paste_in_issue">Poročilo kopirano. Prilepite ga v polje za opis.</string>
+    <string name="report_problem_email">Pošlji po e-pošti</string>
+    <string name="report_problem_open">Odpri sledilnik težav</string>
+    <string name="report_problem_copy">Kopiraj v odložišče</string>
+    <string name="developer_more_apps">Še več mojih aplikacij</string>
+    <string name="developer_app_blazix">Videi brez oglasov, brez povezave in v oknu</string>
+    <string name="developer_app_blazbuds">Upravljaj brezžične slušalke</string>
+    <string name="developer_app_fitevo">Fitnes, prehrana in vadba z UI</string>
 </resources>

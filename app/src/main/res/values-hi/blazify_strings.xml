@@ -274,6 +274,10 @@
     <string name="developer_bio">मैं Blazify अकेले और खुले तौर पर बनाता हूँ। यह इसलिए शुरू हुआ क्योंकि मुझे ऐसा म्यूज़िक प्लेयर चाहिए था जो वैसा दिखे जैसा मुझे लगता था कि उसे दिखना चाहिए, और लोग बार-बार मुझसे इसकी कॉपी माँगते रहे। हर वर्शन में ज़्यादातर वही चीज़ें आती हैं जिनके बारे में लोग बताते हैं कि वे खराब हैं या कम हैं।</string>
     <string name="developer_website">वेबसाइट</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">मेरे और ऐप</string>
+    <string name="developer_app_blazix">बिना विज्ञापन वीडियो, ऑफ़लाइन और पॉपअप में</string>
+    <string name="developer_app_blazbuds">अपने वायरलेस ईयरबड्स कंट्रोल करें</string>
+    <string name="developer_app_fitevo">AI के साथ फ़िटनेस, खाना और वर्कआउट</string>
     <string name="current_version">मौजूदा वर्शन</string>
     <string name="version_format">वर्शन: %s</string>
     <string name="update_settings">अपडेट सेटिंग</string>
@@ -1060,7 +1064,7 @@
     <string name="romanize_languages_title">रोमन लिपि में बदलने वाली भाषाएँ</string>
     <string name="report_problem">समस्या बताएँ</string>
     <string name="hint_report_problem">कुछ ठीक से नहीं चल रहा? मुझे बताएँ</string>
-    <string name="report_problem_body">बताएँ कि क्या हुआ, यह नीचे दी गई जानकारी के साथ भेजा जाएगा, ताकि किसी को आपसे यह न पूछना पड़े कि आप कौन-सा वर्शन इस्तेमाल कर रहे हैं।</string>
+    <string name="report_problem_body">आपको कुछ भी लिखने की ज़रूरत नहीं है। रिपोर्ट में आपका वर्शन और फ़ोन, अभी साउंड कैसे सेट है और ऐप का हाल का लॉग होता है, ताकि सिर्फ़ इसी से समस्या का पता लगाया जा सके। लिंक और अकाउंट इसमें शामिल नहीं होते, और जब तक आप खुद न भेजें, कुछ भी नहीं भेजा जाता।</string>
     <string name="report_problem_email">ईमेल से भेजें</string>
     <string name="report_problem_open">इश्यू ट्रैकर खोलें</string>
     <string name="report_problem_copy">क्लिपबोर्ड पर कॉपी करें</string>
@@ -1541,4 +1545,22 @@
     <string name="wrapped_msg_20_reveal">आपने **%d मिनट** तक हमारे सर्वर से ओवरटाइम करवाया।</string>
     <string name="wrapped_msg_fallback_tease">लगता है हम गिनती भूल गए!</string>
     <string name="wrapped_msg_fallback_reveal">पर आपने **%d मिनट** संगीत ज़रूर सुना।</string>
+    <string name="report_problem_what">क्या गड़बड़ है?</string>
+    <string name="report_kind_no_sound">आवाज़ नहीं आ रही</string>
+    <string name="report_kind_wont_play">गाने नहीं चल रहे</string>
+    <string name="report_kind_stops">अपने आप रुक जाता है या स्किप हो जाता है</string>
+    <string name="report_kind_crash">ऐप बंद हो जाता है या अटक जाता है</string>
+    <string name="report_kind_other">कुछ और</string>
+    <string name="report_problem_show">भेजी जाने वाली पूरी जानकारी देखें</string>
+    <string name="report_problem_hide">जानकारी छिपाएँ</string>
+    <string name="report_problem_copied">रिपोर्ट कॉपी हो गई। इसे अपने मैसेज में पेस्ट करें, और कुछ नहीं चाहिए।</string>
+    <string name="report_problem_paste_in_issue">रिपोर्ट कॉपी हो गई। इसे डिस्क्रिप्शन बॉक्स में पेस्ट करें।</string>
+    <string name="whats_new_any_lyrics_title"><annotation type="accent">किसी भी बोल</annotation> से वीडियो</string>
+    <string name="whats_new_any_lyrics_desc">बिना टाइमिंग वाले बोल, जैसे ज़्यादातर नेपाली और हिंदी गानों के, अब वीडियो भी बन सकते हैं। हिस्से को तब तक खिसकाएँ जब तक शब्द गायन से मेल न खाएँ।</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> बस एक टैप दूर</string>
+    <string name="whats_new_wrapped_button_desc">स्वागत कार्ड पर Wrapped बटन आपका साल खोलता है, और Wrapped कार्ड बंद करने से पहले अब पूछा जाता है।</string>
+    <string name="whats_new_report_language_title">समस्या की रिपोर्ट <annotation type="accent">आपकी भाषा में</annotation></string>
+    <string name="whats_new_report_language_desc">क्या गड़बड़ हुई और क्या भेजा जाता है, यह अब 59 भाषाओं में है।</string>
+    <string name="whats_new_long_words_title">संग्रह में <annotation type="accent">लंबे शब्द</annotation> भी फ़िट</string>
+    <string name="whats_new_long_words_desc">रूसी और लंबे शब्दों वाली दूसरी भाषाओं में, इंपोर्ट बटन जगह के हिसाब से छोटा हो जाता है और शीर्षक अब शब्द के बीच में नहीं टूटते।</string>
 </resources>

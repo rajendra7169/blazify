@@ -316,6 +316,10 @@
     <string name="developer_bio">Mag-isa kong ginagawa ang Blazify, nang bukas sa publiko. Nagsimula ito dahil gusto ko ng music player na ganito ang hitsura sa tingin ko, at paulit-ulit akong hinihingan ng kopya ng mga tao. Ang laman ng bawat bersyon ay kadalasang mula sa sinasabi ng mga tao na sira o kulang.</string>
     <string name="developer_website">Website</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Iba pang app na gawa ko</string>
+    <string name="developer_app_blazix">Mga video na walang ad, offline at nasa popup</string>
+    <string name="developer_app_blazbuds">Kontrolin ang iyong wireless earbuds</string>
+    <string name="developer_app_fitevo">Fitness, pagkain at workout gamit ang AI</string>
     <string name="current_version">Kasalukuyang bersyon</string>
     <string name="version_format">Bersyon: %s</string>
     <string name="update_settings">Mga setting ng update</string>
@@ -1165,7 +1169,7 @@
     <string name="romanize_languages_title">Mga wikang ira-romanize</string>
     <string name="report_problem">Mag-report ng problema</string>
     <string name="hint_report_problem">May hindi gumagana? Sabihin mo sa akin</string>
-    <string name="report_problem_body">Ilarawan ang nangyari at ipapadala ito kasama ang mga detalye sa ibaba, para wala nang magtatanong kung anong bersyon ang gamit mo.</string>
+    <string name="report_problem_body">Hindi mo kailangang magsulat ng kahit ano. Kasama sa report ang bersyon at phone mo, kung paano naka-set up ang tunog ngayon at ang mga bagong log ng app, kaya mahahanap ang problema mula rito lang. Hindi kasama ang mga link at account, at walang maipapadala hangga\'t hindi mo ito ipinapadala.</string>
     <string name="report_problem_email">Ipadala bilang email</string>
     <string name="report_problem_open">Buksan ang issue tracker</string>
     <string name="report_problem_copy">Kopyahin sa clipboard</string>
@@ -1541,4 +1545,22 @@
         <item quantity="one">%1$d pang account</item>
         <item quantity="other">%1$d pang account</item>
     </plurals>
+    <string name="report_problem_what">Ano ang problema?</string>
+    <string name="report_kind_no_sound">Walang tunog</string>
+    <string name="report_kind_wont_play">Hindi tumutugtog ang mga kanta</string>
+    <string name="report_kind_stops">Kusang humihinto o lumalaktaw</string>
+    <string name="report_kind_crash">Nagsasara o nagha-hang ang app</string>
+    <string name="report_kind_other">Iba pa</string>
+    <string name="report_problem_show">Tingnan ang lahat ng ipapadala</string>
+    <string name="report_problem_hide">Itago ang mga detalye</string>
+    <string name="report_problem_copied">Nakopya ang report. I-paste ito sa mensahe mo, wala nang ibang kailangan.</string>
+    <string name="report_problem_paste_in_issue">Nakopya ang report. I-paste ito sa kahon ng paglalarawan.</string>
+    <string name="whats_new_any_lyrics_title">Video mula sa <annotation type="accent">anumang lyrics</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Pwede na ring gawing video ang lyrics na walang timing, gaya ng karamihan sa mga kantang Nepali at Hindi. Ilipat ang bahagi hanggang tumugma ang mga salita sa pagkanta.</string>
+    <string name="whats_new_wrapped_button_title">Isang tap na lang ang <annotation type="accent">Wrapped</annotation></string>
+    <string name="whats_new_wrapped_button_desc">Binubuksan ng Wrapped button sa greeting card ang taon mo, at nagtatanong muna ngayon bago isara ang Wrapped card.</string>
+    <string name="whats_new_report_language_title">Mag-report ng problema <annotation type="accent">sa iyong wika</annotation></string>
+    <string name="whats_new_report_language_desc">Nasa 59 na wika na ang kung ano ang nagkamali at kung ano ang ipinapadala.</string>
+    <string name="whats_new_long_words_title">Kasya na sa Library ang <annotation type="accent">mahahabang salita</annotation></string>
+    <string name="whats_new_long_words_desc">Sa Russian at iba pang wikang mahahaba ang salita, umiikli ang I-import button para magkasya, at hindi na nahahati ang mga pamagat sa gitna ng salita.</string>
 </resources>

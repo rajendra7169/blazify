@@ -327,6 +327,10 @@
     <string name="developer_bio">Blazify pravim sam, javno. Počelo je zato što sam želeo muzički plejer koji izgleda onako kako mislim da treba, a ljudi su me stalno pitali za kopiju. Šta ulazi u svaku verziju uglavnom zavisi od toga šta mi ljudi kažu da ne radi ili nedostaje.</string>
     <string name="developer_website">Veb-sajt</string>
     <string name="developer_github">GitHub</string>
+    <string name="developer_more_apps">Još mojih aplikacija</string>
+    <string name="developer_app_blazix">Video bez reklama, oflajn i u malom prozoru</string>
+    <string name="developer_app_blazbuds">Upravljaj bežičnim slušalicama</string>
+    <string name="developer_app_fitevo">Fitnes, ishrana i treninzi uz AI</string>
     <string name="current_version">Trenutna verzija</string>
     <string name="version_format">Verzija: %s</string>
     <string name="update_settings">Podešavanja ažuriranja</string>
@@ -1175,7 +1179,7 @@
     <string name="romanize_languages_title">Jezici za latinizaciju</string>
     <string name="report_problem">Prijavi problem</string>
     <string name="hint_report_problem">Nešto ne radi? Reci mi</string>
-    <string name="report_problem_body">Opiši šta se desilo i biće poslato uz detalje ispod, tako da niko ne mora da te pita koju verziju koristiš.</string>
+    <string name="report_problem_body">Ne moraš ništa da pišeš. Izveštaj sadrži tvoju verziju i telefon, trenutna podešavanja zvuka i nedavni log aplikacije, tako da se problem može pronaći samo iz njega. Linkovi i nalozi se izostavljaju, a ništa se ne šalje dok ga ti ne pošalješ.</string>
     <string name="report_problem_email">Pošalji kao imejl</string>
     <string name="report_problem_open">Otvori listu prijavljenih problema</string>
     <string name="report_problem_copy">Kopiraj u međuspremnik</string>
@@ -1553,4 +1557,22 @@
         <item quantity="few">Još %1$d naloga</item>
         <item quantity="other">Još %1$d naloga</item>
     </plurals>
+    <string name="report_problem_what">Šta nije u redu?</string>
+    <string name="report_kind_no_sound">Nema zvuka</string>
+    <string name="report_kind_wont_play">Pesme se ne puštaju</string>
+    <string name="report_kind_stops">Samo staje ili preskače</string>
+    <string name="report_kind_crash">Aplikacija se zatvara ili zamrzava</string>
+    <string name="report_kind_other">Nešto drugo</string>
+    <string name="report_problem_show">Pogledaj sve što se šalje</string>
+    <string name="report_problem_hide">Sakrij detalje</string>
+    <string name="report_problem_copied">Izveštaj je kopiran. Nalepi ga u svoju poruku, ništa drugo nije potrebno.</string>
+    <string name="report_problem_paste_in_issue">Izveštaj je kopiran. Nalepi ga u polje za opis.</string>
+    <string name="whats_new_any_lyrics_title">Video od <annotation type="accent">bilo kog teksta</annotation></string>
+    <string name="whats_new_any_lyrics_desc">Tekstovi bez tajminga, kao kod većine nepalskih i hindi pesama, takođe mogu postati video. Pomeraj deo dok se reči ne poklope sa pevanjem.</string>
+    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> je na jedan dodir</string>
+    <string name="whats_new_wrapped_button_desc">Dugme Wrapped na kartici sa pozdravom otvara tvoju godinu, a zatvaranje kartice Wrapped sada prvo traži potvrdu.</string>
+    <string name="whats_new_report_language_title">Prijavi problem <annotation type="accent">na svom jeziku</annotation></string>
+    <string name="whats_new_report_language_desc">Šta nije u redu i šta se šalje sada je na 59 jezika.</string>
+    <string name="whats_new_long_words_title">Biblioteka prima <annotation type="accent">duge reči</annotation></string>
+    <string name="whats_new_long_words_desc">Na ruskom i drugim jezicima sa dugim rečima, dugme Uvezi se skraćuje da stane, a naslovi se više ne lome usred reči.</string>
 </resources>

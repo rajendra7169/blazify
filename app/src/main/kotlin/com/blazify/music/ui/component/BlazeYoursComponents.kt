@@ -9,6 +9,11 @@
 
 package com.blazify.music.ui.component
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -337,15 +342,30 @@ fun BlazePlaylistCard(
                 .fillMaxSize()
                 .padding(16.dp),
         ) {
-            Text(
-                text = title,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = Color.White,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth(0.66f),
-            )
+            // The title keeps to the left two thirds so the artwork shows. A single long word
+            // ("Кэшированные", "Heruntergeladen") would break in the middle there, so the size
+            // steps down until every word fits whole, and only past 11 sp takes the full width.
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val measurer = rememberTextMeasurer()
+                val room = (constraints.maxWidth * 0.66f).toInt()
+                val baseStyle = LocalTextStyle.current
+                val fitting = remember(title, room, baseStyle) {
+                    val words = title.split(' ', '\n').filter { it.isNotEmpty() }
+                    listOf(14, 13, 12, 11).firstOrNull { size ->
+                        val style = baseStyle.merge(TextStyle(fontSize = size.sp, fontWeight = FontWeight.SemiBold))
+                        words.all { measurer.measure(it, style, maxLines = 1).size.width <= room }
+                    }
+                }
+                Text(
+                    text = title,
+                    fontSize = (fitting ?: 11).sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(if (fitting != null) 0.66f else 1f),
+                )
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 text = subtitle,
