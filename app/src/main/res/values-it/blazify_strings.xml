@@ -1169,7 +1169,7 @@
     <string name="romanize_languages_title">Lingue da romanizzare</string>
     <string name="report_problem">Segnala un problema</string>
     <string name="hint_report_problem">Qualcosa non funziona? Raccontamelo</string>
-    <string name="report_problem_body">Descrivi cosa è successo e verrà inviato con i dettagli qui sotto, così nessuno dovrà chiederti quale versione usi.</string>
+    <string name="report_problem_body">Non devi scrivere nulla. La segnalazione contiene la tua versione e il modello del telefono, come è impostato l\'audio in questo momento e il log recente dell\'app, così il problema si può trovare solo da questa. Link e account vengono esclusi, e non viene inviato nulla finché non lo invii tu.</string>
     <string name="report_problem_email">Invialo via email</string>
     <string name="report_problem_open">Apri il tracker dei problemi</string>
     <string name="report_problem_copy">Copialo negli appunti</string>
@@ -1548,4 +1548,14 @@
     <string name="wrapped_msg_20_reveal">Hai fatto fare gli straordinari ai nostri server per **%d minuti**.</string>
     <string name="wrapped_msg_fallback_tease">Sembra che abbiamo perso il conto!</string>
     <string name="wrapped_msg_fallback_reveal">Ma di sicuro hai ascoltato **%d minuti** di musica.</string>
+    <string name="report_problem_what">Qual è il problema?</string>
+    <string name="report_kind_no_sound">Nessun audio</string>
+    <string name="report_kind_wont_play">I brani non partono</string>
+    <string name="report_kind_stops">Si ferma o salta da solo</string>
+    <string name="report_kind_crash">L\'app si chiude o si blocca</string>
+    <string name="report_kind_other">Altro</string>
+    <string name="report_problem_show">Vedi tutto ciò che viene inviato</string>
+    <string name="report_problem_hide">Nascondi i dettagli</string>
+    <string name="report_problem_copied">Segnalazione copiata. Incollala nel tuo messaggio, non serve altro.</string>
+    <string name="report_problem_paste_in_issue">Segnalazione copiata. Incollala nella casella della descrizione.</string>
 </resources>

@@ -83,4 +83,20 @@
     <string name="import_playlist_other">වෙනත් ඇප්</string>
     <string name="import_playlist_other_where">එම ඇප් එකෙන් (හෝ TuneMyMusic වැනි අඩවියකින්) ප්ලේලිස්ට් එක CSV ගොනුවක් ලෙස අපනයනය කර, ඉන්පසු සැකසීම් › උපස්ථ සහ ප්‍රතිසාධනය › CSV ප්ලේලිස්ට් එකක් ආයාත කරන්න භාවිත කරන්න.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music සහ වෙනත්: ප්ලේලිස්ට් එක CSV ගොනුවක් ලෙස අපනයනය කර මෙතැනින් තෝරන්න</string>
+    <string name="report_problem">ගැටලුවක් වාර්තා කරන්න</string>
+    <string name="hint_report_problem">මොකක් හරි වැඩ කරන්නේ නැද්ද? මට කියන්න</string>
+    <string name="report_problem_body">ඔබට කිසිවක් ලියන්න අවශ්‍ය නැහැ. වාර්තාවේ ඔබේ සංස්කරණය සහ ෆෝන් එක, දැන් ශබ්දය සකසා ඇති ආකාරය සහ ඇප් එකේ මෑත ලොග් එක තියෙනවා, ඒ නිසා ඒකෙන් විතරක්ම ගැටලුව සොයාගන්න පුළුවන්. ලින්ක් සහ ගිණුම් ඇතුළත් කරන්නේ නැහැ, ඔබ යවන්නේ නැත්නම් කිසිවක් යවන්නේ නැහැ.</string>
+    <string name="report_problem_what">මොකක්ද වැරැද්ද?</string>
+    <string name="report_kind_no_sound">ශබ්දය නැහැ</string>
+    <string name="report_kind_wont_play">ගීත වාදනය වෙන්නේ නැහැ</string>
+    <string name="report_kind_stops">තනියම නවතිනවා හෝ ස්කිප් වෙනවා</string>
+    <string name="report_kind_crash">ඇප් එක වැසෙනවා හෝ හිර වෙනවා</string>
+    <string name="report_kind_other">වෙනත් දෙයක්</string>
+    <string name="report_problem_show">යවන සියල්ල බලන්න</string>
+    <string name="report_problem_hide">විස්තර සඟවන්න</string>
+    <string name="report_problem_copied">වාර්තාව කොපි කළා. ඔබේ පණිවිඩයේ පේස්ට් කරන්න, වෙන කිසිවක් අවශ්‍ය නැහැ.</string>
+    <string name="report_problem_paste_in_issue">වාර්තාව කොපි කළා. එය විස්තර (description) කොටුවේ පේස්ට් කරන්න.</string>
+    <string name="report_problem_email">ඊමේල් එකක් ලෙස යවන්න</string>
+    <string name="report_problem_open">ගැටලු ට්‍රැකර් එක විවෘත කරන්න</string>
+    <string name="report_problem_copy">ක්ලිප්බෝඩ් එකට කොපි කරන්න</string>
 </resources>

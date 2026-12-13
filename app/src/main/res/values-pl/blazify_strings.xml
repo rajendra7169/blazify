@@ -1175,7 +1175,7 @@
     <string name="romanize_languages_title">Języki do romanizacji</string>
     <string name="report_problem">Zgłoś problem</string>
     <string name="hint_report_problem">Coś nie działa? Daj mi znać</string>
-    <string name="report_problem_body">Opisz, co się stało, a zostanie to wysłane razem z poniższymi szczegółami, więc nikt nie będzie musiał pytać, jakiej wersji używasz.</string>
+    <string name="report_problem_body">Nie musisz nic pisać. Raport zawiera Twoją wersję i telefon, obecne ustawienia dźwięku oraz ostatnie logi aplikacji, więc sam wystarczy, by znaleźć problem. Linki i konta są pomijane, a nic nie zostanie wysłane, dopóki sam tego nie wyślesz.</string>
     <string name="report_problem_email">Wyślij e-mailem</string>
     <string name="report_problem_open">Otwórz listę zgłoszeń</string>
     <string name="report_problem_copy">Skopiuj do schowka</string>
@@ -1565,4 +1565,14 @@
     <string name="wrapped_msg_20_reveal">Nasze serwery harowały po godzinach przez **%d min**.</string>
     <string name="wrapped_msg_fallback_tease">Chyba zgubiliśmy rachubę!</string>
     <string name="wrapped_msg_fallback_reveal">Ale muzyki na pewno było **%d min**.</string>
+    <string name="report_problem_what">Co jest nie tak?</string>
+    <string name="report_kind_no_sound">Brak dźwięku</string>
+    <string name="report_kind_wont_play">Utwory się nie odtwarzają</string>
+    <string name="report_kind_stops">Muzyka sama się zatrzymuje lub przeskakuje</string>
+    <string name="report_kind_crash">Aplikacja się zamyka lub zawiesza</string>
+    <string name="report_kind_other">Coś innego</string>
+    <string name="report_problem_show">Pokaż wszystko, co zostanie wysłane</string>
+    <string name="report_problem_hide">Ukryj szczegóły</string>
+    <string name="report_problem_copied">Raport skopiowany. Wklej go do wiadomości, nic więcej nie trzeba.</string>
+    <string name="report_problem_paste_in_issue">Raport skopiowany. Wklej go w pole opisu.</string>
 </resources>

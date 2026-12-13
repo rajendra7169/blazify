@@ -1151,7 +1151,7 @@
     <string name="romanize_languages_title">ภาษาที่จะถอดเสียง</string>
     <string name="report_problem">รายงานปัญหา</string>
     <string name="hint_report_problem">มีอะไรใช้งานไม่ได้? บอกผมได้เลย</string>
-    <string name="report_problem_body">อธิบายสิ่งที่เกิดขึ้น แล้วข้อความจะถูกส่งไปพร้อมรายละเอียดด้านล่าง จะได้ไม่ต้องมีใครถามว่าคุณใช้เวอร์ชันไหน</string>
+    <string name="report_problem_body">คุณไม่ต้องเขียนอะไรเลย รายงานมีเวอร์ชันและโทรศัพท์ของคุณ การตั้งค่าเสียงตอนนี้ และบันทึกล่าสุดของแอป จึงหาปัญหาเจอได้จากรายงานนี้อย่างเดียว ลิงก์และบัญชีจะไม่ถูกใส่ไว้ และจะไม่มีอะไรถูกส่งออกไปจนกว่าคุณจะส่งเอง</string>
     <string name="report_problem_email">ส่งทางอีเมล</string>
     <string name="report_problem_open">เปิดระบบติดตามปัญหา</string>
     <string name="report_problem_copy">คัดลอกไปยังคลิปบอร์ด</string>
@@ -1529,4 +1529,14 @@
     <string name="wrapped_msg_20_reveal">คุณทำให้เซิร์ฟเวอร์ทำงานล่วงเวลาไป **%d นาที**</string>
     <string name="wrapped_msg_fallback_tease">ดูเหมือนเรานับไม่ไหวแล้ว!</string>
     <string name="wrapped_msg_fallback_reveal">แต่คุณฟังเพลงไปแล้ว **%d นาที** แน่นอน</string>
+    <string name="report_problem_what">มีปัญหาอะไร?</string>
+    <string name="report_kind_no_sound">ไม่มีเสียง</string>
+    <string name="report_kind_wont_play">เพลงไม่เล่น</string>
+    <string name="report_kind_stops">หยุดหรือข้ามเพลงเอง</string>
+    <string name="report_kind_crash">แอปปิดเองหรือค้าง</string>
+    <string name="report_kind_other">ปัญหาอื่นๆ</string>
+    <string name="report_problem_show">ดูทุกอย่างที่จะถูกส่ง</string>
+    <string name="report_problem_hide">ซ่อนรายละเอียด</string>
+    <string name="report_problem_copied">คัดลอกรายงานแล้ว วางลงในข้อความของคุณได้เลย ไม่ต้องใส่อะไรเพิ่ม</string>
+    <string name="report_problem_paste_in_issue">คัดลอกรายงานแล้ว วางลงในช่องคำอธิบาย</string>
 </resources>

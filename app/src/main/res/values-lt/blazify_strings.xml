@@ -1189,7 +1189,7 @@
     <string name="romanize_languages_title">Romanizuojamos kalbos</string>
     <string name="report_problem">Pranešti apie problemą</string>
     <string name="hint_report_problem">Kažkas neveikia? Papasakokite man</string>
-    <string name="report_problem_body">Aprašykite, kas nutiko, ir tai bus išsiųsta kartu su toliau pateikta informacija, kad niekam nereikėtų klausti, kokią versiją naudojate.</string>
+    <string name="report_problem_body">Jums nieko nereikia rašyti. Ataskaitoje yra jūsų versija ir telefonas, dabartiniai garso nustatymai ir naujausias programėlės žurnalas, todėl problemą galima rasti vien iš jos. Nuorodos ir paskyros neįtraukiamos, ir niekas nesiunčiama, kol patys to neišsiųsite.</string>
     <string name="report_problem_email">Siųsti el. paštu</string>
     <string name="report_problem_open">Atidaryti problemų sekimo sistemą</string>
     <string name="report_problem_copy">Kopijuoti į iškarpinę</string>
@@ -1565,4 +1565,14 @@
         <item quantity="many">Dar %1$d paskyros</item>
         <item quantity="other">Dar %1$d paskyrų</item>
     </plurals>
+    <string name="report_problem_what">Kas negerai?</string>
+    <string name="report_kind_no_sound">Nėra garso</string>
+    <string name="report_kind_wont_play">Dainos negroja</string>
+    <string name="report_kind_stops">Savaime sustoja arba praleidžia</string>
+    <string name="report_kind_crash">Programėlė užsidaro arba užstringa</string>
+    <string name="report_kind_other">Kažkas kita</string>
+    <string name="report_problem_show">Rodyti viską, kas siunčiama</string>
+    <string name="report_problem_hide">Slėpti informaciją</string>
+    <string name="report_problem_copied">Ataskaita nukopijuota. Įklijuokite ją į savo žinutę, daugiau nieko nereikia.</string>
+    <string name="report_problem_paste_in_issue">Ataskaita nukopijuota. Įklijuokite ją į aprašymo laukelį.</string>
 </resources>

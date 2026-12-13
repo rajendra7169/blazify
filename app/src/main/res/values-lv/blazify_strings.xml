@@ -24,4 +24,20 @@
     <string name="import_playlist_other">Citas lietotnes</string>
     <string name="import_playlist_other_where">Eksportējiet sarakstu kā CSV failu no tās lietotnes (vai ar vietni, piemēram, TuneMyMusic), pēc tam izmantojiet Iestatījumi › Dublēšana un atjaunošana › Importēt CSV atskaņošanas sarakstu.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music un citas: eksportējiet sarakstu kā CSV failu un izvēlieties to šeit</string>
+    <string name="report_problem">Ziņot par problēmu</string>
+    <string name="hint_report_problem">Kaut kas nedarbojas? Pastāstiet man par to</string>
+    <string name="report_problem_body">Jums nekas nav jāraksta. Ziņojumā ir jūsu versija un tālrunis, pašreizējie skaņas iestatījumi un lietotnes nesenais žurnāls, tāpēc problēmu var atrast tikai pēc tā. Saites un konti netiek iekļauti, un nekas netiek nosūtīts, ja vien jūs to nenosūtāt.</string>
+    <string name="report_problem_what">Kas nav kārtībā?</string>
+    <string name="report_kind_no_sound">Nav skaņas</string>
+    <string name="report_kind_wont_play">Dziesmas netiek atskaņotas</string>
+    <string name="report_kind_stops">Pati apstājas vai izlaiž</string>
+    <string name="report_kind_crash">Lietotne aizveras vai sastingst</string>
+    <string name="report_kind_other">Kaut kas cits</string>
+    <string name="report_problem_show">Skatīt visu, kas tiek nosūtīts</string>
+    <string name="report_problem_hide">Paslēpt detaļas</string>
+    <string name="report_problem_copied">Ziņojums nokopēts. Ielīmējiet to savā ziņā, nekas cits nav vajadzīgs.</string>
+    <string name="report_problem_paste_in_issue">Ziņojums nokopēts. Ielīmējiet to apraksta laukā.</string>
+    <string name="report_problem_email">Sūtīt e-pastā</string>
+    <string name="report_problem_open">Atvērt problēmu sarakstu</string>
+    <string name="report_problem_copy">Kopēt starpliktuvē</string>
 </resources>

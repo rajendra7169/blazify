@@ -1169,7 +1169,7 @@
     <string name="romanize_languages_title">రోమనైజ్ చేయాల్సిన భాషలు</string>
     <string name="report_problem">సమస్యను నివేదించండి</string>
     <string name="hint_report_problem">ఏదైనా పనిచేయడం లేదా? నాకు చెప్పండి</string>
-    <string name="report_problem_body">ఏమి జరిగిందో వివరించండి, అది కింది వివరాలతో కలిపి పంపబడుతుంది, కాబట్టి మీరు ఏ వెర్షన్‌లో ఉన్నారో ఎవరూ అడగాల్సిన అవసరం ఉండదు.</string>
+    <string name="report_problem_body">మీరు ఏమీ రాయాల్సిన అవసరం లేదు. నివేదికలో మీ వెర్షన్, ఫోన్, ప్రస్తుతం సౌండ్ ఎలా సెట్ చేయబడి ఉందో, యాప్ ఇటీవలి లాగ్ ఉంటాయి, కాబట్టి దీని ద్వారానే సమస్యను కనుగొనవచ్చు. లింక్‌లు, ఖాతాలు చేర్చబడవు, మీరు పంపితే తప్ప ఏదీ పంపబడదు.</string>
     <string name="report_problem_email">ఈమెయిల్‌గా పంపండి</string>
     <string name="report_problem_open">ఇష్యూ ట్రాకర్ తెరవండి</string>
     <string name="report_problem_copy">క్లిప్‌బోర్డ్‌కు కాపీ చేయండి</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">మరో %1$d ఖాతా</item>
         <item quantity="other">మరో %1$d ఖాతాలు</item>
     </plurals>
+    <string name="report_problem_what">సమస్య ఏమిటి?</string>
+    <string name="report_kind_no_sound">సౌండ్ రావడం లేదు</string>
+    <string name="report_kind_wont_play">పాటలు ప్లే కావడం లేదు</string>
+    <string name="report_kind_stops">దానంతట అదే ఆగిపోతుంది లేదా స్కిప్ అవుతుంది</string>
+    <string name="report_kind_crash">యాప్ క్లోజ్ అవుతుంది లేదా హ్యాంగ్ అవుతుంది</string>
+    <string name="report_kind_other">ఇంకేదైనా</string>
+    <string name="report_problem_show">పంపబడే ప్రతిదీ చూడండి</string>
+    <string name="report_problem_hide">వివరాలను దాచండి</string>
+    <string name="report_problem_copied">నివేదిక కాపీ అయింది. మీ మెసేజ్‌లో పేస్ట్ చేయండి, ఇంకేమీ అవసరం లేదు.</string>
+    <string name="report_problem_paste_in_issue">నివేదిక కాపీ అయింది. దాన్ని డిస్క్రిప్షన్ బాక్స్‌లో పేస్ట్ చేయండి.</string>
 </resources>

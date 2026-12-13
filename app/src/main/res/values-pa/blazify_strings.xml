@@ -1160,7 +1160,7 @@
     <string name="romanize_languages_title">ਰੋਮਨ ਵਿੱਚ ਬਦਲਣ ਵਾਲੀਆਂ ਭਾਸ਼ਾਵਾਂ</string>
     <string name="report_problem">ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ</string>
     <string name="hint_report_problem">ਕੁਝ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ? ਮੈਨੂੰ ਦੱਸੋ</string>
-    <string name="report_problem_body">ਦੱਸੋ ਕਿ ਕੀ ਹੋਇਆ ਅਤੇ ਇਹ ਹੇਠਲੇ ਵੇਰਵਿਆਂ ਨਾਲ ਭੇਜਿਆ ਜਾਵੇਗਾ, ਤਾਂ ਜੋ ਕਿਸੇ ਨੂੰ ਤੁਹਾਥੋਂ ਪੁੱਛਣਾ ਨਾ ਪਵੇ ਕਿ ਤੁਸੀਂ ਕਿਹੜੇ ਸੰਸਕਰਣ ’ਤੇ ਹੋ।</string>
+    <string name="report_problem_body">ਤੁਹਾਨੂੰ ਕੁਝ ਵੀ ਲਿਖਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਰਿਪੋਰਟ ਵਿੱਚ ਤੁਹਾਡਾ ਸੰਸਕਰਣ ਅਤੇ ਫ਼ੋਨ, ਇਸ ਵੇਲੇ ਸਾਊਂਡ ਕਿਵੇਂ ਸੈੱਟ ਹੈ ਅਤੇ ਐਪ ਦਾ ਹਾਲੀਆ ਲੌਗ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਜੋ ਸਿਰਫ਼ ਇਸੇ ਤੋਂ ਸਮੱਸਿਆ ਲੱਭੀ ਜਾ ਸਕੇ। ਲਿੰਕ ਅਤੇ ਖਾਤੇ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ, ਅਤੇ ਜਦ ਤੱਕ ਤੁਸੀਂ ਨਾ ਭੇਜੋ, ਕੁਝ ਵੀ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
     <string name="report_problem_email">ਈਮੇਲ ਵਜੋਂ ਭੇਜੋ</string>
     <string name="report_problem_open">ਸਮੱਸਿਆ ਟ੍ਰੈਕਰ ਖੋਲ੍ਹੋ</string>
     <string name="report_problem_copy">ਕਲਿੱਪਬੋਰਡ ’ਤੇ ਕਾਪੀ ਕਰੋ</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">%1$d ਹੋਰ ਖਾਤਾ</item>
         <item quantity="other">%1$d ਹੋਰ ਖਾਤੇ</item>
     </plurals>
+    <string name="report_problem_what">ਕੀ ਗੜਬੜ ਹੈ?</string>
+    <string name="report_kind_no_sound">ਆਵਾਜ਼ ਨਹੀਂ ਆ ਰਹੀ</string>
+    <string name="report_kind_wont_play">ਗੀਤ ਨਹੀਂ ਚੱਲ ਰਹੇ</string>
+    <string name="report_kind_stops">ਆਪਣੇ ਆਪ ਰੁਕ ਜਾਂਦਾ ਹੈ ਜਾਂ ਸਕਿੱਪ ਹੋ ਜਾਂਦਾ ਹੈ</string>
+    <string name="report_kind_crash">ਐਪ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ ਜਾਂ ਅਟਕ ਜਾਂਦੀ ਹੈ</string>
+    <string name="report_kind_other">ਕੁਝ ਹੋਰ</string>
+    <string name="report_problem_show">ਜੋ ਕੁਝ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਉਹ ਸਭ ਵੇਖੋ</string>
+    <string name="report_problem_hide">ਵੇਰਵੇ ਲੁਕਾਓ</string>
+    <string name="report_problem_copied">ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ। ਇਸਨੂੰ ਆਪਣੇ ਸੁਨੇਹੇ ਵਿੱਚ ਪੇਸਟ ਕਰੋ, ਹੋਰ ਕੁਝ ਨਹੀਂ ਚਾਹੀਦਾ।</string>
+    <string name="report_problem_paste_in_issue">ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ। ਇਸਨੂੰ ਡਿਸਕ੍ਰਿਪਸ਼ਨ ਬਾਕਸ ਵਿੱਚ ਪੇਸਟ ਕਰੋ।</string>
 </resources>

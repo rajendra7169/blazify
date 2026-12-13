@@ -1181,7 +1181,7 @@
     <string name="romanize_languages_title">Езици за романизиране</string>
     <string name="report_problem">Съобщи за проблем</string>
     <string name="hint_report_problem">Нещо не работи? Разкажете ми</string>
-    <string name="report_problem_body">Опишете какво се случи и описанието ще бъде изпратено с данните по-долу, така че никой няма да трябва да ви пита коя версия използвате.</string>
+    <string name="report_problem_body">Не е нужно да пишете нищо. Докладът съдържа вашата версия и телефон, текущите настройки на звука и последния журнал на приложението, така че проблемът може да бъде открит само от него. Връзките и профилите не се включват и нищо не се изпраща, докато сами не го изпратите.</string>
     <string name="report_problem_email">Изпрати като имейл</string>
     <string name="report_problem_open">Отвори системата за проблеми</string>
     <string name="report_problem_copy">Копирай в клипборда</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">Още %1$d акаунт</item>
         <item quantity="other">Още %1$d акаунта</item>
     </plurals>
+    <string name="report_problem_what">Какъв е проблемът?</string>
+    <string name="report_kind_no_sound">Няма звук</string>
+    <string name="report_kind_wont_play">Песните не се пускат</string>
+    <string name="report_kind_stops">Музиката спира или прескача сама</string>
+    <string name="report_kind_crash">Приложението се затваря или забива</string>
+    <string name="report_kind_other">Нещо друго</string>
+    <string name="report_problem_show">Виж всичко, което се изпраща</string>
+    <string name="report_problem_hide">Скрий подробностите</string>
+    <string name="report_problem_copied">Докладът е копиран. Поставете го в съобщението си, нищо друго не е нужно.</string>
+    <string name="report_problem_paste_in_issue">Докладът е копиран. Поставете го в полето за описание.</string>
 </resources>

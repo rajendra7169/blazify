@@ -1060,7 +1060,7 @@
     <string name="romanize_languages_title">Latin harflerine çevrilecek diller</string>
     <string name="report_problem">Sorun bildir</string>
     <string name="hint_report_problem">Bir şey çalışmıyor mu? Bana anlatın</string>
-    <string name="report_problem_body">Ne olduğunu anlatın; aşağıdaki ayrıntılarla birlikte gönderilecek, böylece kimsenin hangi sürümü kullandığınızı sormasına gerek kalmaz.</string>
+    <string name="report_problem_body">Hiçbir şey yazmanıza gerek yok. Rapor, sürümünüzü ve telefonunuzu, sesin şu anki ayarlarını ve uygulamanın son kayıtlarını içerir; böylece sorun yalnızca bundan bulunabilir. Bağlantılar ve hesaplar dahil edilmez ve siz göndermedikçe hiçbir şey gönderilmez.</string>
     <string name="report_problem_email">E-posta olarak gönder</string>
     <string name="report_problem_open">Sorun takipçisini aç</string>
     <string name="report_problem_copy">Panoya kopyala</string>
@@ -1541,4 +1541,14 @@
     <string name="wrapped_msg_20_reveal">Sunucularımız senin için **%d dakika** fazla mesai yaptı.</string>
     <string name="wrapped_msg_fallback_tease">Galiba saymayı şaşırdık!</string>
     <string name="wrapped_msg_fallback_reveal">Ama kesinlikle **%d dakika** müzik dinledin.</string>
+    <string name="report_problem_what">Sorun ne?</string>
+    <string name="report_kind_no_sound">Ses yok</string>
+    <string name="report_kind_wont_play">Şarkılar çalmıyor</string>
+    <string name="report_kind_stops">Kendi kendine duruyor veya atlıyor</string>
+    <string name="report_kind_crash">Uygulama kapanıyor veya donuyor</string>
+    <string name="report_kind_other">Başka bir şey</string>
+    <string name="report_problem_show">Gönderilen her şeyi gör</string>
+    <string name="report_problem_hide">Ayrıntıları gizle</string>
+    <string name="report_problem_copied">Rapor kopyalandı. Mesajınıza yapıştırın, başka bir şey gerekmez.</string>
+    <string name="report_problem_paste_in_issue">Rapor kopyalandı. Açıklama kutusuna yapıştırın.</string>
 </resources>

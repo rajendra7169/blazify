@@ -1165,7 +1165,7 @@
     <string name="romanize_languages_title">ரோமனாக்க வேண்டிய மொழிகள்</string>
     <string name="report_problem">சிக்கலைப் புகாரளி</string>
     <string name="hint_report_problem">ஏதாவது வேலை செய்யவில்லையா? என்னிடம் சொல்லுங்கள்</string>
-    <string name="report_problem_body">என்ன நடந்தது என்று விவரியுங்கள், அது கீழே உள்ள விவரங்களுடன் அனுப்பப்படும், எனவே நீங்கள் எந்தப் பதிப்பில் உள்ளீர்கள் என்று யாரும் கேட்க வேண்டியதில்லை.</string>
+    <string name="report_problem_body">நீங்கள் எதுவும் எழுத வேண்டியதில்லை. அறிக்கையில் உங்கள் பதிப்பு, ஃபோன், இப்போது ஒலி எப்படி அமைக்கப்பட்டுள்ளது, ஆப்பின் சமீபத்திய பதிவு ஆகியவை இருக்கும், எனவே இதை வைத்தே சிக்கலைக் கண்டறிய முடியும். இணைப்புகளும் கணக்குகளும் சேர்க்கப்படாது, நீங்கள் அனுப்பாத வரை எதுவும் அனுப்பப்படாது.</string>
     <string name="report_problem_email">மின்னஞ்சலாக அனுப்பு</string>
     <string name="report_problem_open">சிக்கல் டிராக்கரைத் திற</string>
     <string name="report_problem_copy">கிளிப்போர்டுக்கு நகலெடு</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">மேலும் %1$d கணக்கு</item>
         <item quantity="other">மேலும் %1$d கணக்குகள்</item>
     </plurals>
+    <string name="report_problem_what">என்ன சிக்கல்?</string>
+    <string name="report_kind_no_sound">ஒலி வரவில்லை</string>
+    <string name="report_kind_wont_play">பாடல்கள் இயங்கவில்லை</string>
+    <string name="report_kind_stops">தானாகவே நின்றுவிடுகிறது அல்லது ஸ்கிப் ஆகிறது</string>
+    <string name="report_kind_crash">ஆப் மூடிவிடுகிறது அல்லது ஹேங் ஆகிறது</string>
+    <string name="report_kind_other">வேறு ஏதாவது</string>
+    <string name="report_problem_show">அனுப்பப்படும் அனைத்தையும் பார்</string>
+    <string name="report_problem_hide">விவரங்களை மறை</string>
+    <string name="report_problem_copied">அறிக்கை நகலெடுக்கப்பட்டது. உங்கள் செய்தியில் ஒட்டுங்கள், வேறு எதுவும் தேவையில்லை.</string>
+    <string name="report_problem_paste_in_issue">அறிக்கை நகலெடுக்கப்பட்டது. அதை விளக்கப் பெட்டியில் (Description) ஒட்டுங்கள்.</string>
 </resources>

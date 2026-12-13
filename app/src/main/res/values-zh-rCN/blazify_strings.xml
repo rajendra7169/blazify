@@ -1053,7 +1053,7 @@
     <string name="romanize_languages_title">要转写为罗马字的语言</string>
     <string name="report_problem">报告问题</string>
     <string name="hint_report_problem">有什么不正常？告诉我</string>
-    <string name="report_problem_body">描述发生了什么，它会连同下面的详情一起发送，这样就没人需要再问你用的是哪个版本。</string>
+    <string name="report_problem_body">你不需要写任何内容。报告包含你的版本和手机信息、当前的声音设置以及应用最近的日志，仅凭它就能找到问题。链接和账号不会包含在内，只有你亲自发送，才会发出任何内容。</string>
     <string name="report_problem_email">通过电子邮件发送</string>
     <string name="report_problem_open">打开问题追踪页</string>
     <string name="report_problem_copy">复制到剪贴板</string>
@@ -1529,4 +1529,14 @@
     <string name="wrapped_msg_20_reveal">您让服务器加班了 **%d 分钟**。</string>
     <string name="wrapped_msg_fallback_tease">我们好像数不过来了！</string>
     <string name="wrapped_msg_fallback_reveal">但您确实听了 **%d 分钟**的音乐。</string>
+    <string name="report_problem_what">出了什么问题？</string>
+    <string name="report_kind_no_sound">没有声音</string>
+    <string name="report_kind_wont_play">歌曲无法播放</string>
+    <string name="report_kind_stops">自动停止或跳过</string>
+    <string name="report_kind_crash">应用闪退或卡住</string>
+    <string name="report_kind_other">其他问题</string>
+    <string name="report_problem_show">查看将发送的全部内容</string>
+    <string name="report_problem_hide">隐藏详情</string>
+    <string name="report_problem_copied">报告已复制。粘贴到你的消息里就行，不需要别的。</string>
+    <string name="report_problem_paste_in_issue">报告已复制。请粘贴到描述框中。</string>
 </resources>

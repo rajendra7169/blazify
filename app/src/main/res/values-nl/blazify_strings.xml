@@ -1159,7 +1159,7 @@
     <string name="romanize_languages_title">Talen om te romaniseren</string>
     <string name="report_problem">Probleem melden</string>
     <string name="hint_report_problem">Werkt er iets niet? Laat het me weten</string>
-    <string name="report_problem_body">Beschrijf wat er gebeurde en het wordt verstuurd met de details hieronder, zodat niemand hoeft te vragen welke versie je hebt.</string>
+    <string name="report_problem_body">Je hoeft niets te schrijven. Het rapport bevat je versie en telefoonmodel, hoe het geluid nu is ingesteld en het recente logboek van de app, zodat het probleem alleen daarmee gevonden kan worden. Links en accounts worden weggelaten, en er wordt niets verstuurd tenzij jij het verstuurt.</string>
     <string name="report_problem_email">Versturen als e-mail</string>
     <string name="report_problem_open">Issuetracker openen</string>
     <string name="report_problem_copy">Kopiëren naar klembord</string>
@@ -1541,4 +1541,14 @@
     <string name="wrapped_msg_20_reveal">Je liet onze servers **%d minuten** lang overuren draaien.</string>
     <string name="wrapped_msg_fallback_tease">Het lijkt erop dat we de tel kwijt zijn!</string>
     <string name="wrapped_msg_fallback_reveal">Maar je luisterde zeker **%d minuten** naar muziek.</string>
+    <string name="report_problem_what">Wat is er mis?</string>
+    <string name="report_kind_no_sound">Geen geluid</string>
+    <string name="report_kind_wont_play">Nummers spelen niet af</string>
+    <string name="report_kind_stops">Stopt of slaat vanzelf over</string>
+    <string name="report_kind_crash">App sluit af of loopt vast</string>
+    <string name="report_kind_other">Iets anders</string>
+    <string name="report_problem_show">Bekijk alles wat wordt verstuurd</string>
+    <string name="report_problem_hide">Details verbergen</string>
+    <string name="report_problem_copied">Rapport gekopieerd. Plak het in je bericht, meer is niet nodig.</string>
+    <string name="report_problem_paste_in_issue">Rapport gekopieerd. Plak het in het beschrijvingsveld.</string>
 </resources>

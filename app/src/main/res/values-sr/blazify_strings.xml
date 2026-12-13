@@ -1160,7 +1160,7 @@
     <string name="romanize_languages_title">Језици за латинизацију</string>
     <string name="report_problem">Пријави проблем</string>
     <string name="hint_report_problem">Нешто не ради? Реци ми</string>
-    <string name="report_problem_body">Опиши шта се десило и биће послато уз детаље испод, тако да нико не мора да те пита коју верзију користиш.</string>
+    <string name="report_problem_body">Не мораш ништа да пишеш. Извештај садржи твоју верзију и телефон, тренутна подешавања звука и недавни лог апликације, тако да се проблем може пронаћи само из њега. Линкови и налози се изостављају, а ништа се не шаље док га ти не пошаљеш.</string>
     <string name="report_problem_email">Пошаљи као имејл</string>
     <string name="report_problem_open">Отвори листу пријављених проблема</string>
     <string name="report_problem_copy">Копирај у међуспремник</string>
@@ -1553,4 +1553,14 @@
         <item quantity="few">Још %1$d налога</item>
         <item quantity="other">Још %1$d налога</item>
     </plurals>
+    <string name="report_problem_what">Шта није у реду?</string>
+    <string name="report_kind_no_sound">Нема звука</string>
+    <string name="report_kind_wont_play">Песме се не пуштају</string>
+    <string name="report_kind_stops">Само стаје или прескаче</string>
+    <string name="report_kind_crash">Апликација се затвара или замрзава</string>
+    <string name="report_kind_other">Нешто друго</string>
+    <string name="report_problem_show">Погледај све што се шаље</string>
+    <string name="report_problem_hide">Сакриј детаље</string>
+    <string name="report_problem_copied">Извештај је копиран. Налепи га у своју поруку, ништа друго није потребно.</string>
+    <string name="report_problem_paste_in_issue">Извештај је копиран. Налепи га у поље за опис.</string>
 </resources>

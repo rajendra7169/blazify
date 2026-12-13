@@ -159,4 +159,20 @@
     <string name="import_playlist_other">Muud rakendused</string>
     <string name="import_playlist_other_where">Ekspordi esitusloend sellest rakendusest CSV-failina (või mõne saidiga nagu TuneMyMusic), siis kasuta valikut Seadistused › Varukoopia ja taastamine › Impordi csv vormingus esitusloendeid.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music ja teised: ekspordi esitusloend CSV-failina ja vali see siit</string>
+    <string name="report_problem">Teata probleemist</string>
+    <string name="hint_report_problem">Midagi ei tööta? Räägi mulle sellest</string>
+    <string name="report_problem_body">Sa ei pea midagi kirjutama. Aruandes on sinu versioon ja telefon, praegused heliseaded ning rakenduse hiljutine logi, nii et probleemi saab leida ainuüksi selle põhjal. Lingid ja kontod jäetakse välja ning midagi ei saadeta, kui sa seda ise ei saada.</string>
+    <string name="report_problem_what">Mis on valesti?</string>
+    <string name="report_kind_no_sound">Heli pole</string>
+    <string name="report_kind_wont_play">Lood ei hakka mängima</string>
+    <string name="report_kind_stops">Peatub või jätab ise vahele</string>
+    <string name="report_kind_crash">Rakendus sulgub või hangub</string>
+    <string name="report_kind_other">Midagi muud</string>
+    <string name="report_problem_show">Vaata kõike, mis saadetakse</string>
+    <string name="report_problem_hide">Peida üksikasjad</string>
+    <string name="report_problem_copied">Aruanne kopeeritud. Kleebi see oma sõnumisse, muud pole vaja.</string>
+    <string name="report_problem_paste_in_issue">Aruanne kopeeritud. Kleebi see kirjelduse lahtrisse.</string>
+    <string name="report_problem_email">Saada e-kirjana</string>
+    <string name="report_problem_open">Ava probleemide loend</string>
+    <string name="report_problem_copy">Kopeeri lõikelauale</string>
 </resources>

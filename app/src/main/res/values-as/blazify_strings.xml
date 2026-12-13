@@ -68,4 +68,20 @@
     <string name="import_playlist_other">অন্য এপ</string>
     <string name="import_playlist_other_where">সেই এপৰ পৰা (বা TuneMyMusic ৰ দৰে চাইটৰ পৰা) প্লেলিষ্টটো CSV ফাইল হিচাপে এক্সপোৰ্ট কৰক, তাৰ পিছত ছেটিংছ › বেকআপ আৰু ৰিষ্ট\'ৰ › CSV প্লেলিষ্ট ইমপোৰ্ট কৰক ব্যৱহাৰ কৰক।</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music আৰু অন্যান্য: প্লেলিষ্টটো CSV ফাইল হিচাপে এক্সপোৰ্ট কৰি ইয়াত বাছক</string>
+    <string name="report_problem">সমস্যা জনাওক</string>
+    <string name="hint_report_problem">কিবা কাম কৰা নাই নেকি? মোক কওক</string>
+    <string name="report_problem_body">আপুনি একো লিখিব নালাগে। ৰিপ\'ৰ্টত আপোনাৰ ভাৰ্ছন আৰু ফোন, এতিয়া ছাউণ্ড কেনেকৈ ছেট কৰা আছে আৰু এপটোৰ শেহতীয়া লগ থাকে, সেয়েহে কেৱল ইয়াৰ পৰাই সমস্যাটো বিচাৰি উলিয়াব পাৰি। লিংক আৰু একাউণ্ট বাদ দিয়া হয়, আৰু আপুনি নপঠিয়ালে একো পঠিওৱা নহয়।</string>
+    <string name="report_problem_what">কি সমস্যা হৈছে?</string>
+    <string name="report_kind_no_sound">শব্দ অহা নাই</string>
+    <string name="report_kind_wont_play">গান বজা নাই</string>
+    <string name="report_kind_stops">নিজে নিজে ৰৈ যায় বা স্কিপ হয়</string>
+    <string name="report_kind_crash">এপ বন্ধ হৈ যায় বা হেং হয়</string>
+    <string name="report_kind_other">আন কিবা</string>
+    <string name="report_problem_show">যি যি পঠিওৱা হয় সকলো চাওক</string>
+    <string name="report_problem_hide">বিৱৰণ লুকুৱাওক</string>
+    <string name="report_problem_copied">ৰিপ\'ৰ্ট কপি কৰা হ\'ল। আপোনাৰ মেছেজত পেষ্ট কৰক, আন একো নালাগে।</string>
+    <string name="report_problem_paste_in_issue">ৰিপ\'ৰ্ট কপি কৰা হ\'ল। ইয়াক বিৱৰণৰ (description) বাকচত পেষ্ট কৰক।</string>
+    <string name="report_problem_email">ইমেইল হিচাপে পঠিয়াওক</string>
+    <string name="report_problem_open">ইছ্যু ট্ৰেকাৰ খোলক</string>
+    <string name="report_problem_copy">ক্লিপব\'ৰ্ডলৈ কপি কৰক</string>
 </resources>

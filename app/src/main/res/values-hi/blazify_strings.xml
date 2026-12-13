@@ -1060,7 +1060,7 @@
     <string name="romanize_languages_title">रोमन लिपि में बदलने वाली भाषाएँ</string>
     <string name="report_problem">समस्या बताएँ</string>
     <string name="hint_report_problem">कुछ ठीक से नहीं चल रहा? मुझे बताएँ</string>
-    <string name="report_problem_body">बताएँ कि क्या हुआ, यह नीचे दी गई जानकारी के साथ भेजा जाएगा, ताकि किसी को आपसे यह न पूछना पड़े कि आप कौन-सा वर्शन इस्तेमाल कर रहे हैं।</string>
+    <string name="report_problem_body">आपको कुछ भी लिखने की ज़रूरत नहीं है। रिपोर्ट में आपका वर्शन और फ़ोन, अभी साउंड कैसे सेट है और ऐप का हाल का लॉग होता है, ताकि सिर्फ़ इसी से समस्या का पता लगाया जा सके। लिंक और अकाउंट इसमें शामिल नहीं होते, और जब तक आप खुद न भेजें, कुछ भी नहीं भेजा जाता।</string>
     <string name="report_problem_email">ईमेल से भेजें</string>
     <string name="report_problem_open">इश्यू ट्रैकर खोलें</string>
     <string name="report_problem_copy">क्लिपबोर्ड पर कॉपी करें</string>
@@ -1541,4 +1541,14 @@
     <string name="wrapped_msg_20_reveal">आपने **%d मिनट** तक हमारे सर्वर से ओवरटाइम करवाया।</string>
     <string name="wrapped_msg_fallback_tease">लगता है हम गिनती भूल गए!</string>
     <string name="wrapped_msg_fallback_reveal">पर आपने **%d मिनट** संगीत ज़रूर सुना।</string>
+    <string name="report_problem_what">क्या गड़बड़ है?</string>
+    <string name="report_kind_no_sound">आवाज़ नहीं आ रही</string>
+    <string name="report_kind_wont_play">गाने नहीं चल रहे</string>
+    <string name="report_kind_stops">अपने आप रुक जाता है या स्किप हो जाता है</string>
+    <string name="report_kind_crash">ऐप बंद हो जाता है या अटक जाता है</string>
+    <string name="report_kind_other">कुछ और</string>
+    <string name="report_problem_show">भेजी जाने वाली पूरी जानकारी देखें</string>
+    <string name="report_problem_hide">जानकारी छिपाएँ</string>
+    <string name="report_problem_copied">रिपोर्ट कॉपी हो गई। इसे अपने मैसेज में पेस्ट करें, और कुछ नहीं चाहिए।</string>
+    <string name="report_problem_paste_in_issue">रिपोर्ट कॉपी हो गई। इसे डिस्क्रिप्शन बॉक्स में पेस्ट करें।</string>
 </resources>

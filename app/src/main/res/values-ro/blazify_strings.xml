@@ -1167,7 +1167,7 @@
     <string name="romanize_languages_title">Limbi de romanizat</string>
     <string name="report_problem">Raportează o problemă</string>
     <string name="hint_report_problem">Ceva nu funcționează? Spune-mi despre asta</string>
-    <string name="report_problem_body">Descrie ce s-a întâmplat și va fi trimis împreună cu detaliile de mai jos, ca nimeni să nu trebuiască să te întrebe ce versiune folosești.</string>
+    <string name="report_problem_body">Nu trebuie să scrii nimic. Raportul conține versiunea și telefonul tău, cum e setat sunetul acum și jurnalul recent al aplicației, așa că problema poate fi găsită doar din el. Linkurile și conturile sunt lăsate deoparte și nu se trimite nimic decât dacă îl trimiți tu.</string>
     <string name="report_problem_email">Trimite-l prin e-mail</string>
     <string name="report_problem_open">Deschide sistemul de raportare a problemelor</string>
     <string name="report_problem_copy">Copiază-l în clipboard</string>
@@ -1553,4 +1553,14 @@
     <string name="wrapped_msg_20_reveal">Ne-ai pus serverele să facă ore suplimentare timp de **%d min**.</string>
     <string name="wrapped_msg_fallback_tease">Se pare că am pierdut numărătoarea!</string>
     <string name="wrapped_msg_fallback_reveal">Dar sigur ai ascultat **%d min** de muzică.</string>
+    <string name="report_problem_what">Ce nu merge?</string>
+    <string name="report_kind_no_sound">Fără sunet</string>
+    <string name="report_kind_wont_play">Melodiile nu pornesc</string>
+    <string name="report_kind_stops">Redarea se oprește sau sare singură</string>
+    <string name="report_kind_crash">Aplicația se închide sau se blochează</string>
+    <string name="report_kind_other">Altceva</string>
+    <string name="report_problem_show">Vezi tot ce se trimite</string>
+    <string name="report_problem_hide">Ascunde detaliile</string>
+    <string name="report_problem_copied">Raport copiat. Lipește-l în mesajul tău, nu mai e nevoie de nimic altceva.</string>
+    <string name="report_problem_paste_in_issue">Raport copiat. Lipește-l în caseta de descriere.</string>
 </resources>

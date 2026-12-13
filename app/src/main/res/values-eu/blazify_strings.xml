@@ -546,4 +546,20 @@
     <string name="import_playlist_other">Beste aplikazio batzuk</string>
     <string name="import_playlist_other_where">Esportatu zerrenda CSV fitxategi gisa aplikazio horretatik (edo TuneMyMusic bezalako gune batetik), eta erabili Ezarpenak › Babeskopia eta leheneratzea › CSV zerrenda gehitu.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music eta beste batzuk: esportatu zerrenda CSV fitxategi gisa eta aukeratu hemen</string>
+    <string name="report_problem">Arazo baten berri eman</string>
+    <string name="hint_report_problem">Zerbaitek ez du funtzionatzen? Kontaidazu</string>
+    <string name="report_problem_body">Ez duzu ezer idatzi beharrik. Txostenak zure bertsioa eta telefono-modeloa, soinua orain nola dagoen konfiguratuta eta aplikazioaren azken erregistroa ditu, arazoa horrekin bakarrik aurki dadin. Estekak eta kontuak kanpoan geratzen dira, eta ez da ezer bidaltzen zuk bidaltzen ez baduzu.</string>
+    <string name="report_problem_what">Zer gertatzen da?</string>
+    <string name="report_kind_no_sound">Ez dago soinurik</string>
+    <string name="report_kind_wont_play">Abestiak ez dira erreproduzitzen</string>
+    <string name="report_kind_stops">Bere kabuz gelditu edo saltatu egiten da</string>
+    <string name="report_kind_crash">Aplikazioa itxi edo izoztu egiten da</string>
+    <string name="report_kind_other">Beste zerbait</string>
+    <string name="report_problem_show">Ikusi bidaltzen den guztia</string>
+    <string name="report_problem_hide">Ezkutatu xehetasunak</string>
+    <string name="report_problem_copied">Txostena kopiatu da. Itsatsi zure mezuan, ez da beste ezer behar.</string>
+    <string name="report_problem_paste_in_issue">Txostena kopiatu da. Itsatsi deskribapenaren koadroan.</string>
+    <string name="report_problem_email">Bidali posta elektroniko gisa</string>
+    <string name="report_problem_open">Ireki arazoen jarraipena</string>
+    <string name="report_problem_copy">Kopiatu arbelera</string>
 </resources>

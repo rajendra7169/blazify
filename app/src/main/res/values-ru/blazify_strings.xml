@@ -1074,7 +1074,7 @@
     <string name="romanize_languages_title">Языки для транслитерации</string>
     <string name="report_problem">Сообщить о проблеме</string>
     <string name="hint_report_problem">Что-то не работает? Расскажите мне</string>
-    <string name="report_problem_body">Опишите, что произошло, и сообщение отправится вместе с данными ниже, чтобы никому не пришлось спрашивать, какая у вас версия.</string>
+    <string name="report_problem_body">Ничего писать не нужно. В отчёте есть ваша версия и телефон, текущие настройки звука и недавние логи приложения, так что проблему можно найти только по нему. Ссылки и аккаунты не включаются, и ничего не отправляется, пока вы сами это не отправите.</string>
     <string name="report_problem_email">Отправить письмом</string>
     <string name="report_problem_open">Открыть трекер задач</string>
     <string name="report_problem_copy">Скопировать в буфер обмена</string>
@@ -1565,4 +1565,14 @@
     <string name="wrapped_msg_20_reveal">Наши серверы пахали сверхурочно **%d мин**.</string>
     <string name="wrapped_msg_fallback_tease">Кажется, мы сбились со счёта!</string>
     <string name="wrapped_msg_fallback_reveal">Но вы точно слушали музыку **%d мин**.</string>
+    <string name="report_problem_what">Что не так?</string>
+    <string name="report_kind_no_sound">Нет звука</string>
+    <string name="report_kind_wont_play">Песни не воспроизводятся</string>
+    <string name="report_kind_stops">Музыка сама останавливается или перескакивает</string>
+    <string name="report_kind_crash">Приложение закрывается или зависает</string>
+    <string name="report_kind_other">Другое</string>
+    <string name="report_problem_show">Показать всё, что отправляется</string>
+    <string name="report_problem_hide">Скрыть подробности</string>
+    <string name="report_problem_copied">Отчёт скопирован. Вставьте его в сообщение, больше ничего не нужно.</string>
+    <string name="report_problem_paste_in_issue">Отчёт скопирован. Вставьте его в поле описания.</string>
 </resources>

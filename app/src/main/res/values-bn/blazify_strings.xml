@@ -1159,7 +1159,7 @@
     <string name="romanize_languages_title">যেসব ভাষা রোমান অক্ষরে দেখাবে</string>
     <string name="report_problem">সমস্যা জানান</string>
     <string name="hint_report_problem">কিছু কাজ করছে না? আমাকে জানান</string>
-    <string name="report_problem_body">কী হয়েছে লিখুন, এটি নিচের তথ্যসহ পাঠানো হবে, যাতে আপনি কোন ভার্সনে আছেন তা কাউকে জিজ্ঞেস করতে না হয়।</string>
+    <string name="report_problem_body">আপনাকে কিছুই লিখতে হবে না। রিপোর্টে আপনার ভার্সন ও ফোন, এখন সাউন্ড কীভাবে সেট করা আছে এবং অ্যাপের সাম্প্রতিক লগ থাকে, তাই শুধু এটা থেকেই সমস্যাটা খুঁজে পাওয়া যায়। লিঙ্ক ও অ্যাকাউন্ট বাদ রাখা হয়, আর আপনি না পাঠালে কিছুই পাঠানো হয় না।</string>
     <string name="report_problem_email">ইমেইল হিসেবে পাঠান</string>
     <string name="report_problem_open">ইস্যু ট্র্যাকার খুলুন</string>
     <string name="report_problem_copy">ক্লিপবোর্ডে কপি করুন</string>
@@ -1541,4 +1541,14 @@
     <string name="wrapped_msg_20_reveal">আপনি আমাদের সার্ভারকে **%d মিনিট** ওভারটাইম খাটিয়েছেন।</string>
     <string name="wrapped_msg_fallback_tease">মনে হচ্ছে হিসাব গুলিয়ে ফেলেছি!</string>
     <string name="wrapped_msg_fallback_reveal">তবে আপনি নিশ্চিতভাবেই **%d মিনিট** গান শুনেছেন।</string>
+    <string name="report_problem_what">কী সমস্যা?</string>
+    <string name="report_kind_no_sound">শব্দ আসছে না</string>
+    <string name="report_kind_wont_play">গান চলছে না</string>
+    <string name="report_kind_stops">নিজে থেকেই থেমে যায় বা স্কিপ করে</string>
+    <string name="report_kind_crash">অ্যাপ বন্ধ হয়ে যায় বা আটকে যায়</string>
+    <string name="report_kind_other">অন্য কিছু</string>
+    <string name="report_problem_show">যা যা পাঠানো হয় সব দেখুন</string>
+    <string name="report_problem_hide">বিস্তারিত লুকান</string>
+    <string name="report_problem_copied">রিপোর্ট কপি হয়েছে। আপনার মেসেজে পেস্ট করুন, আর কিছু লাগবে না।</string>
+    <string name="report_problem_paste_in_issue">রিপোর্ট কপি হয়েছে। এটি ডেসক্রিপশন বক্সে পেস্ট করুন।</string>
 </resources>

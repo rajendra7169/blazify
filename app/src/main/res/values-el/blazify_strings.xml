@@ -1159,7 +1159,7 @@
     <string name="romanize_languages_title">Γλώσσες για λατινοποίηση</string>
     <string name="report_problem">Αναφορά προβλήματος</string>
     <string name="hint_report_problem">Κάτι δεν λειτουργεί; Πείτε μου</string>
-    <string name="report_problem_body">Περιγράψτε τι συνέβη και θα σταλεί μαζί με τις παρακάτω λεπτομέρειες, ώστε να μη χρειαστεί να σας ρωτήσει κανείς ποια έκδοση έχετε.</string>
+    <string name="report_problem_body">Δεν χρειάζεται να γράψετε τίποτα. Η αναφορά περιέχει την έκδοση και το τηλέφωνό σας, πώς είναι ρυθμισμένος ο ήχος αυτή τη στιγμή και το πρόσφατο αρχείο καταγραφής της εφαρμογής, ώστε το πρόβλημα να βρεθεί μόνο από αυτήν. Οι σύνδεσμοι και οι λογαριασμοί παραλείπονται και δεν αποστέλλεται τίποτα αν δεν το στείλετε εσείς.</string>
     <string name="report_problem_email">Αποστολή ως email</string>
     <string name="report_problem_open">Άνοιγμα του συστήματος αναφορών</string>
     <string name="report_problem_copy">Αντιγραφή στο πρόχειρο</string>
@@ -1541,4 +1541,14 @@
     <string name="wrapped_msg_20_reveal">Οι διακομιστές μας έκαναν υπερωρίες για **%d λεπτά**.</string>
     <string name="wrapped_msg_fallback_tease">Φαίνεται ότι χάσαμε το μέτρημα!</string>
     <string name="wrapped_msg_fallback_reveal">Σίγουρα όμως ακούσατε **%d λεπτά** μουσική.</string>
+    <string name="report_problem_what">Τι δεν πάει καλά;</string>
+    <string name="report_kind_no_sound">Δεν βγαίνει ήχος</string>
+    <string name="report_kind_wont_play">Τα τραγούδια δεν παίζουν</string>
+    <string name="report_kind_stops">Σταματά ή προσπερνά μόνο του</string>
+    <string name="report_kind_crash">Η εφαρμογή κλείνει ή κολλάει</string>
+    <string name="report_kind_other">Κάτι άλλο</string>
+    <string name="report_problem_show">Δείτε όλα όσα αποστέλλονται</string>
+    <string name="report_problem_hide">Απόκρυψη λεπτομερειών</string>
+    <string name="report_problem_copied">Η αναφορά αντιγράφηκε. Επικολλήστε την στο μήνυμά σας, δεν χρειάζεται τίποτε άλλο.</string>
+    <string name="report_problem_paste_in_issue">Η αναφορά αντιγράφηκε. Επικολλήστε την στο πεδίο της περιγραφής.</string>
 </resources>

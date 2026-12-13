@@ -1195,7 +1195,7 @@
     <string name="romanize_languages_title">Idiomes per romanitzar</string>
     <string name="report_problem">Informa d\'un problema</string>
     <string name="hint_report_problem">Alguna cosa no funciona? Explica-m\'ho</string>
-    <string name="report_problem_body">Descriu què ha passat i s\'enviarà amb els detalls de sota, perquè ningú no t\'hagi de preguntar quina versió tens.</string>
+    <string name="report_problem_body">No cal que escriguis res. L\'informe inclou la teva versió i el model de telèfon, com està configurat el so ara mateix i el registre recent de l\'app, de manera que el problema es pot trobar només amb això. Els enllaços i els comptes queden fora, i no s\'envia res si no ho envies tu.</string>
     <string name="report_problem_email">Envia-ho per correu electrònic</string>
     <string name="report_problem_open">Obre el gestor d\'incidències</string>
     <string name="report_problem_copy">Copia-ho al porta-retalls</string>
@@ -1553,4 +1553,14 @@
         <item quantity="many">%1$d comptes més</item>
         <item quantity="other">%1$d comptes més</item>
     </plurals>
+    <string name="report_problem_what">Què falla?</string>
+    <string name="report_kind_no_sound">Sense so</string>
+    <string name="report_kind_wont_play">Les cançons no es reprodueixen</string>
+    <string name="report_kind_stops">S\'atura o salta sola</string>
+    <string name="report_kind_crash">L\'app es tanca o es penja</string>
+    <string name="report_kind_other">Una altra cosa</string>
+    <string name="report_problem_show">Mostra tot el que s\'envia</string>
+    <string name="report_problem_hide">Amaga els detalls</string>
+    <string name="report_problem_copied">S\'ha copiat l\'informe. Enganxa\'l al missatge, no cal res més.</string>
+    <string name="report_problem_paste_in_issue">S\'ha copiat l\'informe. Enganxa\'l al quadre de descripció.</string>
 </resources>

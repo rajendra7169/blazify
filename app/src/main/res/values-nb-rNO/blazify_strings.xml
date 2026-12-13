@@ -1169,7 +1169,7 @@
     <string name="romanize_languages_title">Språk som skal latiniseres</string>
     <string name="report_problem">Rapporter et problem</string>
     <string name="hint_report_problem">Noe som ikke virker? Fortell meg om det</string>
-    <string name="report_problem_body">Beskriv hva som skjedde, så sendes det sammen med detaljene nedenfor, slik at ingen trenger å spørre hvilken versjon du har.</string>
+    <string name="report_problem_body">Du trenger ikke å skrive noe. Rapporten inneholder versjonen og telefonmodellen din, hvordan lyden er satt opp akkurat nå og appens nyeste logg, slik at problemet kan finnes ut fra den alene. Lenker og kontoer utelates, og ingenting sendes med mindre du sender det selv.</string>
     <string name="report_problem_email">Send det som e-post</string>
     <string name="report_problem_open">Åpne feilsporingen</string>
     <string name="report_problem_copy">Kopier det til utklippstavlen</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">%1$d konto til</item>
         <item quantity="other">%1$d kontoer til</item>
     </plurals>
+    <string name="report_problem_what">Hva er galt?</string>
+    <string name="report_kind_no_sound">Ingen lyd</string>
+    <string name="report_kind_wont_play">Sanger spilles ikke av</string>
+    <string name="report_kind_stops">Stopper eller hopper over av seg selv</string>
+    <string name="report_kind_crash">Appen lukkes eller fryser</string>
+    <string name="report_kind_other">Noe annet</string>
+    <string name="report_problem_show">Se alt som sendes</string>
+    <string name="report_problem_hide">Skjul detaljene</string>
+    <string name="report_problem_copied">Rapporten er kopiert. Lim den inn i meldingen din, mer trengs ikke.</string>
+    <string name="report_problem_paste_in_issue">Rapporten er kopiert. Lim den inn i beskrivelsesfeltet.</string>
 </resources>

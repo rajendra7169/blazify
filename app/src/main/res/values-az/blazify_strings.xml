@@ -1169,7 +1169,7 @@
     <string name="romanize_languages_title">Latınlaşdırılacaq dillər</string>
     <string name="report_problem">Problem bildir</string>
     <string name="hint_report_problem">Nəsə işləmir? Mənə deyin</string>
-    <string name="report_problem_body">Nə baş verdiyini təsvir edin, aşağıdakı təfərrüatlarla birlikdə göndəriləcək, beləliklə heç kim sizdən hansı versiyada olduğunuzu soruşmalı olmayacaq.</string>
+    <string name="report_problem_body">Heç nə yazmağınız lazım deyil. Hesabatda versiyanız və telefonunuz, səsin hazırkı ayarları və tətbiqin son jurnalı var, belə ki, problemi yalnız ondan tapmaq olar. Linklər və hesablar daxil edilmir və siz göndərməsəniz, heç nə göndərilmir.</string>
     <string name="report_problem_email">E-poçt kimi göndər</string>
     <string name="report_problem_open">Problem izləyicisini aç</string>
     <string name="report_problem_copy">Mübadilə buferinə kopyala</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">Daha %1$d hesab</item>
         <item quantity="other">Daha %1$d hesab</item>
     </plurals>
+    <string name="report_problem_what">Nə problem var?</string>
+    <string name="report_kind_no_sound">Səs yoxdur</string>
+    <string name="report_kind_wont_play">Mahnılar çalınmır</string>
+    <string name="report_kind_stops">Öz-özünə dayanır və ya keçir</string>
+    <string name="report_kind_crash">Tətbiq bağlanır və ya donur</string>
+    <string name="report_kind_other">Başqa bir şey</string>
+    <string name="report_problem_show">Göndərilən hər şeyi göstər</string>
+    <string name="report_problem_hide">Təfərrüatları gizlət</string>
+    <string name="report_problem_copied">Hesabat kopyalandı. Onu mesajınıza yapışdırın, başqa heç nə lazım deyil.</string>
+    <string name="report_problem_paste_in_issue">Hesabat kopyalandı. Onu təsvir xanasına yapışdırın.</string>
 </resources>

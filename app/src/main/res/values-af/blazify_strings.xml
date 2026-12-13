@@ -34,4 +34,20 @@
     <string name="import_playlist_other">Ander apps</string>
     <string name="import_playlist_other_where">Voer die snitlys as \'n CSV-lêer uit daardie app uit (of met \'n webwerf soos TuneMyMusic), en gebruik dan Instellings › Rugsteun en herstel › Voer \'n CSV-snitlys in.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music en ander: voer die snitlys as \'n CSV-lêer uit en kies dit hier</string>
+    <string name="report_problem">Rapporteer \'n probleem</string>
+    <string name="hint_report_problem">Werk iets nie? Vertel my daarvan</string>
+    <string name="report_problem_body">Jy hoef niks te skryf nie. Die verslag bevat jou weergawe en foon, hoe die klank nou opgestel is en die app se onlangse log, sodat die probleem net daaruit gevind kan word. Skakels en rekeninge word weggelaat, en niks word gestuur tensy jy dit self stuur nie.</string>
+    <string name="report_problem_what">Wat is fout?</string>
+    <string name="report_kind_no_sound">Geen klank nie</string>
+    <string name="report_kind_wont_play">Liedjies wil nie speel nie</string>
+    <string name="report_kind_stops">Stop of slaan vanself oor</string>
+    <string name="report_kind_crash">Die app sluit of vries</string>
+    <string name="report_kind_other">Iets anders</string>
+    <string name="report_problem_show">Sien alles wat gestuur word</string>
+    <string name="report_problem_hide">Versteek die besonderhede</string>
+    <string name="report_problem_copied">Verslag gekopieer. Plak dit in jou boodskap, niks anders is nodig nie.</string>
+    <string name="report_problem_paste_in_issue">Verslag gekopieer. Plak dit in die beskrywingsblokkie.</string>
+    <string name="report_problem_email">Stuur dit as \'n e-pos</string>
+    <string name="report_problem_open">Maak die probleemlys oop</string>
+    <string name="report_problem_copy">Kopieer dit na die knipbord</string>
 </resources>

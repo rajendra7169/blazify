@@ -1053,7 +1053,7 @@
     <string name="romanize_languages_title">로마자로 표기할 언어</string>
     <string name="report_problem">문제 신고</string>
     <string name="hint_report_problem">잘 안 되는 게 있나요? 알려 주세요</string>
-    <string name="report_problem_body">무슨 일이 있었는지 적어 주세요. 아래 세부정보와 함께 보내지므로 어떤 버전인지 다시 물어볼 필요가 없습니다.</string>
+    <string name="report_problem_body">아무것도 적지 않아도 됩니다. 보고서에는 버전과 휴대폰 정보, 현재 소리 설정, 앱의 최근 로그가 담겨 있어 이것만으로도 문제를 찾을 수 있습니다. 링크와 계정은 포함되지 않으며, 직접 보내지 않는 한 아무것도 전송되지 않습니다.</string>
     <string name="report_problem_email">이메일로 보내기</string>
     <string name="report_problem_open">이슈 트래커 열기</string>
     <string name="report_problem_copy">클립보드에 복사</string>
@@ -1529,4 +1529,14 @@
     <string name="wrapped_msg_20_reveal">**%d분** 동안 서버를 야근시켰어요.</string>
     <string name="wrapped_msg_fallback_tease">세다가 놓쳐 버렸어요!</string>
     <string name="wrapped_msg_fallback_reveal">그래도 **%d분**은 확실히 음악을 들었어요.</string>
+    <string name="report_problem_what">어떤 문제인가요?</string>
+    <string name="report_kind_no_sound">소리가 안 남</string>
+    <string name="report_kind_wont_play">노래가 재생되지 않음</string>
+    <string name="report_kind_stops">저절로 멈추거나 건너뜀</string>
+    <string name="report_kind_crash">앱이 꺼지거나 멈춤</string>
+    <string name="report_kind_other">기타</string>
+    <string name="report_problem_show">보내는 내용 모두 보기</string>
+    <string name="report_problem_hide">세부정보 숨기기</string>
+    <string name="report_problem_copied">보고서가 복사되었습니다. 메시지에 붙여넣기만 하면 됩니다.</string>
+    <string name="report_problem_paste_in_issue">보고서가 복사되었습니다. 설명란에 붙여넣으세요.</string>
 </resources>

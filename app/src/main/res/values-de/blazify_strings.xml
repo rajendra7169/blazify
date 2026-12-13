@@ -1060,7 +1060,7 @@
     <string name="romanize_languages_title">Zu romanisierende Sprachen</string>
     <string name="report_problem">Problem melden</string>
     <string name="hint_report_problem">Funktioniert etwas nicht? Erzähl es mir</string>
-    <string name="report_problem_body">Beschreibe, was passiert ist. Die Meldung wird mit den Details unten gesendet, damit niemand nach deiner Version fragen muss.</string>
+    <string name="report_problem_body">Du musst nichts schreiben. Der Bericht enthält deine Version und dein Handymodell, wie der Ton gerade eingestellt ist, und das aktuelle Protokoll der App, sodass sich das Problem allein daraus finden lässt. Links und Konten bleiben außen vor, und nichts wird gesendet, solange du es nicht selbst sendest.</string>
     <string name="report_problem_email">Per E-Mail senden</string>
     <string name="report_problem_open">Issue-Tracker öffnen</string>
     <string name="report_problem_copy">In die Zwischenablage kopieren</string>
@@ -1541,4 +1541,14 @@
     <string name="wrapped_msg_20_reveal">Du hast unsere Server **%d Minuten** lang Überstunden schieben lassen.</string>
     <string name="wrapped_msg_fallback_tease">Sieht aus, als hätten wir uns verzählt!</string>
     <string name="wrapped_msg_fallback_reveal">Aber du hast definitiv **%d Minuten** Musik gehört.</string>
+    <string name="report_problem_what">Was ist das Problem?</string>
+    <string name="report_kind_no_sound">Kein Ton</string>
+    <string name="report_kind_wont_play">Songs werden nicht abgespielt</string>
+    <string name="report_kind_stops">Stoppt oder springt von selbst weiter</string>
+    <string name="report_kind_crash">App schließt sich oder hängt</string>
+    <string name="report_kind_other">Etwas anderes</string>
+    <string name="report_problem_show">Alles ansehen, was gesendet wird</string>
+    <string name="report_problem_hide">Details ausblenden</string>
+    <string name="report_problem_copied">Bericht kopiert. Füg ihn in deine Nachricht ein, mehr ist nicht nötig.</string>
+    <string name="report_problem_paste_in_issue">Bericht kopiert. Füg ihn in das Beschreibungsfeld ein.</string>
 </resources>

@@ -1164,7 +1164,7 @@
     <string name="romanize_languages_title">Idiomas a romanizar</string>
     <string name="report_problem">Comunicar um problema</string>
     <string name="hint_report_problem">Algo não funciona? Conte-me</string>
-    <string name="report_problem_body">Descreva o que aconteceu e será enviado com os detalhes abaixo, para que ninguém tenha de lhe perguntar que versão está a usar.</string>
+    <string name="report_problem_body">Não precisa de escrever nada. O relatório inclui a sua versão e o modelo do telemóvel, como o som está configurado neste momento e o registo recente da app, para que o problema possa ser encontrado só com ele. As ligações e as contas ficam de fora, e nada é enviado a não ser que o envie.</string>
     <string name="report_problem_email">Enviar por email</string>
     <string name="report_problem_open">Abrir o registo de problemas</string>
     <string name="report_problem_copy">Copiar para a área de transferência</string>
@@ -1546,4 +1546,14 @@
     <string name="wrapped_msg_20_reveal">Puseste os nossos servidores a fazer horas extra durante **%d minutos**.</string>
     <string name="wrapped_msg_fallback_tease">Parece que perdemos a conta!</string>
     <string name="wrapped_msg_fallback_reveal">Mas de certeza que ouviste **%d minutos** de música.</string>
+    <string name="report_problem_what">O que se passa?</string>
+    <string name="report_kind_no_sound">Sem som</string>
+    <string name="report_kind_wont_play">As músicas não tocam</string>
+    <string name="report_kind_stops">A música para ou salta sozinha</string>
+    <string name="report_kind_crash">A app fecha ou bloqueia</string>
+    <string name="report_kind_other">Outra coisa</string>
+    <string name="report_problem_show">Ver tudo o que é enviado</string>
+    <string name="report_problem_hide">Ocultar os detalhes</string>
+    <string name="report_problem_copied">Relatório copiado. Cole-o na sua mensagem, não é preciso mais nada.</string>
+    <string name="report_problem_paste_in_issue">Relatório copiado. Cole-o na caixa de descrição.</string>
 </resources>

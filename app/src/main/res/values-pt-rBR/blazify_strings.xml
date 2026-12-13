@@ -1067,7 +1067,7 @@
     <string name="romanize_languages_title">Idiomas para romanizar</string>
     <string name="report_problem">Relatar um problema</string>
     <string name="hint_report_problem">Algo não funciona? Me conte</string>
-    <string name="report_problem_body">Descreva o que aconteceu e isso será enviado com os detalhes abaixo, para ninguém precisar perguntar qual versão você usa.</string>
+    <string name="report_problem_body">Você não precisa escrever nada. O relatório traz sua versão e o modelo do celular, como o som está configurado agora e o registro recente do app, para que o problema possa ser encontrado só com ele. Links e contas ficam de fora, e nada é enviado a menos que você envie.</string>
     <string name="report_problem_email">Enviar por e-mail</string>
     <string name="report_problem_open">Abrir o rastreador de problemas</string>
     <string name="report_problem_copy">Copiar para a área de transferência</string>
@@ -1552,4 +1552,14 @@
     <string name="wrapped_msg_20_reveal">Você fez nossos servidores trabalharem hora extra por **%d minutos**.</string>
     <string name="wrapped_msg_fallback_tease">Parece que perdemos a conta!</string>
     <string name="wrapped_msg_fallback_reveal">Mas com certeza você ouviu **%d minutos** de música.</string>
+    <string name="report_problem_what">Qual é o problema?</string>
+    <string name="report_kind_no_sound">Sem som</string>
+    <string name="report_kind_wont_play">As músicas não tocam</string>
+    <string name="report_kind_stops">A música para ou pula sozinha</string>
+    <string name="report_kind_crash">O app fecha ou trava</string>
+    <string name="report_kind_other">Outra coisa</string>
+    <string name="report_problem_show">Ver tudo o que é enviado</string>
+    <string name="report_problem_hide">Ocultar os detalhes</string>
+    <string name="report_problem_copied">Relatório copiado. Cole na sua mensagem, não precisa de mais nada.</string>
+    <string name="report_problem_paste_in_issue">Relatório copiado. Cole no campo de descrição.</string>
 </resources>

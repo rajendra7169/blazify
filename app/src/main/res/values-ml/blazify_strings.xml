@@ -1160,7 +1160,7 @@
     <string name="romanize_languages_title">റോമനൈസ് ചെയ്യേണ്ട ഭാഷകൾ</string>
     <string name="report_problem">ഒരു പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="hint_report_problem">എന്തെങ്കിലും പ്രവർത്തിക്കുന്നില്ലേ? എന്നോട് പറയൂ</string>
-    <string name="report_problem_body">എന്താണ് സംഭവിച്ചതെന്ന് വിവരിക്കുക, അത് താഴെയുള്ള വിശദാംശങ്ങളോടൊപ്പം അയയ്ക്കും, അതിനാൽ നിങ്ങൾ ഏത് പതിപ്പിലാണെന്ന് ആർക്കും ചോദിക്കേണ്ടി വരില്ല.</string>
+    <string name="report_problem_body">നിങ്ങൾ ഒന്നും എഴുതേണ്ടതില്ല. റിപ്പോർട്ടിൽ നിങ്ങളുടെ പതിപ്പും ഫോണും, ഇപ്പോൾ ശബ്ദം എങ്ങനെ സജ്ജീകരിച്ചിരിക്കുന്നു എന്നതും, ആപ്പിന്റെ സമീപകാല ലോഗും ഉണ്ടാകും, അതിനാൽ ഇതിൽ നിന്ന് മാത്രം പ്രശ്നം കണ്ടെത്താനാകും. ലിങ്കുകളും അക്കൗണ്ടുകളും ഉൾപ്പെടുത്തില്ല, നിങ്ങൾ അയയ്ക്കാതെ ഒന്നും അയയ്ക്കില്ല.</string>
     <string name="report_problem_email">ഇമെയിലായി അയയ്ക്കുക</string>
     <string name="report_problem_open">ഇഷ്യൂ ട്രാക്കർ തുറക്കുക</string>
     <string name="report_problem_copy">ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">%1$d അക്കൗണ്ട് കൂടി</item>
         <item quantity="other">%1$d അക്കൗണ്ടുകൾ കൂടി</item>
     </plurals>
+    <string name="report_problem_what">എന്താണ് പ്രശ്നം?</string>
+    <string name="report_kind_no_sound">ശബ്ദം വരുന്നില്ല</string>
+    <string name="report_kind_wont_play">പാട്ടുകൾ പ്ലേ ആകുന്നില്ല</string>
+    <string name="report_kind_stops">തനിയെ നിൽക്കുന്നു അല്ലെങ്കിൽ സ്കിപ്പ് ആകുന്നു</string>
+    <string name="report_kind_crash">ആപ്പ് അടയുന്നു അല്ലെങ്കിൽ ഹാങ്ങ് ആകുന്നു</string>
+    <string name="report_kind_other">മറ്റെന്തെങ്കിലും</string>
+    <string name="report_problem_show">അയയ്ക്കുന്നതെല്ലാം കാണുക</string>
+    <string name="report_problem_hide">വിശദാംശങ്ങൾ മറയ്ക്കുക</string>
+    <string name="report_problem_copied">റിപ്പോർട്ട് പകർത്തി. നിങ്ങളുടെ മെസേജിൽ പേസ്റ്റ് ചെയ്യുക, മറ്റൊന്നും വേണ്ട.</string>
+    <string name="report_problem_paste_in_issue">റിപ്പോർട്ട് പകർത്തി. ഇത് ഡിസ്ക്രിപ്ഷൻ ബോക്സിൽ പേസ്റ്റ് ചെയ്യുക.</string>
 </resources>

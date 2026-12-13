@@ -1168,7 +1168,7 @@
     <string name="romanize_languages_title">Bahasa untuk dirumikan</string>
     <string name="report_problem">Laporkan masalah</string>
     <string name="hint_report_problem">Ada yang tidak berfungsi? Beritahu saya</string>
-    <string name="report_problem_body">Terangkan apa yang berlaku dan ia akan dihantar bersama butiran di bawah, jadi tiada siapa perlu bertanya versi yang anda gunakan.</string>
+    <string name="report_problem_body">Anda tidak perlu menulis apa-apa. Laporan ini mengandungi versi dan telefon anda, tetapan bunyi semasa serta log terkini aplikasi, jadi masalahnya boleh ditemui daripada laporan ini sahaja. Pautan dan akaun tidak disertakan, dan tiada apa-apa dihantar melainkan anda sendiri yang menghantarnya.</string>
     <string name="report_problem_email">Hantar sebagai e-mel</string>
     <string name="report_problem_open">Buka penjejak isu</string>
     <string name="report_problem_copy">Salin ke papan keratan</string>
@@ -1529,4 +1529,14 @@
     <plurals name="accounts_more_saved">
         <item quantity="other">%1$d akaun lagi</item>
     </plurals>
+    <string name="report_problem_what">Apa masalahnya?</string>
+    <string name="report_kind_no_sound">Tiada bunyi</string>
+    <string name="report_kind_wont_play">Lagu tidak dapat dimainkan</string>
+    <string name="report_kind_stops">Berhenti atau langkau sendiri</string>
+    <string name="report_kind_crash">Aplikasi tertutup atau membeku</string>
+    <string name="report_kind_other">Masalah lain</string>
+    <string name="report_problem_show">Lihat semua yang dihantar</string>
+    <string name="report_problem_hide">Sembunyikan butiran</string>
+    <string name="report_problem_copied">Laporan disalin. Tampal dalam mesej anda, tiada apa-apa lagi diperlukan.</string>
+    <string name="report_problem_paste_in_issue">Laporan disalin. Tampal ke dalam kotak penerangan.</string>
 </resources>

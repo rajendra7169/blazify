@@ -255,4 +255,20 @@
     <string name="import_playlist_other">Aplikacione të tjera</string>
     <string name="import_playlist_other_where">Eksporto listën si skedar CSV nga ai aplikacion (ose me një faqe si TuneMyMusic), pastaj përdor Cilësimet › Kopjeruajtja dhe rikthimi › Importo një listë CSV.</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music dhe të tjera: eksporto listën si skedar CSV dhe zgjidhe këtu</string>
+    <string name="report_problem">Raporto një problem</string>
+    <string name="hint_report_problem">Diçka nuk funksionon? Më trego</string>
+    <string name="report_problem_body">Nuk ke nevojë të shkruash asgjë. Raporti përmban versionin dhe telefonin tënd, si është rregulluar zëri tani dhe regjistrin e fundit të aplikacionit, kështu që problemi mund të gjendet vetëm prej tij. Lidhjet dhe llogaritë lihen jashtë dhe asgjë nuk dërgohet nëse nuk e dërgon vetë.</string>
+    <string name="report_problem_what">Çfarë nuk shkon?</string>
+    <string name="report_kind_no_sound">Nuk ka zë</string>
+    <string name="report_kind_wont_play">Këngët nuk luhen</string>
+    <string name="report_kind_stops">Ndalon ose kapërcen vetë</string>
+    <string name="report_kind_crash">Aplikacioni mbyllet ose ngrin</string>
+    <string name="report_kind_other">Diçka tjetër</string>
+    <string name="report_problem_show">Shiko gjithçka që dërgohet</string>
+    <string name="report_problem_hide">Fshih detajet</string>
+    <string name="report_problem_copied">Raporti u kopjua. Ngjite në mesazhin tënd, nuk duhet asgjë tjetër.</string>
+    <string name="report_problem_paste_in_issue">Raporti u kopjua. Ngjite te kutia e përshkrimit.</string>
+    <string name="report_problem_email">Dërgoje me email</string>
+    <string name="report_problem_open">Hap listën e problemeve</string>
+    <string name="report_problem_copy">Kopjoje në kujtesën e fragmenteve</string>
 </resources>

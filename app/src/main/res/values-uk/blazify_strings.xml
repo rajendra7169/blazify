@@ -1175,7 +1175,7 @@
     <string name="romanize_languages_title">Мови для романізації</string>
     <string name="report_problem">Повідомити про проблему</string>
     <string name="hint_report_problem">Щось не працює? Розкажіть мені</string>
-    <string name="report_problem_body">Опишіть, що сталося, і це буде надіслано разом із подробицями нижче, тож нікому не доведеться питати, яка у вас версія.</string>
+    <string name="report_problem_body">Нічого писати не потрібно. У звіті є ваша версія і телефон, поточні налаштування звуку та нещодавні логи застосунку, тож проблему можна знайти лише за ним. Посилання й облікові записи не включаються, і нічого не надсилається, доки ви самі це не надішлете.</string>
     <string name="report_problem_email">Надіслати електронним листом</string>
     <string name="report_problem_open">Відкрити трекер проблем</string>
     <string name="report_problem_copy">Скопіювати в буфер обміну</string>
@@ -1565,4 +1565,14 @@
     <string name="wrapped_msg_20_reveal">Наші сервери працювали понаднормово **%d хв**.</string>
     <string name="wrapped_msg_fallback_tease">Здається, ми збилися з ліку!</string>
     <string name="wrapped_msg_fallback_reveal">Але ви точно слухали музику **%d хв**.</string>
+    <string name="report_problem_what">Що не так?</string>
+    <string name="report_kind_no_sound">Немає звуку</string>
+    <string name="report_kind_wont_play">Пісні не відтворюються</string>
+    <string name="report_kind_stops">Музика сама зупиняється або перескакує</string>
+    <string name="report_kind_crash">Застосунок закривається або зависає</string>
+    <string name="report_kind_other">Інше</string>
+    <string name="report_problem_show">Показати все, що надсилається</string>
+    <string name="report_problem_hide">Сховати подробиці</string>
+    <string name="report_problem_copied">Звіт скопійовано. Вставте його в повідомлення, більше нічого не потрібно.</string>
+    <string name="report_problem_paste_in_issue">Звіт скопійовано. Вставте його в поле опису.</string>
 </resources>

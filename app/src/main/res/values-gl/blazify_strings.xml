@@ -1185,7 +1185,7 @@
     <string name="romanize_languages_title">Idiomas para romanizar</string>
     <string name="report_problem">Informar dun problema</string>
     <string name="hint_report_problem">Algo non funciona? Cóntamo</string>
-    <string name="report_problem_body">Describe o que pasou e enviarase cos detalles de abaixo, para que ninguén teña que preguntarche que versión usas.</string>
+    <string name="report_problem_body">Non tes que escribir nada. O informe inclúe a túa versión e o modelo do teléfono, como está configurado o son agora mesmo e o rexistro recente da app, para que o problema se poida atopar só con el. As ligazóns e as contas quedan fóra, e non se envía nada a menos que o envíes ti.</string>
     <string name="report_problem_email">Enviar por correo electrónico</string>
     <string name="report_problem_open">Abrir o rexistro de incidencias</string>
     <string name="report_problem_copy">Copiar no portapapeis</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">%1$d conta máis</item>
         <item quantity="other">%1$d contas máis</item>
     </plurals>
+    <string name="report_problem_what">Que falla?</string>
+    <string name="report_kind_no_sound">Sen son</string>
+    <string name="report_kind_wont_play">As cancións non se reproducen</string>
+    <string name="report_kind_stops">Detense ou salta soa</string>
+    <string name="report_kind_crash">A app péchase ou bloquéase</string>
+    <string name="report_kind_other">Outra cousa</string>
+    <string name="report_problem_show">Ver todo o que se envía</string>
+    <string name="report_problem_hide">Ocultar os detalles</string>
+    <string name="report_problem_copied">Informe copiado. Pégao na túa mensaxe, non fai falta nada máis.</string>
+    <string name="report_problem_paste_in_issue">Informe copiado. Pégao na caixa de descrición.</string>
 </resources>

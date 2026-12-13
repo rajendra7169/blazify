@@ -39,4 +39,20 @@
     <string name="import_playlist_other">កម្មវិធីផ្សេងទៀត</string>
     <string name="import_playlist_other_where">នាំចេញបញ្ជីចាក់ជាឯកសារ CSV ពីកម្មវិធីនោះ (ឬពីគេហទំព័រដូចជា TuneMyMusic) រួចប្រើ ការកំណត់ › បម្រុងទុក និងស្ដារ › នាំចូលបញ្ជីចាក់ CSV។</string>
     <string name="import_playlist_other_desc">Tidal, Amazon Music និងផ្សេងទៀត៖ នាំចេញបញ្ជីចាក់ជាឯកសារ CSV ហើយជ្រើសរើសវានៅទីនេះ</string>
+    <string name="report_problem">រាយការណ៍បញ្ហា</string>
+    <string name="hint_report_problem">មានអ្វីមិនដំណើរការមែនទេ? ប្រាប់ខ្ញុំមក</string>
+    <string name="report_problem_body">អ្នកមិនចាំបាច់សរសេរអ្វីទេ។ របាយការណ៍មានកំណែ និងទូរសព្ទរបស់អ្នក របៀបដែលសំឡេងត្រូវបានកំណត់ពេលនេះ និងកំណត់ហេតុថ្មីៗរបស់កម្មវិធី ដូច្នេះអាចរកឃើញបញ្ហាបានពីវាតែមួយមុខ។ តំណ និងគណនីមិនត្រូវបានដាក់បញ្ចូលទេ ហើយគ្មានអ្វីត្រូវបានផ្ញើទេ លុះត្រាតែអ្នកផ្ញើវាដោយខ្លួនឯង។</string>
+    <string name="report_problem_what">មានបញ្ហាអ្វី?</string>
+    <string name="report_kind_no_sound">គ្មានសំឡេង</string>
+    <string name="report_kind_wont_play">បទចម្រៀងមិនចាក់</string>
+    <string name="report_kind_stops">ឈប់ ឬរំលងដោយខ្លួនឯង</string>
+    <string name="report_kind_crash">កម្មវិធីបិទ ឬគាំង</string>
+    <string name="report_kind_other">បញ្ហាផ្សេងទៀត</string>
+    <string name="report_problem_show">មើលអ្វីៗទាំងអស់ដែលត្រូវផ្ញើ</string>
+    <string name="report_problem_hide">លាក់ព័ត៌មានលម្អិត</string>
+    <string name="report_problem_copied">បានចម្លងរបាយការណ៍។ បិទភ្ជាប់វាក្នុងសាររបស់អ្នក មិនត្រូវការអ្វីផ្សេងទៀតទេ។</string>
+    <string name="report_problem_paste_in_issue">បានចម្លងរបាយការណ៍។ បិទភ្ជាប់វាទៅក្នុងប្រអប់ការពិពណ៌នា។</string>
+    <string name="report_problem_email">ផ្ញើជាអ៊ីមែល</string>
+    <string name="report_problem_open">បើកកន្លែងតាមដានបញ្ហា</string>
+    <string name="report_problem_copy">ចម្លងទៅក្ដារតម្បៀតខ្ទាស់</string>
 </resources>

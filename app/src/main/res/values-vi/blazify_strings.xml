@@ -1053,7 +1053,7 @@
     <string name="romanize_languages_title">Ngôn ngữ cần La-tinh hóa</string>
     <string name="report_problem">Báo cáo sự cố</string>
     <string name="hint_report_problem">Có gì không hoạt động? Hãy kể cho tôi nghe</string>
-    <string name="report_problem_body">Mô tả chuyện đã xảy ra; nội dung sẽ được gửi kèm chi tiết bên dưới để không ai phải hỏi bạn đang dùng phiên bản nào.</string>
+    <string name="report_problem_body">Bạn không cần viết gì cả. Báo cáo đã có phiên bản và điện thoại của bạn, cách âm thanh đang được thiết lập lúc này và nhật ký gần đây của ứng dụng, nên chỉ cần nó là có thể tìm ra sự cố. Liên kết và tài khoản không được đưa vào, và không có gì được gửi đi trừ khi bạn tự gửi.</string>
     <string name="report_problem_email">Gửi qua email</string>
     <string name="report_problem_open">Mở trình theo dõi sự cố</string>
     <string name="report_problem_copy">Sao chép vào bảng nhớ tạm</string>
@@ -1529,4 +1529,14 @@
     <string name="wrapped_msg_20_reveal">Bạn bắt máy chủ của chúng mình tăng ca suốt **%d phút**.</string>
     <string name="wrapped_msg_fallback_tease">Hình như chúng mình đếm lạc mất rồi!</string>
     <string name="wrapped_msg_fallback_reveal">Nhưng chắc chắn bạn đã nghe **%d phút** nhạc.</string>
+    <string name="report_problem_what">Có vấn đề gì?</string>
+    <string name="report_kind_no_sound">Không có tiếng</string>
+    <string name="report_kind_wont_play">Bài hát không phát được</string>
+    <string name="report_kind_stops">Tự dừng hoặc tự chuyển bài</string>
+    <string name="report_kind_crash">Ứng dụng tự đóng hoặc bị treo</string>
+    <string name="report_kind_other">Vấn đề khác</string>
+    <string name="report_problem_show">Xem mọi thứ sẽ được gửi</string>
+    <string name="report_problem_hide">Ẩn chi tiết</string>
+    <string name="report_problem_copied">Đã sao chép báo cáo. Chỉ cần dán vào tin nhắn của bạn, không cần thêm gì.</string>
+    <string name="report_problem_paste_in_issue">Đã sao chép báo cáo. Hãy dán vào ô mô tả.</string>
 </resources>

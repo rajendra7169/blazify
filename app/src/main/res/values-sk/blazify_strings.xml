@@ -1189,7 +1189,7 @@
     <string name="romanize_languages_title">Jazyky na romanizáciu</string>
     <string name="report_problem">Nahlásiť problém</string>
     <string name="hint_report_problem">Niečo nefunguje? Napíšte mi o tom</string>
-    <string name="report_problem_body">Popíšte, čo sa stalo, a odošle sa to spolu s údajmi nižšie, takže sa vás nikto nebude musieť pýtať, akú verziu máte.</string>
+    <string name="report_problem_body">Nemusíte nič písať. Hlásenie obsahuje vašu verziu a telefón, aktuálne nastavenie zvuku a nedávny záznam aplikácie, takže sa z neho samotného dá problém nájsť. Odkazy a účty sú vynechané a nič sa neodošle, kým to sami neodošlete.</string>
     <string name="report_problem_email">Odoslať e-mailom</string>
     <string name="report_problem_open">Otvoriť systém hlásenia chýb</string>
     <string name="report_problem_copy">Skopírovať do schránky</string>
@@ -1565,4 +1565,14 @@
         <item quantity="many">Ešte %1$d účtu</item>
         <item quantity="other">Ešte %1$d účtov</item>
     </plurals>
+    <string name="report_problem_what">Čo je zle?</string>
+    <string name="report_kind_no_sound">Žiadny zvuk</string>
+    <string name="report_kind_wont_play">Skladby sa neprehrávajú</string>
+    <string name="report_kind_stops">Hudba sa sama zastavuje alebo preskakuje</string>
+    <string name="report_kind_crash">Aplikácia sa zatvára alebo zamŕza</string>
+    <string name="report_kind_other">Niečo iné</string>
+    <string name="report_problem_show">Zobraziť všetko, čo sa odošle</string>
+    <string name="report_problem_hide">Skryť podrobnosti</string>
+    <string name="report_problem_copied">Hlásenie skopírované. Vložte ho do správy, nič iné netreba.</string>
+    <string name="report_problem_paste_in_issue">Hlásenie skopírované. Vložte ho do poľa s popisom.</string>
 </resources>

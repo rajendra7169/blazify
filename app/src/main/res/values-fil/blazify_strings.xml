@@ -1165,7 +1165,7 @@
     <string name="romanize_languages_title">Mga wikang ira-romanize</string>
     <string name="report_problem">Mag-report ng problema</string>
     <string name="hint_report_problem">May hindi gumagana? Sabihin mo sa akin</string>
-    <string name="report_problem_body">Ilarawan ang nangyari at ipapadala ito kasama ang mga detalye sa ibaba, para wala nang magtatanong kung anong bersyon ang gamit mo.</string>
+    <string name="report_problem_body">Hindi mo kailangang magsulat ng kahit ano. Kasama sa report ang bersyon at phone mo, kung paano naka-set up ang tunog ngayon at ang mga bagong log ng app, kaya mahahanap ang problema mula rito lang. Hindi kasama ang mga link at account, at walang maipapadala hangga\'t hindi mo ito ipinapadala.</string>
     <string name="report_problem_email">Ipadala bilang email</string>
     <string name="report_problem_open">Buksan ang issue tracker</string>
     <string name="report_problem_copy">Kopyahin sa clipboard</string>
@@ -1541,4 +1541,14 @@
         <item quantity="one">%1$d pang account</item>
         <item quantity="other">%1$d pang account</item>
     </plurals>
+    <string name="report_problem_what">Ano ang problema?</string>
+    <string name="report_kind_no_sound">Walang tunog</string>
+    <string name="report_kind_wont_play">Hindi tumutugtog ang mga kanta</string>
+    <string name="report_kind_stops">Kusang humihinto o lumalaktaw</string>
+    <string name="report_kind_crash">Nagsasara o nagha-hang ang app</string>
+    <string name="report_kind_other">Iba pa</string>
+    <string name="report_problem_show">Tingnan ang lahat ng ipapadala</string>
+    <string name="report_problem_hide">Itago ang mga detalye</string>
+    <string name="report_problem_copied">Nakopya ang report. I-paste ito sa mensahe mo, wala nang ibang kailangan.</string>
+    <string name="report_problem_paste_in_issue">Nakopya ang report. I-paste ito sa kahon ng paglalarawan.</string>
 </resources>

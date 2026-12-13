@@ -1067,7 +1067,7 @@
     <string name="romanize_languages_title">Idiomas que romanizar</string>
     <string name="report_problem">Informar de un problema</string>
     <string name="hint_report_problem">¿Algo no funciona? Cuéntamelo</string>
-    <string name="report_problem_body">Describe lo que ha pasado y se enviará con los detalles de abajo, para que nadie tenga que preguntarte qué versión usas.</string>
+    <string name="report_problem_body">No necesitas escribir nada. El informe incluye tu versión y tu modelo de teléfono, cómo está configurado el sonido ahora mismo y el registro reciente de la app, así que basta con él para encontrar el problema. Los enlaces y las cuentas quedan fuera, y no se envía nada a menos que lo envíes tú.</string>
     <string name="report_problem_email">Enviarlo por correo</string>
     <string name="report_problem_open">Abrir el gestor de incidencias</string>
     <string name="report_problem_copy">Copiarlo al portapapeles</string>
@@ -1552,4 +1552,14 @@
     <string name="wrapped_msg_20_reveal">Hiciste que nuestros servidores echaran horas extra durante **%d minutos**.</string>
     <string name="wrapped_msg_fallback_tease">¡Parece que hemos perdido la cuenta!</string>
     <string name="wrapped_msg_fallback_reveal">Pero seguro que escuchaste **%d minutos** de música.</string>
+    <string name="report_problem_what">¿Qué falla?</string>
+    <string name="report_kind_no_sound">Sin sonido</string>
+    <string name="report_kind_wont_play">Las canciones no se reproducen</string>
+    <string name="report_kind_stops">Se detiene o salta sola</string>
+    <string name="report_kind_crash">La app se cierra o se cuelga</string>
+    <string name="report_kind_other">Otra cosa</string>
+    <string name="report_problem_show">Ver todo lo que se envía</string>
+    <string name="report_problem_hide">Ocultar los detalles</string>
+    <string name="report_problem_copied">Informe copiado. Pégalo en tu mensaje, no hace falta nada más.</string>
+    <string name="report_problem_paste_in_issue">Informe copiado. Pégalo en el cuadro de descripción.</string>
 </resources>

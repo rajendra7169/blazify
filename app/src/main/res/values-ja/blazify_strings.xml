@@ -1053,7 +1053,7 @@
     <string name="romanize_languages_title">ローマ字化する言語</string>
     <string name="report_problem">問題を報告</string>
     <string name="hint_report_problem">うまく動かない？教えてください</string>
-    <string name="report_problem_body">何が起きたかを書いてください。下の詳細と一緒に送信されるので、どのバージョンかを聞き返す必要がありません。</string>
+    <string name="report_problem_body">何も書く必要はありません。レポートにはバージョンと端末、現在のサウンド設定、アプリの最近のログが含まれているので、それだけで問題を見つけられます。リンクやアカウントは含まれず、あなたが送信しない限り何も送られません。</string>
     <string name="report_problem_email">メールで送信</string>
     <string name="report_problem_open">Issue トラッカーを開く</string>
     <string name="report_problem_copy">クリップボードにコピー</string>
@@ -1529,4 +1529,14 @@
     <string name="wrapped_msg_20_reveal">サーバーを**%d分**もフル稼働させましたね。</string>
     <string name="wrapped_msg_fallback_tease">数えきれなくなっちゃった！</string>
     <string name="wrapped_msg_fallback_reveal">でも確かに**%d分**、音楽を聴きました。</string>
+    <string name="report_problem_what">どんな問題ですか？</string>
+    <string name="report_kind_no_sound">音が出ない</string>
+    <string name="report_kind_wont_play">曲が再生されない</string>
+    <string name="report_kind_stops">勝手に止まる・スキップする</string>
+    <string name="report_kind_crash">アプリが閉じる・固まる</string>
+    <string name="report_kind_other">その他</string>
+    <string name="report_problem_show">送信される内容をすべて表示</string>
+    <string name="report_problem_hide">詳細を隠す</string>
+    <string name="report_problem_copied">レポートをコピーしました。メッセージに貼り付けるだけで大丈夫です。</string>
+    <string name="report_problem_paste_in_issue">レポートをコピーしました。説明欄に貼り付けてください。</string>
 </resources>
