@@ -1076,8 +1076,8 @@ fun ArtistScreen(
             )
         }
 
-        AddToPlaylistDialog(
-            isVisible = showAddToPlaylist,
+        if (showAddToPlaylist) AddToPlaylistDialog(
+            isVisible = true,
             onGetSong = { playlist ->
                 val songs = if (showLocal) librarySongs.map { it.toMediaMetadata() } else topSongs.map { it.toMediaMetadata() }
                 database.withTransaction { songs.forEach { insert(it) } }
@@ -1348,7 +1348,6 @@ private fun ArtistTopBar(
                             contentAlignment = Alignment.Center,
                             modifier =
                                 Modifier
-                                    .padding(end = 8.dp)
                                     .size(40.dp)
                                     .clip(CircleShape)
                                     .background(gradient)
@@ -1360,6 +1359,11 @@ private fun ArtistTopBar(
                                 tint = scheme.onPrimary,
                                 modifier = Modifier.size(22.dp),
                             )
+                        }
+                    }
+                    onMore?.let {
+                        androidx.compose.material3.IconButton(onClick = it) {
+                            Icon(painterResource(R.drawable.more_vert), contentDescription = stringResource(R.string.more_options))
                         }
                     }
                 }
