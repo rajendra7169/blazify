@@ -36,6 +36,7 @@ import com.blazify.music.db.entities.Artist
 import com.blazify.music.db.entities.ArtistEntity
 import com.blazify.music.db.entities.Event
 import com.blazify.music.db.entities.EventWithSong
+import com.blazify.music.db.entities.CoverWithDate
 import com.blazify.music.db.entities.FormatEntity
 import com.blazify.music.db.entities.LocalTagOverride
 import com.blazify.music.db.entities.LyricsEntity
@@ -1596,6 +1597,64 @@ interface DatabaseDao {
     @Transaction
     @Query("SELECT * FROM event ORDER BY rowId DESC")
     fun events(): Flow<List<EventWithSong>>
+
+    // The Yours and Library cards show a count and up to four covers. They used to read every song
+    // of each list, with its artists, album and format, for that, and again at every change to the
+    // song table, which is every download that starts or finishes. With thousands of songs liked
+    // and downloaded that held several thousand-song lists in memory at once while downloading.
+    @Query("SELECT thumbnailUrl FROM song WHERE liked AND thumbnailUrl IS NOT NULL ORDER BY likedDate LIMIT 4")
+    fun likedSongThumbnails(): Flow<List<String>>
+
+    @Query(
+        "SELECT thumbnailUrl FROM song WHERE isDownloaded = 1 AND (isEpisode = 0 OR isEpisode IS NULL) " +
+            "AND thumbnailUrl IS NOT NULL ORDER BY dateDownload LIMIT 4",
+    )
+    fun downloadedSongThumbnails(): Flow<List<String>>
+
+    @Query("SELECT thumbnailUrl FROM song WHERE isUploaded = 1 AND thumbnailUrl IS NOT NULL ORDER BY dateDownload LIMIT 4")
+    fun uploadedSongThumbnails(): Flow<List<String>>
+
+    @Query("SELECT thumbnailUrl FROM song WHERE isLocal = 1 AND thumbnailUrl IS NOT NULL ORDER BY dateModified LIMIT 4")
+    fun localSongThumbnails(): Flow<List<String>>
+
+    @Query("SELECT thumbnailUrl FROM song WHERE isDownloaded = 1 AND thumbnailUrl IS NOT NULL")
+    suspend fun downloadedSongThumbnailUrls(): List<String>
+
+    @Query(
+        "SELECT thumbnailUrl, dateDownload FROM song WHERE id IN (:songIds) AND dateDownload IS NOT NULL " +
+            "AND thumbnailUrl IS NOT NULL ORDER BY dateDownload DESC LIMIT :limit",
+    )
+    suspend fun newestDownloadCoversInOneQuery(songIds: List<String>, limit: Int): List<CoverWithDate>
+
+    /** The covers of the [limit] most recently downloaded of [songIds], newest first. */
+    suspend fun newestDownloadCovers(songIds: List<String>, limit: Int): List<String> =
+        songIds.chunked(500)
+            .flatMap { newestDownloadCoversInOneQuery(it, limit) }
+            .sortedByDescending { it.dateDownload }
+            .map { it.thumbnailUrl }
+            .take(limit)
+
+    /** The last [limit] songs played, each once, the most recent first. */
+    @Transaction
+    @Query(
+        "SELECT song.* FROM (SELECT songId, MAX(rowId) AS lastPlayed FROM event GROUP BY songId " +
+            "ORDER BY lastPlayed DESC LIMIT :limit) AS recent JOIN song ON song.id = recent.songId " +
+            "ORDER BY recent.lastPlayed DESC",
+    )
+    fun recentlyPlayedSongs(limit: Int): Flow<List<Song>>
+
+    @Transaction
+    @Query("SELECT * FROM event ORDER BY rowId DESC LIMIT 1")
+    suspend fun lastEvent(): EventWithSong?
+
+    /** The last song played that is not an episode and runs under half an hour. */
+    @Transaction
+    @Query(
+        "SELECT event.* FROM event JOIN song ON song.id = event.songId " +
+            "WHERE (song.isEpisode = 0 OR song.isEpisode IS NULL) AND song.duration < 1800 " +
+            "ORDER BY event.rowId DESC LIMIT 1",
+    )
+    suspend fun lastShortSongEvent(): EventWithSong?
 
     @Transaction
     @Query("SELECT * FROM event ORDER BY rowId ASC LIMIT 1")

@@ -80,7 +80,8 @@ fun YoursScreen(
 
     val recentlyPlayed by viewModel.recentlyPlayed.collectAsStateWithLifecycle()
     val recommended by viewModel.recommended.collectAsStateWithLifecycle()
-    val likedSongs by viewModel.likedSongs.collectAsStateWithLifecycle()
+    val likedSongCount by viewModel.likedSongCount.collectAsStateWithLifecycle()
+    val likedThumbnails by viewModel.likedThumbnails.collectAsStateWithLifecycle()
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     val favoriteArtists by viewModel.favoriteArtists.collectAsStateWithLifecycle()
     val accountPlaylists by viewModel.accountPlaylists.collectAsStateWithLifecycle()
@@ -183,7 +184,7 @@ fun YoursScreen(
         }
 
         // ---- Your Playlists (gradient thumbnail cards, dynamic theme) ----
-        val hasPlaylists = playlists.isNotEmpty() || !accountPlaylists.isNullOrEmpty() || likedSongs.isNotEmpty()
+        val hasPlaylists = playlists.isNotEmpty() || !accountPlaylists.isNullOrEmpty() || likedSongCount > 0
         if (hasPlaylists) {
             item("pl_header") {
                 BlazeSectionHeader(
@@ -202,8 +203,8 @@ fun YoursScreen(
                     item(key = "pl_favorites") {
                         BlazeGradientCard(
                             title = favLabel,
-                            subtitle = "${likedSongs.size} ${songsWord.lowercase()}",
-                            thumbnailUrl = likedSongs.firstOrNull()?.thumbnailUrl,
+                            subtitle = "$likedSongCount ${songsWord.lowercase()}",
+                            thumbnailUrl = likedThumbnails.firstOrNull(),
                             seedColor = seed,
                             iconRes = R.drawable.favorite,
                             onClick = { navController.navigate("auto_playlist/liked") },

@@ -69,7 +69,7 @@ fun BlazeLibraryHome(
 ) {
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     val artists by viewModel.favoriteArtists.collectAsStateWithLifecycle()
-    val likedSongs by viewModel.likedSongs.collectAsStateWithLifecycle()
+    val likedSongCount by viewModel.likedSongCount.collectAsStateWithLifecycle()
     val likedThumbs by viewModel.likedThumbnails.collectAsStateWithLifecycle()
     val downloadedThumbs by viewModel.downloadedThumbnails.collectAsStateWithLifecycle()
     val uploadedThumbs by viewModel.uploadedThumbnails.collectAsStateWithLifecycle()
@@ -119,7 +119,7 @@ fun BlazeLibraryHome(
             LongPad {
                 BlazePlaylistCard(
                     title = stringResource(R.string.liked),
-                    subtitle = "${likedSongs.size} $songsWord",
+                    subtitle = "$likedSongCount $songsWord",
                     thumbnails = likedThumbs,
                     seedColor = Color(0xFFB71C5A),
                     aspectRatio = LONG_RATIO,
