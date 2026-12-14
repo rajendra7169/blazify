@@ -306,7 +306,16 @@ fun BlazeLibraryHome(
         if (userPlaylists.isNotEmpty()) {
             item("cby_head") {
                 Spacer(Modifier.height(8.dp))
-                BlazeSectionHeader(stringResource(R.string.created_by_you))
+                // With a handful of playlists the grid is enough; past that,
+                // See More opens the full list with sort and search.
+                BlazeSectionHeader(
+                    title = stringResource(R.string.created_by_you),
+                    onSeeMore = if (userPlaylists.size >= 4) {
+                        { navController.navigate("library/playlists") }
+                    } else {
+                        null
+                    },
+                )
             }
             itemsIndexed(userPlaylists.chunked(2), key = { _, row -> "cby_${row.first().id}" }) { rowIndex, rowItems ->
                 Row(
