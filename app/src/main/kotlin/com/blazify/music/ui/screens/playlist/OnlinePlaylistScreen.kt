@@ -693,7 +693,7 @@ private fun OnlinePlaylistHeader(
                 }
             },
             onPlay = {
-                if (!isListenTogetherGuest && songs.isNotEmpty()) {
+                if (songs.isNotEmpty()) {
                     playerConnection.playQueue(
                         YouTubePlaylistQueue(
                             playlistId = playlist.id,
@@ -709,15 +709,13 @@ private fun OnlinePlaylistHeader(
                     null
                 } else {
                     {
-                        if (!isListenTogetherGuest) {
-                            val endpoint = playlist.shuffleEndpoint
-                            if (endpoint != null) {
-                                playerConnection.playQueue(YouTubeQueue(endpoint))
-                            } else {
-                                playerConnection.playQueue(
-                                    ListQueue(title = playlist.title, items = songs.shuffled().map { it.toMediaItem() }),
-                                )
-                            }
+                        val endpoint = playlist.shuffleEndpoint
+                        if (endpoint != null) {
+                            playerConnection.playQueue(YouTubeQueue(endpoint))
+                        } else {
+                            playerConnection.playQueue(
+                                ListQueue(title = playlist.title, items = songs.shuffled().map { it.toMediaItem() }),
+                            )
                         }
                     }
                 },

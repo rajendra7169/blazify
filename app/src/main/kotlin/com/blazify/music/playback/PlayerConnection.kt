@@ -54,7 +54,7 @@ class PlayerConnection(
     context: Context,
     binder: MusicBinder,
     val database: MusicDatabase,
-    scope: CoroutineScope,
+    private val scope: CoroutineScope,
 ) : Player.Listener {
     private companion object {
         private const val TAG = "PlayerConnection"
@@ -255,8 +255,23 @@ class PlayerConnection(
                     ?: (queue as? com.blazify.music.playback.queues.ListQueue)?.let { listQueue ->
                         (listQueue.items.getOrNull(listQueue.startIndex) ?: listQueue.items.firstOrNull())?.metadata
                     }
-            if (targetMetadata != null && onRoomGuestTrackAction != null) {
+            if (targetMetadata != null) {
                 onRoomGuestTrackAction?.invoke(targetMetadata, com.blazify.music.listentogether.AdminTrackActions.PLAY)
+            } else if (onRoomGuestTrackAction != null) {
+                scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                    try {
+                        val status = queue.getInitialStatus()
+                        val resolved =
+                            (status.items.getOrNull(status.mediaItemIndex) ?: status.items.firstOrNull())?.metadata
+                        if (resolved != null) {
+                            onRoomGuestTrackAction?.invoke(resolved, com.blazify.music.listentogether.AdminTrackActions.PLAY)
+                        } else {
+                            Timber.tag("PlayerConnection").d("playQueue blocked - Listen Together guest (empty queue)")
+                        }
+                    } catch (e: Exception) {
+                        Timber.tag("PlayerConnection").w(e, "Failed to resolve queue metadata for room track action")
+                    }
+                }
             } else {
                 Timber.tag("PlayerConnection").d("playQueue blocked - Listen Together guest")
             }
@@ -413,6 +428,24 @@ class PlayerConnection(
             }
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Error in pause")
+        }
+    }
+
+    fun seekToQueueIndex(
+        windowIndex: Int,
+        mediaItem: MediaItem,
+    ) {
+        if (!allowInternalSync && shouldBlockPlaybackChanges?.invoke() == true) {
+            mediaItem.metadata?.let { metadata ->
+                onRoomGuestTrackAction?.invoke(metadata, com.blazify.music.listentogether.AdminTrackActions.PLAY)
+            }
+            return
+        }
+        try {
+            player.seekToDefaultPosition(windowIndex)
+            player.playWhenReady = true
+        } catch (e: Exception) {
+            Timber.tag(TAG).e(e, "Error in seekToQueueIndex")
         }
     }
 

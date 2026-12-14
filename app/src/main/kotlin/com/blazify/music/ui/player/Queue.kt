@@ -828,7 +828,7 @@ fun Queue(
                                                 onClick = {
                                                     if (inSelectMode) {
                                                         onCheckedChange(window.mediaItem.mediaId !in selection)
-                                                    } else if (!isListenTogetherGuest) {
+                                                    } else {
                                                         if (index == currentWindowIndex) {
                                                             if (isCasting) {
                                                                 if (castIsPlaying) {
@@ -847,10 +847,10 @@ fun Queue(
                                                                     playerConnection.player.seekToDefaultPosition(window.firstPeriodIndex)
                                                                 }
                                                             } else {
-                                                                playerConnection.player.seekToDefaultPosition(
+                                                                playerConnection.seekToQueueIndex(
                                                                     window.firstPeriodIndex,
+                                                                    window.mediaItem,
                                                                 )
-                                                                playerConnection.player.playWhenReady = true
                                                             }
                                                         }
                                                     }
