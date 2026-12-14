@@ -229,6 +229,8 @@ import com.blazify.music.playback.queues.RadioSession
 import com.blazify.music.playback.queues.SavedQueueRadio
 import com.blazify.music.playback.queues.YouTubeQueue
 import com.blazify.music.playback.queues.dropRadioClips
+import com.blazify.music.playback.queues.newOnly
+import com.blazify.music.playback.queues.withoutRepeats
 import com.blazify.music.playback.queues.isChosenList
 import com.blazify.music.playback.queues.YouTubePlaylistQueue
 import com.blazify.music.playback.queues.filterExplicit
@@ -2368,7 +2370,8 @@ class MusicService :
                             if (queue.isChosenList() || restoringQueue) {
                                 status
                             } else {
-                                status.dropRadioClips(
+                                // A radio's own first page can hold a song twice.
+                                status.withoutRepeats().dropRadioClips(
                                     queue.preloadItem?.duration
                                         ?: status.items.getOrNull(status.mediaItemIndex)?.metadata?.duration
                                         ?: -1,
@@ -2550,9 +2553,7 @@ class MusicService :
                 }
 
                 val radioItems =
-                    initialStatus.items.filter { item ->
-                        item.mediaId != currentMediaId
-                    }
+                    initialStatus.items.newOnly(setOf(currentMediaId))
 
                 if (radioItems.isNotEmpty()) {
                     val itemCount = player.mediaItemCount
@@ -2651,14 +2652,22 @@ class MusicService :
             try {
                 val mediaItems =
                     withContext(Dispatchers.IO) {
-                        queue
-                            .nextPage()
-                            .filterExplicit(cachedHideExplicit)
-                            .filterVideoSongs(cachedHideVideoSongs && !queue.isChosenList())
-                            .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
-                            .let { if (queue.isChosenList()) it else it.dropRadioClips(seedSeconds) }
-                            .filter { it.mediaId !in queuedIds }
-                            .distinctBy { it.mediaId }
+                        fun usable(page: List<MediaItem>) =
+                            page
+                                .filterExplicit(cachedHideExplicit)
+                                .filterVideoSongs(cachedHideVideoSongs && !queue.isChosenList())
+                                .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
+                                .newOnly(queuedIds)
+                                .let { if (queue.isChosenList()) it else it.dropRadioClips(seedSeconds) }
+                        var page = usable(queue.nextPage())
+                        // A radio's page of songs already queued is not its end: the same radio
+                        // goes on with new ones, so ask for the next page before giving up on it.
+                        var extra = 0
+                        while (page.isEmpty() && queue is YouTubeQueue && queue.hasNextPage() && extra < MAX_EMPTY_PAGES) {
+                            page = usable(queue.nextPage())
+                            extra++
+                        }
+                        page
                     }
                 // Something else may have started meanwhile; then this page is not wanted.
                 if (currentQueue !== queue || player.playbackState == STATE_IDLE) return@launch
@@ -2765,7 +2774,7 @@ class MusicService :
                                     .filterExplicit(cachedHideExplicit)
                                     .filterVideoSongs(cachedHideVideoSongs)
                                     .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
-                                    .filter { it.mediaId !in queuedIds }
+                                    .newOnly(queuedIds)
                                     .dropRadioClips(session.seedDurationSec)
                             var fresh = usable(radio.getInitialStatus().items)
                             // A radio that already ran opens with songs already queued: its later

@@ -52,10 +52,22 @@ object RadioPicks {
         val kept = items.filter { keep(it) || !isClip(title(it), durationSec(it), seedDurationSec) }
         return if (kept.size == items.size || kept.size >= MIN_LEFT) kept else items
     }
+
+    /**
+     * [items] without songs already in [queued] and without repeats among themselves: a radio's
+     * pages bring the same song again (one song 5 times in 197 rows).
+     */
+    fun <T> newOnly(
+        items: List<T>,
+        queued: Set<String>,
+        id: (T) -> String,
+    ): List<T> = items.filter { id(it) !in queued }.distinctBy(id)
 }
 
 fun List<MediaItem>.dropRadioClips(seedDurationSec: Int): List<MediaItem> =
     RadioPicks.dropClips(this, seedDurationSec, { it.metadata?.title }, { it.metadata?.duration })
+
+fun List<MediaItem>.newOnly(queued: Set<String>): List<MediaItem> = RadioPicks.newOnly(this, queued) { it.mediaId }
 
 /** [Queue.Status] without clips; the song at [Queue.Status.mediaItemIndex] always stays. */
 fun Queue.Status.dropRadioClips(seedDurationSec: Int): Queue.Status {
@@ -69,6 +81,24 @@ fun Queue.Status.dropRadioClips(seedDurationSec: Int): Queue.Status {
             { it.metadata?.duration },
             keep = { it === start },
         )
+    if (kept.size == items.size) return this
+    return copy(items = kept, mediaItemIndex = kept.indexOfFirst { it === start }.coerceAtLeast(0))
+}
+
+/**
+ * [Queue.Status] with every song once. The song at [Queue.Status.mediaItemIndex] stays where it
+ * is; another copy of it, or of a song before it, goes.
+ */
+fun Queue.Status.withoutRepeats(): Queue.Status {
+    if (items.size < 2) return this
+    val startIndex = mediaItemIndex.coerceIn(0, items.lastIndex)
+    val start = items[startIndex]
+    val seen = HashSet<String>()
+    seen.add(start.mediaId)
+    val kept = ArrayList<MediaItem>(items.size)
+    items.forEachIndexed { i, item ->
+        if (i == startIndex || seen.add(item.mediaId)) kept.add(item)
+    }
     if (kept.size == items.size) return this
     return copy(items = kept, mediaItemIndex = kept.indexOfFirst { it === start }.coerceAtLeast(0))
 }

@@ -10,6 +10,8 @@ import com.blazify.music.models.MediaMetadata
 import com.blazify.music.playback.queues.Queue
 import com.blazify.music.playback.queues.RadioPicks
 import com.blazify.music.playback.queues.dropRadioClips
+import com.blazify.music.playback.queues.newOnly
+import com.blazify.music.playback.queues.withoutRepeats
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -72,5 +74,19 @@ class RadioPicksTest {
         val status = Queue.Status(title = null, items = items, mediaItemIndex = 2).dropRadioClips(seedDurationSec = 240)
         assertEquals(listOf("tapped") + (1..6).map { "s$it" }, status.items.map { it.mediaId })
         assertEquals(0, status.mediaItemIndex)
+    }
+
+    @Test
+    fun `a refill brings each song once and nothing already queued`() {
+        val page = listOf(song("a"), song("b"), song("a"), song("queued"), song("c"), song("b"))
+        assertEquals(listOf("a", "b", "c"), page.newOnly(setOf("queued")).map { it.mediaId })
+    }
+
+    @Test
+    fun `a radio's first page loses its repeats but keeps the tapped song in place`() {
+        val items = listOf(song("x"), song("tapped"), song("a"), song("x"), song("tapped"), song("b"), song("a"))
+        val status = Queue.Status(title = null, items = items, mediaItemIndex = 1).withoutRepeats()
+        assertEquals(listOf("x", "tapped", "a", "b"), status.items.map { it.mediaId })
+        assertEquals(1, status.mediaItemIndex)
     }
 }
