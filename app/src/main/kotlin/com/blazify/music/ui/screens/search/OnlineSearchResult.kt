@@ -55,8 +55,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -141,6 +143,7 @@ fun OnlineSearchResult(
     var lastHandledCount by rememberSaveable { mutableIntStateOf(0) }
     var isSearchFocused by remember { mutableStateOf(false) }
     val keyboardController = LocalSoftwareKeyboardController.current
+    val inputModeManager = LocalInputModeManager.current
 
     LaunchedEffect(scrollToTopCount) {
         if (scrollToTopCount > lastHandledCount) {
@@ -377,6 +380,8 @@ fun OnlineSearchResult(
         OutlinedTextField(
             value = query,
             onValueChange = { newQuery ->
+                // Typing in the box asks for suggestions, however the box got its focus.
+                if (newQuery.text != query.text) isSearchFocused = true
                 query = newQuery
             },
             placeholder = {
@@ -453,8 +458,16 @@ fun OnlineSearchResult(
                     .padding(horizontal = 16.dp, vertical = 8.dp)
                     .focusRequester(focusRequester)
                     .onFocusChanged { focusState ->
+                        // After a search made with a hardware keyboard's Enter, Android hands the
+                        // focus straight back to the first box on screen, and that laid the
+                        // suggestions and the keyboard over the results just asked for. Focus
+                        // that came from a key rather than a tap waits for typing instead.
                         if (focusState.isFocused) {
-                            isSearchFocused = true
+                            if (inputModeManager.inputMode == InputMode.Touch) {
+                                isSearchFocused = true
+                            } else if (!isSearchFocused) {
+                                keyboardController?.hide()
+                            }
                         }
                     },
         )
