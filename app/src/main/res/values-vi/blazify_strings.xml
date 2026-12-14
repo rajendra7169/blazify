@@ -1551,4 +1551,33 @@
     <string name="whats_new_report_language_desc">Phần chọn sự cố và nội dung được gửi đi giờ đã có 59 ngôn ngữ.</string>
     <string name="whats_new_long_words_title">Thư viện hiển thị gọn <annotation type="accent">từ dài</annotation></string>
     <string name="whats_new_long_words_desc">Trong tiếng Nga và các ngôn ngữ có từ dài khác, nút Nhập sẽ thu gọn cho vừa và tiêu đề không còn bị ngắt giữa chừng một từ.</string>
+    <string name="artist_follow">Theo dõi</string>
+    <string name="artist_following">Đang theo dõi</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="other">lượt phát</item>
+    </plurals>
+    <string name="artist_stat_listened">đã nghe</string>
+    <string name="artist_stat_this_year">trong năm của bạn</string>
+    <string name="artist_your_most_played">Bạn nghe nhiều nhất</string>
+    <string name="artist_play_favourites">Phát bài yêu thích</string>
+    <string name="artist_discography">Danh sách đĩa nhạc</string>
+    <string name="artist_videos">Video</string>
+    <string name="artist_similar">Tương tự</string>
+    <string name="artist_saved">Đã lưu</string>
+    <string name="artist_search_hint">Tìm bài hát của %1$s</string>
+    <string name="artist_play_top_next">Phát các bài nổi bật tiếp theo</string>
+    <string name="artist_add_top_to_queue">Thêm các bài nổi bật vào hàng đợi</string>
+    <string name="artist_download_top">Tải các bài nổi bật</string>
+    <string name="artist_add_top_to_playlist">Thêm các bài nổi bật vào danh sách phát</string>
+    <string name="artist_share_card">Chia sẻ thẻ nghệ sĩ</string>
+    <string name="artist_open_in_ytm">Mở trong YouTube Music</string>
+    <string name="artist_youtube_channel">Kênh YouTube</string>
+    <string name="artist_share_artist">Chia sẻ nghệ sĩ</string>
+    <string name="artist_about_title">Giới thiệu về %1$s</string>
+    <string name="artist_source_wikipedia">Từ Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Đang tạo ảnh…</string>
+    <string name="artist_top_already_saved">Các bài nổi bật đã được lưu</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="other">Đang tải %1$d bài hát</item>
+    </plurals>
 </resources>

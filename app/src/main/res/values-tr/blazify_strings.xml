@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">Neyin yanlış gittiği ve neyin gönderildiği artık 59 dilde.</string>
     <string name="whats_new_long_words_title">Kütüphanede <annotation type="accent">uzun kelimelere</annotation> yer var</string>
     <string name="whats_new_long_words_desc">Rusça ve uzun kelimeli diğer dillerde İçe aktar düğmesi sığmak için kısalır ve başlıklar artık kelimenin ortasında bölünmez.</string>
+    <string name="artist_follow">Takip et</string>
+    <string name="artist_following">Takip ediliyor</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">dinlenme</item>
+        <item quantity="other">dinlenme</item>
+    </plurals>
+    <string name="artist_stat_listened">dinlendi</string>
+    <string name="artist_stat_this_year">bu yılki sıran</string>
+    <string name="artist_your_most_played">En çok dinlediğin</string>
+    <string name="artist_play_favourites">Favorilerini çal</string>
+    <string name="artist_discography">Diskografi</string>
+    <string name="artist_videos">Videolar</string>
+    <string name="artist_similar">Benzer</string>
+    <string name="artist_saved">Kaydedildi</string>
+    <string name="artist_search_hint">%1$s şarkılarında ara</string>
+    <string name="artist_play_top_next">Popüler şarkıları sonra çal</string>
+    <string name="artist_add_top_to_queue">Popüler şarkıları sıraya ekle</string>
+    <string name="artist_download_top">Popüler şarkıları indir</string>
+    <string name="artist_add_top_to_playlist">Popüler şarkıları çalma listesine ekle</string>
+    <string name="artist_share_card">Sanatçı kartını paylaş</string>
+    <string name="artist_open_in_ytm">YouTube Music\'te aç</string>
+    <string name="artist_youtube_channel">YouTube kanalı</string>
+    <string name="artist_share_artist">Sanatçıyı paylaş</string>
+    <string name="artist_about_title">%1$s hakkında</string>
+    <string name="artist_source_wikipedia">Wikipedia\'dan · CC BY-SA</string>
+    <string name="artist_share_making">Görsel hazırlanıyor…</string>
+    <string name="artist_top_already_saved">Popüler şarkılar zaten kayıtlı</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">%1$d şarkı indiriliyor</item>
+        <item quantity="other">%1$d şarkı indiriliyor</item>
+    </plurals>
 </resources>

@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">Was schiefgelaufen ist und was gesendet wird, gibt es jetzt in 59 Sprachen.</string>
     <string name="whats_new_long_words_title">Die Mediathek passt sich <annotation type="accent">langen Wörtern</annotation> an</string>
     <string name="whats_new_long_words_desc">Auf Russisch und in anderen Sprachen mit langen Wörtern wird der Importieren-Button passend gekürzt, und Titel brechen nicht mehr mitten im Wort um.</string>
+    <string name="artist_follow">Folgen</string>
+    <string name="artist_following">Folge ich</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">Wiedergabe</item>
+        <item quantity="other">Wiedergaben</item>
+    </plurals>
+    <string name="artist_stat_listened">gehört</string>
+    <string name="artist_stat_this_year">in deinem Jahr</string>
+    <string name="artist_your_most_played">Am meisten gehört</string>
+    <string name="artist_play_favourites">Deine Favoriten abspielen</string>
+    <string name="artist_discography">Diskografie</string>
+    <string name="artist_videos">Videos</string>
+    <string name="artist_similar">Ähnlich</string>
+    <string name="artist_saved">Gespeichert</string>
+    <string name="artist_search_hint">Songs von %1$s suchen</string>
+    <string name="artist_play_top_next">Top-Songs als Nächstes abspielen</string>
+    <string name="artist_add_top_to_queue">Top-Songs zur Warteschlange hinzufügen</string>
+    <string name="artist_download_top">Top-Songs herunterladen</string>
+    <string name="artist_add_top_to_playlist">Top-Songs zu einer Playlist hinzufügen</string>
+    <string name="artist_share_card">Künstlerkarte teilen</string>
+    <string name="artist_open_in_ytm">In YouTube Music öffnen</string>
+    <string name="artist_youtube_channel">YouTube-Kanal</string>
+    <string name="artist_share_artist">Künstler teilen</string>
+    <string name="artist_about_title">Über %1$s</string>
+    <string name="artist_source_wikipedia">Aus Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Bild wird erstellt…</string>
+    <string name="artist_top_already_saved">Die Top-Songs sind bereits gespeichert</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">%1$d Song wird heruntergeladen</item>
+        <item quantity="other">%1$d Songs werden heruntergeladen</item>
+    </plurals>
 </resources>

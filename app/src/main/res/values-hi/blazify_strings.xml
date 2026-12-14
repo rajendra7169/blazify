@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">क्या गड़बड़ हुई और क्या भेजा जाता है, यह अब 59 भाषाओं में है।</string>
     <string name="whats_new_long_words_title">संग्रह में <annotation type="accent">लंबे शब्द</annotation> भी फ़िट</string>
     <string name="whats_new_long_words_desc">रूसी और लंबे शब्दों वाली दूसरी भाषाओं में, इंपोर्ट बटन जगह के हिसाब से छोटा हो जाता है और शीर्षक अब शब्द के बीच में नहीं टूटते।</string>
+    <string name="artist_follow">फ़ॉलो करें</string>
+    <string name="artist_following">फ़ॉलो किया</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">बार चलाया</item>
+        <item quantity="other">बार चलाया</item>
+    </plurals>
+    <string name="artist_stat_listened">सुना</string>
+    <string name="artist_stat_this_year">आपके साल में</string>
+    <string name="artist_your_most_played">आपका सबसे ज़्यादा सुना</string>
+    <string name="artist_play_favourites">अपने पसंदीदा चलाएँ</string>
+    <string name="artist_discography">डिस्कोग्राफ़ी</string>
+    <string name="artist_videos">वीडियो</string>
+    <string name="artist_similar">मिलते-जुलते</string>
+    <string name="artist_saved">सेव है</string>
+    <string name="artist_search_hint">%1$s के गाने खोजें</string>
+    <string name="artist_play_top_next">टॉप गाने अगले चलाएँ</string>
+    <string name="artist_add_top_to_queue">टॉप गाने कतार में जोड़ें</string>
+    <string name="artist_download_top">टॉप गाने डाउनलोड करें</string>
+    <string name="artist_add_top_to_playlist">टॉप गाने प्लेलिस्ट में जोड़ें</string>
+    <string name="artist_share_card">कलाकार कार्ड शेयर करें</string>
+    <string name="artist_open_in_ytm">YouTube Music में खोलें</string>
+    <string name="artist_youtube_channel">YouTube चैनल</string>
+    <string name="artist_share_artist">कलाकार शेयर करें</string>
+    <string name="artist_about_title">%1$s के बारे में</string>
+    <string name="artist_source_wikipedia">Wikipedia से · CC BY-SA</string>
+    <string name="artist_share_making">तस्वीर बन रही है…</string>
+    <string name="artist_top_already_saved">टॉप गाने पहले से सेव हैं</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">%1$d गाना डाउनलोड हो रहा है</item>
+        <item quantity="other">%1$d गाने डाउनलोड हो रहे हैं</item>
+    </plurals>
 </resources>

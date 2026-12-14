@@ -1574,4 +1574,37 @@
     <string name="whats_new_report_language_desc">Qué salió mal y qué se envía ya está en 59 idiomas.</string>
     <string name="whats_new_long_words_title">La biblioteca admite <annotation type="accent">palabras largas</annotation></string>
     <string name="whats_new_long_words_desc">En ruso y otros idiomas con palabras largas, el botón Importar se acorta para caber y los títulos ya no se cortan a mitad de palabra.</string>
+    <string name="artist_follow">Seguir</string>
+    <string name="artist_following">Siguiendo</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">reproducción</item>
+        <item quantity="many">reproducciones</item>
+        <item quantity="other">reproducciones</item>
+    </plurals>
+    <string name="artist_stat_listened">escuchado</string>
+    <string name="artist_stat_this_year">en tu año</string>
+    <string name="artist_your_most_played">Lo que más escuchas</string>
+    <string name="artist_play_favourites">Reproducir tus favoritas</string>
+    <string name="artist_discography">Discografía</string>
+    <string name="artist_videos">Videos</string>
+    <string name="artist_similar">Similares</string>
+    <string name="artist_saved">Guardada</string>
+    <string name="artist_search_hint">Buscar canciones de %1$s</string>
+    <string name="artist_play_top_next">Reproducir las canciones principales a continuación</string>
+    <string name="artist_add_top_to_queue">Agregar las canciones principales a la fila</string>
+    <string name="artist_download_top">Descargar las canciones principales</string>
+    <string name="artist_add_top_to_playlist">Agregar las canciones principales a una playlist</string>
+    <string name="artist_share_card">Compartir tarjeta del artista</string>
+    <string name="artist_open_in_ytm">Abrir en YouTube Music</string>
+    <string name="artist_youtube_channel">Canal de YouTube</string>
+    <string name="artist_share_artist">Compartir artista</string>
+    <string name="artist_about_title">Acerca de %1$s</string>
+    <string name="artist_source_wikipedia">De Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Creando la imagen…</string>
+    <string name="artist_top_already_saved">Las canciones principales ya están guardadas</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Descargando %1$d canción</item>
+        <item quantity="many">Descargando %1$d canciones</item>
+        <item quantity="other">Descargando %1$d canciones</item>
+    </plurals>
 </resources>

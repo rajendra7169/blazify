@@ -1551,4 +1551,33 @@
     <string name="whats_new_report_language_desc">何が起きたか、何が送信されるかが59の言語で表示されるようになりました。</string>
     <string name="whats_new_long_words_title">ライブラリが<annotation type="accent">長い単語</annotation>に対応</string>
     <string name="whats_new_long_words_desc">ロシア語など単語の長い言語でも、インポートボタンが収まるように短くなり、タイトルが単語の途中で改行されなくなりました。</string>
+    <string name="artist_follow">フォロー</string>
+    <string name="artist_following">フォロー中</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="other">回再生</item>
+    </plurals>
+    <string name="artist_stat_listened">再生時間</string>
+    <string name="artist_stat_this_year">今年の順位</string>
+    <string name="artist_your_most_played">いちばん聴いた曲</string>
+    <string name="artist_play_favourites">お気に入りを再生</string>
+    <string name="artist_discography">ディスコグラフィ</string>
+    <string name="artist_videos">動画</string>
+    <string name="artist_similar">似ているアーティスト</string>
+    <string name="artist_saved">保存済み</string>
+    <string name="artist_search_hint">%1$s の曲を検索</string>
+    <string name="artist_play_top_next">人気曲を次に再生</string>
+    <string name="artist_add_top_to_queue">人気曲をキューに追加</string>
+    <string name="artist_download_top">人気曲をダウンロード</string>
+    <string name="artist_add_top_to_playlist">人気曲をプレイリストに追加</string>
+    <string name="artist_share_card">アーティストカードを共有</string>
+    <string name="artist_open_in_ytm">YouTube Music で開く</string>
+    <string name="artist_youtube_channel">YouTube チャンネル</string>
+    <string name="artist_share_artist">アーティストを共有</string>
+    <string name="artist_about_title">%1$s について</string>
+    <string name="artist_source_wikipedia">Wikipedia より · CC BY-SA</string>
+    <string name="artist_share_making">画像を作成中…</string>
+    <string name="artist_top_already_saved">人気曲はすでに保存されています</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="other">%1$d 曲をダウンロード中</item>
+    </plurals>
 </resources>

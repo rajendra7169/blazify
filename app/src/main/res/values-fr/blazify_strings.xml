@@ -1761,4 +1761,37 @@
     <string name="whats_new_report_language_desc">Ce qui ne va pas et ce qui est envoyé sont désormais disponibles en 59 langues.</string>
     <string name="whats_new_long_words_title">La bibliothèque gère <annotation type="accent">les mots longs</annotation></string>
     <string name="whats_new_long_words_desc">En russe et dans d\'autres langues aux mots longs, le bouton Importer se raccourcit pour tenir, et les titres ne se coupent plus au milieu d\'un mot.</string>
+    <string name="artist_follow">Suivre</string>
+    <string name="artist_following">Suivi</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">écoute</item>
+        <item quantity="many">écoutes</item>
+        <item quantity="other">écoutes</item>
+    </plurals>
+    <string name="artist_stat_listened">écouté</string>
+    <string name="artist_stat_this_year">dans votre année</string>
+    <string name="artist_your_most_played">Votre titre le plus écouté</string>
+    <string name="artist_play_favourites">Lire vos favoris</string>
+    <string name="artist_discography">Discographie</string>
+    <string name="artist_videos">Vidéos</string>
+    <string name="artist_similar">Similaires</string>
+    <string name="artist_saved">Enregistré</string>
+    <string name="artist_search_hint">Rechercher des titres de %1$s</string>
+    <string name="artist_play_top_next">Lire les titres phares ensuite</string>
+    <string name="artist_add_top_to_queue">Ajouter les titres phares à la file d\'attente</string>
+    <string name="artist_download_top">Télécharger les titres phares</string>
+    <string name="artist_add_top_to_playlist">Ajouter les titres phares à une playlist</string>
+    <string name="artist_share_card">Partager la carte de l\'artiste</string>
+    <string name="artist_open_in_ytm">Ouvrir dans YouTube Music</string>
+    <string name="artist_youtube_channel">Chaîne YouTube</string>
+    <string name="artist_share_artist">Partager l\'artiste</string>
+    <string name="artist_about_title">À propos de %1$s</string>
+    <string name="artist_source_wikipedia">Depuis Wikipédia · CC BY-SA</string>
+    <string name="artist_share_making">Création de l\'image…</string>
+    <string name="artist_top_already_saved">Les titres phares sont déjà enregistrés</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Téléchargement de %1$d titre</item>
+        <item quantity="many">Téléchargement de %1$d titres</item>
+        <item quantity="other">Téléchargement de %1$d titres</item>
+    </plurals>
 </resources>

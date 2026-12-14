@@ -1609,4 +1609,43 @@
     <string name="whats_new_report_language_desc">خيارات ما حدث من خطأ وما يُرسَل متاحة الآن بـ 59 لغة.</string>
     <string name="whats_new_long_words_title">المكتبة تتسع <annotation type="accent">للكلمات الطويلة</annotation></string>
     <string name="whats_new_long_words_desc">في الروسية واللغات ذات الكلمات الطويلة، يتقلص زر الاستيراد ليتسع، ولم تعد العناوين تنقسم في منتصف الكلمة.</string>
+    <string name="artist_follow">متابعة</string>
+    <string name="artist_following">تتابعه</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="zero">تشغيل</item>
+        <item quantity="one">تشغيل</item>
+        <item quantity="two">تشغيلان</item>
+        <item quantity="few">تشغيلات</item>
+        <item quantity="many">تشغيلًا</item>
+        <item quantity="other">تشغيل</item>
+    </plurals>
+    <string name="artist_stat_listened">مدة الاستماع</string>
+    <string name="artist_stat_this_year">في سنتك</string>
+    <string name="artist_your_most_played">الأكثر استماعًا لديك</string>
+    <string name="artist_play_favourites">شغّل مفضلاتك</string>
+    <string name="artist_discography">الإصدارات</string>
+    <string name="artist_videos">الفيديوهات</string>
+    <string name="artist_similar">مشابهون</string>
+    <string name="artist_saved">محفوظة</string>
+    <string name="artist_search_hint">ابحث في أغاني %1$s</string>
+    <string name="artist_play_top_next">شغّل أشهر الأغاني تاليًا</string>
+    <string name="artist_add_top_to_queue">أضف أشهر الأغاني إلى قائمة الانتظار</string>
+    <string name="artist_download_top">نزّل أشهر الأغاني</string>
+    <string name="artist_add_top_to_playlist">أضف أشهر الأغاني إلى قائمة تشغيل</string>
+    <string name="artist_share_card">شارك بطاقة الفنان</string>
+    <string name="artist_open_in_ytm">افتح في YouTube Music</string>
+    <string name="artist_youtube_channel">قناة YouTube</string>
+    <string name="artist_share_artist">شارك الفنان</string>
+    <string name="artist_about_title">عن %1$s</string>
+    <string name="artist_source_wikipedia">من ويكيبيديا · CC BY-SA</string>
+    <string name="artist_share_making">جارٍ إنشاء الصورة…</string>
+    <string name="artist_top_already_saved">أشهر الأغاني محفوظة بالفعل</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="zero">جارٍ تنزيل %1$d أغنية</item>
+        <item quantity="one">جارٍ تنزيل %1$d أغنية</item>
+        <item quantity="two">جارٍ تنزيل %1$d أغنيتين</item>
+        <item quantity="few">جارٍ تنزيل %1$d أغانٍ</item>
+        <item quantity="many">جارٍ تنزيل %1$d أغنية</item>
+        <item quantity="other">جارٍ تنزيل %1$d أغنية</item>
+    </plurals>
 </resources>
