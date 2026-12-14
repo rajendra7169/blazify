@@ -692,9 +692,9 @@ class ListenTogetherClient
                 return
             }
 
-            if (webSocket != null) {
+            webSocket?.let { existing ->
                 try {
-                    webSocket?.close(1000, "Replacing connection")
+                    existing.close(1000, "Replacing connection")
                 } catch (_: Exception) {
                 }
                 webSocket = null
@@ -1663,30 +1663,12 @@ class ListenTogetherClient
          * If not connected, will queue the action and connect first.
          */
         fun createRoom(username: String) {
-            sessionApplyGeneration.incrementAndGet()
-            lastPlaybackRevision.set(0L)
-            // Clear any existing session to ensure we create a new room instead of reconnecting
-            clearPersistedSession()
-            sessionToken = null
-            storedRoomCode = null
-            wasHost = false
-
-            storedUsername = username
-
+            prepareNewRoomSession(username)
             if (_connectionState.value == ConnectionState.CONNECTED) {
                 sendMessage(MessageTypes.CREATE_ROOM, CreateRoomPayload(username))
             } else {
                 log(LogLevel.INFO, "Not connected, queueing create room action")
-                pendingAction = PendingAction.CreateRoom(username)
-                evaluateBackgroundDisconnectPolicy("create_room_queued")
-                if (_connectionState.value == ConnectionState.DISCONNECTED ||
-                    _connectionState.value == ConnectionState.ERROR ||
-                    _connectionState.value == ConnectionState.RECONNECTING
-                ) {
-                    reconnectAttempts = 0
-                    connect()
-                }
-                // If CONNECTING, the action will be executed when connected
+                queuePendingRoomAction(PendingAction.CreateRoom(username), "create_room_queued")
             }
         }
 
@@ -1698,31 +1680,40 @@ class ListenTogetherClient
             roomCode: String,
             username: String,
         ) {
-            sessionApplyGeneration.incrementAndGet()
-            lastPlaybackRevision.set(0L)
-            // Clear any existing session to ensure we join the new room instead of reconnecting
-            clearPersistedSession()
-            sessionToken = null
-            storedRoomCode = null
-            wasHost = false
-
-            storedUsername = username
-
+            prepareNewRoomSession(username)
             if (_connectionState.value == ConnectionState.CONNECTED) {
                 sendMessage(MessageTypes.JOIN_ROOM, JoinRoomPayload(roomCode.uppercase(), username))
             } else {
                 log(LogLevel.INFO, "Not connected, queueing join room action")
-                pendingAction = PendingAction.JoinRoom(roomCode, username)
-                evaluateBackgroundDisconnectPolicy("join_room_queued")
-                if (_connectionState.value == ConnectionState.DISCONNECTED ||
-                    _connectionState.value == ConnectionState.ERROR ||
-                    _connectionState.value == ConnectionState.RECONNECTING
-                ) {
-                    reconnectAttempts = 0
-                    connect()
-                }
-                // If CONNECTING, the action will be executed when connected
+                queuePendingRoomAction(PendingAction.JoinRoom(roomCode, username), "join_room_queued")
             }
+        }
+
+        private fun prepareNewRoomSession(username: String) {
+            sessionApplyGeneration.incrementAndGet()
+            lastPlaybackRevision.set(0L)
+            // Clear any existing session to ensure we start/join the requested room instead of reconnecting
+            clearPersistedSession()
+            sessionToken = null
+            storedRoomCode = null
+            wasHost = false
+            storedUsername = username
+        }
+
+        private fun queuePendingRoomAction(
+            action: PendingAction,
+            policySource: String,
+        ) {
+            pendingAction = action
+            evaluateBackgroundDisconnectPolicy(policySource)
+            if (_connectionState.value == ConnectionState.DISCONNECTED ||
+                _connectionState.value == ConnectionState.ERROR ||
+                _connectionState.value == ConnectionState.RECONNECTING
+            ) {
+                reconnectAttempts = 0
+                connect()
+            }
+            // If CONNECTING, the action will be executed when connected
         }
 
         /**

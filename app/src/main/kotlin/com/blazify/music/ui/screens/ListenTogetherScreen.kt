@@ -200,16 +200,10 @@ fun ListenTogetherScreen(
 
     // The free server sleeps when idle and can take most of a minute to wake. If no answer comes
     // even then, the button gives up its spinner so the person can try again.
-    LaunchedEffect(isCreatingRoom) {
-        if (isCreatingRoom) {
+    LaunchedEffect(isCreatingRoom, isJoiningRoom) {
+        if (isCreatingRoom || isJoiningRoom) {
             delay(60_000)
             isCreatingRoom = false
-        }
-    }
-
-    LaunchedEffect(isJoiningRoom) {
-        if (isJoiningRoom) {
-            delay(60_000)
             isJoiningRoom = false
         }
     }
