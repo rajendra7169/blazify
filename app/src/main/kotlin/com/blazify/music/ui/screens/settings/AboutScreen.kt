@@ -210,7 +210,11 @@ fun AboutScreen(
                     lineHeight = 22.sp,
                 )
 
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(22.dp))
+
+                com.blazify.music.ui.component.DeveloperApps()
+
+                Spacer(Modifier.height(22.dp))
 
                 Button(
                     onClick = { uriHandler.openUri(PROJECT_URL) },
