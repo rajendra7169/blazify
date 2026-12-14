@@ -646,6 +646,12 @@ class MusicService :
      */
     private var radioSession: RadioSession? = null
 
+    /** Songs left within half a minute, for later queue work; nothing reads it yet. */
+    private val skipLog by lazy { SkipLog(filesDir.resolve(SkipLog.FILE_NAME)) }
+
+    /** True while the service itself moves to another song (an error, no connection): not a skip. */
+    private var movingOnItself = false
+
     /** The session read back with the saved queue at start-up, until that queue is played. */
     private var restoredRadioSession: RadioSession? = null
 
@@ -2058,7 +2064,12 @@ class MusicService :
         val nextWindowIndex = player.nextMediaItemIndex
 
         if (consecutivePlaybackErr <= MAX_CONSECUTIVE_ERR && nextWindowIndex != C.INDEX_UNSET) {
-            player.seekTo(nextWindowIndex, C.TIME_UNSET)
+            movingOnItself = true
+            try {
+                player.seekTo(nextWindowIndex, C.TIME_UNSET)
+            } finally {
+                movingOnItself = false
+            }
             player.prepare()
             if (castConnectionHandler?.isCasting?.value != true) {
                 player.play()
@@ -5308,7 +5319,12 @@ class MusicService :
                 if (isOnPhone(id)) {
                     offlineJumps++
                     Timber.tag(TAG).i("No connection: going ${if (backwards) "back" else "on"} to $id, which is on the phone")
-                    player.seekTo(index, 0)
+                    movingOnItself = true
+                    try {
+                        player.seekTo(index, 0)
+                    } finally {
+                        movingOnItself = false
+                    }
                     player.prepare()
                     return true
                 }
@@ -6793,6 +6809,39 @@ class MusicService :
             reason == Player.DISCONTINUITY_REASON_AUTO_TRANSITION ||
                 (reason == Player.DISCONTINUITY_REASON_SEEK && oldPosition.positionMs >= HEARD_THROUGH_MS)
         if (heardThrough) radioSession?.notePlayed(leftId)
+        if (reason == Player.DISCONTINUITY_REASON_SEEK && oldPosition.positionMs < SkipLog.SKIP_BEFORE_MS) {
+            noteSkip(oldPosition, newPosition)
+        }
+    }
+
+    /**
+     * The listener moved on to another song within half a minute. Only recorded for now (see
+     * [SkipLog]); moving back a song, the service skipping a broken song and Listen Together
+     * do not count.
+     */
+    private fun noteSkip(
+        oldPosition: Player.PositionInfo,
+        newPosition: Player.PositionInfo,
+    ) {
+        if (movingOnItself || player.playerError != null || inListenTogetherRoom()) return
+        val from = oldPosition.mediaItemIndex
+        val timeline = player.currentTimeline
+        if (!timeline.isEmpty && from in 0 until timeline.windowCount &&
+            timeline.getPreviousWindowIndex(from, Player.REPEAT_MODE_OFF, player.shuffleModeEnabled) == newPosition.mediaItemIndex
+        ) {
+            return
+        }
+        val item = oldPosition.mediaItem ?: return
+        val entry =
+            SkipEntry(
+                songId = item.mediaId,
+                artistIds = item.metadata?.artists?.mapNotNull { it.id }.orEmpty(),
+                at = System.currentTimeMillis(),
+                playedMs = oldPosition.positionMs,
+                queueIndex = from,
+                seedId = radioSession?.seedId,
+            )
+        scope.launch(Dispatchers.IO) { runCatching { skipLog.record(entry) } }
     }
 
     private fun scheduleCrossfade() {
