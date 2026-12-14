@@ -223,6 +223,7 @@ import com.blazify.music.playback.audio.SilenceDetectorAudioProcessor
 import com.blazify.music.playback.queues.EmptyQueue
 import com.blazify.music.playback.queues.ListQueue
 import com.blazify.music.playback.queues.Queue
+import com.blazify.music.playback.queues.RadioSession
 import com.blazify.music.playback.queues.YouTubeQueue
 import com.blazify.music.playback.queues.isChosenList
 import com.blazify.music.playback.queues.YouTubePlaylistQueue
@@ -629,6 +630,12 @@ class MusicService :
     /** A list running out is being carried on with similar songs; one request at a time. */
     @Volatile
     private var continuingWithSimilar = false
+
+    /**
+     * The song the current queue started from and the songs heard through since, which more
+     * songs are fetched from when the queue runs out. Null until something has played.
+     */
+    private var radioSession: RadioSession? = null
 
     /** The queue's next page is being fetched; one request at a time. */
     private var loadingMore = false
@@ -2212,6 +2219,33 @@ class MusicService :
         }
     }
 
+    /**
+     * Remembers what [queue] started from: the tapped song (or the song it opens on), and
+     * which of its songs came from Blazify's picks rather than the listener's own list.
+     */
+    private fun noteQueueStarted(
+        queue: Queue,
+        status: Queue.Status,
+        restoringQueue: Boolean,
+    ) {
+        val opening = status.items.getOrNull(status.mediaItemIndex)?.metadata
+        val session =
+            radioSession
+                ?: RadioSession(
+                    seedId = opening?.id ?: status.items.firstOrNull()?.mediaId ?: return,
+                    seedDurationSec = opening?.duration ?: -1,
+                ).also { radioSession = it }
+        val ids = status.items.map { it.mediaId }
+        when {
+            queue.isChosenList() -> session.noteQueued(ids, fromRadioOf = null)
+            restoringQueue -> session.noteQueued(ids, fromRadioOf = session.seedId)
+            else -> {
+                session.noteQueued(ids, fromRadioOf = session.seedId)
+                if (queue is YouTubeQueue && queue.radioOf == session.seedId) session.noteRadioStarted(session.seedId)
+            }
+        }
+    }
+
     fun playQueue(
         queue: Queue,
         playWhenReady: Boolean = true,
@@ -2228,6 +2262,8 @@ class MusicService :
 
         currentQueue = queue
         queueTitle = null
+        // A new queue starts its own seed; the restored one picks it up from what it brings back.
+        radioSession = queue.preloadItem?.takeUnless { restoringQueue }?.let { RadioSession(it.id, it.duration) }
         // A new queue replaces everything, including songs waiting from Play next.
         pendingPlayNextIds.clear()
         val persistShuffleAcrossQueues = dataStore.get(PersistentShuffleAcrossQueuesKey, false)
@@ -2299,6 +2335,7 @@ class MusicService :
                 Timber.tag(TAG).w("Queue came back empty for ${queue.preloadItem?.id ?: "this item"} — nothing to play")
                 return@launch
             }
+            noteQueueStarted(queue, initialStatus, restoringQueue)
             // Track original queue size for shuffle playlist first feature
             originalQueueSize = initialStatus.items.size
             if (queue.preloadItem != null) {
@@ -2417,6 +2454,11 @@ class MusicService :
 
         val currentIndex = player.currentMediaItemIndex
         val currentMediaId = currentMediaMetadata.id
+        val session =
+            RadioSession(currentMediaId, currentMediaMetadata.duration).also {
+                it.noteRadioStarted(currentMediaId)
+                radioSession = it
+            }
 
         scope.launch(SilentHandler) {
             // Use simple videoId to let YouTube personalize recommendations
@@ -2456,6 +2498,7 @@ class MusicService :
                     }
 
                     player.addMediaItems(currentIndex + 1, radioItems)
+                    session.noteQueued(radioItems.map { it.mediaId }, fromRadioOf = currentMediaId)
                     if (player.shuffleModeEnabled) {
                         val shufflePlaylistFirst = dataStore.get(ShufflePlaylistFirstKey, false)
                         applyShuffleOrder(player.currentMediaItemIndex, player.mediaItemCount, shufflePlaylistFirst)
@@ -2554,6 +2597,11 @@ class MusicService :
                 if (currentQueue !== queue || player.playbackState == STATE_IDLE) return@launch
                 if (mediaItems.isNotEmpty()) {
                     player.addMediaItems(mediaItems)
+                    radioSession?.let { session ->
+                        // A page of the listener's own list is theirs; a radio's page is one step from its seed.
+                        val from = if (queue.isChosenList()) null else (queue as? YouTubeQueue)?.radioOf ?: session.seedId
+                        session.noteQueued(mediaItems.map { it.mediaId }, fromRadioOf = from)
+                    }
                     if (player.shuffleModeEnabled) {
                         applyShuffleOrder(player.currentMediaItemIndex, player.mediaItemCount, cachedShufflePlaylistFirst)
                     }
@@ -2584,9 +2632,10 @@ class MusicService :
     }
 
     /**
-     * Adds a radio of the queue's last online song to the end of the queue and makes that radio
-     * the queue, so it keeps loading more by itself. Leaves out what is already queued and what
-     * was heard in the last few hours, so the carry-on does not open with songs just played.
+     * When the queue runs out, adds a radio of the song it started from (or of a song heard
+     * through since, see [RadioSession]) and makes that radio the queue, so it keeps loading
+     * more by itself. Leaves out what is already queued and what was heard in the last few
+     * hours, so the carry-on does not open with songs just played.
      */
     private fun maybeContinueWithSimilar(queueRanDry: Boolean = false) {
         if (cachedSimilarContent &&
@@ -2607,36 +2656,84 @@ class MusicService :
         }
     }
 
+    /**
+     * Starts the next radio from the queue's seed or an anchor — never from the queue's last
+     * song: re-seeding at the tail walked a Hindi queue into Nepali, bhajans and instrumentals,
+     * one refill at a time.
+     */
     private fun continueWithSimilar() {
         val queued = player.mediaItems
-        val seed = queued.lastOrNull { !LocalMusic.isLocal(it.mediaId) && it.mediaId !in liveBroadcasts.value }?.mediaId ?: return
+        val lastQueued = queued.lastOrNull()?.mediaId
+        val session =
+            radioSession
+                ?: run {
+                    // Nothing recorded (a queue restored by an older version): the song playing
+                    // now is the closest thing to what the listener chose.
+                    val current = player.currentMetadata ?: return
+                    RadioSession(current.id, current.duration).also {
+                        it.noteQueued(queued.map { item -> item.mediaId }, fromRadioOf = null)
+                        radioSession = it
+                    }
+                }
+        val exclude = setOfNotNull(player.currentMediaItem?.mediaId, lastQueued)
+        val anchors =
+            session.anchorsToTry(exclude)
+                .filter { !LocalMusic.isLocal(it) && it !in liveBroadcasts.value }
+                .take(MAX_SIMILAR_ANCHORS)
+        if (anchors.isEmpty()) return
         val queuedIds = queued.mapTo(HashSet()) { it.mediaId }
         continuingWithSimilar = true
         scope.launch(SilentHandler) {
             try {
-                val radio = YouTubeQueue(WatchEndpoint(videoId = seed))
-                val items =
+                val heardLately =
                     withContext(Dispatchers.IO) {
-                        val heardLately = database.songIdsPlayedSince(System.currentTimeMillis() - SIMILAR_SKIP_HEARD_MS).toHashSet()
-                        val fresh =
-                            radio.getInitialStatus().items
-                                .filterExplicit(cachedHideExplicit)
-                                .filterVideoSongs(cachedHideVideoSongs)
-                                .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
-                                .filter { it.mediaId !in queuedIds }
-                        // Only drop the songs heard lately when enough are left to keep playing.
-                        fresh.filter { it.mediaId !in heardLately }.takeIf { it.size >= 5 } ?: fresh
+                        database.songIdsPlayedSince(System.currentTimeMillis() - SIMILAR_SKIP_HEARD_MS).toHashSet()
                     }
-                // The person may have started something else meanwhile; then this is not wanted.
-                if (items.isEmpty() || player.playbackState == STATE_IDLE || player.mediaItems.lastOrNull()?.mediaId != queued.lastOrNull()?.mediaId) return@launch
-                player.addMediaItems(items)
-                if (player.shuffleModeEnabled) {
-                    applyShuffleOrder(player.currentMediaItemIndex, player.mediaItemCount, cachedShufflePlaylistFirst)
+                for (anchor in anchors) {
+                    val radio = YouTubeQueue(WatchEndpoint(videoId = anchor))
+                    val items =
+                        withContext(Dispatchers.IO) {
+                            fun usable(page: List<MediaItem>) =
+                                page
+                                    .filterExplicit(cachedHideExplicit)
+                                    .filterVideoSongs(cachedHideVideoSongs)
+                                    .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
+                                    .filter { it.mediaId !in queuedIds }
+                            var fresh = usable(radio.getInitialStatus().items)
+                            // A radio that already ran opens with songs already queued: its later
+                            // pages still have new ones, and they stay close to that song.
+                            var pages = 0
+                            while (fresh.isEmpty() && radio.hasNextPage() && pages < MAX_EMPTY_PAGES) {
+                                fresh = usable(radio.nextPage())
+                                pages++
+                            }
+                            // Only drop the songs heard lately when enough are left to keep playing.
+                            fresh.filter { it.mediaId !in heardLately }.takeIf { it.size >= 5 } ?: fresh
+                        }
+                    // The person may have started something else meanwhile; then this is not wanted.
+                    if (radioSession !== session ||
+                        player.playbackState == STATE_IDLE ||
+                        player.mediaItems.lastOrNull()?.mediaId != lastQueued
+                    ) {
+                        return@launch
+                    }
+                    session.noteRadioStarted(anchor)
+                    // Everything this radio opens with is queued already: try the next anchor.
+                    if (items.isEmpty()) continue
+                    player.addMediaItems(items)
+                    session.noteQueued(items.map { it.mediaId }, fromRadioOf = anchor)
+                    if (player.shuffleModeEnabled) {
+                        applyShuffleOrder(player.currentMediaItemIndex, player.mediaItemCount, cachedShufflePlaylistFirst)
+                    }
+                    currentQueue = radio
+                    queueChangedSinceSave = true
+                    playOnIfEnded()
+                    Timber.tag(TAG).d(
+                        "Queue ran low: carrying on with ${items.size} songs like $anchor " +
+                            "(seed ${session.seedId}, ${session.generationOf(anchor)} radios from it)",
+                    )
+                    return@launch
                 }
-                currentQueue = radio
-                queueChangedSinceSave = true
-                playOnIfEnded()
-                Timber.tag(TAG).d("Queue ran low: carrying on with ${items.size} songs like $seed")
             } catch (e: Exception) {
                 if (e is kotlin.coroutines.cancellation.CancellationException) throw e
                 Timber.tag(TAG).w(e, "Could not carry on with similar songs")
@@ -2968,6 +3065,7 @@ class MusicService :
                 }
 
                 val song = songEntity.toggleLike()
+                if (song.liked) radioSession?.noteLiked(song.id)
 
                 updateNotification(isLiked = song.liked)
                 updateWidgetUI(player.isPlaying, isLiked = song.liked)
@@ -6574,6 +6672,25 @@ class MusicService :
         if (reason == Player.DISCONTINUITY_REASON_SEEK) {
             scheduleCrossfade()
         }
+        noteSongLeft(oldPosition, newPosition, reason)
+    }
+
+    /**
+     * A song the listener heard through — to its end, or for half a minute before moving on —
+     * becomes something the queue may grow from later ([RadioSession]).
+     */
+    private fun noteSongLeft(
+        oldPosition: Player.PositionInfo,
+        newPosition: Player.PositionInfo,
+        reason: Int,
+    ) {
+        val leftId = oldPosition.mediaItem?.mediaId ?: return
+        if (leftId == newPosition.mediaItem?.mediaId && oldPosition.mediaItemIndex == newPosition.mediaItemIndex) return
+        if (leftId in liveBroadcasts.value) return
+        val heardThrough =
+            reason == Player.DISCONTINUITY_REASON_AUTO_TRANSITION ||
+                (reason == Player.DISCONTINUITY_REASON_SEEK && oldPosition.positionMs >= HEARD_THROUGH_MS)
+        if (heardThrough) radioSession?.notePlayed(leftId)
     }
 
     private fun scheduleCrossfade() {
@@ -6837,6 +6954,15 @@ class MusicService :
         const val PERSISTENT_AUTOMIX_FILE = "persistent_automix.data"
         /** Songs heard this recently are left out when a list is carried on with similar ones. */
         const val SIMILAR_SKIP_HEARD_MS = 6 * 60 * 60 * 1000L
+
+        /** Played this long before moving on, a song counts as heard (and the queue may grow from it). */
+        const val HEARD_THROUGH_MS = 30_000L
+
+        /** Radios tried in one refill when the first ones bring only songs already queued. */
+        const val MAX_SIMILAR_ANCHORS = 2
+
+        /** Further pages asked for when a page brings only songs already queued. */
+        const val MAX_EMPTY_PAGES = 2
         const val PERSISTENT_PLAYER_STATE_FILE = "persistent_player_state.data"
         const val MAX_CONSECUTIVE_ERR = 5
         const val MAX_RETRY_COUNT = 10

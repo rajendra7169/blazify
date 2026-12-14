@@ -21,6 +21,13 @@ class YouTubeQueue(
     private var endpoint: WatchEndpoint,
     override val preloadItem: MediaMetadata? = null,
 ) : Queue {
+    /**
+     * The song whose radio this is (`RDAMVM<id>`, or a bare song id that becomes one), or null
+     * for a playlist, an artist's mix or any other list.
+     */
+    val radioOf: String? =
+        endpoint.videoId?.takeIf { endpoint.playlistId == null || endpoint.playlistId == "RDAMVM$it" }
+
     private var continuation: String? = null
     private var retryCount = 0
     private val maxRetries = 3
