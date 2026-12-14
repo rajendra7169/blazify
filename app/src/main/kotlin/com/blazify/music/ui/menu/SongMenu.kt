@@ -270,7 +270,7 @@ fun SongMenu(
                         update(song.song.copy(title = newTitle))
                         val artist = song.artists.firstOrNull()
                         if (artist != null) {
-                            update(artist.copy(name = newArtist))
+                            updateArtistName(artist.id, newArtist)
                         }
                     }
 

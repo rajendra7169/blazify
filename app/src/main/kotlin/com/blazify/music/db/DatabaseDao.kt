@@ -1929,6 +1929,14 @@ interface DatabaseDao {
     @Update
     fun update(artist: ArtistEntity)
 
+    // The artists that come with a song leave out the saved artist page (see Song.artists), so a
+    // change made to one of those goes in by column: writing the whole row back would erase it.
+    @Query("UPDATE artist SET name = :name WHERE id = :artistId")
+    fun updateArtistName(artistId: String, name: String)
+
+    @Query("UPDATE artist SET thumbnailUrl = :thumbnailUrl WHERE id = :artistId")
+    fun updateArtistThumbnail(artistId: String, thumbnailUrl: String)
+
     @Update
     fun update(album: AlbumEntity)
 
