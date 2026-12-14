@@ -62,6 +62,7 @@ import com.blazify.music.LocalDatabase
 import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.LocalPlayerConnection
 import com.blazify.music.R
+import com.blazify.music.constants.AutoRadioQueueKey
 import com.blazify.music.constants.HistorySource
 import com.blazify.music.constants.InnerTubeCookieKey
 import com.blazify.music.extensions.metadata
@@ -69,6 +70,7 @@ import com.blazify.music.extensions.toMediaItem
 import com.blazify.music.models.toMediaMetadata
 import com.blazify.music.playback.queues.ListQueue
 import com.blazify.music.playback.queues.YouTubeQueue
+import com.blazify.music.playback.queues.songTapQueue
 import com.blazify.music.ui.component.ChipsRow
 import com.blazify.music.ui.component.HideOnScrollFAB
 import com.blazify.music.ui.component.IconButton
@@ -139,6 +141,7 @@ fun HistoryScreen(
     val events by viewModel.events.collectAsStateWithLifecycle()
 
     val innerTubeCookie by rememberPreference(InnerTubeCookieKey, "")
+    val autoRadioQueue by rememberPreference(AutoRadioQueueKey, defaultValue = true)
     val isLoggedIn =
         remember(innerTubeCookie) {
             "SAPISID" in parseCookieString(innerTubeCookie)
@@ -377,11 +380,13 @@ fun HistoryScreen(
                                             } else if (event.song.id == mediaMetadata?.id) {
                                                 playerConnection.togglePlayPause()
                                             } else {
+                                                // A day of listening mixes everything; a tap means this song.
                                                 playerConnection.playQueue(
-                                                    ListQueue(
+                                                    songTapQueue(
                                                         title = dateTitle,
-                                                        items = dateEvents.map { it.song.toMediaItem() },
-                                                        startIndex = index,
+                                                        songs = dateEvents.map { it.song },
+                                                        index = index,
+                                                        radio = autoRadioQueue,
                                                     ),
                                                 )
                                             }

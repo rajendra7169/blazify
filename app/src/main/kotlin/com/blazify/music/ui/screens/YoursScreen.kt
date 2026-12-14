@@ -48,8 +48,9 @@ import com.blazify.music.LocalNavController
 import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.LocalPlayerConnection
 import com.blazify.music.R
-import com.blazify.music.extensions.toMediaItem
-import com.blazify.music.playback.queues.ListQueue
+import com.blazify.music.constants.AutoRadioQueueKey
+import com.blazify.music.playback.queues.songTapQueue
+import com.blazify.music.utils.rememberPreference
 import com.blazify.music.ui.component.BlazeCategory
 import com.blazify.music.ui.component.BlazeCategoryGrid
 import com.blazify.music.ui.component.BlazeGradientCard
@@ -91,14 +92,11 @@ fun YoursScreen(
 
     val seed = MaterialTheme.colorScheme.primary
 
+    val autoRadioQueue by rememberPreference(AutoRadioQueueKey, defaultValue = true)
+
+    // These rails are past listening, mixed: a tap plays that song and songs like it.
     fun playSongsAt(title: String, songs: List<com.blazify.music.db.entities.Song>, index: Int) {
-        playerConnection?.playQueue(
-            ListQueue(
-                title = title,
-                items = songs.map { it.toMediaItem() },
-                startIndex = index,
-            ),
-        )
+        playerConnection?.playQueue(songTapQueue(title, songs, index, radio = autoRadioQueue))
     }
 
     LazyColumn(
