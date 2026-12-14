@@ -33,6 +33,8 @@ import com.blazify.music.db.entities.AlbumArtistMap
 import com.blazify.music.db.entities.AlbumEntity
 import com.blazify.music.db.entities.AlbumWithSongs
 import com.blazify.music.db.entities.Artist
+import com.blazify.music.db.entities.ArtistPlayStats
+import com.blazify.music.db.entities.ArtistRank
 import com.blazify.music.db.entities.ArtistEntity
 import com.blazify.music.db.entities.Event
 import com.blazify.music.db.entities.EventWithSong
@@ -295,6 +297,64 @@ interface DatabaseDao {
         artistId: String,
         limit: Int = 5,
     ): Flow<List<Song>>
+
+    /** Every play of an artist in the play history, counted and added up (milliseconds). */
+    @Query(
+        """
+        SELECT COUNT(*) AS plays, COALESCE(SUM(event.playTime), 0) AS playTime
+        FROM event
+        JOIN song_artist_map ON song_artist_map.songId = event.songId
+        WHERE song_artist_map.artistId = :artistId
+        """,
+    )
+    fun artistPlayStats(artistId: String): Flow<ArtistPlayStats>
+
+    /**
+     * Where an artist stands among everyone played since [fromTimeStamp], by time listened
+     * (rank 1 = most), with the artist's own time in that span (0 = not played then).
+     */
+    @Query(
+        """
+        SELECT COALESCE(mine.t, 0) AS playTime,
+            (SELECT COUNT(*) FROM (
+                SELECT sam.artistId
+                FROM event e
+                JOIN song_artist_map sam ON sam.songId = e.songId
+                WHERE e.timestamp >= :fromTimeStamp
+                GROUP BY sam.artistId
+                HAVING SUM(e.playTime) > COALESCE(mine.t, 0)
+            )) + 1 AS place
+        FROM (
+            SELECT SUM(e.playTime) AS t
+            FROM event e
+            JOIN song_artist_map sam ON sam.songId = e.songId
+            WHERE sam.artistId = :artistId AND e.timestamp >= :fromTimeStamp
+        ) AS mine
+        """,
+    )
+    fun artistRankSince(artistId: String, fromTimeStamp: LocalDateTime): Flow<ArtistRank>
+
+    /** An artist's songs that have been played, the most played first (by plays, then by time). */
+    @Transaction
+    @Query(
+        """
+        SELECT song.* FROM song
+        JOIN (
+            SELECT e.songId AS playedId, COUNT(*) AS plays, SUM(e.playTime) AS t
+            FROM event e
+            JOIN song_artist_map sam ON sam.songId = e.songId
+            WHERE sam.artistId = :artistId
+            GROUP BY e.songId
+        ) played ON played.playedId = song.id
+        ORDER BY played.plays DESC, played.t DESC
+        LIMIT :limit
+        """,
+    )
+    fun artistMostPlayedSongs(artistId: String, limit: Int): Flow<List<Song>>
+
+    /** Which of these artists are followed. */
+    @Query("SELECT id FROM artist WHERE id IN (:ids) AND bookmarkedAt IS NOT NULL")
+    fun followedArtistIds(ids: List<String>): Flow<List<String>>
 
     // Quick picks start from what someone listens to most, measured in time
     // listened. A single three-hour podcast outweighs a week of songs by that

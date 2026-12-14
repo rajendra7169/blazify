@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.AlbumItem
+import com.blazify.innertube.models.ArtistItem
 import com.blazify.innertube.models.EpisodeItem
 import com.blazify.innertube.models.PlaylistItem
 import com.blazify.innertube.models.PodcastItem
@@ -28,6 +29,7 @@ import com.blazify.music.constants.HideVideoSongsKey
 import com.blazify.music.constants.HideYoutubeShortsKey
 import com.blazify.music.db.MusicDatabase
 import com.blazify.music.db.entities.ArtistEntity
+import com.blazify.music.db.entities.Song
 import com.blazify.music.db.entities.deserializeArtistPage
 import com.blazify.music.db.entities.serializeArtistPage
 import com.blazify.music.db.entities.toArtistPage
@@ -41,7 +43,13 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -106,6 +114,94 @@ class ArtistViewModel @Inject constructor(
             database.artistAlbumsPreview(artistId).map { it.filterExplicitAlbums(hideExplicit) }
         }
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+    /**
+     * You and this artist, from this phone's own play history: plays, time listened, their
+     * place among the artists played this year and the song played most. Null until there is
+     * at least one play, so the card only shows for artists someone has actually listened to.
+     */
+    val youAndArtist: StateFlow<YouAndArtist?> =
+        combine(
+            database.artistPlayStats(artistId),
+            database.artistRankSince(artistId, java.time.LocalDate.now().withDayOfYear(1).atStartOfDay()),
+            database.artistMostPlayedSongs(artistId, 1),
+        ) { stats, rank, top ->
+            if (stats.plays <= 0) null else YouAndArtist(stats.plays, stats.playTime, rank.place.takeIf { rank.playTime > 0 }, top.firstOrNull())
+        }.distinctUntilChanged()
+            .flowOn(Dispatchers.IO)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** The songs by this artist played most on this phone, most plays first, for "Play your favourites". */
+    suspend fun favouriteSongs(): List<Song> =
+        withContext(Dispatchers.IO) {
+            val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+            database.artistMostPlayedSongs(artistId, 100).first().filterExplicit(hideExplicit)
+        }
+
+    /** Which of the artists shown under "Fans also like" are followed, read in one query. */
+    val followedSimilar: StateFlow<Set<String>> =
+        snapshotFlow {
+            artistPage?.sections.orEmpty().flatMap { it.items }.filterIsInstance<ArtistItem>().map { it.id }
+        }.distinctUntilChanged()
+            .flatMapLatest { ids -> if (ids.isEmpty()) flowOf(emptyList()) else database.followedArtistIds(ids) }
+            .map { it.toSet() }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    /** Follow or unfollow another artist, the same way the page's own Follow button does. */
+    fun toggleFollow(item: ArtistItem) {
+        val follow = item.id !in followedSimilar.value
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val existing = database.artist(item.id).firstOrNull()?.artist
+                if (existing != null) {
+                    database.update(
+                        existing.copy(bookmarkedAt = if (follow) existing.bookmarkedAt ?: java.time.LocalDateTime.now() else null),
+                    )
+                } else if (follow) {
+                    database.insert(
+                        ArtistEntity(
+                            id = item.id,
+                            name = item.title,
+                            channelId = item.channelId,
+                            thumbnailUrl = item.thumbnail,
+                            bookmarkedAt = java.time.LocalDateTime.now(),
+                        ),
+                    )
+                }
+                syncUtils.subscribeChannel(item.channelId ?: item.id, follow)
+            } catch (e: Exception) {
+                reportException(e)
+            }
+        }
+    }
+
+    /** All of the artist's songs, fetched only when someone searches the page. */
+    var allSongs by mutableStateOf<List<SongItem>?>(null)
+        private set
+    private var allSongsRequested = false
+
+    fun loadAllSongs() {
+        if (allSongsRequested) return
+        val endpoint = artistPage?.sections
+            ?.firstOrNull { (it.items.firstOrNull() as? SongItem)?.album != null }
+            ?.moreEndpoint ?: return
+        allSongsRequested = true
+        viewModelScope.launch {
+            val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+            val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
+            withContext(Dispatchers.IO) { YouTube.artistItems(endpoint) }
+                .onSuccess { page ->
+                    allSongs = page.items.filterIsInstance<SongItem>()
+                        .filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs)
+                }.onFailure {
+                    allSongsRequested = false
+                    reportException(it)
+                }
+        }
+    }
+
+    /** Every song by this artist in the library, for searching the page. */
+    fun libraryArtistSongs() = database.artistSongsByNameAsc(artistId)
 
     init {
         viewModelScope.launch {
@@ -341,3 +437,12 @@ class ArtistViewModel @Inject constructor(
         }
     }
 }
+
+/** One artist as seen from this phone's play history. */
+@androidx.compose.runtime.Immutable
+data class YouAndArtist(
+    val plays: Int,
+    val playTimeMs: Long,
+    val yearRank: Int?,
+    val topSong: Song?,
+)
