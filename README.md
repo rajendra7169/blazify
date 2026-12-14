@@ -42,7 +42,7 @@ to a television. Or get it from
 
 <sub>Six player designs, each taking its colours from the song that is playing.<br />Tap any screen to see it full size.</sub>
 
-<a href="https://www.youtube.com/watch?v=Q7ooU5S2Wck"><img src="docs/assets/buttons/watch-youtube.png" width="130" alt="Watch the Blazify video on YouTube" /></a>
+<a href="https://www.youtube.com/watch?v=gyaYUlZgpWo"><img src="docs/assets/buttons/watch-youtube.png" width="130" alt="Watch the Blazify video on YouTube" /></a>
 
 </div>
 
@@ -84,6 +84,8 @@ this page download any of them. These are the repos:
 ### 📺 Videos
 
 <table><tr>
+<td align="center" width="250"><a href="https://youtu.be/gyaYUlZgpWo"><img src="https://img.youtube.com/vi/gyaYUlZgpWo/maxresdefault.jpg" width="230" alt="Blazify, Happy New Year 2027" /></a><br /><sub><b>Happy New Year 2027</b></sub></td>
+<td align="center" width="250"><a href="https://youtu.be/Q7ooU5S2Wck"><img src="https://img.youtube.com/vi/Q7ooU5S2Wck/maxresdefault.jpg" width="230" alt="Blazify, a tour of the app" /></a><br /><sub><b>A tour of the app</b></sub></td>
 <td align="center" width="250"><a href="https://youtu.be/H0TF7mbJVbM"><img src="https://img.youtube.com/vi/H0TF7mbJVbM/maxresdefault.jpg" width="230" alt="How to install on iPhone" /></a><br /><sub><b>How to install on iPhone</b></sub></td>
 </tr></table>
 
@@ -110,6 +112,8 @@ Screenshots, install guides and everything else: **[blazify website](https://raj
 - **Audio tools**: Volume normalisation, tempo and pitch control, skip-silence
 - **Sleep timer**: Live countdown, plus an end-of-song mode
 - **Song recognition**: Identify whatever is playing around you
+- **Search works offline**: Finds your downloaded, cached and on-device songs by title, artist or album
+- **Trending where you live**: Charts and a Home shelf for your own country
 
 ### 🎚️ Sound
 
@@ -117,6 +121,7 @@ Screenshots, install guides and everything else: **[blazify website](https://raj
 - **13 presets**: Rock · Pop · Jazz · Classical · Hip-hop · Electronic · Acoustic · Vocal · Bass boost · Treble boost · Loudness · Podcast · Flat
 - **Preamp**: Each preset pre-compensated so boosts never clip
 - **Extra effects**: Bass boost, surround and reverb layered on the parametric EQ
+- **3D sound**: Surround places the music on speakers around you, 8D circles it round your head
 - **AutoEQ**: Import a profile, or run the wizard to fetch one for your headphones
 - **Output switching**: Move audio to speaker, wired, USB or Bluetooth from the player
 
@@ -126,7 +131,7 @@ Screenshots, install guides and everything else: **[blazify website](https://raj
 - **Dynamic theming**: Colours follow your album art, automatically
 - **Custom colours**: Or pick your own: saturation/value field, hue rail, hex entry
 - **Pure black**: True black dark mode for OLED panels
-- **6 player designs**: Classic · Ring · Full Art · Record · Cassette · Video Art
+- **7 player designs**: Classic · Ring · Full Art · Record · Cassette · Radio · Video Art
 - **3 seek-bar styles**: Capsule · Wavy · Slim
 - **Navigation styles**: Four nav-bar looks, plus a configurable home header
 
@@ -137,15 +142,19 @@ Screenshots, install guides and everything else: **[blazify website](https://raj
 - **Translation**: Read along in your own language
 - **Romanization**: Sing along to any script
 - **Styling**: Size, spacing, alignment, glow and animation
+- **Lyrics as a video**: Tap Make video, choose the part, style the words or set them on your own photos, and share it
 
 ### 👥 Social & library
 
-- **Listen Together**: Share a room code and play in sync with friends
-- **Playlist import**: Bring playlists in from a file or a link
+- **Blaze Together**: Host or join a room in one switch and play in sync with friends
+- **Your year, Wrapped**: Your top songs as one flowing mix with pages that move to the beat, plus a 30-second video of your year to share
+- **Playlist import**: Paste a link from Spotify, Apple Music, YouTube Music, JioSaavn, Deezer or Gaana, or bring in a file
 - **last.fm**: Scrobble what you play
 - **Android Auto**: Full in-car playback
 - **Widgets**: Home-screen controls
+- **More than one account**: Every Google account you sign in to is kept, one tap switches between them
 - **Backup & restore**: Your whole library in one file: songs, playlists, history, sign-in
+- **Report a problem**: One tap says what went wrong, and the report carries what is needed to fix it, nothing private
 - **In-app updates**: Tells you when a new version is out, downloads it, and installs it. Want new things early? Turn on beta updates
 
 ---
@@ -304,10 +313,7 @@ Everyone who helped make Blazify better. Thank you!
 **Translators**
 
 | Language | Translated by |
-|
--->
-
----|---|
+|---|---|
 | French | Mickaël Binos |
 
 **Want to help?** Fix a bug or add something with a
@@ -315,6 +321,7 @@ Everyone who helped make Blazify better. Thank you!
 [translate Blazify on Weblate](https://hosted.weblate.org/engage/blazify/) without any
 coding. Every merged pull request puts you in the picture above, and every translator
 gets a line in this table.
+-->
 
 ---
 
