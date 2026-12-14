@@ -85,7 +85,7 @@ this page download any of them. These are the repos:
 
 <table><tr>
 <td align="center" width="250"><a href="https://youtu.be/gyaYUlZgpWo"><img src="https://img.youtube.com/vi/gyaYUlZgpWo/maxresdefault.jpg" width="230" alt="Blazify, Happy New Year 2027" /></a><br /><sub><b>Happy New Year 2027</b></sub></td>
-<td align="center" width="250"><a href="https://youtu.be/Q7ooU5S2Wck"><img src="https://img.youtube.com/vi/Q7ooU5S2Wck/maxresdefault.jpg" width="230" alt="Blazify, a tour of the app" /></a><br /><sub><b>A tour of the app</b></sub></td>
+<td align="center" width="250"><a href="https://youtu.be/Q7ooU5S2Wck"><img src="docs/assets/videos/app-tour.jpg" width="230" alt="Blazify, a tour of the app" /></a><br /><sub><b>A tour of the app</b></sub></td>
 <td align="center" width="250"><a href="https://youtu.be/H0TF7mbJVbM"><img src="https://img.youtube.com/vi/H0TF7mbJVbM/maxresdefault.jpg" width="230" alt="How to install on iPhone" /></a><br /><sub><b>How to install on iPhone</b></sub></td>
 </tr></table>
 
