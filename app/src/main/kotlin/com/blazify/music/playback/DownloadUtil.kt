@@ -73,7 +73,8 @@ constructor(
     private val TAG = "DownloadUtil"
     private val connectivityManager = context.getSystemService<ConnectivityManager>()!!
     private val audioQuality by enumPreference(context, AudioQualityKey, AudioQuality.AUTO)
-    private val songUrlCache = HashMap<String, Pair<String, Long>>()
+    // Read and written by up to three downloads at once, so a map made for that.
+    private val songUrlCache = java.util.concurrent.ConcurrentHashMap<String, Pair<String, Long>>()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -206,7 +207,11 @@ constructor(
                 if (actualContentLength != null) "${it}&range=0-${actualContentLength}" else it
             }
 
-            songUrlCache[mediaId] = streamUrl to (System.currentTimeMillis() + playbackData.streamExpiresInSeconds * 1000L)
+            // Addresses that have run out are of no use; with hundreds of songs going through,
+            // keeping every one of them only grew.
+            val now = System.currentTimeMillis()
+            songUrlCache.values.removeIf { it.second <= now }
+            songUrlCache[mediaId] = streamUrl to (now + playbackData.streamExpiresInSeconds * 1000L)
             dataSpec.withUri(streamUrl.toUri())
         }
 
