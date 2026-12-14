@@ -228,6 +228,7 @@ import com.blazify.music.playback.queues.QueueSideList
 import com.blazify.music.playback.queues.RadioSession
 import com.blazify.music.playback.queues.SavedQueueRadio
 import com.blazify.music.playback.queues.YouTubeQueue
+import com.blazify.music.playback.queues.dropRadioClips
 import com.blazify.music.playback.queues.isChosenList
 import com.blazify.music.playback.queues.YouTubePlaylistQueue
 import com.blazify.music.playback.queues.filterExplicit
@@ -2361,6 +2362,19 @@ class MusicService :
                         }
                         .filterHidden(dataStore.get(HiddenSongIdsKey, emptySet()))
                             .filterBlockedArtists(dataStore.get(BlockedArtistsKey, emptySet()))
+                        .let { status ->
+                            // Only in what Blazify picks: one-minute "Trending Version" cuts filled
+                            // radios after a full-length song. A list the person chose plays as it is.
+                            if (queue.isChosenList() || restoringQueue) {
+                                status
+                            } else {
+                                status.dropRadioClips(
+                                    queue.preloadItem?.duration
+                                        ?: status.items.getOrNull(status.mediaItemIndex)?.metadata?.duration
+                                        ?: -1,
+                                )
+                            }
+                        }
                 }
             // A slow answer for an earlier tap must not touch the player once another song has
             // been tapped: a playlist's late reply replaced the newer song, which looked like a
@@ -2528,6 +2542,7 @@ class MusicService :
                             .filterVideoSongs(dataStore.get(HideVideoSongsKey, false))
                             .filterHidden(dataStore.get(HiddenSongIdsKey, emptySet()))
                             .filterBlockedArtists(dataStore.get(BlockedArtistsKey, emptySet()))
+                            .dropRadioClips(currentMediaMetadata.duration)
                     }
 
                 if (initialStatus.title != null) {
@@ -2574,6 +2589,7 @@ class MusicService :
                                     .filterExplicit(cachedHideExplicit)
                                     .filterVideoSongs(cachedHideVideoSongs)
                                     .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
+                                    .dropRadioClips(currentMediaMetadata.duration)
 
                             if (radioItems.isNotEmpty()) {
                                 val itemCount = player.mediaItemCount
@@ -2628,6 +2644,7 @@ class MusicService :
         val queue = currentQueue
         // Only a radio repeats itself; a playlist may hold the same song twice on purpose.
         val queuedIds = if (queue is YouTubeQueue) player.mediaItems.mapTo(HashSet()) { it.mediaId } else emptySet()
+        val seedSeconds = radioSession?.seedDurationSec ?: -1
         loadingMore = true
         scope.launch(SilentHandler) {
             var added = false
@@ -2639,6 +2656,7 @@ class MusicService :
                             .filterExplicit(cachedHideExplicit)
                             .filterVideoSongs(cachedHideVideoSongs && !queue.isChosenList())
                             .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
+                            .let { if (queue.isChosenList()) it else it.dropRadioClips(seedSeconds) }
                             .filter { it.mediaId !in queuedIds }
                             .distinctBy { it.mediaId }
                     }
@@ -2748,6 +2766,7 @@ class MusicService :
                                     .filterVideoSongs(cachedHideVideoSongs)
                                     .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
                                     .filter { it.mediaId !in queuedIds }
+                                    .dropRadioClips(session.seedDurationSec)
                             var fresh = usable(radio.getInitialStatus().items)
                             // A radio that already ran opens with songs already queued: its later
                             // pages still have new ones, and they stay close to that song.
