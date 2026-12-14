@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">Τι πήγε στραβά και τι αποστέλλεται είναι πλέον σε 59 γλώσσες.</string>
     <string name="whats_new_long_words_title">Η βιβλιοθήκη χωράει <annotation type="accent">μεγάλες λέξεις</annotation></string>
     <string name="whats_new_long_words_desc">Στα ρωσικά και σε άλλες γλώσσες με μεγάλες λέξεις, το κουμπί Εισαγωγή μικραίνει για να χωρέσει και οι τίτλοι δεν κόβονται πια στη μέση μιας λέξης.</string>
+    <string name="artist_follow">Ακολούθηση</string>
+    <string name="artist_following">Ακολουθείτε</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">αναπαραγωγή</item>
+        <item quantity="other">αναπαραγωγές</item>
+    </plurals>
+    <string name="artist_stat_listened">ακρόαση</string>
+    <string name="artist_stat_this_year">στη χρονιά σας</string>
+    <string name="artist_your_most_played">Το πιο ακουσμένο σας</string>
+    <string name="artist_play_favourites">Αναπαραγωγή αγαπημένων</string>
+    <string name="artist_discography">Δισκογραφία</string>
+    <string name="artist_videos">Βίντεο</string>
+    <string name="artist_similar">Παρόμοιοι</string>
+    <string name="artist_saved">Αποθηκεύτηκε</string>
+    <string name="artist_search_hint">Αναζήτηση τραγουδιών του %1$s</string>
+    <string name="artist_play_top_next">Αναπαραγωγή κορυφαίων στη συνέχεια</string>
+    <string name="artist_add_top_to_queue">Προσθήκη κορυφαίων στην ουρά</string>
+    <string name="artist_download_top">Λήψη κορυφαίων τραγουδιών</string>
+    <string name="artist_add_top_to_playlist">Προσθήκη κορυφαίων σε λίστα</string>
+    <string name="artist_share_card">Κοινοποίηση κάρτας καλλιτέχνη</string>
+    <string name="artist_open_in_ytm">Άνοιγμα στο YouTube Music</string>
+    <string name="artist_youtube_channel">Κανάλι YouTube</string>
+    <string name="artist_share_artist">Κοινοποίηση καλλιτέχνη</string>
+    <string name="artist_about_title">Σχετικά με %1$s</string>
+    <string name="artist_source_wikipedia">Από τη Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Δημιουργία εικόνας…</string>
+    <string name="artist_top_already_saved">Τα κορυφαία τραγούδια είναι ήδη αποθηκευμένα</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Λήψη %1$d τραγουδιού</item>
+        <item quantity="other">Λήψη %1$d τραγουδιών</item>
+    </plurals>
 </resources>

@@ -1587,4 +1587,39 @@
     <string name="whats_new_report_language_desc">Co se pokazilo a co se odesílá, je teď v 59 jazycích.</string>
     <string name="whats_new_long_words_title">Knihovna zvládne <annotation type="accent">dlouhá slova</annotation></string>
     <string name="whats_new_long_words_desc">V ruštině a dalších jazycích s dlouhými slovy se tlačítko Importovat zkrátí, aby se vešlo, a názvy se už nelámou uprostřed slova.</string>
+    <string name="artist_follow">Sledovat</string>
+    <string name="artist_following">Sledujete</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">přehrání</item>
+        <item quantity="few">přehrání</item>
+        <item quantity="many">přehrání</item>
+        <item quantity="other">přehrání</item>
+    </plurals>
+    <string name="artist_stat_listened">poslechnuto</string>
+    <string name="artist_stat_this_year">ve vašem roce</string>
+    <string name="artist_your_most_played">Nejvíc posloucháte</string>
+    <string name="artist_play_favourites">Přehrát oblíbené</string>
+    <string name="artist_discography">Diskografie</string>
+    <string name="artist_videos">Videa</string>
+    <string name="artist_similar">Podobní</string>
+    <string name="artist_saved">Uloženo</string>
+    <string name="artist_search_hint">Hledat skladby: %1$s</string>
+    <string name="artist_play_top_next">Přehrát top skladby jako další</string>
+    <string name="artist_add_top_to_queue">Přidat top skladby do fronty</string>
+    <string name="artist_download_top">Stáhnout top skladby</string>
+    <string name="artist_add_top_to_playlist">Přidat top skladby do playlistu</string>
+    <string name="artist_share_card">Sdílet kartu interpreta</string>
+    <string name="artist_open_in_ytm">Otevřít v YouTube Music</string>
+    <string name="artist_youtube_channel">Kanál YouTube</string>
+    <string name="artist_share_artist">Sdílet interpreta</string>
+    <string name="artist_about_title">O interpretovi %1$s</string>
+    <string name="artist_source_wikipedia">Z Wikipedie · CC BY-SA</string>
+    <string name="artist_share_making">Vytváření obrázku…</string>
+    <string name="artist_top_already_saved">Top skladby už jsou uložené</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Stahuje se %1$d skladba</item>
+        <item quantity="few">Stahují se %1$d skladby</item>
+        <item quantity="many">Stahuje se %1$d skladby</item>
+        <item quantity="other">Stahuje se %1$d skladeb</item>
+    </plurals>
 </resources>

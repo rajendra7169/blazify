@@ -1587,4 +1587,39 @@
     <string name="whats_new_report_language_desc">Що пішло не так і що надсилається — тепер 59 мовами.</string>
     <string name="whats_new_long_words_title">Бібліотека вміщує <annotation type="accent">довгі слова</annotation></string>
     <string name="whats_new_long_words_desc">У російській та інших мовах із довгими словами кнопка «Імпортувати» скорочується, щоб поміститися, а назви більше не розриваються посеред слова.</string>
+    <string name="artist_follow">Стежити</string>
+    <string name="artist_following">Ви стежите</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">прослуховування</item>
+        <item quantity="few">прослуховування</item>
+        <item quantity="many">прослуховувань</item>
+        <item quantity="other">прослуховування</item>
+    </plurals>
+    <string name="artist_stat_listened">прослухано</string>
+    <string name="artist_stat_this_year">у вашому році</string>
+    <string name="artist_your_most_played">Найчастіше ви слухаєте</string>
+    <string name="artist_play_favourites">Увімкнути улюблені</string>
+    <string name="artist_discography">Дискографія</string>
+    <string name="artist_videos">Відео</string>
+    <string name="artist_similar">Схожі</string>
+    <string name="artist_saved">Збережено</string>
+    <string name="artist_search_hint">Шукати пісні: %1$s</string>
+    <string name="artist_play_top_next">Увімкнути популярні наступними</string>
+    <string name="artist_add_top_to_queue">Додати популярні до черги</string>
+    <string name="artist_download_top">Завантажити популярні</string>
+    <string name="artist_add_top_to_playlist">Додати популярні до плейлиста</string>
+    <string name="artist_share_card">Поділитися карткою виконавця</string>
+    <string name="artist_open_in_ytm">Відкрити в YouTube Music</string>
+    <string name="artist_youtube_channel">Канал YouTube</string>
+    <string name="artist_share_artist">Поділитися виконавцем</string>
+    <string name="artist_about_title">Про %1$s</string>
+    <string name="artist_source_wikipedia">З Вікіпедії · CC BY-SA</string>
+    <string name="artist_share_making">Створюємо зображення…</string>
+    <string name="artist_top_already_saved">Популярні пісні вже збережено</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Завантажується %1$d пісня</item>
+        <item quantity="few">Завантажуються %1$d пісні</item>
+        <item quantity="many">Завантажується %1$d пісень</item>
+        <item quantity="other">Завантажується %1$d пісні</item>
+    </plurals>
 </resources>

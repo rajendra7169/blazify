@@ -1570,4 +1570,37 @@
     <string name="whats_new_report_language_desc">Cosa è andato storto e cosa viene inviato ora sono in 59 lingue.</string>
     <string name="whats_new_long_words_title">La libreria accoglie <annotation type="accent">le parole lunghe</annotation></string>
     <string name="whats_new_long_words_desc">In russo e in altre lingue con parole lunghe, il pulsante Importa si accorcia per starci e i titoli non vanno più a capo a metà parola.</string>
+    <string name="artist_follow">Segui</string>
+    <string name="artist_following">Seguito</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">ascolto</item>
+        <item quantity="many">ascolti</item>
+        <item quantity="other">ascolti</item>
+    </plurals>
+    <string name="artist_stat_listened">ascoltato</string>
+    <string name="artist_stat_this_year">nel tuo anno</string>
+    <string name="artist_your_most_played">Il più ascoltato</string>
+    <string name="artist_play_favourites">Riproduci i tuoi preferiti</string>
+    <string name="artist_discography">Discografia</string>
+    <string name="artist_videos">Video</string>
+    <string name="artist_similar">Simili</string>
+    <string name="artist_saved">Salvato</string>
+    <string name="artist_search_hint">Cerca brani di %1$s</string>
+    <string name="artist_play_top_next">Riproduci i brani popolari dopo</string>
+    <string name="artist_add_top_to_queue">Aggiungi i brani popolari alla coda</string>
+    <string name="artist_download_top">Scarica i brani popolari</string>
+    <string name="artist_add_top_to_playlist">Aggiungi i brani popolari a una playlist</string>
+    <string name="artist_share_card">Condividi la scheda dell\'artista</string>
+    <string name="artist_open_in_ytm">Apri in YouTube Music</string>
+    <string name="artist_youtube_channel">Canale YouTube</string>
+    <string name="artist_share_artist">Condividi l\'artista</string>
+    <string name="artist_about_title">Informazioni su %1$s</string>
+    <string name="artist_source_wikipedia">Da Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Creazione dell\'immagine…</string>
+    <string name="artist_top_already_saved">I brani popolari sono già salvati</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Download di %1$d brano</item>
+        <item quantity="many">Download di %1$d brani</item>
+        <item quantity="other">Download di %1$d brani</item>
+    </plurals>
 </resources>

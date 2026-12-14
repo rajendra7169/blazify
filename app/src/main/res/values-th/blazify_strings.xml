@@ -1551,4 +1551,33 @@
     <string name="whats_new_report_language_desc">สิ่งที่ผิดพลาดและสิ่งที่จะถูกส่ง ตอนนี้มีให้ใน 59 ภาษาแล้ว</string>
     <string name="whats_new_long_words_title">คลังเพลงรองรับ<annotation type="accent">คำยาว</annotation></string>
     <string name="whats_new_long_words_desc">ในภาษารัสเซียและภาษาอื่นที่มีคำยาว ปุ่มนำเข้าจะย่อให้พอดี และชื่อจะไม่ถูกตัดกลางคำอีกต่อไป</string>
+    <string name="artist_follow">ติดตาม</string>
+    <string name="artist_following">กำลังติดตาม</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="other">ครั้งที่เล่น</item>
+    </plurals>
+    <string name="artist_stat_listened">ที่ฟังแล้ว</string>
+    <string name="artist_stat_this_year">ในปีของคุณ</string>
+    <string name="artist_your_most_played">ที่คุณฟังมากที่สุด</string>
+    <string name="artist_play_favourites">เล่นเพลงโปรด</string>
+    <string name="artist_discography">ผลงานเพลง</string>
+    <string name="artist_videos">วิดีโอ</string>
+    <string name="artist_similar">คล้ายกัน</string>
+    <string name="artist_saved">บันทึกแล้ว</string>
+    <string name="artist_search_hint">ค้นหาเพลงของ %1$s</string>
+    <string name="artist_play_top_next">เล่นเพลงยอดนิยมถัดไป</string>
+    <string name="artist_add_top_to_queue">เพิ่มเพลงยอดนิยมลงในคิว</string>
+    <string name="artist_download_top">ดาวน์โหลดเพลงยอดนิยม</string>
+    <string name="artist_add_top_to_playlist">เพิ่มเพลงยอดนิยมลงในเพลย์ลิสต์</string>
+    <string name="artist_share_card">แชร์การ์ดศิลปิน</string>
+    <string name="artist_open_in_ytm">เปิดใน YouTube Music</string>
+    <string name="artist_youtube_channel">ช่อง YouTube</string>
+    <string name="artist_share_artist">แชร์ศิลปิน</string>
+    <string name="artist_about_title">เกี่ยวกับ %1$s</string>
+    <string name="artist_source_wikipedia">จาก Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">กำลังสร้างรูปภาพ…</string>
+    <string name="artist_top_already_saved">เพลงยอดนิยมบันทึกไว้แล้ว</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="other">กำลังดาวน์โหลด %1$d เพลง</item>
+    </plurals>
 </resources>

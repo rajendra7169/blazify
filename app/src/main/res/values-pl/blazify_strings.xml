@@ -1587,4 +1587,39 @@
     <string name="whats_new_report_language_desc">To, co poszło nie tak, i to, co zostanie wysłane, jest teraz dostępne w 59 językach.</string>
     <string name="whats_new_long_words_title">Biblioteka mieści <annotation type="accent">długie słowa</annotation></string>
     <string name="whats_new_long_words_desc">W rosyjskim i innych językach z długimi słowami przycisk Importuj skraca się, by się zmieścić, a tytuły nie łamią się już w środku słowa.</string>
+    <string name="artist_follow">Obserwuj</string>
+    <string name="artist_following">Obserwujesz</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">odtworzenie</item>
+        <item quantity="few">odtworzenia</item>
+        <item quantity="many">odtworzeń</item>
+        <item quantity="other">odtworzenia</item>
+    </plurals>
+    <string name="artist_stat_listened">słuchania</string>
+    <string name="artist_stat_this_year">w twoim roku</string>
+    <string name="artist_your_most_played">Najczęściej słuchasz</string>
+    <string name="artist_play_favourites">Odtwórz ulubione</string>
+    <string name="artist_discography">Dyskografia</string>
+    <string name="artist_videos">Teledyski</string>
+    <string name="artist_similar">Podobni</string>
+    <string name="artist_saved">Zapisano</string>
+    <string name="artist_search_hint">Szukaj utworów: %1$s</string>
+    <string name="artist_play_top_next">Odtwórz najpopularniejsze jako następne</string>
+    <string name="artist_add_top_to_queue">Dodaj najpopularniejsze do kolejki</string>
+    <string name="artist_download_top">Pobierz najpopularniejsze</string>
+    <string name="artist_add_top_to_playlist">Dodaj najpopularniejsze do playlisty</string>
+    <string name="artist_share_card">Udostępnij kartę wykonawcy</string>
+    <string name="artist_open_in_ytm">Otwórz w YouTube Music</string>
+    <string name="artist_youtube_channel">Kanał YouTube</string>
+    <string name="artist_share_artist">Udostępnij wykonawcę</string>
+    <string name="artist_about_title">O wykonawcy %1$s</string>
+    <string name="artist_source_wikipedia">Z Wikipedii · CC BY-SA</string>
+    <string name="artist_share_making">Tworzenie obrazu…</string>
+    <string name="artist_top_already_saved">Najpopularniejsze utwory są już zapisane</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Pobieranie %1$d utworu</item>
+        <item quantity="few">Pobieranie %1$d utworów</item>
+        <item quantity="many">Pobieranie %1$d utworów</item>
+        <item quantity="other">Pobieranie %1$d utworu</item>
+    </plurals>
 </resources>

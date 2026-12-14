@@ -1575,4 +1575,39 @@
     <string name="whats_new_report_language_desc">מה השתבש ומה נשלח מוצגים עכשיו ב-59 שפות.</string>
     <string name="whats_new_long_words_title">הספרייה מסתדרת עם <annotation type="accent">מילים ארוכות</annotation></string>
     <string name="whats_new_long_words_desc">ברוסית ובשפות אחרות עם מילים ארוכות, כפתור הייבוא מתקצר כדי להיכנס, וכותרות כבר לא נשברות באמצע מילה.</string>
+    <string name="artist_follow">מעקב</string>
+    <string name="artist_following">במעקב</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">השמעה</item>
+        <item quantity="two">השמעות</item>
+        <item quantity="many">השמעות</item>
+        <item quantity="other">השמעות</item>
+    </plurals>
+    <string name="artist_stat_listened">הואזן</string>
+    <string name="artist_stat_this_year">בשנה שלך</string>
+    <string name="artist_your_most_played">הכי מושמע אצלך</string>
+    <string name="artist_play_favourites">השמעת המועדפים שלך</string>
+    <string name="artist_discography">דיסקוגרפיה</string>
+    <string name="artist_videos">סרטונים</string>
+    <string name="artist_similar">דומים</string>
+    <string name="artist_saved">נשמר</string>
+    <string name="artist_search_hint">חיפוש שירים של %1$s</string>
+    <string name="artist_play_top_next">השמעת השירים המובילים בהמשך</string>
+    <string name="artist_add_top_to_queue">הוספת השירים המובילים לתור</string>
+    <string name="artist_download_top">הורדת השירים המובילים</string>
+    <string name="artist_add_top_to_playlist">הוספת השירים המובילים לפלייליסט</string>
+    <string name="artist_share_card">שיתוף כרטיס אמן</string>
+    <string name="artist_open_in_ytm">פתיחה ב-YouTube Music</string>
+    <string name="artist_youtube_channel">ערוץ YouTube</string>
+    <string name="artist_share_artist">שיתוף אמן</string>
+    <string name="artist_about_title">אודות %1$s</string>
+    <string name="artist_source_wikipedia">מתוך ויקיפדיה · CC BY-SA</string>
+    <string name="artist_share_making">התמונה נוצרת…</string>
+    <string name="artist_top_already_saved">השירים המובילים כבר שמורים</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">מוריד %1$d שיר</item>
+        <item quantity="two">מוריד %1$d שירים</item>
+        <item quantity="many">מוריד %1$d שירים</item>
+        <item quantity="other">מוריד %1$d שירים</item>
+    </plurals>
 </resources>

@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">কী ভুল হয়েছে আর কী পাঠানো হয়, সবই এখন 59টি ভাষায়।</string>
     <string name="whats_new_long_words_title">লাইব্রেরিতে <annotation type="accent">লম্বা শব্দ</annotation> আঁটে</string>
     <string name="whats_new_long_words_desc">রুশ ও অন্যান্য লম্বা শব্দের ভাষায় ইমপোর্ট বোতাম জায়গামতো ছোট হয়, আর শিরোনাম আর শব্দের মাঝখানে ভাঙে না।</string>
+    <string name="artist_follow">অনুসরণ করুন</string>
+    <string name="artist_following">অনুসরণ করছেন</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">বার চালানো</item>
+        <item quantity="other">বার চালানো</item>
+    </plurals>
+    <string name="artist_stat_listened">শোনা</string>
+    <string name="artist_stat_this_year">আপনার বছরে</string>
+    <string name="artist_your_most_played">আপনার সবচেয়ে বেশি শোনা</string>
+    <string name="artist_play_favourites">আপনার প্রিয়গুলো চালান</string>
+    <string name="artist_discography">ডিস্কোগ্রাফি</string>
+    <string name="artist_videos">ভিডিও</string>
+    <string name="artist_similar">একই রকম</string>
+    <string name="artist_saved">সেভ করা</string>
+    <string name="artist_search_hint">%1$s-এর গান খুঁজুন</string>
+    <string name="artist_play_top_next">জনপ্রিয় গান এরপর চালান</string>
+    <string name="artist_add_top_to_queue">জনপ্রিয় গান সারিতে যোগ করুন</string>
+    <string name="artist_download_top">জনপ্রিয় গান ডাউনলোড করুন</string>
+    <string name="artist_add_top_to_playlist">জনপ্রিয় গান প্লেলিস্টে যোগ করুন</string>
+    <string name="artist_share_card">শিল্পী কার্ড শেয়ার করুন</string>
+    <string name="artist_open_in_ytm">YouTube Music-এ খুলুন</string>
+    <string name="artist_youtube_channel">YouTube চ্যানেল</string>
+    <string name="artist_share_artist">শিল্পী শেয়ার করুন</string>
+    <string name="artist_about_title">%1$s সম্পর্কে</string>
+    <string name="artist_source_wikipedia">উইকিপিডিয়া থেকে · CC BY-SA</string>
+    <string name="artist_share_making">ছবি তৈরি হচ্ছে…</string>
+    <string name="artist_top_already_saved">জনপ্রিয় গানগুলো আগেই সেভ করা আছে</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">%1$dটি গান ডাউনলোড হচ্ছে</item>
+        <item quantity="other">%1$dটি গান ডাউনলোড হচ্ছে</item>
+    </plurals>
 </resources>

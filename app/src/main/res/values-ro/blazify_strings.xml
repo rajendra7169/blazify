@@ -1575,4 +1575,37 @@
     <string name="whats_new_report_language_desc">Ce nu a mers și ce se trimite sunt acum în 59 de limbi.</string>
     <string name="whats_new_long_words_title">Biblioteca are loc pentru <annotation type="accent">cuvinte lungi</annotation></string>
     <string name="whats_new_long_words_desc">În rusă și în alte limbi cu cuvinte lungi, butonul Importă se scurtează ca să încapă, iar titlurile nu se mai rup în mijlocul unui cuvânt.</string>
+    <string name="artist_follow">Urmărește</string>
+    <string name="artist_following">Urmărești</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">redare</item>
+        <item quantity="few">redări</item>
+        <item quantity="other">de redări</item>
+    </plurals>
+    <string name="artist_stat_listened">ascultat</string>
+    <string name="artist_stat_this_year">în anul tău</string>
+    <string name="artist_your_most_played">Cel mai ascultat</string>
+    <string name="artist_play_favourites">Redă favoritele tale</string>
+    <string name="artist_discography">Discografie</string>
+    <string name="artist_videos">Videoclipuri</string>
+    <string name="artist_similar">Similari</string>
+    <string name="artist_saved">Salvată</string>
+    <string name="artist_search_hint">Caută melodii de %1$s</string>
+    <string name="artist_play_top_next">Redă melodiile de top în continuare</string>
+    <string name="artist_add_top_to_queue">Adaugă melodiile de top în coadă</string>
+    <string name="artist_download_top">Descarcă melodiile de top</string>
+    <string name="artist_add_top_to_playlist">Adaugă melodiile de top în playlist</string>
+    <string name="artist_share_card">Distribuie cardul artistului</string>
+    <string name="artist_open_in_ytm">Deschide în YouTube Music</string>
+    <string name="artist_youtube_channel">Canal YouTube</string>
+    <string name="artist_share_artist">Distribuie artistul</string>
+    <string name="artist_about_title">Despre %1$s</string>
+    <string name="artist_source_wikipedia">Din Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Se creează imaginea…</string>
+    <string name="artist_top_already_saved">Melodiile de top sunt deja salvate</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Se descarcă %1$d melodie</item>
+        <item quantity="few">Se descarcă %1$d melodii</item>
+        <item quantity="other">Se descarcă %1$d de melodii</item>
+    </plurals>
 </resources>
