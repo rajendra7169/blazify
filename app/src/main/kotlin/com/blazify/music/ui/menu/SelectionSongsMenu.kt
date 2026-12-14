@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -169,9 +170,12 @@ fun SelectionSongMenu(
     if (showRemoveDownloadDialog) {
         DefaultDialog(
             onDismiss = { showRemoveDownloadDialog = false },
+            // The playlist wording asked about a playlist named "selection"; a chosen set of
+            // songs is asked about by how many there are.
+            title = { Text(text = stringResource(R.string.remove_download)) },
             content = {
                 Text(
-                    text = stringResource(R.string.remove_download_playlist_confirm, "selection"),
+                    text = pluralStringResource(R.plurals.n_song, songSelection.size, songSelection.size),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.padding(horizontal = 18.dp),
                 )
@@ -196,6 +200,10 @@ fun SelectionSongMenu(
                                 false,
                             )
                         }
+                        // Done with the chosen songs: close the menu and leave choosing, as the
+                        // other actions here do, instead of staying on "0 songs".
+                        onDismiss()
+                        clearAction()
                     },
                 ) {
                     Text(text = stringResource(android.R.string.ok))
@@ -732,9 +740,12 @@ fun SelectionMediaMetadataMenu(
     if (showRemoveDownloadDialog) {
         DefaultDialog(
             onDismiss = { showRemoveDownloadDialog = false },
+            // The playlist wording asked about a playlist named "selection"; a chosen set of
+            // songs is asked about by how many there are.
+            title = { Text(text = stringResource(R.string.remove_download)) },
             content = {
                 Text(
-                    text = stringResource(R.string.remove_download_playlist_confirm, "selection"),
+                    text = pluralStringResource(R.plurals.n_song, songSelection.size, songSelection.size),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.padding(horizontal = 18.dp),
                 )
@@ -759,6 +770,10 @@ fun SelectionMediaMetadataMenu(
                                 false,
                             )
                         }
+                        // Done with the chosen songs: close the menu and leave choosing, as the
+                        // other actions here do, instead of staying on "0 songs".
+                        onDismiss()
+                        clearAction()
                     },
                 ) {
                     Text(text = stringResource(android.R.string.ok))
