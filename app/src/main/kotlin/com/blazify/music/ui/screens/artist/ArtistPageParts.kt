@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -347,41 +348,48 @@ fun YouAndArtistCard(
         val top = you.topSong
         if (top != null) {
             HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.5f))
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 10.dp),
+            // The favourites button sits beside the song, or under it when the screen (or the
+            // text size) leaves no room for both on one line.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
             ) {
-                AsyncImage(
-                    model = top.song.thumbnailUrl?.resize(144, 144),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)),
-                )
-                Spacer(Modifier.width(10.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.artist_your_most_played),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = scheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.widthIn(min = 180.dp).weight(1f),
+                ) {
+                    AsyncImage(
+                        model = top.song.thumbnailUrl?.resize(144, 144),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)),
                     )
-                    Text(
-                        text = top.song.title,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.artist_your_most_played),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = scheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = top.song.title,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
                 if (onPlayFavourites != null) {
-                    Spacer(Modifier.width(8.dp))
                     Surface(
                         onClick = onPlayFavourites,
                         shape = CircleShape,
                         color = scheme.primary,
                         contentColor = scheme.onPrimary,
-                        modifier = Modifier.widthIn(max = 168.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.artist_play_favourites),
@@ -720,4 +728,79 @@ fun splitAttribution(text: AnnotatedString): Pair<AnnotatedString, AnnotatedStri
     var end = body.length
     while (end > 0 && body.text[end - 1].isWhitespace()) end--
     return body.subSequence(0, end) to text.subSequence(at, text.length)
+}
+
+/** A music video as a wide 16:9 card: picture with its length, title, and who it is by. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun ArtistVideoCard(
+    video: com.blazify.innertube.models.SongItem,
+    isActive: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Column(
+        modifier =
+            modifier
+                .width(220.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+                .padding(bottom = 4.dp),
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(16f / 9f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(scheme.surfaceContainerHighest),
+        ) {
+            AsyncImage(
+                model = video.thumbnail,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize(),
+            )
+            if (isActive) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.matchParentSize().background(Color.Black.copy(alpha = 0.45f)),
+                ) {
+                    Icon(painterResource(R.drawable.play), contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))
+                }
+            }
+            video.duration?.takeIf { it > 0 }?.let { seconds ->
+                Text(
+                    text = com.blazify.music.utils.makeTimeString(seconds * 1000L),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White,
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(8.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(Color.Black.copy(alpha = 0.75f))
+                            .padding(horizontal = 6.dp, vertical = 1.dp),
+                )
+            }
+        }
+        Text(
+            text = video.title,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
+        )
+        Text(
+            text = video.artists.joinToString { it.name },
+            style = MaterialTheme.typography.bodySmall,
+            color = scheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 2.dp),
+        )
+    }
 }

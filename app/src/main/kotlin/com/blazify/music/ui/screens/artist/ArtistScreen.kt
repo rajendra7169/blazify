@@ -234,7 +234,8 @@ fun ArtistScreen(
     val libraryArtist by viewModel.libraryArtist.collectAsStateWithLifecycle()
     val librarySongs by viewModel.librarySongs.collectAsStateWithLifecycle()
     val libraryAlbums by viewModel.libraryAlbums.collectAsStateWithLifecycle()
-    val youAndArtist by viewModel.youAndArtist.collectAsStateWithLifecycle()
+    val youState by viewModel.youAndArtist.collectAsStateWithLifecycle()
+    val youAndArtist = youState.you
     val followedSimilar by viewModel.followedSimilar.collectAsStateWithLifecycle()
     val isChannelSubscribed by viewModel.isChannelSubscribed.collectAsStateWithLifecycle()
     val isPinned by database.speedDialDao.isPinned(viewModel.artistId).collectAsStateWithLifecycle(initialValue = false)
@@ -312,7 +313,7 @@ fun ArtistScreen(
     // Every row of the page, in order.
     val rows: List<PageRow> =
         remember(
-            artistPage, showLocal, viewModel.loadFailed, distinctSections, youAndArtist != null, latestRelease,
+            artistPage, showLocal, viewModel.loadFailed, distinctSections, youState.loaded, youAndArtist != null, latestRelease,
             aboutVisible, filteredLibrarySongs, filteredLibraryAlbums,
         ) {
             buildList {
@@ -321,6 +322,9 @@ fun ArtistScreen(
                     return@buildList
                 }
                 add(PageRow.Header)
+                // The rest waits the moment it takes to read your history, so the card does not
+                // arrive afterwards and push everything under it down.
+                if (!youState.loaded) return@buildList
                 if (youAndArtist != null) add(PageRow.You)
                 if (showLocal) {
                     if (filteredLibrarySongs.isNotEmpty()) {
@@ -412,12 +416,13 @@ fun ArtistScreen(
 
         // Read from the scroll position only through derived state, so a frame of scrolling
         // recomposes nothing unless the bar actually changes.
-        val collapsed by remember(collapseAtPx, hasHeader) {
+        val collapsedState = remember(collapseAtPx, hasHeader) {
             derivedStateOf {
                 hasHeader && (lazyListState.firstVisibleItemIndex > 0 || lazyListState.firstVisibleItemScrollOffset > collapseAtPx)
             }
         }
-        val activeChip by remember(anchors, pinnedPx) {
+        val collapsed by collapsedState
+        val activeChipState = remember(anchors, pinnedPx) {
             derivedStateOf {
                 if (anchors.isEmpty()) return@derivedStateOf null
                 val visible = lazyListState.layoutInfo.visibleItemsInfo
@@ -430,10 +435,7 @@ fun ArtistScreen(
                 }
             }
         }
-        LaunchedEffect(activeChip, collapsed) {
-            val index = chips.indexOfFirst { it.id == activeChip }
-            if (collapsed && index >= 0) runCatching { pinnedChipRowState.animateScrollToItem(index) }
-        }
+        val activeChip by activeChipState
         val onChipClick: (ArtistChip) -> Unit = { chip ->
             anchors.firstOrNull { it.first.id == chip.id }?.second?.let { index ->
                 coroutineScope.launch { runCatching { lazyListState.animateScrollToItem(index, -pinnedPx) } }
@@ -645,7 +647,7 @@ fun ArtistScreen(
             modifier = Modifier.fillMaxSize().windowInsetsPadding(horizontalInsets),
             contentAlignment = Alignment.TopCenter,
         ) {
-            Box(Modifier.fillMaxSize().widthIn(max = ArtistContentMaxWidth)) {
+            Box(Modifier.widthIn(max = ArtistContentMaxWidth).fillMaxSize()) {
                 LazyColumn(
                     state = lazyListState,
                     contentPadding = PaddingValues(bottom = bottomPadding),
@@ -806,16 +808,22 @@ fun ArtistScreen(
                             is PageRow.Videos ->
                                 Column {
                                     NavigationTitle(title = row.section.title, onClick = seeAll(row.section))
-                                    ItemShelf(
-                                        key = row.key,
-                                        items = row.section.items,
-                                        thumbnailRatio = 16f / 9,
-                                        mediaId = mediaMetadata?.id,
-                                        albumId = mediaMetadata?.album?.id,
-                                        isPlaying = isPlaying,
-                                        onClick = openYTItem,
-                                        onLongClick = showYTItemMenu,
-                                    )
+                                    LazyRow(
+                                        contentPadding = PaddingValues(horizontal = 16.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    ) {
+                                        items(
+                                            items = row.section.items.filterIsInstance<SongItem>(),
+                                            key = { "${row.key}_${it.id}" },
+                                        ) { video ->
+                                            ArtistVideoCard(
+                                                video = video,
+                                                isActive = video.id == mediaMetadata?.id,
+                                                onClick = { openYTItem(video) },
+                                                onLongClick = { showYTItemMenu(video) },
+                                            )
+                                        }
+                                    }
                                 }
 
                             is PageRow.Shelf ->
@@ -872,7 +880,7 @@ fun ArtistScreen(
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 14.dp, bottom = 16.dp),
                                 ) {
                                     if (!isLocalArtist) {
-                                        ArtistLinkChip(R.drawable.link, stringResource(R.string.artist_youtube_channel)) {
+                                        ArtistLinkChip(R.drawable.language, stringResource(R.string.artist_youtube_channel)) {
                                             openUrl("https://www.youtube.com/channel/${artistPage?.artist?.channelId ?: viewModel.artistId}")
                                         }
                                         ArtistLinkChip(R.drawable.link, stringResource(R.string.copy_link), copyLink)
@@ -962,10 +970,10 @@ fun ArtistScreen(
                 }
 
                 ArtistTopBar(
-                    collapsed = collapsed,
+                    collapsedState = collapsedState,
                     name = artistName,
                     chips = if (showChips) chips else emptyList(),
-                    activeChip = activeChip,
+                    activeChipState = activeChipState,
                     chipRowState = pinnedChipRowState,
                     onChip = onChipClick,
                     onBack = navController::navigateUp,
@@ -1274,10 +1282,10 @@ private fun ArtistShimmer(
  */
 @Composable
 private fun ArtistTopBar(
-    collapsed: Boolean,
+    collapsedState: androidx.compose.runtime.State<Boolean>,
     name: String,
     chips: List<ArtistChip>,
-    activeChip: String?,
+    activeChipState: androidx.compose.runtime.State<String?>,
     chipRowState: androidx.compose.foundation.lazy.LazyListState,
     onChip: (ArtistChip) -> Unit,
     onBack: () -> Unit,
@@ -1288,6 +1296,15 @@ private fun ArtistTopBar(
     onPlay: (() -> Unit)?,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val collapsed by collapsedState
+    // Keeps the highlighted chip in view in the pinned row as the page scrolls past each part.
+    LaunchedEffect(chips, chipRowState) {
+        androidx.compose.runtime.snapshotFlow { activeChipState.value to collapsedState.value }
+            .collect { (active, isCollapsed) ->
+                val index = chips.indexOfFirst { it.id == active }
+                if (isCollapsed && index >= 0) runCatching { chipRowState.animateScrollToItem(index) }
+            }
+    }
     Box(Modifier.fillMaxWidth()) {
         AnimatedVisibility(
             visible = collapsed,
@@ -1349,7 +1366,7 @@ private fun ArtistTopBar(
                 if (chips.isNotEmpty()) {
                     ArtistSectionChips(
                         chips = chips,
-                        selected = activeChip,
+                        selected = activeChipState.value,
                         onClick = onChip,
                         state = chipRowState,
                     )

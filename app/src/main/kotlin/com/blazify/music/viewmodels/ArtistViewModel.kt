@@ -99,14 +99,6 @@ class ArtistViewModel @Inject constructor(
             database.artistSongsPreview(artistId).map { it.filterExplicit(hideExplicit).filterVideoSongsLocal(hideVideoSongs) }
         }
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    /** Your own songs by this artist, from this phone: most listened, liked, downloaded. */
-    val yourSongs = context.dataStore.data
-        .map { (it[HideExplicitKey] ?: false) to (it[HideVideoSongsKey] ?: false) }
-        .distinctUntilChanged()
-        .flatMapLatest { (hideExplicit, hideVideoSongs) ->
-            database.artistYourSongs(artistId).map { it.filterExplicit(hideExplicit).filterVideoSongsLocal(hideVideoSongs) }
-        }
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
     val libraryAlbums = context.dataStore.data
         .map { it[HideExplicitKey] ?: false }
         .distinctUntilChanged()
@@ -120,16 +112,19 @@ class ArtistViewModel @Inject constructor(
      * place among the artists played this year and the song played most. Null until there is
      * at least one play, so the card only shows for artists someone has actually listened to.
      */
-    val youAndArtist: StateFlow<YouAndArtist?> =
+    val youAndArtist: StateFlow<YouAndArtistState> =
         combine(
             database.artistPlayStats(artistId),
             database.artistRankSince(artistId, java.time.LocalDate.now().withDayOfYear(1).atStartOfDay()),
             database.artistMostPlayedSongs(artistId, 1),
         ) { stats, rank, top ->
-            if (stats.plays <= 0) null else YouAndArtist(stats.plays, stats.playTime, rank.place.takeIf { rank.playTime > 0 }, top.firstOrNull())
+            YouAndArtistState(
+                loaded = true,
+                you = if (stats.plays <= 0) null else YouAndArtist(stats.plays, stats.playTime, rank.place.takeIf { rank.playTime > 0 }, top.firstOrNull()),
+            )
         }.distinctUntilChanged()
             .flowOn(Dispatchers.IO)
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), YouAndArtistState(loaded = false, you = null))
 
     /** The songs by this artist played most on this phone, most plays first, for "Play your favourites". */
     suspend fun favouriteSongs(): List<Song> =
@@ -445,4 +440,11 @@ data class YouAndArtist(
     val playTimeMs: Long,
     val yearRank: Int?,
     val topSong: Song?,
+)
+
+/** The history card's data, and whether it has been read yet (so the page can wait for it). */
+@androidx.compose.runtime.Immutable
+data class YouAndArtistState(
+    val loaded: Boolean,
+    val you: YouAndArtist?,
 )
