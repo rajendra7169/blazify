@@ -223,6 +223,7 @@ import com.blazify.music.playback.audio.SilenceDetectorAudioProcessor
 import com.blazify.music.playback.queues.EmptyQueue
 import com.blazify.music.playback.queues.ListQueue
 import com.blazify.music.playback.queues.Queue
+import com.blazify.music.playback.queues.QueueSideList
 import com.blazify.music.playback.queues.RadioSession
 import com.blazify.music.playback.queues.YouTubeQueue
 import com.blazify.music.playback.queues.isChosenList
@@ -534,6 +535,9 @@ class MusicService :
     private var scrobbleManager: ScrobbleManager? = null
 
     val automixItems = MutableStateFlow<List<MediaItem>>(emptyList())
+
+    /** [automixItems] belongs to the queue that asked for it, and goes when another one starts. */
+    private val automixForQueue = QueueSideList(automixItems)
 
     // Tracks the original queue size to distinguish original items from auto-added ones
     private var originalQueueSize: Int = 0
@@ -2262,6 +2266,9 @@ class MusicService :
 
         currentQueue = queue
         queueTitle = null
+        // An album's "Similar content" belongs to that album's queue. Left in place it was put at
+        // position 2 of the next queue (the player adds its first song when nothing follows).
+        if (!restoringQueue) automixForQueue.newQueue()
         // A new queue starts its own seed; the restored one picks it up from what it brings back.
         radioSession = queue.preloadItem?.takeUnless { restoringQueue }?.let { RadioSession(it.id, it.duration) }
         // A new queue replaces everything, including songs waiting from Play next.
@@ -2459,6 +2466,7 @@ class MusicService :
                 it.noteRadioStarted(currentMediaId)
                 radioSession = it
             }
+        automixForQueue.newQueue()
 
         scope.launch(SilentHandler) {
             // Use simple videoId to let YouTube personalize recommendations
@@ -2748,6 +2756,9 @@ class MusicService :
             !(dataStore.get(DisableLoadMoreWhenRepeatAllKey, false) && player.repeatMode == REPEAT_MODE_ALL)
         ) {
             scope.launch(SilentHandler) {
+                // Taken once this runs, after the album's own queue has started (the album page
+                // asks first and starts its queue right after), so a newer queue turns it away.
+                val ticket = automixForQueue.ticket()
                 try {
                     YouTube
                         .next(WatchEndpoint(playlistId = playlistId))
@@ -2755,16 +2766,20 @@ class MusicService :
                             YouTube
                                 .next(WatchEndpoint(playlistId = firstResult.endpoint.playlistId))
                                 .onSuccess { secondResult ->
-                                    automixItems.value =
+                                    automixForQueue.fill(
+                                        ticket,
                                         secondResult.items.map { song ->
                                             song.toMediaItem()
-                                        }.filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
+                                        }.filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists),
+                                    )
                                 }.onFailure {
                                     if (firstResult.items.isNotEmpty()) {
-                                        automixItems.value =
+                                        automixForQueue.fill(
+                                            ticket,
                                             firstResult.items.map { song ->
                                                 song.toMediaItem()
-                                            }.filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
+                                            }.filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists),
+                                        )
                                     }
                                 }
                         }.onFailure {
@@ -2782,7 +2797,7 @@ class MusicService :
                                                 .filter { it.id != currentSong.id }
                                                 .map { it.toMediaItem() }
                                         if (filteredItems.isNotEmpty()) {
-                                            automixItems.value = filteredItems.filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
+                                            automixForQueue.fill(ticket, filteredItems.filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists))
                                         }
                                     }.onFailure {
                                         YouTube
@@ -2796,7 +2811,7 @@ class MusicService :
                                                             .filter { it.id != currentSong.id }
                                                             .map { it.toMediaItem() }
                                                     if (relatedItems.isNotEmpty()) {
-                                                        automixItems.value = relatedItems.filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
+                                                        automixForQueue.fill(ticket, relatedItems.filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists))
                                                     }
                                                 }
                                             }
