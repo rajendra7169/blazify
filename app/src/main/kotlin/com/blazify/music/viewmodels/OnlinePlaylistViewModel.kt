@@ -13,8 +13,6 @@ import androidx.lifecycle.viewModelScope
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.PlaylistItem
 import com.blazify.innertube.models.SongItem
-import com.blazify.innertube.models.filterVideoSongs
-import com.blazify.music.constants.HideVideoSongsKey
 import com.blazify.music.db.MusicDatabase
 import com.blazify.music.utils.dataStore
 import com.blazify.music.utils.get
@@ -324,13 +322,12 @@ class OnlinePlaylistViewModel @Inject constructor(
         fetchInitialPlaylistData() // This will also restart proactive loading if applicable
     }
 
-    private fun applySongFilters(songs: List<SongItem>): List<SongItem> {
-        val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
-        return songs
+    // A playlist someone opened shows all of it: with "Hide video songs" on, a playlist of music
+    // videos said "The playlist is empty". That setting is for search results and radio.
+    private fun applySongFilters(songs: List<SongItem>): List<SongItem> =
+        songs
             .filterNot { it.setVideoId != null && it.setVideoId in removedSetVideoIds }
             .distinctBy { it.id }
-            .filterVideoSongs(hideVideoSongs)
-    }
 
     override fun onCleared() {
         super.onCleared()

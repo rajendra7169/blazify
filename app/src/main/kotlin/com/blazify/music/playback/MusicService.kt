@@ -224,6 +224,7 @@ import com.blazify.music.playback.queues.EmptyQueue
 import com.blazify.music.playback.queues.ListQueue
 import com.blazify.music.playback.queues.Queue
 import com.blazify.music.playback.queues.YouTubeQueue
+import com.blazify.music.playback.queues.isChosenList
 import com.blazify.music.playback.queues.YouTubePlaylistQueue
 import com.blazify.music.playback.queues.filterExplicit
 import com.blazify.music.playback.queues.filterVideoSongs
@@ -2267,7 +2268,11 @@ class MusicService :
                             // one song in it), so hiding videos left nothing after the song that
                             // was tapped: Next did nothing and the music stopped at its end. When
                             // that would empty the queue, play the videos as songs instead.
-                            val noVideos = status.filterVideoSongs(dataStore.get(HideVideoSongsKey, false))
+                            // "Hide video songs" is for what Blazify picks (radio, autoplay,
+                            // results). A list the person chose — Liked, Downloads, a playlist —
+                            // plays what it shows, or the queue held 5 of Liked's 41 songs.
+                            val hideVideos = dataStore.get(HideVideoSongsKey, false) && !queue.isChosenList()
+                            val noVideos = status.filterVideoSongs(hideVideos)
                             if (noVideos.items.isEmpty() && status.items.isNotEmpty()) status else noVideos
                         }
                         .filterHidden(dataStore.get(HiddenSongIdsKey, emptySet()))
@@ -2540,7 +2545,7 @@ class MusicService :
                         queue
                             .nextPage()
                             .filterExplicit(cachedHideExplicit)
-                            .filterVideoSongs(cachedHideVideoSongs)
+                            .filterVideoSongs(cachedHideVideoSongs && !queue.isChosenList())
                             .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
                             .filter { it.mediaId !in queuedIds }
                             .distinctBy { it.mediaId }
