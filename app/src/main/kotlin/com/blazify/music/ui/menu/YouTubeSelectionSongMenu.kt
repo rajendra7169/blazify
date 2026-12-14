@@ -59,6 +59,8 @@ fun YouTubeSelectionSongMenu(
     songSelection: List<SongItem>,
     onDismiss: () -> Unit,
     clearAction: () -> Unit,
+    // Given only when the songs sit in one of the user's own YouTube playlists.
+    onRemoveFromPlaylist: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val database = LocalDatabase.current
@@ -449,6 +451,17 @@ fun YouTubeSelectionSongMenu(
                             onDismiss()
                         },
                     ),
+                    onRemoveFromPlaylist?.let { remove ->
+                        Material3MenuItemData(
+                            icon = { Icon(painterResource(R.drawable.delete), null) },
+                            title = { Text(stringResource(R.string.remove_from_playlist)) },
+                            onClick = {
+                                remove()
+                                clearAction()
+                                onDismiss()
+                            },
+                        )
+                    },
                 ),
             )
         }

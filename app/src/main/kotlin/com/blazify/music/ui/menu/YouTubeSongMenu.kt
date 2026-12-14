@@ -102,7 +102,9 @@ import java.time.LocalDateTime
 fun YouTubeSongMenu(
     song: SongItem,
     onDismiss: () -> Unit,
-    onHistoryRemoved: () -> Unit = {}
+    onHistoryRemoved: () -> Unit = {},
+    // Given only where the song sits in one of the user's own YouTube playlists.
+    onRemoveFromPlaylist: (() -> Unit)? = null,
 ) {
     val navController = LocalNavController.current
     val context = LocalContext.current
@@ -737,6 +739,23 @@ fun YouTubeSongMenu(
                             }
                         )
                     )
+                    if (onRemoveFromPlaylist != null) {
+                        add(
+                            Material3MenuItemData(
+                                title = { Text(text = stringResource(R.string.remove_from_playlist)) },
+                                icon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.delete),
+                                        contentDescription = null,
+                                    )
+                                },
+                                onClick = {
+                                    onDismiss()
+                                    onRemoveFromPlaylist()
+                                }
+                            )
+                        )
+                    }
                 }
             )
         }
