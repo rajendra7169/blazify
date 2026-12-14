@@ -150,6 +150,7 @@ import com.blazify.music.constants.EnableSongCacheKey
 import com.blazify.music.constants.MaxSongCacheSizeKey
 import com.blazify.music.constants.HideExplicitKey
 import com.blazify.music.constants.HideVideoSongsKey
+import com.blazify.music.constants.IgnoreAudioFocusKey
 import com.blazify.music.constants.HiddenSongIdsKey
 import com.blazify.music.constants.BlockedArtistsKey
 import com.blazify.music.constants.PodcastSpeedsKey
@@ -331,10 +332,13 @@ class MusicService :
     lateinit var listenTogetherManager: com.blazify.music.listentogether.ListenTogetherManager
 
     private lateinit var audioManager: AudioManager
+    private val audioModeFlow = MutableStateFlow(AudioManager.MODE_NORMAL)
+    private var audioModeChangedListener: Any? = null
     private var audioFocusRequest: AudioFocusRequest? = null
     private var lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
     private var wasPlayingBeforeAudioFocusLoss = false
     private var hasAudioFocus = false
+    private var cachedIgnoreAudioFocus = false
     private var reentrantFocusGain = false
     private var wasPlayingBeforeVolumeMute = false
     private var isPausedByVolumeMute = false
@@ -892,6 +896,12 @@ class MusicService :
         Timber.tag(TAG).d("Player successfully initialized")
 
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        audioModeFlow.value = audioManager.mode
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val listener = AudioManager.OnModeChangedListener { mode -> audioModeFlow.value = mode }
+            audioModeChangedListener = listener
+            audioManager.addOnModeChangedListener(mainExecutor, listener)
+        }
         setupAudioFocusRequest()
 
         mediaLibrarySessionCallback.apply {
@@ -1274,10 +1284,21 @@ class MusicService :
             dataStore.data.map { it[AudioOffload] ?: false },
             dataStore.data.map { it[CrossfadeEnabledKey] ?: false },
             dataStore.data.map { it[SpatialSoundKey].toEnum(com.blazify.music.eq.audio.SpatialSound.OFF) },
-        ) { offloadPref, crossfadeEnabled, spatial ->
+            dataStore.data.map { it[IgnoreAudioFocusKey] ?: false },
+            audioModeFlow,
+        ) { offloadPref, crossfadeEnabled, spatial, ignoreAudioFocus, audioMode ->
             // Force disable offload if crossfade is enabled to prevent volume ramp issues; 3D sound needs the
-            // app's own sound path too, which offload skips.
-            if (crossfadeEnabled || spatial != com.blazify.music.eq.audio.SpatialSound.OFF) false else offloadPref
+            // app's own sound path too, which offload skips; VoIP/call mixing also requires software mixing.
+            if (crossfadeEnabled ||
+                spatial != com.blazify.music.eq.audio.SpatialSound.OFF ||
+                ignoreAudioFocus ||
+                audioMode == AudioManager.MODE_IN_COMMUNICATION ||
+                audioMode == AudioManager.MODE_IN_CALL
+            ) {
+                false
+            } else {
+                offloadPref
+            }
         }.distinctUntilChanged()
             .collectLatest(scope) { useOffload ->
                 player.setOffloadEnabled(useOffload)
@@ -1539,6 +1560,17 @@ class MusicService :
             dataStore.data.map { it[SaveDataOnMobileKey] ?: true }.distinctUntilChanged().collect { YTPlayerUtils.saveDataOnMobile = it }
         }
         scope.launch {
+            dataStore.data.map { it[IgnoreAudioFocusKey] ?: false }.distinctUntilChanged().collect { ignore ->
+                cachedIgnoreAudioFocus = ignore
+                if (ignore) {
+                    audioFocusVolumeMultiplier.value = 1f
+                    wasPlayingBeforeAudioFocusLoss = false
+                    applyEffectiveVolume()
+                    abandonAudioFocus()
+                }
+            }
+        }
+        scope.launch {
             dataStore.data.map { it[PodcastSpeedsKey].orEmpty() }.distinctUntilChanged().collect { podcastSpeeds = decodePodcastSpeeds(it) }
         }
         scope.launch {
@@ -1739,17 +1771,22 @@ class MusicService :
         playerSpatialProcessors[player] = spatialProcessor
         playerEqProcessors[player] = eqProcessor
 
+        val inCallMode =
+            audioModeFlow.value == AudioManager.MODE_IN_COMMUNICATION ||
+                audioModeFlow.value == AudioManager.MODE_IN_CALL
         if (prefs != null) {
             val offload = prefs[AudioOffload] ?: false
             val crossfade = prefs[CrossfadeEnabledKey] ?: false
-            player.setOffloadEnabled(if (crossfade) false else offload)
+            val ignoreFocus = prefs[IgnoreAudioFocusKey] ?: false
+            player.setOffloadEnabled(if (crossfade || ignoreFocus || inCallMode) false else offload)
             player.skipSilenceEnabled = prefs[SkipSilenceKey] ?: false
         } else {
             player.apply {
                 runBlocking {
                     val offload = dataStore.get(AudioOffload, false)
                     val crossfade = dataStore.get(CrossfadeEnabledKey, false)
-                    setOffloadEnabled(if (crossfade) false else offload)
+                    val ignoreFocus = dataStore.get(IgnoreAudioFocusKey, false)
+                    setOffloadEnabled(if (crossfade || ignoreFocus || inCallMode) false else offload)
                     skipSilenceEnabled = dataStore.get(SkipSilenceKey, false)
                 }
             }
@@ -1781,6 +1818,8 @@ class MusicService :
 
     private fun handleAudioFocusChange(focusChange: Int) {
         ProblemLog.note("Sound", "audio focus ${BugReport.focusName(focusChange)} (playing=${player.isPlaying})")
+        audioModeFlow.value = audioManager.mode
+        if (cachedIgnoreAudioFocus) return
         when (focusChange) {
             AudioManager.AUDIOFOCUS_GAIN,
             AudioManager.AUDIOFOCUS_GAIN_TRANSIENT,
@@ -1847,6 +1886,7 @@ class MusicService :
     }
 
     private fun requestAudioFocus(): Boolean {
+        if (cachedIgnoreAudioFocus) return true
         if (hasAudioFocus) return true
 
         audioFocusRequest?.let { request ->
@@ -5934,6 +5974,12 @@ class MusicService :
         } catch (e: Exception) {
         }
         audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            (audioModeChangedListener as? AudioManager.OnModeChangedListener)?.let {
+                audioManager.removeOnModeChangedListener(it)
+            }
+            audioModeChangedListener = null
+        }
         castConnectionHandler?.release()
         if (dataStore.get(PersistentQueueKey, true)) {
             saveQueueToDisk()
