@@ -38,6 +38,23 @@ data class ArtistPage(
     val descriptionRuns: List<Run>? = null,
     val isSubscribed: Boolean = false,
 ) {
+    /**
+     * Songs on an artist's own page that come without a credited artist (a music video row
+     * signed in) are that artist's: put the page's artist on them rather than nothing.
+     */
+    fun withPageArtistOnUncredited(): ArtistPage {
+        val self = listOf(Artist(name = artist.title, id = artist.id))
+        return copy(
+            sections = sections.map { section ->
+                section.copy(
+                    items = section.items.map { item ->
+                        if (item is SongItem && item.artists.isEmpty()) item.copy(artists = self) else item
+                    },
+                )
+            },
+        )
+    }
+
     companion object {
         fun fromSectionListRendererContent(content: SectionListRenderer.Content): ArtistSection? {
             return when {
@@ -80,16 +97,26 @@ data class ArtistPage(
 
             val subtitleGroups = subtitleLine?.splitBySeparator()
 
-            val artistRuns = subtitleGroups
+            // The artists are the first part of the subtitle, but only when one of them links to a
+            // channel. Signed in, a music video's row can start with its length ("4 min 53 sec")
+            // or "Played" instead, which then showed and was saved as the artist. With no channel
+            // link in that part, take the linked names from anywhere in the line, and with none at
+            // all leave it empty: the page puts its own artist there (withPageArtistOnUncredited).
+            fun Run.isChannel() = navigationEndpoint?.browseEndpoint?.browseId?.startsWith("UC") == true
+            val firstGroup = subtitleGroups
                 ?.getOrNull(0)
                 ?.splitArtistsByConjunction()
                 ?.filter { it.text.isNotBlank() && it.text != "&" && it.text != "," }
-                ?.map { run ->
-                    Artist(
-                        name = run.text.trim(),
-                        id = run.navigationEndpoint?.browseEndpoint?.browseId
-                    )
-                }
+            val artistRuns = when {
+                subtitleLine == null -> null
+                firstGroup?.any { it.isChannel() } == true -> firstGroup
+                else -> subtitleLine.filter { it.isChannel() }
+            }?.map { run ->
+                Artist(
+                    name = run.text.trim(),
+                    id = run.navigationEndpoint?.browseEndpoint?.browseId
+                )
+            }
 
             val album = renderer.flexColumns.lastOrNull()
                 ?.musicResponsiveListItemFlexColumnRenderer?.text?.runs

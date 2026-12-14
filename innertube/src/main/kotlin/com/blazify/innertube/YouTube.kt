@@ -819,7 +819,7 @@ object YouTube {
                         ?.text,
                 descriptionRuns = descriptionRuns,
                 isSubscribed = isSubscribed,
-            )
+            ).withPageArtistOnUncredited()
         }
 
     suspend fun artistItems(endpoint: BrowseEndpoint): Result<ArtistItemsPage> =

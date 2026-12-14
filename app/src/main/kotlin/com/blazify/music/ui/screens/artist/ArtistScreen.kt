@@ -998,7 +998,10 @@ fun ArtistScreen(
         val aboutOnScreen by remember {
             derivedStateOf { lazyListState.layoutInfo.visibleItemsInfo.any { it.key == PageRow.About.key || it.key == PageRow.Links.key } }
         }
-        val showLocalFab = librarySongs.isNotEmpty() && !isLocalArtist && !aboutOnScreen && !searchOpen
+        // On the online page it waits until the photo has scrolled away: at the top it sat on the
+        // Radio button in landscape and on the latest release's play button upright.
+        val showLocalFab = librarySongs.isNotEmpty() && !isLocalArtist && !aboutOnScreen && !searchOpen &&
+            (showLocal || collapsed)
         HideOnScrollFAB(
             visible = showLocalFab,
             lazyListState = lazyListState,
