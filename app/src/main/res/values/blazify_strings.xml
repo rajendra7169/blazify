@@ -1935,4 +1935,40 @@
     </plurals>
     <string name="yv_recap">%1$s minutes · %2$s songs · %3$s artists</string>
     <string name="remove_from_playlist_failed">Couldn\'t remove from the playlist. Check your connection and try again</string>
+    <!-- Artist page redesign -->
+    <string name="artist_follow">Follow</string>
+    <string name="artist_following">Following</string>
+    <!-- The word under a big number on the artist page ("142" / "plays"); the number itself is shown separately. -->
+    <plurals name="artist_stat_plays">
+        <item quantity="one">play</item>
+        <item quantity="other">plays</item>
+    </plurals>
+    <!-- Under a time such as "7h 12m": how long you have listened to this artist. -->
+    <string name="artist_stat_listened">listened</string>
+    <!-- Under "#3": the artist's place among the artists you played this year. -->
+    <string name="artist_stat_this_year">in your year</string>
+    <string name="artist_your_most_played">Your most played</string>
+    <string name="artist_play_favourites">Play your favourites</string>
+    <string name="artist_discography">Discography</string>
+    <string name="artist_videos">Videos</string>
+    <string name="artist_similar">Similar</string>
+    <!-- Beside a song that is downloaded on the phone. -->
+    <string name="artist_saved">Saved</string>
+    <string name="artist_search_hint">Search songs by %1$s</string>
+    <string name="artist_play_top_next">Play top songs next</string>
+    <string name="artist_add_top_to_queue">Add top songs to queue</string>
+    <string name="artist_download_top">Download top songs</string>
+    <string name="artist_add_top_to_playlist">Add top songs to playlist</string>
+    <string name="artist_share_card">Share artist card</string>
+    <string name="artist_open_in_ytm">Open in YouTube Music</string>
+    <string name="artist_youtube_channel">YouTube channel</string>
+    <string name="artist_share_artist">Share artist</string>
+    <string name="artist_about_title">About %1$s</string>
+    <string name="artist_source_wikipedia">From Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Making the picture…</string>
+    <string name="artist_top_already_saved">The top songs are already saved</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Downloading %1$d song</item>
+        <item quantity="other">Downloading %1$d songs</item>
+    </plurals>
 </resources>
