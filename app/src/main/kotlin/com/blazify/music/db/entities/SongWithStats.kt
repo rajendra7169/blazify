@@ -17,6 +17,11 @@ data class SongWithStats(
     val title: String,
     @Relation(
         entity = ArtistEntity::class,
+        // Every column but cachedPageJson. That one holds a whole artist page, and a list of
+        // songs reads a fresh copy of its artist row for each song: thousands of downloaded songs
+        // by an artist whose page was opened once held thousands of copies of that page, enough to
+        // run the app out of memory. Only the artist screen reads it, from the artist row itself.
+        projection = ["id", "name", "thumbnailUrl", "channelId", "lastUpdateTime", "bookmarkedAt", "isLocal", "isPodcastChannel"],
         parentColumn = "id",               // Song's primary key column
         entityColumn = "id",               // Artist's primary key column
         associateBy = Junction(
