@@ -190,17 +190,20 @@ constructor(
                 // which only fires once the download has actually finished. Setting it here
                 // (at URL-resolve time, i.e. the moment the download merely *starts*) would
                 // mark the song as "cached" before a single byte is written.
-                val existing = getSongByIdBlocking(mediaId)?.song
-                val updatedSong = existing ?: SongEntity(
-                    id = mediaId,
-                    title = playbackData.videoDetails?.title ?: "Unknown",
-                    duration = playbackData.videoDetails?.lengthSeconds?.toIntOrNull() ?: 0,
-                    thumbnailUrl = playbackData.videoDetails?.thumbnail?.thumbnails?.lastOrNull()?.url,
-                    dateDownload = null,
-                    isDownloaded = false
-                )
-
-                upsert(updatedSong)
+                // A song already saved is left as it is: writing the same row back told every
+                // song list on screen to read itself again, at each download that started.
+                if (getSongByIdBlocking(mediaId) == null) {
+                    upsert(
+                        SongEntity(
+                            id = mediaId,
+                            title = playbackData.videoDetails?.title ?: "Unknown",
+                            duration = playbackData.videoDetails?.lengthSeconds?.toIntOrNull() ?: 0,
+                            thumbnailUrl = playbackData.videoDetails?.thumbnail?.thumbnails?.lastOrNull()?.url,
+                            dateDownload = null,
+                            isDownloaded = false
+                        )
+                    )
+                }
             }
 
             val streamUrl = playbackData.streamUrl.let {
