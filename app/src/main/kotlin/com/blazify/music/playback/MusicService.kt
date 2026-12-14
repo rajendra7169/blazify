@@ -229,6 +229,7 @@ import com.blazify.music.playback.queues.RadioSession
 import com.blazify.music.playback.queues.SavedQueueRadio
 import com.blazify.music.playback.queues.YouTubeQueue
 import com.blazify.music.playback.queues.dropRadioClips
+import com.blazify.music.playback.queues.isBlazifyPick
 import com.blazify.music.playback.queues.newOnly
 import com.blazify.music.playback.queues.withoutRepeats
 import com.blazify.music.playback.queues.isChosenList
@@ -2378,7 +2379,7 @@ class MusicService :
                         .let { status ->
                             // Only in what Blazify picks: one-minute "Trending Version" cuts filled
                             // radios after a full-length song. A list the person chose plays as it is.
-                            if (queue.isChosenList() || restoringQueue) {
+                            if (!queue.isBlazifyPick() || restoringQueue) {
                                 status
                             } else {
                                 // A radio's own first page can hold a song twice.
@@ -2669,7 +2670,7 @@ class MusicService :
                                 .filterVideoSongs(cachedHideVideoSongs && !queue.isChosenList())
                                 .filterHidden(cachedHiddenSongIds).filterBlockedArtists(cachedBlockedArtists)
                                 .newOnly(queuedIds)
-                                .let { if (queue.isChosenList()) it else it.dropRadioClips(seedSeconds) }
+                                .let { if (queue.isBlazifyPick()) it.dropRadioClips(seedSeconds) else it }
                         var page = usable(queue.nextPage())
                         // A radio's page of songs already queued is not its end: the same radio
                         // goes on with new ones, so ask for the next page before giving up on it.

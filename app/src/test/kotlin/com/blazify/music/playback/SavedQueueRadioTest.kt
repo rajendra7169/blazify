@@ -11,6 +11,7 @@ import com.blazify.music.playback.queues.Queue
 import com.blazify.music.playback.queues.RadioSession
 import com.blazify.music.playback.queues.SavedQueueRadio
 import com.blazify.music.playback.queues.YouTubeQueue
+import com.blazify.music.playback.queues.isBlazifyPick
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -75,5 +76,15 @@ class SavedQueueRadioTest {
         assertTrue(queue.hasNextPage())
         assertEquals("CONT", queue.savedContinuation)
         assertEquals(status, runBlocking { queue.getInitialStatus() })
+    }
+
+    @Test
+    fun `radios and mixes are Blazify's picks, a playlist played through the same queue is not`() {
+        assertTrue(YouTubeQueue(WatchEndpoint(videoId = "oleOle")).isBlazifyPick())
+        assertTrue(YouTubeQueue(WatchEndpoint(videoId = "oleOle", playlistId = "RDAMVMoleOle")).isBlazifyPick())
+        assertTrue(YouTubeQueue(WatchEndpoint(videoId = "x", playlistId = "RDTMAK5uy_supermix")).isBlazifyPick())
+        assertFalse(YouTubeQueue(WatchEndpoint(playlistId = "PLsomeonesPlaylist")).isBlazifyPick())
+        assertFalse(YouTubeQueue(WatchEndpoint(videoId = "x", playlistId = "OLAK5uy_album")).isBlazifyPick())
+        assertFalse(ListQueue(items = emptyList()).isBlazifyPick())
     }
 }

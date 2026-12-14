@@ -29,6 +29,12 @@ class YouTubeQueue(
         endpoint.playlistId?.let { if (it.startsWith("RDAMVM")) it.removePrefix("RDAMVM") else null }
             ?: endpoint.videoId?.takeIf { endpoint.playlistId == null }
 
+    /**
+     * A radio or mix YouTube puts together (`RD…`: a song's radio, a Supermix, a tuned radio),
+     * as opposed to a playlist or album someone made, which this queue also plays.
+     */
+    val isMix: Boolean = endpoint.playlistId?.startsWith("RD") ?: (endpoint.videoId != null)
+
     private var continuation: String? = null
 
     /** The songs a restored queue opens with, already known; null for a queue fetched afresh. */

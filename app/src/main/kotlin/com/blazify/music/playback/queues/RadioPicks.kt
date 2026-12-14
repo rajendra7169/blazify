@@ -64,6 +64,12 @@ object RadioPicks {
     ): List<T> = items.filter { id(it) !in queued }.distinctBy(id)
 }
 
+/**
+ * Songs Blazify (or YouTube's radio) picked, as opposed to a list someone chose: Liked, a
+ * playlist, an album — including a YouTube playlist played through [YouTubeQueue].
+ */
+fun Queue.isBlazifyPick(): Boolean = this is YouTubeQueue && isMix
+
 fun List<MediaItem>.dropRadioClips(seedDurationSec: Int): List<MediaItem> =
     RadioPicks.dropClips(this, seedDurationSec, { it.metadata?.title }, { it.metadata?.duration })
 
