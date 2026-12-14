@@ -126,6 +126,8 @@ fun LibraryPlaylistsScreen(
     viewModel: LibraryPlaylistsViewModel = hiltViewModel(),
     initialTextFieldValue: String? = null,
     allowSyncing: Boolean = true,
+    // Off when opened from "Created by you": Library already shows Liked, Downloaded and the rest above it.
+    showBuiltIn: Boolean = true,
 ) {
     val menuState = LocalMenuState.current
     val haptic = LocalHapticFeedback.current
@@ -212,11 +214,16 @@ fun LibraryPlaylistsScreen(
             songThumbnails = emptyList(),
         )
 
-    val (showLiked) = rememberPreference(ShowLikedPlaylistKey, true)
-    val (showDownloaded) = rememberPreference(ShowDownloadedPlaylistKey, true)
-    val (showTop) = rememberPreference(ShowTopPlaylistKey, true)
-    val (showUploaded) = rememberPreference(ShowUploadedPlaylistKey, true)
-    val (showCached) = rememberPreference(ShowCachedPlaylistKey, true)
+    val (showLikedPref) = rememberPreference(ShowLikedPlaylistKey, true)
+    val showLiked = showBuiltIn && showLikedPref
+    val (showDownloadedPref) = rememberPreference(ShowDownloadedPlaylistKey, true)
+    val showDownloaded = showBuiltIn && showDownloadedPref
+    val (showTopPref) = rememberPreference(ShowTopPlaylistKey, true)
+    val showTop = showBuiltIn && showTopPref
+    val (showUploadedPref) = rememberPreference(ShowUploadedPlaylistKey, true)
+    val showUploaded = showBuiltIn && showUploadedPref
+    val (showCachedPref) = rememberPreference(ShowCachedPlaylistKey, true)
+    val showCached = showBuiltIn && showCachedPref
     val showLikedPlaylist = showLiked && matchesNormalizedQuery(normalizedQuery, likedPlaylist.playlist.name)
     val showDownloadedPlaylist =
         showDownloaded && matchesNormalizedQuery(normalizedQuery, downloadPlaylist.playlist.name)

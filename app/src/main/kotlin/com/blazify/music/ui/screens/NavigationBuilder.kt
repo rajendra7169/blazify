@@ -195,7 +195,7 @@ fun NavGraphBuilder.navigationBuilder(
     // "Created by you" header.
     composable("library/playlists") {
         YoursCategoryScreen(navController, R.string.playlists) {
-            LibraryPlaylistsScreen(navController, filterContent = {})
+            LibraryPlaylistsScreen(navController, filterContent = {}, showBuiltIn = false)
         }
     }
     composable("yours/artists") {
