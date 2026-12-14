@@ -1634,6 +1634,20 @@ interface DatabaseDao {
             .map { it.thumbnailUrl }
             .take(limit)
 
+    /** Songs marked as kept whole (played to the end, or downloaded), the newest first: the Cached list's candidates. */
+    @Transaction
+    @Query("SELECT * FROM song WHERE dateDownload IS NOT NULL ORDER BY dateDownload DESC")
+    fun songsWithDateDownload(): Flow<List<Song>>
+
+    /**
+     * Unmarks songs whose cached copy is gone. By column and only for songs that are not
+     * downloaded: writing the whole song row back could undo a download that finished meanwhile.
+     */
+    @Query("UPDATE song SET dateDownload = NULL WHERE id IN (:songIds) AND isDownloaded = 0")
+    fun clearCachedDateInOneQuery(songIds: List<String>)
+
+    fun clearCachedDate(songIds: List<String>) = songIds.chunked(500).forEach { clearCachedDateInOneQuery(it) }
+
     /** The last [limit] songs played, each once, the most recent first. */
     @Transaction
     @Query(
