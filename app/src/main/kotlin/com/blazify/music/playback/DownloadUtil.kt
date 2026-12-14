@@ -321,8 +321,10 @@ constructor(
 
         // Songs downloaded before covers were kept get theirs the next time there is a connection.
         scope.launch {
-            database.downloadedSongsByCreateDateAsc().first().forEach { song ->
-                OfflineCovers.save(context, song.song.thumbnailUrl)
+            // Only the cover addresses: every downloaded song with its artists, album and format,
+            // read at each start just for these, was thousands of rows held at once.
+            database.downloadedSongThumbnailUrls().forEach { url ->
+                OfflineCovers.save(context, url)
             }
         }
 
