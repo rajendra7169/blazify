@@ -84,6 +84,11 @@ constructor(
             CacheDataSource
                 .Factory()
                 .setCache(playerCache)
+                // What the player already holds is read from here, but a download is not written
+                // into the player's cache as well: it is kept in the download cache. Writing both
+                // put every downloaded byte on the phone twice, and one long mix pushed out of the
+                // player's cache the songs that had been listened to.
+                .setCacheWriteDataSinkFactory(null)
                 .setUpstreamDataSourceFactory(
                     OkHttpDataSource.Factory(
                         OkHttpClient.Builder()
