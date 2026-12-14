@@ -1567,6 +1567,12 @@ class MusicService :
                     wasPlayingBeforeAudioFocusLoss = false
                     applyEffectiveVolume()
                     abandonAudioFocus()
+                } else if (playerInitialized.value && player.playWhenReady &&
+                    (player.playbackState == Player.STATE_BUFFERING || player.playbackState == Player.STATE_READY)
+                ) {
+                    // Turned off while a song plays: take the sound back now, or a call
+                    // would not pause the music until the next pause and play.
+                    requestAudioFocus()
                 }
             }
         }
