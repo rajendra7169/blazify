@@ -77,6 +77,16 @@ class RadioSession(
 
     fun radioStarted(id: String): Boolean = id in radiosStarted
 
+    /** What to keep across a restart; generations only for [keep] (the songs still queued). */
+    fun save(keep: Set<String>): SavedRadioSession =
+        SavedRadioSession(
+            seedId = seedId,
+            seedDurationSec = seedDurationSec,
+            generations = generation.filterKeys { it in keep || it == seedId || it in anchors || it in radiosStarted },
+            anchors = anchors.values.sortedBy { it.lastPlayed }.takeLast(MAX_SAVED_ANCHORS).map { SavedAnchor(it.id, it.liked, it.lastPlayed) },
+            radiosStarted = radiosStarted.entries.sortedBy { it.value }.map { it.key }.takeLast(MAX_SAVED_ANCHORS),
+        )
+
     /**
      * Songs to start the next radio from, best first. Never a song in [exclude] (the one playing
      * and the last one queued), except the seed: that is the song that was asked for.
@@ -105,5 +115,17 @@ class RadioSession(
     companion object {
         /** A song the session never saw being queued, e.g. after a restart: treated as one radio away. */
         const val UNKNOWN_GENERATION = 1
+
+        /** Songs heard through and radios started that are kept across a restart. */
+        const val MAX_SAVED_ANCHORS = 200
+
+        fun restore(saved: SavedRadioSession): RadioSession =
+            RadioSession(saved.seedId, saved.seedDurationSec).apply {
+                generation.putAll(saved.generations)
+                generation[seedId] = 0
+                saved.anchors.forEach { anchors[it.id] = Anchor(it.id, it.liked, it.lastPlayed) }
+                clock = saved.anchors.maxOfOrNull { it.lastPlayed } ?: 0L
+                saved.radiosStarted.forEach { radiosStarted[it] = ++clock }
+            }
     }
 }

@@ -216,6 +216,7 @@ import com.blazify.music.lyrics.BetterLyricsClient
 import com.blazify.music.lyrics.LyricsHelper
 import com.blazify.music.models.PersistPlayerState
 import com.blazify.music.models.PersistQueue
+import com.blazify.music.models.QueueType
 import com.blazify.music.models.toMediaMetadata
 import com.blazify.music.playback.alarm.MusicAlarmScheduler
 import com.blazify.music.playback.alarm.MusicAlarmStore
@@ -225,6 +226,7 @@ import com.blazify.music.playback.queues.ListQueue
 import com.blazify.music.playback.queues.Queue
 import com.blazify.music.playback.queues.QueueSideList
 import com.blazify.music.playback.queues.RadioSession
+import com.blazify.music.playback.queues.SavedQueueRadio
 import com.blazify.music.playback.queues.YouTubeQueue
 import com.blazify.music.playback.queues.isChosenList
 import com.blazify.music.playback.queues.YouTubePlaylistQueue
@@ -640,6 +642,9 @@ class MusicService :
      * songs are fetched from when the queue runs out. Null until something has played.
      */
     private var radioSession: RadioSession? = null
+
+    /** The session read back with the saved queue at start-up, until that queue is played. */
+    private var restoredRadioSession: RadioSession? = null
 
     /** The queue's next page is being fetched; one request at a time. */
     private var loadingMore = false
@@ -1626,7 +1631,7 @@ class MusicService :
                     }
                 }.onSuccess { queue ->
                     runCatching {
-                        val restoredQueue = queue.toQueue()
+                        val restoredQueue = restoreRadio(queue) ?: queue.toQueue()
                         scope.launch {
                             playerInitialized.first { it }
                             if (isActive) {
@@ -1924,8 +1929,38 @@ class MusicService :
         }
     }
 
+    /**
+     * The saved queue as the radio it was, from the small file saved next to it: it goes on
+     * paging that radio, and refills come from its seed. Null when there is no such file or it
+     * belongs to another queue; the session is still picked up when only that is there.
+     */
+    private fun restoreRadio(queue: PersistQueue): Queue? {
+        val saved =
+            runCatching { filesDir.resolve(SavedQueueRadio.FILE_NAME).takeIf { it.exists() }?.readText() }
+                .getOrNull()
+                ?.let(SavedQueueRadio::decode)
+                ?.takeIf { it.belongsTo(queue.items.map { item -> item.id }) }
+                ?: return null
+        restoredRadioSession = saved.session?.let { runCatching { RadioSession.restore(it) }.getOrNull() }
+        val endpoint = saved.endpoint ?: return null
+        if (queue.queueType !is QueueType.YOUTUBE) return null
+        Timber.tag(TAG).d("Restoring the queue's radio (seed ${saved.session?.seedId}, more to load: ${saved.continuation != null})")
+        return YouTubeQueue.restored(
+            endpoint = endpoint,
+            continuation = saved.continuation,
+            status =
+                Queue.Status(
+                    title = queue.title,
+                    items = queue.items.map { it.toMediaItem() },
+                    mediaItemIndex = queue.mediaItemIndex,
+                    position = queue.position,
+                ),
+        )
+    }
+
     private fun clearPersistedQueueFiles() {
         runCatching { filesDir.resolve(PERSISTENT_QUEUE_FILE).delete() }
+        runCatching { filesDir.resolve(SavedQueueRadio.FILE_NAME).delete() }
         runCatching { filesDir.resolve(PERSISTENT_AUTOMIX_FILE).delete() }
         runCatching { filesDir.resolve(PERSISTENT_PLAYER_STATE_FILE).delete() }
     }
@@ -2269,8 +2304,13 @@ class MusicService :
         // An album's "Similar content" belongs to that album's queue. Left in place it was put at
         // position 2 of the next queue (the player adds its first song when nothing follows).
         if (!restoringQueue) automixForQueue.newQueue()
-        // A new queue starts its own seed; the restored one picks it up from what it brings back.
-        radioSession = queue.preloadItem?.takeUnless { restoringQueue }?.let { RadioSession(it.id, it.duration) }
+        // A new queue starts its own seed; the restored one picks up the one saved with it.
+        radioSession =
+            if (restoringQueue) {
+                restoredRadioSession.also { restoredRadioSession = null }
+            } else {
+                queue.preloadItem?.let { RadioSession(it.id, it.duration) }
+            }
         // A new queue replaces everything, including songs waiting from Play next.
         pendingPlayNextIds.clear()
         val persistShuffleAcrossQueues = dataStore.get(PersistentShuffleAcrossQueuesKey, false)
@@ -2314,7 +2354,8 @@ class MusicService :
                             // "Hide video songs" is for what Blazify picks (radio, autoplay,
                             // results). A list the person chose — Liked, Downloads, a playlist —
                             // plays what it shows, or the queue held 5 of Liked's 41 songs.
-                            val hideVideos = dataStore.get(HideVideoSongsKey, false) && !queue.isChosenList()
+                            // The saved queue comes back as it was: its picks were filtered when they came in.
+                            val hideVideos = dataStore.get(HideVideoSongsKey, false) && !queue.isChosenList() && !restoringQueue
                             val noVideos = status.filterVideoSongs(hideVideos)
                             if (noVideos.items.isEmpty() && status.items.isNotEmpty()) status else noVideos
                         }
@@ -5900,6 +5941,24 @@ class MusicService :
             }.onFailure {
                 Timber.tag(TAG).e(it, "Failed to save queue")
                 reportException(it)
+            }
+
+            // The radio behind it, in a file of its own (see SavedQueueRadio).
+            runCatching {
+                val radioFile = filesDir.resolve(SavedQueueRadio.FILE_NAME)
+                val radio = SavedQueueRadio.of(persistQueue.items.map { it.id }, currentQueue, radioSession)
+                if (radio == null) {
+                    radioFile.delete()
+                } else {
+                    val tmp = filesDir.resolve("${SavedQueueRadio.FILE_NAME}.tmp")
+                    tmp.writeText(radio.encode())
+                    if (!tmp.renameTo(radioFile)) {
+                        radioFile.delete()
+                        tmp.renameTo(radioFile)
+                    }
+                }
+            }.onFailure {
+                Timber.tag(TAG).w(it, "Failed to save the queue's radio")
             }
 
             runCatching {
