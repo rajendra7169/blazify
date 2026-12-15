@@ -18,6 +18,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -1203,14 +1210,8 @@ private fun ArtistHeader(
                 verticalAlignment = Alignment.Bottom,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(
-                    text = name.ifEmpty { "Unknown" },
-                    style = MaterialTheme.typography.headlineLarge,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = if (name.length > 16) 30.sp else 40.sp,
-                    lineHeight = if (name.length > 16) 34.sp else 44.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                ArtistHeaderName(
+                    name = name.ifEmpty { "Unknown" },
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(12.dp))
@@ -1332,14 +1333,21 @@ private fun ArtistTopBar(
                     com.blazify.music.ui.component.IconButton(onClick = onBack, onLongClick = onBackLong) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = stringResource(R.string.back))
                     }
-                    Text(
-                        text = name,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
-                    )
+                    // A name too long for the bar scrolls through once or twice, then rests
+                    // at its start, instead of being cut off.
+                    com.blazify.music.ui.utils.ScrollsFor(name) {
+                        Text(
+                            text = name,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            modifier =
+                                Modifier
+                                    .weight(1f)
+                                    .padding(horizontal = 4.dp)
+                                    .artistNameMarquee(),
+                        )
+                    }
                     if (onPlay != null) {
                         val gradient =
                             remember(scheme.primary, scheme.tertiary) {
@@ -1669,3 +1677,76 @@ private fun ArtistPageMenu(
         }
     }
 }
+
+/**
+ * The artist's name under the photo. Short names are big; longer ones step down and may take
+ * two lines. A name that still doesn't fit in two lines (beside Follow, or with large system
+ * text) goes on one line and scrolls through, twice, then rests at its start — instead of
+ * being cut off with "…". Which way is chosen is measured before the first frame, so the
+ * page never jumps.
+ */
+@Composable
+private fun ArtistHeaderName(
+    name: String,
+    modifier: Modifier = Modifier,
+) {
+    val long = name.length > 16
+    val style =
+        MaterialTheme.typography.headlineLarge.copy(
+            fontWeight = FontWeight.Bold,
+            fontSize = if (long) 30.sp else 40.sp,
+            lineHeight = if (long) 34.sp else 44.sp,
+        )
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier = modifier) {
+        val widthPx = constraints.maxWidth
+        val fitsInTwo =
+            remember(name, style, widthPx) {
+                !measurer
+                    .measure(
+                        text = name,
+                        style = style,
+                        maxLines = 2,
+                        constraints = androidx.compose.ui.unit.Constraints(maxWidth = widthPx),
+                    ).hasVisualOverflow
+            }
+        if (fitsInTwo) {
+            Text(text = name, style = style, maxLines = 2)
+        } else {
+            com.blazify.music.ui.utils.ScrollsFor(name) {
+                Text(
+                    text = name,
+                    style = style,
+                    maxLines = 1,
+                    modifier = Modifier.artistNameMarquee(),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * A long artist name goes by once, a moment after the page opens, fast enough to read in about
+ * twenty seconds, then rests at its start. The right edge fades so the resting name doesn't end
+ * on half a letter. Two slow passes of a 40-letter name kept the page drawing for over a minute.
+ */
+private fun Modifier.artistNameMarquee(): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val fade = 24.dp.toPx()
+            drawRect(
+                brush =
+                    Brush.horizontalGradient(
+                        colors = listOf(Color.Black, Color.Transparent),
+                        startX = size.width - fade,
+                        endX = size.width,
+                    ),
+                blendMode = BlendMode.DstIn,
+            )
+        }
+        .basicMarquee(
+            iterations = 1,
+            initialDelayMillis = 1500,
+            velocity = 40.dp,
+        )
