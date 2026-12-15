@@ -169,7 +169,12 @@ fun SelectionSongMenu(
 
     if (showRemoveDownloadDialog) {
         DefaultDialog(
-            onDismiss = { showRemoveDownloadDialog = false },
+            // Cancelled, the menu closes with it and the chosen songs stay chosen: left open under
+            // the dialog, the menu kept its place and Back only lowered it halfway.
+            onDismiss = {
+                showRemoveDownloadDialog = false
+                onDismiss()
+            },
             // The playlist wording asked about a playlist named "selection"; a chosen set of
             // songs is asked about by how many there are.
             title = { Text(text = stringResource(R.string.remove_download)) },
@@ -184,6 +189,7 @@ fun SelectionSongMenu(
                 TextButton(
                     onClick = {
                         showRemoveDownloadDialog = false
+                        onDismiss()
                     },
                 ) {
                     Text(text = stringResource(android.R.string.cancel))
@@ -739,7 +745,12 @@ fun SelectionMediaMetadataMenu(
 
     if (showRemoveDownloadDialog) {
         DefaultDialog(
-            onDismiss = { showRemoveDownloadDialog = false },
+            // Cancelled, the menu closes with it and the chosen songs stay chosen: left open under
+            // the dialog, the menu kept its place and Back only lowered it halfway.
+            onDismiss = {
+                showRemoveDownloadDialog = false
+                onDismiss()
+            },
             // The playlist wording asked about a playlist named "selection"; a chosen set of
             // songs is asked about by how many there are.
             title = { Text(text = stringResource(R.string.remove_download)) },
@@ -754,6 +765,7 @@ fun SelectionMediaMetadataMenu(
                 TextButton(
                     onClick = {
                         showRemoveDownloadDialog = false
+                        onDismiss()
                     },
                 ) {
                     Text(text = stringResource(android.R.string.cancel))
