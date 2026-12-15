@@ -105,6 +105,7 @@ import androidx.media3.session.MediaSessionService
 import androidx.media3.session.SessionToken
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.MoreExecutors
+import com.blazify.innertube.models.isRowLabelNotArtist
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.utils.parseCookieString
 import com.blazify.innertube.models.SongItem
@@ -2203,6 +2204,19 @@ class MusicService :
                 if (updatedSong != song.song) {
                     update(updatedSong)
                 }
+            }
+        }
+
+        // Songs saved from an artist's page before its rows were read right can have a length
+        // ("4 min 53 sec") or "Played" as their artist. Played again, they get their real artists.
+        if (song != null && song.artists.any { isRowLabelNotArtist(it.name) }) {
+            val named =
+                YouTube.next(WatchEndpoint(videoId = mediaId)).getOrNull()
+                    ?.items?.firstOrNull { it.id == mediaId }
+                    ?.artists
+                    ?.filterNot { isRowLabelNotArtist(it.name) }
+            if (!named.isNullOrEmpty()) {
+                database.query { replaceSongArtists(mediaId, named) }
             }
         }
 

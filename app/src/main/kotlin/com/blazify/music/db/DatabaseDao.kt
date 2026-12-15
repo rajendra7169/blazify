@@ -2056,6 +2056,32 @@ interface DatabaseDao {
         }
     }
 
+    /**
+     * Puts [artists] in place of the song's artists. An artist left with no song or album and not
+     * followed goes with it: one called "4 min 53 sec" is no one to keep.
+     */
+    @Transaction
+    fun replaceSongArtists(
+        songId: String,
+        artists: List<com.blazify.innertube.models.Artist>,
+    ) {
+        val old = songArtistMap(songId)
+        old.forEach(::delete)
+        artists.forEachIndexed { index, artist ->
+            val artistId = artist.id ?: artistByName(artist.name)?.id ?: ArtistEntity.generateArtistId()
+            insert(ArtistEntity(id = artistId, name = artist.name, channelId = artist.id))
+            insert(SongArtistMap(songId = songId, artistId = artistId, position = index))
+        }
+        old.forEach { deleteArtistIfUnused(it.artistId) }
+    }
+
+    @Query(
+        "DELETE FROM artist WHERE id = :artistId AND bookmarkedAt IS NULL " +
+            "AND id NOT IN (SELECT artistId FROM song_artist_map) " +
+            "AND id NOT IN (SELECT artistId FROM album_artist_map)",
+    )
+    fun deleteArtistIfUnused(artistId: String)
+
     @Update
     fun update(song: SongEntity)
 
