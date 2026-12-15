@@ -8,8 +8,8 @@ import com.blazify.innertube.models.MusicTwoRowItemRenderer
 import com.blazify.innertube.models.PlaylistItem
 import com.blazify.innertube.models.SongItem
 import com.blazify.innertube.models.YTItem
+import com.blazify.innertube.models.artistRunsOfRowLine
 import com.blazify.innertube.models.splitArtistsByConjunction
-import com.blazify.innertube.models.splitBySeparator
 import com.blazify.innertube.utils.parseTime
 import timber.log.Timber
 
@@ -25,10 +25,8 @@ data class ArtistItemsPage(
                 ?.musicResponsiveListItemFlexColumnRenderer
                 ?.text
                 ?.runs
-                ?.splitBySeparator()
-                ?.getOrNull(0)
-                ?.splitArtistsByConjunction()
-                ?.filter { it.text.isNotBlank() && it.text != "&" && it.text != "," }
+                // Not a length or "Played" in the artists' place, as a signed-in video row has.
+                ?.artistRunsOfRowLine()
                 ?.map { run ->
                     Artist(
                         name = run.text.trim(),

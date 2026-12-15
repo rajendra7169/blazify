@@ -18,6 +18,8 @@ import com.blazify.innertube.models.SongItem
 import com.blazify.innertube.models.WatchEndpoint
 import com.blazify.innertube.utils.parseTime
 import com.blazify.innertube.models.YTItem
+import com.blazify.innertube.models.artistRunsOfRowLine
+import com.blazify.innertube.models.isRowLabelNotArtist
 import com.blazify.innertube.models.filterExplicit
 import com.blazify.innertube.models.getItems
 import com.blazify.innertube.models.splitArtistsByConjunction
@@ -43,12 +45,20 @@ data class ArtistPage(
      * signed in) are that artist's: put the page's artist on them rather than nothing.
      */
     fun withPageArtistOnUncredited(): ArtistPage {
-        val self = listOf(Artist(name = artist.title, id = artist.id))
+        val self = listOf(Artist(name = artist.title, id = artist.id)).filter { artist.title.isNotBlank() }
         return copy(
             sections = sections.map { section ->
                 section.copy(
                     items = section.items.map { item ->
-                        if (item is SongItem && item.artists.isEmpty()) item.copy(artists = self) else item
+                        if (item !is SongItem) return@map item
+                        // A length or "Played" read as the artist, kept from a page saved before
+                        // the rows were read right, goes too.
+                        val named = item.artists.filterNot { isRowLabelNotArtist(it.name) }
+                        when {
+                            named.isEmpty() -> item.copy(artists = self)
+                            named.size != item.artists.size -> item.copy(artists = named)
+                            else -> item
+                        }
                     },
                 )
             },
@@ -97,21 +107,10 @@ data class ArtistPage(
 
             val subtitleGroups = subtitleLine?.splitBySeparator()
 
-            // The artists are the first part of the subtitle, but only when one of them links to a
-            // channel. Signed in, a music video's row can start with its length ("4 min 53 sec")
-            // or "Played" instead, which then showed and was saved as the artist. With no channel
-            // link in that part, take the linked names from anywhere in the line, and with none at
-            // all leave it empty: the page puts its own artist there (withPageArtistOnUncredited).
-            fun Run.isChannel() = navigationEndpoint?.browseEndpoint?.browseId?.startsWith("UC") == true
-            val firstGroup = subtitleGroups
-                ?.getOrNull(0)
-                ?.splitArtistsByConjunction()
-                ?.filter { it.text.isNotBlank() && it.text != "&" && it.text != "," }
-            val artistRuns = when {
-                subtitleLine == null -> null
-                firstGroup?.any { it.isChannel() } == true -> firstGroup
-                else -> subtitleLine.filter { it.isChannel() }
-            }?.map { run ->
+            // Signed in, a music video's row can start with its length ("4 min 53 sec") or "Played"
+            // where the artists usually are (artistRunsOfRowLine). With no artist found the page
+            // puts its own artist there (withPageArtistOnUncredited).
+            val artistRuns = subtitleLine?.artistRunsOfRowLine()?.map { run ->
                 Artist(
                     name = run.text.trim(),
                     id = run.navigationEndpoint?.browseEndpoint?.browseId

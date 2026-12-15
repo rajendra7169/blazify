@@ -220,10 +220,19 @@ class ArtistViewModel @Inject constructor(
 
     private suspend fun loadCachedPage() {
         try {
-            val cachedJson = database.artist(artistId).firstOrNull()?.artist?.cachedPageJson
+            val saved = database.artist(artistId).firstOrNull()?.artist
+            val cachedJson = saved?.cachedPageJson
             if (cachedJson != null) {
                 val cachedDto = withContext(Dispatchers.IO) { deserializeArtistPage(cachedJson) }
-                val page = cachedDto.toArtistPage()
+                // A page saved before its rows were read right can have a length ("4 min 53 sec")
+                // or "Played" as a video's artist: read again, those give way to this artist.
+                val page = cachedDto.toArtistPage().let { page ->
+                    if (page.artist.title.isBlank()) {
+                        page.copy(artist = page.artist.copy(id = artistId, title = saved?.name.orEmpty()))
+                    } else {
+                        page
+                    }
+                }.withPageArtistOnUncredited()
                 val hideExplicit = context.dataStore.get(HideExplicitKey, false)
                 val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
                 val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, false)

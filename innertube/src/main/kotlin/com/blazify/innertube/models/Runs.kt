@@ -80,7 +80,47 @@ fun List<List<Run>>.clean(): List<List<Run>> {
 fun looksLikeArtistName(name: String): Boolean {
     val trimmed = name.trim()
     return trimmed.any { it.isLetter() } &&
-        ArtistConjunctions.conjunctions.none { trimmed.equals(it, ignoreCase = true) }
+        ArtistConjunctions.conjunctions.none { trimmed.equals(it, ignoreCase = true) } &&
+        !isRowLabelNotArtist(trimmed)
+}
+
+private val spelledLength =
+    Regex("""^(\d+\s*(hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\.?[\s,]*)+$""", RegexOption.IGNORE_CASE)
+private val playOrViewCount =
+    Regex("""^[\d.,]+\s*[KMB]?\s+(views?|plays?)$""", RegexOption.IGNORE_CASE)
+
+/**
+ * Whether [name] is one of the words YouTube puts where a row's artists usually are, signed in: a
+ * length spelled out ("4 min 53 sec"), "Played", or a count of plays or views. Those showed, and
+ * were saved, as the artist of a music video on an artist's page.
+ */
+fun isRowLabelNotArtist(name: String): Boolean {
+    val trimmed = name.trim()
+    return trimmed.equals("Played", ignoreCase = true) ||
+        spelledLength.matches(trimmed) ||
+        playOrViewCount.matches(trimmed)
+}
+
+/**
+ * The artists in a list row's second line: its first part, when one of the names in it links to a
+ * channel. Signed in, a music video's row can start with its length ("4 min 53 sec") or "Played"
+ * instead; then the names linking to a channel anywhere in the line. With no link at all, the
+ * first part's names, but never a length or "Played": with nothing left, no artist (an artist's
+ * page puts its own artist there).
+ */
+fun List<Run>.artistRunsOfRowLine(): List<Run> {
+    fun Run.isChannel() = navigationEndpoint?.browseEndpoint?.browseId?.startsWith("UC") == true
+    val firstGroup = splitBySeparator()
+        .getOrNull(0)
+        ?.splitArtistsByConjunction()
+        ?.filter { it.text.isNotBlank() && it.text != "&" && it.text != "," }
+        .orEmpty()
+    val linked = filter { it.isChannel() }
+    return when {
+        firstGroup.any { it.isChannel() } -> firstGroup
+        linked.isNotEmpty() -> linked
+        else -> firstGroup
+    }.filterNot { isRowLabelNotArtist(it.text) }
 }
 
 /** An artist run: a name, or anything linking to an artist's page, as a band called "112" does. */
