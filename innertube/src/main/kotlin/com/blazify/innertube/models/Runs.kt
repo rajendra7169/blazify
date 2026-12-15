@@ -137,3 +137,28 @@ fun List<Run>.oddElements() =
     filterIndexed { index, _ ->
         index % 2 == 0
     }.filter { it.isArtistName() }
+
+/**
+ * Seconds in a length spelled out ("4 min 53 sec", "1 hr 2 min"), or null for anything else.
+ */
+fun spelledLengthSeconds(text: String): Int? {
+    val trimmed = text.trim()
+    if (!spelledLength.matches(trimmed)) return null
+    return Regex("""(\d+)\s*([a-z]+)""", RegexOption.IGNORE_CASE).findAll(trimmed).sumOf { match ->
+        val n = match.groupValues[1].toInt()
+        when (match.groupValues[2].lowercase().first()) {
+            'h' -> n * 3600
+            'm' -> n * 60
+            else -> n
+        }
+    }
+}
+
+/**
+ * Who a card's second line names, signed in, where YouTube can put "Played" or the length first
+ * ("Played • Arijit Singh", "4 min 53 sec • Ankit Tiwari"): the first name linking to a channel,
+ * else the first piece that is neither a separator nor one of those words.
+ */
+fun List<Run>.authorRunOfCardLine(): Run? =
+    firstOrNull { it.navigationEndpoint?.browseEndpoint?.browseId?.startsWith("UC") == true }
+        ?: firstOrNull { it.text.trim() != "•" && it.text.isNotBlank() && !isRowLabelNotArtist(it.text) }

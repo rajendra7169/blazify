@@ -120,4 +120,42 @@ class ArtistNamesTest {
             assertFalse(it, isRowLabelNotArtist(it))
         }
     }
+
+    @Test
+    fun `a signed-in video card names who made it, not Played or its length`() {
+        val played = listOf(name("Played"), name(" • "), artist("Arijit Singh", "UCDxKh1gFWeYsqePvgVzmPoQ"))
+        assertEquals("Arijit Singh", played.authorRunOfCardLine()?.text)
+        val length = listOf(name("4 min 53 sec"), name(" • "), artist("Ankit Tiwari", "UC3xhOiFwndOYc57JV1iHCuw"))
+        assertEquals("Ankit Tiwari", length.authorRunOfCardLine()?.text)
+        assertEquals(293, spelledLengthSeconds("4 min 53 sec"))
+        assertEquals(3720, spelledLengthSeconds("1 hr 2 min"))
+        assertEquals(null, spelledLengthSeconds("Ankit Tiwari"))
+    }
+
+    @Test
+    fun `a saved artist page with Played or a length as a card's maker reads them away`() {
+        val page =
+            com.blazify.innertube.pages.ArtistPage(
+                artist = ArtistItem(id = "UCDxKh1gFWeYsqePvgVzmPoQ", title = "Arijit Singh", thumbnail = null, shuffleEndpoint = null, radioEndpoint = null),
+                sections =
+                    listOf(
+                        com.blazify.innertube.pages.ArtistSection(
+                            title = "Videos",
+                            items =
+                                listOf(
+                                    EpisodeItem(id = "a", title = "Mangal Rang", author = Artist("Played", null), publishDateText = "Arijit Singh", thumbnail = ""),
+                                    EpisodeItem(id = "b", title = "Ishq Mubarak", author = Artist("4 min 53 sec", null), publishDateText = "Ankit Tiwari", thumbnail = ""),
+                                    SongItem(id = "c", title = "Tu Mil Jaaye", artists = listOf(Artist("Played", null)), thumbnail = ""),
+                                ),
+                            moreEndpoint = null,
+                        ),
+                    ),
+                description = null,
+                subscriberCountText = null,
+            ).withPageArtistOnUncredited()
+        val items = page.sections.single().items
+        assertEquals("Arijit Singh", (items[0] as EpisodeItem).author?.name)
+        assertEquals("Ankit Tiwari", (items[1] as EpisodeItem).author?.name)
+        assertEquals(listOf("Arijit Singh"), (items[2] as SongItem).artists.map { it.name })
+    }
 }

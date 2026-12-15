@@ -19,6 +19,8 @@ import com.blazify.innertube.models.WatchEndpoint
 import com.blazify.innertube.utils.parseTime
 import com.blazify.innertube.models.YTItem
 import com.blazify.innertube.models.artistRunsOfRowLine
+import com.blazify.innertube.models.authorRunOfCardLine
+import com.blazify.innertube.models.spelledLengthSeconds
 import com.blazify.innertube.models.isRowLabelNotArtist
 import com.blazify.innertube.models.filterExplicit
 import com.blazify.innertube.models.getItems
@@ -42,7 +44,8 @@ data class ArtistPage(
 ) {
     /**
      * Songs on an artist's own page that come without a credited artist (a music video row
-     * signed in) are that artist's: put the page's artist on them rather than nothing.
+     * signed in) are that artist's: put the page's artist on them rather than nothing. A length
+     * or "Played" in an artist's place, on a song or a video card, goes the same way.
      */
     fun withPageArtistOnUncredited(): ArtistPage {
         val self = listOf(Artist(name = artist.title, id = artist.id)).filter { artist.title.isNotBlank() }
@@ -50,13 +53,28 @@ data class ArtistPage(
             sections = sections.map { section ->
                 section.copy(
                     items = section.items.map { item ->
-                        if (item !is SongItem) return@map item
-                        // A length or "Played" read as the artist, kept from a page saved before
-                        // the rows were read right, goes too.
-                        val named = item.artists.filterNot { isRowLabelNotArtist(it.name) }
-                        when {
-                            named.isEmpty() -> item.copy(artists = self)
-                            named.size != item.artists.size -> item.copy(artists = named)
+                        when (item) {
+                            // A length or "Played" read as the artist, kept from a page saved
+                            // before the rows were read right, goes too.
+                            is SongItem -> {
+                                val named = item.artists.filterNot { isRowLabelNotArtist(it.name) }
+                                when {
+                                    named.isEmpty() -> item.copy(artists = self)
+                                    named.size != item.artists.size -> item.copy(artists = named)
+                                    else -> item
+                                }
+                            }
+                            // Read the old way, such a card kept the real name last, as its date.
+                            is EpisodeItem ->
+                                if (item.author == null || isRowLabelNotArtist(item.author.name)) {
+                                    val named = item.publishDateText?.takeUnless { isRowLabelNotArtist(it) || it.any(Char::isDigit) }
+                                    item.copy(
+                                        author = named?.let { Artist(name = it, id = null) } ?: self.firstOrNull(),
+                                        publishDateText = null,
+                                    )
+                                } else {
+                                    item
+                                }
                             else -> item
                         }
                     },
@@ -267,15 +285,22 @@ data class ArtistPage(
                         ?.musicItemThumbnailOverlayRenderer?.content
                         ?.musicPlayButtonRenderer?.playNavigationEndpoint
                         ?.watchEndpoint?.videoId ?: return null
+                    // Signed in, an artist's Videos row can come as these, their line reading
+                    // "Played • Arijit Singh" or "4 min 53 sec • Ankit Tiwari": the first piece is
+                    // not who made it, and the last is not a date.
+                    val subtitleRuns = renderer.subtitle?.runs.orEmpty()
+                    val authorRun = subtitleRuns.authorRunOfCardLine()
+                    val lastRun = subtitleRuns.lastOrNull()
                     EpisodeItem(
                         id = videoId,
                         title = renderer.title.runs?.firstOrNull()?.text ?: return null,
-                        author = renderer.subtitle?.runs?.firstOrNull()?.let {
+                        author = authorRun?.let {
                             Artist(name = it.text, id = it.navigationEndpoint?.browseEndpoint?.browseId)
                         },
+                        duration = subtitleRuns.firstNotNullOfOrNull { spelledLengthSeconds(it.text) },
                         thumbnail = renderer.thumbnailRenderer.musicThumbnailRenderer?.getThumbnailUrl() ?: return null,
                         endpoint = WatchEndpoint(videoId = videoId),
-                        publishDateText = renderer.subtitle?.runs?.lastOrNull()?.text,
+                        publishDateText = lastRun?.takeIf { it !== authorRun && !isRowLabelNotArtist(it.text) }?.text,
                     )
                 }
 
