@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">Hogy mi romlott el, és mi lesz elküldve, most már 59 nyelven olvasható.</string>
     <string name="whats_new_long_words_title">A könyvtárban elférnek a <annotation type="accent">hosszú szavak</annotation></string>
     <string name="whats_new_long_words_desc">Oroszul és más hosszú szavas nyelveken az Importálás gomb rövidebb lesz, hogy elférjen, és a címek már nem törnek meg egy szó közepén.</string>
+    <string name="artist_follow">Követés</string>
+    <string name="artist_following">Követed</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">lejátszás</item>
+        <item quantity="other">lejátszás</item>
+    </plurals>
+    <string name="artist_stat_listened">hallgatva</string>
+    <string name="artist_stat_this_year">az évedben</string>
+    <string name="artist_your_most_played">Legtöbbet hallgatott</string>
+    <string name="artist_play_favourites">Kedvencek lejátszása</string>
+    <string name="artist_discography">Diszkográfia</string>
+    <string name="artist_videos">Videók</string>
+    <string name="artist_similar">Hasonlók</string>
+    <string name="artist_saved">Mentve</string>
+    <string name="artist_search_hint">%1$s dalainak keresése</string>
+    <string name="artist_play_top_next">Népszerű dalok lejátszása következőként</string>
+    <string name="artist_add_top_to_queue">Népszerű dalok hozzáadása a sorhoz</string>
+    <string name="artist_download_top">Népszerű dalok letöltése</string>
+    <string name="artist_add_top_to_playlist">Népszerű dalok hozzáadása lejátszási listához</string>
+    <string name="artist_share_card">Előadói kártya megosztása</string>
+    <string name="artist_open_in_ytm">Megnyitás a YouTube Musicban</string>
+    <string name="artist_youtube_channel">YouTube-csatorna</string>
+    <string name="artist_share_artist">Előadó megosztása</string>
+    <string name="artist_about_title">%1$s névjegye</string>
+    <string name="artist_source_wikipedia">A Wikipédiából · CC BY-SA</string>
+    <string name="artist_share_making">Kép készítése…</string>
+    <string name="artist_top_already_saved">A népszerű dalok már mentve vannak</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">%1$d dal letöltése</item>
+        <item quantity="other">%1$d dal letöltése</item>
+    </plurals>
 </resources>

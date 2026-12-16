@@ -69,7 +69,7 @@ fun BlazeLibraryHome(
 ) {
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     val artists by viewModel.favoriteArtists.collectAsStateWithLifecycle()
-    val likedSongs by viewModel.likedSongs.collectAsStateWithLifecycle()
+    val likedSongCount by viewModel.likedSongCount.collectAsStateWithLifecycle()
     val likedThumbs by viewModel.likedThumbnails.collectAsStateWithLifecycle()
     val downloadedThumbs by viewModel.downloadedThumbnails.collectAsStateWithLifecycle()
     val uploadedThumbs by viewModel.uploadedThumbnails.collectAsStateWithLifecycle()
@@ -99,7 +99,9 @@ fun BlazeLibraryHome(
     val (showCached) = rememberPreference(ShowCachedPlaylistKey, defaultValue = true)
     val (showDownloaded) = rememberPreference(ShowDownloadedPlaylistKey, defaultValue = true)
     val (showUploaded) = rememberPreference(ShowUploadedPlaylistKey, defaultValue = true)
-    val songsWord = stringResource(R.string.songs).lowercase()
+    // "1 song", "2 songs": a plain word after the number said "1 songs".
+    val resources = androidx.compose.ui.platform.LocalContext.current.resources
+    fun songs(count: Int) = resources.getQuantityString(R.plurals.n_song, count, count)
 
     // Featured user playlists surfaced as system-style cards (by name).
     val weeklyMost = playlists.firstOrNull { it.title.contains("weekly most", ignoreCase = true) }
@@ -119,7 +121,7 @@ fun BlazeLibraryHome(
             LongPad {
                 BlazePlaylistCard(
                     title = stringResource(R.string.liked),
-                    subtitle = "${likedSongs.size} $songsWord",
+                    subtitle = songs(likedSongCount),
                     thumbnails = likedThumbs,
                     seedColor = Color(0xFFB71C5A),
                     aspectRatio = LONG_RATIO,
@@ -139,7 +141,7 @@ fun BlazeLibraryHome(
                     if (weeklyMost != null) {
                         BlazePlaylistCard(
                             title = weeklyMost.title,
-                            subtitle = "${weeklyMost.songCount} $songsWord",
+                            subtitle = songs(weeklyMost.songCount),
                             thumbnails = weeklyMost.thumbnails.take(4),
                             seedColor = Color(0xFFC2185B),
                             aspectRatio = BOX_RATIO,
@@ -152,7 +154,7 @@ fun BlazeLibraryHome(
                     if (monthlyMost != null) {
                         BlazePlaylistCard(
                             title = monthlyMost.title,
-                            subtitle = "${monthlyMost.songCount} $songsWord",
+                            subtitle = songs(monthlyMost.songCount),
                             thumbnails = monthlyMost.thumbnails.take(4),
                             seedColor = Color(0xFF512DA8),
                             aspectRatio = BOX_RATIO,
@@ -278,7 +280,7 @@ fun BlazeLibraryHome(
                 LongPad {
                     BlazePlaylistCard(
                         title = stringResource(R.string.local_music),
-                        subtitle = "$localCount $songsWord",
+                        subtitle = songs(localCount),
                         thumbnails = localThumbs,
                         seedColor = Color(0xFF2E7D32),
                         aspectRatio = LONG_RATIO,
@@ -306,7 +308,16 @@ fun BlazeLibraryHome(
         if (userPlaylists.isNotEmpty()) {
             item("cby_head") {
                 Spacer(Modifier.height(8.dp))
-                BlazeSectionHeader(stringResource(R.string.created_by_you))
+                // With a handful of playlists the grid is enough; past that,
+                // See More opens the full list with sort and search.
+                BlazeSectionHeader(
+                    title = stringResource(R.string.created_by_you),
+                    onSeeMore = if (userPlaylists.size >= 4) {
+                        { navController.navigate("library/playlists") }
+                    } else {
+                        null
+                    },
+                )
             }
             itemsIndexed(userPlaylists.chunked(2), key = { _, row -> "cby_${row.first().id}" }) { rowIndex, rowItems ->
                 Row(
@@ -318,7 +329,7 @@ fun BlazeLibraryHome(
                     rowItems.forEachIndexed { j, pl ->
                         BlazePlaylistCard(
                             title = pl.title,
-                            subtitle = "${pl.songCount} $songsWord",
+                            subtitle = songs(pl.songCount),
                             thumbnails = pl.thumbnails.take(4),
                             seedColor = BlazePlaylistPalette[(rowIndex * 2 + j) % BlazePlaylistPalette.size],
                             aspectRatio = USER_RATIO,
@@ -345,7 +356,7 @@ fun BlazeLibraryHome(
                     items(artists, key = { it.id }) { artist ->
                         BlazeMusicCard(
                             title = artist.title,
-                            subtitle = if (artist.songCount > 0) "${artist.songCount} $songsWord" else "",
+                            subtitle = if (artist.songCount > 0) songs(artist.songCount) else "",
                             thumbnailUrl = artist.thumbnailUrl,
                             isCircular = true,
                             fallbackIcon = R.drawable.artist,

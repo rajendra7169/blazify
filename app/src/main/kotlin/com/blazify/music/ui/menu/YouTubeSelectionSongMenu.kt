@@ -31,6 +31,7 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -59,6 +60,8 @@ fun YouTubeSelectionSongMenu(
     songSelection: List<SongItem>,
     onDismiss: () -> Unit,
     clearAction: () -> Unit,
+    // Given only when the songs sit in one of the user's own YouTube playlists.
+    onRemoveFromPlaylist: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val database = LocalDatabase.current
@@ -177,9 +180,12 @@ fun YouTubeSelectionSongMenu(
     if (showRemoveDownloadDialog) {
         DefaultDialog(
             onDismiss = { showRemoveDownloadDialog = false },
+            // The playlist wording asked about a playlist named "selection"; a chosen set of
+            // songs is asked about by how many there are.
+            title = { Text(text = stringResource(R.string.remove_download)) },
             content = {
                 Text(
-                    text = stringResource(R.string.remove_download_playlist_confirm, "selection"),
+                    text = pluralStringResource(R.plurals.n_song, songSelection.size, songSelection.size),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.padding(horizontal = 18.dp),
                 )
@@ -204,6 +210,10 @@ fun YouTubeSelectionSongMenu(
                                 false,
                             )
                         }
+                        // Done with the chosen songs: close the menu and leave choosing, as the
+                        // other actions here do, instead of staying on "0 songs".
+                        onDismiss()
+                        clearAction()
                     },
                 ) {
                     Text(text = stringResource(android.R.string.ok))
@@ -449,6 +459,17 @@ fun YouTubeSelectionSongMenu(
                             onDismiss()
                         },
                     ),
+                    onRemoveFromPlaylist?.let { remove ->
+                        Material3MenuItemData(
+                            icon = { Icon(painterResource(R.drawable.delete), null) },
+                            title = { Text(stringResource(R.string.remove_from_playlist)) },
+                            onClick = {
+                                remove()
+                                clearAction()
+                                onDismiss()
+                            },
+                        )
+                    },
                 ),
             )
         }

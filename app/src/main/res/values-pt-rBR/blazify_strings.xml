@@ -1574,4 +1574,37 @@
     <string name="whats_new_report_language_desc">O que deu errado e o que é enviado agora estão em 59 idiomas.</string>
     <string name="whats_new_long_words_title">Biblioteca se ajusta a <annotation type="accent">palavras longas</annotation></string>
     <string name="whats_new_long_words_desc">Em russo e outros idiomas com palavras longas, o botão Importar encurta para caber e os títulos não quebram mais no meio da palavra.</string>
+    <string name="artist_follow">Seguir</string>
+    <string name="artist_following">Seguindo</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">reprodução</item>
+        <item quantity="many">reproduções</item>
+        <item quantity="other">reproduções</item>
+    </plurals>
+    <string name="artist_stat_listened">ouvido</string>
+    <string name="artist_stat_this_year">no seu ano</string>
+    <string name="artist_your_most_played">Sua mais ouvida</string>
+    <string name="artist_play_favourites">Tocar suas favoritas</string>
+    <string name="artist_discography">Discografia</string>
+    <string name="artist_videos">Vídeos</string>
+    <string name="artist_similar">Semelhantes</string>
+    <string name="artist_saved">Salva</string>
+    <string name="artist_search_hint">Buscar músicas de %1$s</string>
+    <string name="artist_play_top_next">Tocar as principais a seguir</string>
+    <string name="artist_add_top_to_queue">Adicionar as principais à fila</string>
+    <string name="artist_download_top">Baixar as principais</string>
+    <string name="artist_add_top_to_playlist">Adicionar as principais a uma playlist</string>
+    <string name="artist_share_card">Compartilhar cartão do artista</string>
+    <string name="artist_open_in_ytm">Abrir no YouTube Music</string>
+    <string name="artist_youtube_channel">Canal do YouTube</string>
+    <string name="artist_share_artist">Compartilhar artista</string>
+    <string name="artist_about_title">Sobre %1$s</string>
+    <string name="artist_source_wikipedia">Da Wikipédia · CC BY-SA</string>
+    <string name="artist_share_making">Criando a imagem…</string>
+    <string name="artist_top_already_saved">As principais já estão salvas</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Baixando %1$d música</item>
+        <item quantity="many">Baixando %1$d músicas</item>
+        <item quantity="other">Baixando %1$d músicas</item>
+    </plurals>
 </resources>

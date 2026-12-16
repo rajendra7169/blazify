@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">Wat er misging en wat er wordt verstuurd, staat nu in 59 talen.</string>
     <string name="whats_new_long_words_title">Ruimte voor <annotation type="accent">lange woorden</annotation> in de bibliotheek</string>
     <string name="whats_new_long_words_desc">In het Russisch en andere talen met lange woorden wordt de knop Importeren korter zodat hij past, en titels breken niet meer midden in een woord af.</string>
+    <string name="artist_follow">Volgen</string>
+    <string name="artist_following">Volgend</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">keer gespeeld</item>
+        <item quantity="other">keer gespeeld</item>
+    </plurals>
+    <string name="artist_stat_listened">geluisterd</string>
+    <string name="artist_stat_this_year">in jouw jaar</string>
+    <string name="artist_your_most_played">Je meest beluisterde</string>
+    <string name="artist_play_favourites">Speel je favorieten</string>
+    <string name="artist_discography">Discografie</string>
+    <string name="artist_videos">Video\'s</string>
+    <string name="artist_similar">Vergelijkbaar</string>
+    <string name="artist_saved">Opgeslagen</string>
+    <string name="artist_search_hint">Zoek nummers van %1$s</string>
+    <string name="artist_play_top_next">Topnummers hierna afspelen</string>
+    <string name="artist_add_top_to_queue">Topnummers aan wachtrij toevoegen</string>
+    <string name="artist_download_top">Topnummers downloaden</string>
+    <string name="artist_add_top_to_playlist">Topnummers aan playlist toevoegen</string>
+    <string name="artist_share_card">Artiestenkaart delen</string>
+    <string name="artist_open_in_ytm">Openen in YouTube Music</string>
+    <string name="artist_youtube_channel">YouTube-kanaal</string>
+    <string name="artist_share_artist">Artiest delen</string>
+    <string name="artist_about_title">Over %1$s</string>
+    <string name="artist_source_wikipedia">Van Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Afbeelding maken…</string>
+    <string name="artist_top_already_saved">De topnummers zijn al opgeslagen</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">%1$d nummer downloaden</item>
+        <item quantity="other">%1$d nummers downloaden</item>
+    </plurals>
 </resources>

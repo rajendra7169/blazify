@@ -37,6 +37,7 @@ fun LibraryArtistListItem(
     val navController = LocalNavController.current
     ArtistListItem(
         artist = artist,
+        showNoSongs = true,
         trailingContent = {
             androidx.compose.material3.IconButton(
                 onClick = {
@@ -75,6 +76,7 @@ fun LibraryArtistGridItem(
     ArtistGridItem(
         artist = artist,
         fillMaxWidth = true,
+        showNoSongs = true,
         modifier = modifier
             .fillMaxWidth()
             .combinedClickable(

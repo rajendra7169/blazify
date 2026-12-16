@@ -73,6 +73,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -102,6 +103,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.exoplayer.source.ShuffleOrder.DefaultShuffleOrder
+import com.blazify.music.LocalDatabase
 import com.blazify.music.LocalNavController
 import com.blazify.music.LocalListenTogetherManager
 import com.blazify.music.LocalPlayerConnection
@@ -133,10 +135,12 @@ import com.blazify.music.utils.dataStore
 import com.blazify.music.utils.makeTimeString
 import com.blazify.music.utils.rememberPreference
 import com.blazify.music.utils.safeDataStoreEdit
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.math.roundToInt
@@ -524,10 +528,37 @@ fun Queue(
         val liveBroadcasts by playerConnection.liveBroadcasts.collectAsStateWithLifecycle()
         val automix by playerConnection.service.automixItems.collectAsStateWithLifecycle()
         val mutableQueueWindows = remember { mutableStateListOf<Timeline.Window>() }
-        val queueLength =
+        // Songs queued from a grid or a shelf often come without a length (-1), and adding
+        // those in made the total negative, which shows as nothing: "22 songs · ". A song
+        // without one counts with the length saved for it in the library, if any.
+        val database = LocalDatabase.current
+        val knownLength =
             remember(queueWindows) {
-                queueWindows.sumOf { it.mediaItem.metadata!!.duration }
+                queueWindows.sumOf { it.mediaItem.metadata!!.duration.coerceAtLeast(0) }
             }
+        val unknownIds =
+            remember(queueWindows) {
+                queueWindows.mapNotNull { window ->
+                    window.mediaItem.metadata?.takeIf { it.duration <= 0 }?.id
+                }
+            }
+        val savedLength by produceState(0, unknownIds) {
+            value =
+                if (unknownIds.isEmpty()) {
+                    0
+                } else {
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            val saved =
+                                database
+                                    .getSongsByIds(unknownIds.distinct())
+                                    .associate { it.id to it.song.duration.coerceAtLeast(0) }
+                            unknownIds.sumOf { saved[it] ?: 0 }
+                        }.getOrDefault(0)
+                    }
+                }
+        }
+        val queueLength = knownLength + savedLength
 
         val coroutineScope = rememberCoroutineScope()
 
@@ -1008,7 +1039,7 @@ fun Queue(
                                 R.plurals.n_song,
                                 queueWindows.size,
                                 queueWindows.size,
-                            ) + "  ·  " + makeTimeString(queueLength * 1000L),
+                            ) + if (queueLength > 0) "  ·  " + makeTimeString(queueLength * 1000L) else "",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         maxLines = 1,

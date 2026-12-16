@@ -12,7 +12,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.PlaylistItem
-import com.blazify.music.constants.HideVideoSongsKey
 import com.blazify.music.constants.PlaylistSongSortDescendingKey
 import com.blazify.music.constants.PlaylistSongSortType
 import com.blazify.music.constants.PlaylistSongSortTypeKey
@@ -59,18 +58,16 @@ constructor(
             database.playlistSongs(playlistId),
             context.dataStore.data
                 .map {
-                    Triple(
+                    Pair(
                         it[PlaylistSongSortTypeKey].toEnum(PlaylistSongSortType.CUSTOM),
                         it[PlaylistSongSortDescendingKey] ?: true,
-                        it[HideVideoSongsKey] ?: false
                     )
                 }.distinctUntilChanged(),
-        ) { songs, (sortType, sortDescending, hideVideoSongs) ->
-            val filteredSongs = if (hideVideoSongs) {
-                songs.filter { !it.song.song.isVideo }
-            } else {
-                songs
-            }
+        ) { songs, (sortType, sortDescending) ->
+            // "Hide video songs" is for search results. A playlist the person filled themselves
+            // shows every song they put in it: with the setting on, a playlist of music videos
+            // said "14 songs" and showed none.
+            val filteredSongs = songs
             when (sortType) {
                 PlaylistSongSortType.CUSTOM -> filteredSongs
                 PlaylistSongSortType.CREATE_DATE -> filteredSongs.sortedBy { it.map.id }

@@ -89,4 +89,73 @@ class ArtistNamesTest {
         assertTrue(artist("112", "UCxxxxxxxxxxxxxxxxxxxxxx").isArtistName())
         assertFalse(name("112").isArtistName())
     }
+
+    @Test
+    fun `a signed-in video row that starts with its length or Played gives the linked artist`() {
+        val arijit = artist("Arijit Singh", "UC0RhatS1pyxInC00YKjjBqQ")
+        val byLength = listOf(name("4 min 53 sec"), name(" • "), arijit, name(" • "), name("12M views"))
+        assertEquals(listOf("Arijit Singh"), byLength.artistRunsOfRowLine().map { it.text })
+        val played = listOf(name("Played"), name(" • "), arijit)
+        assertEquals(listOf("Arijit Singh"), played.artistRunsOfRowLine().map { it.text })
+    }
+
+    @Test
+    fun `a row with only a length or Played gives no artist`() {
+        assertTrue(listOf(name("4 min 30 sec")).artistRunsOfRowLine().isEmpty())
+        assertTrue(listOf(name("Played"), name(" • "), name("3 min 2 sec")).artistRunsOfRowLine().isEmpty())
+    }
+
+    @Test
+    fun `names that are not linked still count when nothing in the line is`() {
+        val line = listOf(name("Suzi Q"), name(" • "), name("3:12"))
+        assertEquals(listOf("Suzi Q"), line.artistRunsOfRowLine().map { it.text })
+    }
+
+    @Test
+    fun `lengths, Played and counts are not names, real names with numbers are`() {
+        listOf("4 min 53 sec", "1 hr 2 min", "53 sec", "Played", "1.2B views", "12M plays").forEach {
+            assertTrue(it, isRowLabelNotArtist(it))
+        }
+        listOf("5 Seconds of Summer", "50 Cent", "2 Chainz", "Arijit Singh", "10 Years").forEach {
+            assertFalse(it, isRowLabelNotArtist(it))
+        }
+    }
+
+    @Test
+    fun `a signed-in video card names who made it, not Played or its length`() {
+        val played = listOf(name("Played"), name(" • "), artist("Arijit Singh", "UCDxKh1gFWeYsqePvgVzmPoQ"))
+        assertEquals("Arijit Singh", played.authorRunOfCardLine()?.text)
+        val length = listOf(name("4 min 53 sec"), name(" • "), artist("Ankit Tiwari", "UC3xhOiFwndOYc57JV1iHCuw"))
+        assertEquals("Ankit Tiwari", length.authorRunOfCardLine()?.text)
+        assertEquals(293, spelledLengthSeconds("4 min 53 sec"))
+        assertEquals(3720, spelledLengthSeconds("1 hr 2 min"))
+        assertEquals(null, spelledLengthSeconds("Ankit Tiwari"))
+    }
+
+    @Test
+    fun `a saved artist page with Played or a length as a card's maker reads them away`() {
+        val page =
+            com.blazify.innertube.pages.ArtistPage(
+                artist = ArtistItem(id = "UCDxKh1gFWeYsqePvgVzmPoQ", title = "Arijit Singh", thumbnail = null, shuffleEndpoint = null, radioEndpoint = null),
+                sections =
+                    listOf(
+                        com.blazify.innertube.pages.ArtistSection(
+                            title = "Videos",
+                            items =
+                                listOf(
+                                    EpisodeItem(id = "a", title = "Mangal Rang", author = Artist("Played", null), publishDateText = "Arijit Singh", thumbnail = ""),
+                                    EpisodeItem(id = "b", title = "Ishq Mubarak", author = Artist("4 min 53 sec", null), publishDateText = "Ankit Tiwari", thumbnail = ""),
+                                    SongItem(id = "c", title = "Tu Mil Jaaye", artists = listOf(Artist("Played", null)), thumbnail = ""),
+                                ),
+                            moreEndpoint = null,
+                        ),
+                    ),
+                description = null,
+                subscriberCountText = null,
+            ).withPageArtistOnUncredited()
+        val items = page.sections.single().items
+        assertEquals("Arijit Singh", (items[0] as EpisodeItem).author?.name)
+        assertEquals("Ankit Tiwari", (items[1] as EpisodeItem).author?.name)
+        assertEquals(listOf("Arijit Singh"), (items[2] as SongItem).artists.map { it.name })
+    }
 }

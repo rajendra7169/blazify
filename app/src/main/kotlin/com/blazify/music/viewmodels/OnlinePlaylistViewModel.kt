@@ -13,8 +13,6 @@ import androidx.lifecycle.viewModelScope
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.PlaylistItem
 import com.blazify.innertube.models.SongItem
-import com.blazify.innertube.models.filterVideoSongs
-import com.blazify.music.constants.HideVideoSongsKey
 import com.blazify.music.db.MusicDatabase
 import com.blazify.music.utils.dataStore
 import com.blazify.music.utils.get
@@ -23,6 +21,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,6 +33,8 @@ import kotlinx.coroutines.launch
 import com.blazify.music.constants.SongSortType
 import com.blazify.innertube.models.Artist
 import com.blazify.innertube.models.Album
+import timber.log.Timber
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
 @HiltViewModel
@@ -66,6 +68,10 @@ class OnlinePlaylistViewModel @Inject constructor(
         private set
 
     private var proactiveLoadJob: Job? = null
+
+    // Rows taken out with removeSongs, by setVideoId, so a page that was
+    // already on its way when the removal landed cannot bring them back.
+    private val removedSetVideoIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
     init {
         fetchInitialPlaylistData()
@@ -261,17 +267,67 @@ class OnlinePlaylistViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Takes [songs] out of this playlist on YouTube, one at a time, and for each
+     * one YouTube accepts, off the screen and out of the copy saved in the
+     * library, if there is one. Only for the user's own playlists. Runs in the
+     * view model so leaving the page halfway does not leave the saved copy
+     * behind YouTube. Returns how many could not be removed; those stay.
+     */
+    suspend fun removeSongs(songs: List<SongItem>): Int =
+        viewModelScope.async(Dispatchers.IO) {
+            if (playlist.value?.isEditable != true || isPodcastPlaylist) return@async songs.size
+            var failed = 0
+            songs.forEach { song ->
+                val setVideoId = song.setVideoId
+                if (setVideoId == null) {
+                    failed++
+                    return@forEach
+                }
+                val removed = YouTube.removeFromPlaylist(playlistId, song.id, setVideoId)
+                    .onFailure { Timber.w(it, "removeSongs: YouTube refused %s", song.id) }
+                    .isSuccess
+                if (!removed) {
+                    failed++
+                    return@forEach
+                }
+                removedSetVideoIds.add(setVideoId)
+                playlistSongs.update { current -> current.filterNot { it.setVideoId == setVideoId } }
+                runCatching { removeFromSavedCopy(song.id, setVideoId) }
+                    .onFailure { Timber.w(it, "removeSongs: saved copy kept %s", song.id) }
+            }
+            failed
+        }.await()
+
+    // Same steps as Remove from playlist in a library playlist: the song goes
+    // to the end of the saved copy, then is deleted, so positions stay whole.
+    private suspend fun removeFromSavedCopy(songId: String, setVideoId: String) {
+        val saved = database.playlistByBrowseId(normalizedPlaylistId).firstOrNull()
+            ?: if (playlistId != normalizedPlaylistId) {
+                database.playlistByBrowseId(playlistId).firstOrNull()
+            } else {
+                null
+            }
+        val savedId = saved?.playlist?.id ?: return
+        val maps = database.playlistSongMaps(songId).filter { it.playlistId == savedId }
+        val map = maps.firstOrNull { it.setVideoId == setVideoId } ?: maps.firstOrNull() ?: return
+        database.withTransaction {
+            move(map.playlistId, map.position, Int.MAX_VALUE)
+            delete(map.copy(position = Int.MAX_VALUE))
+        }
+    }
+
     fun retry() {
         proactiveLoadJob?.cancel()
         fetchInitialPlaylistData() // This will also restart proactive loading if applicable
     }
 
-    private fun applySongFilters(songs: List<SongItem>): List<SongItem> {
-        val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
-        return songs
+    // A playlist someone opened shows all of it: with "Hide video songs" on, a playlist of music
+    // videos said "The playlist is empty". That setting is for search results and radio.
+    private fun applySongFilters(songs: List<SongItem>): List<SongItem> =
+        songs
+            .filterNot { it.setVideoId != null && it.setVideoId in removedSetVideoIds }
             .distinctBy { it.id }
-            .filterVideoSongs(hideVideoSongs)
-    }
 
     override fun onCleared() {
         super.onCleared()

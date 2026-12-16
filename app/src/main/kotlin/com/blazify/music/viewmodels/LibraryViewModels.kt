@@ -46,7 +46,6 @@ import com.blazify.music.constants.TopSize
 import com.blazify.music.db.MusicDatabase
 import com.blazify.music.extensions.filterExplicit
 import com.blazify.music.extensions.filterExplicitAlbums
-import com.blazify.music.extensions.filterVideoSongs
 import com.blazify.music.extensions.filterYoutubeShorts
 import com.blazify.music.extensions.matchesNormalizedQuery
 import com.blazify.music.extensions.normalizeForSearch
@@ -97,23 +96,24 @@ constructor(
     val allSongs =
         context.dataStore.data
             .map {
-                Triple(
+                Pair(
                     Triple(
                         it[SongFilterKey].toEnum(SongFilter.LIKED),
                         it[SongSortTypeKey].toEnum(SongSortType.CREATE_DATE),
                         (it[SongSortDescendingKey] ?: true),
                     ),
                     it[HideExplicitKey] ?: false,
-                    it[HideVideoSongsKey] ?: false
                 )
             }.distinctUntilChanged()
-            .flatMapLatest { (filterSort, hideExplicit, hideVideoSongs) ->
+            // Your songs, liked, downloaded or uploaded, show all of them: "Hide video songs" is for
+            // search results and radio, and here it left 5 of 41 liked songs.
+            .flatMapLatest { (filterSort, hideExplicit) ->
                 val (filter, sortType, descending) = filterSort
                 when (filter) {
-                    SongFilter.LIBRARY -> database.songs(sortType, descending).map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }
-                    SongFilter.LIKED -> database.likedSongs(sortType, descending).map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }
-                    SongFilter.DOWNLOADED -> database.downloadedSongs(sortType, descending).map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }
-                    SongFilter.UPLOADED -> database.uploadedSongs(sortType, descending).map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }
+                    SongFilter.LIBRARY -> database.songs(sortType, descending).map { it.filterExplicit(hideExplicit) }
+                    SongFilter.LIKED -> database.likedSongs(sortType, descending).map { it.filterExplicit(hideExplicit) }
+                    SongFilter.DOWNLOADED -> database.downloadedSongs(sortType, descending).map { it.filterExplicit(hideExplicit) }
+                    SongFilter.UPLOADED -> database.uploadedSongs(sortType, descending).map { it.filterExplicit(hideExplicit) }
                 }
             }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
@@ -332,9 +332,9 @@ constructor(
                     it[HideVideoSongsKey] ?: false
                 )
             }.distinctUntilChanged()
-            .flatMapLatest { (sortDesc, hideExplicit, hideVideoSongs) ->
+            .flatMapLatest { (sortDesc, hideExplicit, _) ->
                 val (sortType, descending) = sortDesc
-                database.artistSongs(artistId, sortType, descending).map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }
+                database.artistSongs(artistId, sortType, descending).map { it.filterExplicit(hideExplicit) }
             }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 }
 
@@ -392,15 +392,15 @@ constructor(
     var songs = context.dataStore.data
         .map { Triple(it[HideExplicitKey] ?: false, it[HideVideoSongsKey] ?: false, it[HideYoutubeShortsKey] ?: false) }
         .distinctUntilChanged()
-        .flatMapLatest { (hideExplicit, hideVideoSongs, _) ->
+        .flatMapLatest { (hideExplicit, _, _) ->
             combine(
                 database.songs(SongSortType.CREATE_DATE, true),
                 database.songsInBookmarkedPlaylists()
             ) { librarySongs, playlistSongs ->
+                // The person's own songs: "Hide video songs" is for search results and radio.
                 (librarySongs + playlistSongs)
                     .distinctBy { it.id }
                     .filterExplicit(hideExplicit)
-                    .filterVideoSongs(hideVideoSongs)
             }
         }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
     var playlists = context.dataStore.data

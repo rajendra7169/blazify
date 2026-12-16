@@ -43,6 +43,7 @@ class BufferAhead(
             .setBufferDurationsMs(MIN_MS, WIFI_MAX_MS, START_MS, RESUME_MS)
             .setTargetBufferBytes(MAX_BYTES)
             .setPrioritizeTimeOverSizeThresholds(true)
+            .setBackBuffer(BACK_MS, true)
             .build()
 
     override fun shouldContinueLoading(parameters: LoadControl.Parameters): Boolean {
@@ -94,6 +95,13 @@ class BufferAhead(
 
         /** After a stall, wait for this much before going on, so it does not stall again at once. */
         private const val RESUME_MS = 2_000
+
+        /**
+         * What is kept behind the playing moment, so a seek back replays from memory instead of
+         * fetching again. It shares the byte ceiling below with what is fetched ahead, so the
+         * total held never grows; thirty seconds of a song is under a megabyte.
+         */
+        private const val BACK_MS = 30_000
 
         /** A ceiling in bytes as well as seconds: minutes of a high-quality song, and no more. */
         private const val MAX_BYTES = 16 * 1024 * 1024

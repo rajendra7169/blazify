@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">اینکه چه مشکلی پیش آمده و چه چیزی ارسال می‌شود، حالا به 59 زبان است.</string>
     <string name="whats_new_long_words_title">کتابخانه <annotation type="accent">کلمات بلند</annotation> را جا می‌دهد</string>
     <string name="whats_new_long_words_desc">در روسی و زبان‌های دیگر با کلمات بلند، دکمه وارد کردن کوتاه می‌شود تا جا شود و عنوان‌ها دیگر وسط کلمه نمی‌شکنند.</string>
+    <string name="artist_follow">دنبال کردن</string>
+    <string name="artist_following">دنبال می‌کنید</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">بار پخش</item>
+        <item quantity="other">بار پخش</item>
+    </plurals>
+    <string name="artist_stat_listened">شنیده‌شده</string>
+    <string name="artist_stat_this_year">در سال شما</string>
+    <string name="artist_your_most_played">بیشترین شنیده‌شده</string>
+    <string name="artist_play_favourites">پخش محبوب‌هایتان</string>
+    <string name="artist_discography">آثار</string>
+    <string name="artist_videos">ویدیوها</string>
+    <string name="artist_similar">مشابه</string>
+    <string name="artist_saved">ذخیره‌شده</string>
+    <string name="artist_search_hint">جستجوی آهنگ‌های %1$s</string>
+    <string name="artist_play_top_next">پخش آهنگ‌های برتر بعد از این</string>
+    <string name="artist_add_top_to_queue">افزودن آهنگ‌های برتر به صف</string>
+    <string name="artist_download_top">بارگیری آهنگ‌های برتر</string>
+    <string name="artist_add_top_to_playlist">افزودن آهنگ‌های برتر به فهرست پخش</string>
+    <string name="artist_share_card">هم‌رسانی کارت هنرمند</string>
+    <string name="artist_open_in_ytm">باز کردن در YouTube Music</string>
+    <string name="artist_youtube_channel">کانال YouTube</string>
+    <string name="artist_share_artist">هم‌رسانی هنرمند</string>
+    <string name="artist_about_title">درباره %1$s</string>
+    <string name="artist_source_wikipedia">از ویکی‌پدیا · CC BY-SA</string>
+    <string name="artist_share_making">در حال ساخت تصویر…</string>
+    <string name="artist_top_already_saved">آهنگ‌های برتر از قبل ذخیره شده‌اند</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">در حال بارگیری %1$d آهنگ</item>
+        <item quantity="other">در حال بارگیری %1$d آهنگ</item>
+    </plurals>
 </resources>

@@ -30,33 +30,8 @@ shaped by the people who use it, so your votes and ideas really do change the or
 
 ## 🚧 Coming in the next release
 
-Already finished and waiting for the next version:
-
-**New looks**
-- **Wrapped, redesigned in Blaze colours:** amber embers and glow on black,
-  fire-gradient numbers that count up, a new Home card, and a cover drawn in the
-  app for your Wrapped playlist. Artist photos show, and the closing song is your own top song.
-- **A new Blaze Together page:** a moving orbit header, the connection status in
-  one line, one switch for Host or Join, paste a code or a link, and a short
-  guide to how rooms work.
-- Wrapped and Blaze Together look right in both dark and light mode.
-
-**The player**
-- **3D sound in the player menu:** one switch at the bottom of the ⋯ menu, with
-  an icon for Off, Surround and 8D. The highlight slides to your choice and its icon plays once.
-
-**Fixes**
-- **No more "Unexpected runtime error" with Crossfade on**
-  ([#54](https://github.com/rajendra7169/blazify/issues/54)).
-- **Downloaded songs keep their cover offline,** on the lock screen and in the notification.
-- **A song whose saved copy is damaged is fetched again once** instead of failing to play.
-
-**Languages**
-- **Every screen translated into 18 more languages:** Tamil, Telugu, Malayalam,
-  Punjabi, Persian, Malay, Filipino, Swedish, Finnish, Norwegian, Serbian (both
-  scripts), Croatian, Slovak, Bulgarian, Azerbaijani, Lithuanian, Galician and Catalan.
-- The new Blaze Together page in Chinese, Brazilian Portuguese and Latin American
-  Spanish, and Wrapped's new lines in 17 languages.
+Nothing announced yet. Finished work is listed here once the next version is
+ready; until then, switch on **Get beta updates** in **Settings › Updater** to try it first.
 
 ---
 
@@ -90,6 +65,50 @@ Not decided yet. Enough votes move an idea up to Planned.
 
 Newest first. Each version's page has the downloads and the full notes:
 [all releases](https://github.com/rajendra7169/blazify/releases).
+
+---
+
+### 9.21.0 · 12 December 2026
+
+**Highlights**
+- **Lyrics as a video:** pick lines in the lyrics (or tap Make video while a song
+  plays), choose the part of the song, and get a vertical video to share in one of
+  five looks: Cover, Poster, Paper, Your style, or Photos with your own pictures.
+  Move and resize the words like in a video editor.
+- **Bring playlists from any app:** paste a link from Spotify, Apple Music,
+  YouTube Music, JioSaavn, Deezer or Gaana. Blazify knows the app from the link,
+  finds every song, and you watch them arrive one by one.
+- **Your year, Wrapped:** your year in music in Blaze colours, with your top songs
+  playing as one flowing mix and pages that move with the beat
+  (asked for in [#60](https://github.com/rajendra7169/blazify/issues/60)).
+- **Your year as a video:** 30 seconds of your top five songs with their real
+  sound and lyrics, ready to share from the greeting card.
+- **Better in the car:** Android Auto opens on a For you home with Quick picks,
+  Most played and Forgotten favorites as cover tiles, and it loads at once.
+- **A new Blaze Together page:** one switch for Host or Join, paste a code or a
+  link, a QR code, and a short guide to how rooms work.
+- **18 more languages** with every Blazify screen translated.
+
+**New features**
+- Report a problem in one tap: pick what's wrong, and the report carries what is
+  needed to fix it, nothing private.
+- A 3D sound switch in the player menu: Off, Surround or 8D in one tap.
+- Wrapped and the year video follow the songs you play, without reopening the app.
+- What's new shows every card of the release.
+
+**Fixes and improvements**
+- Songs no longer stop with "Unexpected runtime error" when Crossfade is on
+  ([#54](https://github.com/rajendra7169/blazify/issues/54)).
+- Music no longer stops between songs on Android 17.
+- Android Auto loads again on phones that would not let the player start as the car connects.
+- More backup sources for songs the main one can't play, and age-restricted songs
+  play again for signed-in users ([#59](https://github.com/rajendra7169/blazify/issues/59)).
+- Downloaded songs keep their cover on the lock screen and in the notification when offline.
+- A song whose saved copy is damaged is fetched fresh instead of failing.
+- Changing Audio quality no longer deletes the download of the song playing.
+- Phones on Android 10 and older no longer crash with lists of more than 999 songs.
+- A song tapped while an earlier list is still loading keeps playing.
+- Songs on the phone with no album tag no longer make an album called Download.
 
 ---
 

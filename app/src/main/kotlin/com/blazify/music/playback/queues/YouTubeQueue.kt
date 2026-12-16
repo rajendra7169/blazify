@@ -21,13 +21,40 @@ class YouTubeQueue(
     private var endpoint: WatchEndpoint,
     override val preloadItem: MediaMetadata? = null,
 ) : Queue {
+    /**
+     * The song whose radio this is (`RDAMVM<id>`, or a bare song id that becomes one), or null
+     * for a playlist, an artist's mix or any other list.
+     */
+    val radioOf: String? =
+        endpoint.playlistId?.let { if (it.startsWith("RDAMVM")) it.removePrefix("RDAMVM") else null }
+            ?: endpoint.videoId?.takeIf { endpoint.playlistId == null }
+
+    /**
+     * A radio or mix YouTube puts together (`RD…`: a song's radio, a Supermix, a tuned radio),
+     * as opposed to a playlist or album someone made, which this queue also plays.
+     */
+    val isMix: Boolean = endpoint.playlistId?.startsWith("RD") ?: (endpoint.videoId != null)
+
     private var continuation: String? = null
+
+    /** The songs a restored queue opens with, already known; null for a queue fetched afresh. */
+    private var restoredStatus: Queue.Status? = null
+
+    /** Where the radio is, saved with the queue so a restart can go on paging it. */
+    val savedEndpoint: WatchEndpoint
+        get() = endpoint
+    val savedContinuation: String?
+        get() = continuation
     private var retryCount = 0
     private val maxRetries = 3
 
     private class EmptyRadioQueueException : IllegalStateException()
 
     override suspend fun getInitialStatus(): Queue.Status {
+        restoredStatus?.let {
+            restoredStatus = null
+            return it
+        }
         return withContext(IO) {
             var lastException: Throwable? = null
 
@@ -150,6 +177,21 @@ class YouTubeQueue(
     }
 
     companion object {
+        /**
+         * The saved queue brought back after a restart, still able to page its radio: it opens
+         * with [status] (no request) and goes on from [continuation]. It used to come back as a
+         * plain list, and its end then started a radio of its last song.
+         */
+        fun restored(
+            endpoint: WatchEndpoint,
+            continuation: String?,
+            status: Queue.Status,
+        ): YouTubeQueue =
+            YouTubeQueue(endpoint).also {
+                it.continuation = continuation
+                it.restoredStatus = status
+            }
+
         /**
          * What a tap on one song from a shelf plays: that song's own radio, the same queue a tap
          * in Search gives, so what follows matches its language and mood.

@@ -90,7 +90,7 @@ fun DeveloperApps(modifier: Modifier = Modifier) {
                         lineHeight = 14.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
-                        maxLines = 2,
+                        maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

@@ -1563,4 +1563,35 @@
     <string name="whats_new_report_language_desc">Nasa 59 na wika na ang kung ano ang nagkamali at kung ano ang ipinapadala.</string>
     <string name="whats_new_long_words_title">Kasya na sa Library ang <annotation type="accent">mahahabang salita</annotation></string>
     <string name="whats_new_long_words_desc">Sa Russian at iba pang wikang mahahaba ang salita, umiikli ang I-import button para magkasya, at hindi na nahahati ang mga pamagat sa gitna ng salita.</string>
+    <string name="artist_follow">I-follow</string>
+    <string name="artist_following">Fina-follow</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">pagpatugtog</item>
+        <item quantity="other">pagpatugtog</item>
+    </plurals>
+    <string name="artist_stat_listened">napakinggan</string>
+    <string name="artist_stat_this_year">sa taon mo</string>
+    <string name="artist_your_most_played">Pinakamadalas mong pakinggan</string>
+    <string name="artist_play_favourites">I-play ang mga paborito mo</string>
+    <string name="artist_discography">Diskograpiya</string>
+    <string name="artist_videos">Mga video</string>
+    <string name="artist_similar">Kahawig</string>
+    <string name="artist_saved">Naka-save</string>
+    <string name="artist_search_hint">Maghanap ng kanta ni %1$s</string>
+    <string name="artist_play_top_next">I-play ang mga top song nang susunod</string>
+    <string name="artist_add_top_to_queue">Idagdag ang mga top song sa queue</string>
+    <string name="artist_download_top">I-download ang mga top song</string>
+    <string name="artist_add_top_to_playlist">Idagdag ang mga top song sa playlist</string>
+    <string name="artist_share_card">Ibahagi ang card ng artist</string>
+    <string name="artist_open_in_ytm">Buksan sa YouTube Music</string>
+    <string name="artist_youtube_channel">YouTube channel</string>
+    <string name="artist_share_artist">Ibahagi ang artist</string>
+    <string name="artist_about_title">Tungkol kay %1$s</string>
+    <string name="artist_source_wikipedia">Mula sa Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Ginagawa ang larawan…</string>
+    <string name="artist_top_already_saved">Naka-save na ang mga top song</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Dina-download ang %1$d kanta</item>
+        <item quantity="other">Dina-download ang %1$d kanta</item>
+    </plurals>
 </resources>

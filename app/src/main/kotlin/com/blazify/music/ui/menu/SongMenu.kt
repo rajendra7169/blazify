@@ -63,7 +63,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
@@ -102,7 +101,6 @@ import com.blazify.music.ui.component.NewActionRow
 import com.blazify.music.ui.component.SongListItem
 import com.blazify.music.ui.component.TextFieldDialog
 import com.blazify.music.ui.utils.ShowMediaInfo
-import com.blazify.music.viewmodels.CachePlaylistViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -138,7 +136,10 @@ fun SongMenu(
     val scope = rememberCoroutineScope()
     var refetchIconDegree by remember { mutableFloatStateOf(0f) }
 
-    val cacheViewModel = hiltViewModel<CachePlaylistViewModel>()
+    // The player's cache straight from the download helper, which holds the same one. Asking for
+    // the Cached list's ViewModel here instead started that list's work on whatever screen the
+    // menu was opened from, and it kept running there after the menu closed.
+    val playerCache = LocalDownloadUtil.current.playerCache
 
     val rotationAnimation by animateFloatAsState(
         targetValue = refetchIconDegree,
@@ -270,7 +271,7 @@ fun SongMenu(
                         update(song.song.copy(title = newTitle))
                         val artist = song.artists.firstOrNull()
                         if (artist != null) {
-                            update(artist.copy(name = newArtist))
+                            updateArtistName(artist.id, newArtist)
                         }
                     }
 
@@ -1029,7 +1030,7 @@ fun SongMenu(
                                     },
                                     onClick = {
                                         onDismiss()
-                                        cacheViewModel.removeSongFromCache(song.id)
+                                        playerCache.removeResource(song.id)
                                     },
                                 ),
                             )

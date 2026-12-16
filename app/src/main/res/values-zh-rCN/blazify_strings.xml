@@ -1551,4 +1551,33 @@
     <string name="whats_new_report_language_desc">出了什么问题、会发送哪些内容，现已支持 59 种语言。</string>
     <string name="whats_new_long_words_title">媒体库容得下<annotation type="accent">长单词</annotation></string>
     <string name="whats_new_long_words_desc">在俄语等单词较长的语言中，“导入”按钮会缩短以放得下，标题也不会再从单词中间断开。</string>
+    <string name="artist_follow">关注</string>
+    <string name="artist_following">已关注</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="other">次播放</item>
+    </plurals>
+    <string name="artist_stat_listened">已收听</string>
+    <string name="artist_stat_this_year">今年排名</string>
+    <string name="artist_your_most_played">你最常听的</string>
+    <string name="artist_play_favourites">播放你的最爱</string>
+    <string name="artist_discography">唱片目录</string>
+    <string name="artist_videos">视频</string>
+    <string name="artist_similar">相似</string>
+    <string name="artist_saved">已保存</string>
+    <string name="artist_search_hint">搜索 %1$s 的歌曲</string>
+    <string name="artist_play_top_next">接下来播放热门歌曲</string>
+    <string name="artist_add_top_to_queue">将热门歌曲加入队列</string>
+    <string name="artist_download_top">下载热门歌曲</string>
+    <string name="artist_add_top_to_playlist">将热门歌曲添加到播放列表</string>
+    <string name="artist_share_card">分享艺人卡片</string>
+    <string name="artist_open_in_ytm">在 YouTube Music 中打开</string>
+    <string name="artist_youtube_channel">YouTube 频道</string>
+    <string name="artist_share_artist">分享艺人</string>
+    <string name="artist_about_title">关于 %1$s</string>
+    <string name="artist_source_wikipedia">来自维基百科 · CC BY-SA</string>
+    <string name="artist_share_making">正在生成图片…</string>
+    <string name="artist_top_already_saved">热门歌曲已全部保存</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="other">正在下载 %1$d 首歌曲</item>
+    </plurals>
 </resources>

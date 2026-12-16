@@ -1568,4 +1568,37 @@
     <string name="whats_new_report_language_desc">O que correu mal e o que é enviado estão agora em 59 línguas.</string>
     <string name="whats_new_long_words_title">A Biblioteca ajusta-se a <annotation type="accent">palavras longas</annotation></string>
     <string name="whats_new_long_words_desc">Em russo e noutras línguas com palavras longas, o botão Importar encolhe para caber e os títulos já não se partem a meio de uma palavra.</string>
+    <string name="artist_follow">Seguir</string>
+    <string name="artist_following">A seguir</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">reprodução</item>
+        <item quantity="many">reproduções</item>
+        <item quantity="other">reproduções</item>
+    </plurals>
+    <string name="artist_stat_listened">ouvido</string>
+    <string name="artist_stat_this_year">no teu ano</string>
+    <string name="artist_your_most_played">A tua mais ouvida</string>
+    <string name="artist_play_favourites">Reproduzir as tuas favoritas</string>
+    <string name="artist_discography">Discografia</string>
+    <string name="artist_videos">Vídeos</string>
+    <string name="artist_similar">Semelhantes</string>
+    <string name="artist_saved">Guardada</string>
+    <string name="artist_search_hint">Pesquisar músicas de %1$s</string>
+    <string name="artist_play_top_next">Reproduzir as principais a seguir</string>
+    <string name="artist_add_top_to_queue">Adicionar as principais à fila</string>
+    <string name="artist_download_top">Transferir as principais</string>
+    <string name="artist_add_top_to_playlist">Adicionar as principais a uma playlist</string>
+    <string name="artist_share_card">Partilhar cartão do artista</string>
+    <string name="artist_open_in_ytm">Abrir no YouTube Music</string>
+    <string name="artist_youtube_channel">Canal do YouTube</string>
+    <string name="artist_share_artist">Partilhar artista</string>
+    <string name="artist_about_title">Sobre %1$s</string>
+    <string name="artist_source_wikipedia">Da Wikipédia · CC BY-SA</string>
+    <string name="artist_share_making">A criar a imagem…</string>
+    <string name="artist_top_already_saved">As principais já estão guardadas</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">A transferir %1$d música</item>
+        <item quantity="many">A transferir %1$d músicas</item>
+        <item quantity="other">A transferir %1$d músicas</item>
+    </plurals>
 </resources>

@@ -73,7 +73,8 @@ constructor(
     private val TAG = "DownloadUtil"
     private val connectivityManager = context.getSystemService<ConnectivityManager>()!!
     private val audioQuality by enumPreference(context, AudioQualityKey, AudioQuality.AUTO)
-    private val songUrlCache = HashMap<String, Pair<String, Long>>()
+    // Read and written by up to three downloads at once, so a map made for that.
+    private val songUrlCache = java.util.concurrent.ConcurrentHashMap<String, Pair<String, Long>>()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -84,6 +85,11 @@ constructor(
             CacheDataSource
                 .Factory()
                 .setCache(playerCache)
+                // What the player already holds is read from here, but a download is not written
+                // into the player's cache as well: it is kept in the download cache. Writing both
+                // put every downloaded byte on the phone twice, and one long mix pushed out of the
+                // player's cache the songs that had been listened to.
+                .setCacheWriteDataSinkFactory(null)
                 .setUpstreamDataSourceFactory(
                     OkHttpDataSource.Factory(
                         OkHttpClient.Builder()
@@ -184,24 +190,31 @@ constructor(
                 // which only fires once the download has actually finished. Setting it here
                 // (at URL-resolve time, i.e. the moment the download merely *starts*) would
                 // mark the song as "cached" before a single byte is written.
-                val existing = getSongByIdBlocking(mediaId)?.song
-                val updatedSong = existing ?: SongEntity(
-                    id = mediaId,
-                    title = playbackData.videoDetails?.title ?: "Unknown",
-                    duration = playbackData.videoDetails?.lengthSeconds?.toIntOrNull() ?: 0,
-                    thumbnailUrl = playbackData.videoDetails?.thumbnail?.thumbnails?.lastOrNull()?.url,
-                    dateDownload = null,
-                    isDownloaded = false
-                )
-
-                upsert(updatedSong)
+                // A song already saved is left as it is: writing the same row back told every
+                // song list on screen to read itself again, at each download that started.
+                if (getSongByIdBlocking(mediaId) == null) {
+                    upsert(
+                        SongEntity(
+                            id = mediaId,
+                            title = playbackData.videoDetails?.title ?: "Unknown",
+                            duration = playbackData.videoDetails?.lengthSeconds?.toIntOrNull() ?: 0,
+                            thumbnailUrl = playbackData.videoDetails?.thumbnail?.thumbnails?.lastOrNull()?.url,
+                            dateDownload = null,
+                            isDownloaded = false
+                        )
+                    )
+                }
             }
 
             val streamUrl = playbackData.streamUrl.let {
                 if (actualContentLength != null) "${it}&range=0-${actualContentLength}" else it
             }
 
-            songUrlCache[mediaId] = streamUrl to (System.currentTimeMillis() + playbackData.streamExpiresInSeconds * 1000L)
+            // Addresses that have run out are of no use; with hundreds of songs going through,
+            // keeping every one of them only grew.
+            val now = System.currentTimeMillis()
+            songUrlCache.values.removeIf { it.second <= now }
+            songUrlCache[mediaId] = streamUrl to (now + playbackData.streamExpiresInSeconds * 1000L)
             dataSpec.withUri(streamUrl.toUri())
         }
 
@@ -321,8 +334,10 @@ constructor(
 
         // Songs downloaded before covers were kept get theirs the next time there is a connection.
         scope.launch {
-            database.downloadedSongsByCreateDateAsc().first().forEach { song ->
-                OfflineCovers.save(context, song.song.thumbnailUrl)
+            // Only the cover addresses: every downloaded song with its artists, album and format,
+            // read at each start just for these, was thousands of rows held at once.
+            database.downloadedSongThumbnailUrls().forEach { url ->
+                OfflineCovers.save(context, url)
             }
         }
 

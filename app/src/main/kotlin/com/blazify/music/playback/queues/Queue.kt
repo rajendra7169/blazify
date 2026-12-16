@@ -29,8 +29,22 @@ interface Queue {
         fun filterExplicit(enabled: Boolean = true) =
             if (enabled) filterItems { it.metadata?.explicit != true } else this
 
-        fun filterVideoSongs(disableVideos: Boolean = false) =
-            if (disableVideos) filterItems { it.metadata?.isVideoSong != true } else this
+        /**
+         * Leaves out music videos, but never the one at [mediaItemIndex]: that is the one the
+         * listener tapped. Dropping it played the next song in the list instead, so a tap on a
+         * music video in Liked started a different song.
+         */
+        fun filterVideoSongs(disableVideos: Boolean = false): Status {
+            if (!disableVideos || items.isEmpty()) return this
+            val start = mediaItemIndex.coerceIn(0, items.lastIndex)
+            val kept = ArrayList<MediaItem>(items.size)
+            var newIndex = 0
+            items.forEachIndexed { i, item ->
+                if (i == start) newIndex = kept.size
+                if (i == start || item.metadata?.isVideoSong != true) kept.add(item)
+            }
+            return if (kept.size == items.size) this else copy(items = kept, mediaItemIndex = newIndex)
+        }
 
         /**
          * Leaves out what [keep] turns away while [mediaItemIndex] still points at the song that
@@ -84,6 +98,14 @@ interface Queue {
         }
     }
 }
+
+/**
+ * A list the person chose to play as it is — their Liked, Downloads, a playlist, an album — as
+ * opposed to songs Blazify picks for them (a song's radio, autoplay). Settings that hide kinds of
+ * songs from what Blazify picks must leave these alone.
+ */
+fun Queue.isChosenList(): Boolean =
+    this is ListQueue || this is YouTubePlaylistQueue || this is YouTubeAlbumRadio || this is LocalAlbumRadio
 
 /** Leaves out songs hidden with "Don't play this song", for batches nobody picked by hand. */
 fun List<MediaItem>.filterHidden(hiddenIds: Set<String>) =

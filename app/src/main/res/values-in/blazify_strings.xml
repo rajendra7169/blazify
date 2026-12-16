@@ -1551,4 +1551,33 @@
     <string name="whats_new_report_language_desc">Apa yang salah dan apa yang dikirim kini tersedia dalam 59 bahasa.</string>
     <string name="whats_new_long_words_title">Pustaka muat <annotation type="accent">kata-kata panjang</annotation></string>
     <string name="whats_new_long_words_desc">Dalam bahasa Rusia dan bahasa lain dengan kata-kata panjang, tombol Impor menyusut agar muat dan judul tidak lagi terpotong di tengah kata.</string>
+    <string name="artist_follow">Ikuti</string>
+    <string name="artist_following">Mengikuti</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="other">diputar</item>
+    </plurals>
+    <string name="artist_stat_listened">didengar</string>
+    <string name="artist_stat_this_year">di tahunmu</string>
+    <string name="artist_your_most_played">Paling sering kamu putar</string>
+    <string name="artist_play_favourites">Putar favoritmu</string>
+    <string name="artist_discography">Diskografi</string>
+    <string name="artist_videos">Video</string>
+    <string name="artist_similar">Serupa</string>
+    <string name="artist_saved">Tersimpan</string>
+    <string name="artist_search_hint">Cari lagu %1$s</string>
+    <string name="artist_play_top_next">Putar lagu teratas berikutnya</string>
+    <string name="artist_add_top_to_queue">Tambahkan lagu teratas ke antrean</string>
+    <string name="artist_download_top">Unduh lagu teratas</string>
+    <string name="artist_add_top_to_playlist">Tambahkan lagu teratas ke playlist</string>
+    <string name="artist_share_card">Bagikan kartu artis</string>
+    <string name="artist_open_in_ytm">Buka di YouTube Music</string>
+    <string name="artist_youtube_channel">Kanal YouTube</string>
+    <string name="artist_share_artist">Bagikan artis</string>
+    <string name="artist_about_title">Tentang %1$s</string>
+    <string name="artist_source_wikipedia">Dari Wikipedia · CC BY-SA</string>
+    <string name="artist_share_making">Membuat gambar…</string>
+    <string name="artist_top_already_saved">Lagu teratas sudah tersimpan</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="other">Mengunduh %1$d lagu</item>
+    </plurals>
 </resources>

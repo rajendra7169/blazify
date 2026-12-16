@@ -46,8 +46,9 @@ class YoursViewModel @Inject constructor(
 ) : ViewModel() {
 
     // Recently played: distinct songs from the play-event log, newest first.
-    val recentlyPlayed = database.events()
-        .map { events -> events.map { it.song }.distinctBy { it.id }.take(15) }
+    // Asks for those fifteen only: reading the whole play history with each song's details, again
+    // at every change to the song table, held thousands of rows in memory for fifteen covers.
+    val recentlyPlayed = database.recentlyPlayedSongs(limit = 15)
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     // Recommended: locally-derived quick picks, minus songs hidden with "Don't play this song".
@@ -57,23 +58,19 @@ class YoursViewModel @Inject constructor(
     ) { songs, hidden -> songs.filterNot { it.id in hidden }.take(15) }
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
-    // Liked songs (drives the Favorites card thumbnail + count).
-    val likedSongs: kotlinx.coroutines.flow.StateFlow<List<Song>> =
-        database.likedSongsByCreateDateAsc()
-            .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+    // Liked songs: the Favorites card shows only their number and a cover.
+    val likedSongCount = database.likedSongsCount()
+        .stateIn(viewModelScope, SharingStarted.Lazily, 0)
 
-    // Up-to-4 cover thumbnails for the system-playlist cards (Library landing).
-    val likedThumbnails = likedSongs
-        .map { it.mapNotNull(Song::thumbnailUrl).take(4) }
+    // Up-to-4 cover thumbnails for the system-playlist cards (Library landing), read as just the
+    // covers: whole lists of thousands of songs for four pictures ran the app out of memory.
+    val likedThumbnails = database.likedSongThumbnails()
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    val downloadedThumbnails = database.downloadedSongsByCreateDateAsc()
-        .map { it.mapNotNull(Song::thumbnailUrl).take(4) }
+    val downloadedThumbnails = database.downloadedSongThumbnails()
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    val uploadedThumbnails = database.uploadedSongsByCreateDateAsc()
-        .map { it.mapNotNull(Song::thumbnailUrl).take(4) }
+    val uploadedThumbnails = database.uploadedSongThumbnails()
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    val localThumbnails = database.localSongsByCreateDateAsc()
-        .map { it.mapNotNull(Song::thumbnailUrl).take(4) }
+    val localThumbnails = database.localSongThumbnails()
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
     val localSongCount = database.localSongCount()
         .stateIn(viewModelScope, SharingStarted.Lazily, 0)
@@ -129,11 +126,7 @@ class YoursViewModel @Inject constructor(
             repeat(5) {
                 val ids = (playerCache.keys + downloadCache.keys).toList()
                 if (ids.isNotEmpty()) {
-                    val covers = database.getSongsByIds(ids)
-                        .filter { it.song.dateDownload != null }
-                        .sortedByDescending { it.song.dateDownload }
-                        .mapNotNull { it.thumbnailUrl }
-                        .take(4)
+                    val covers = database.newestDownloadCovers(ids, limit = 4)
                     if (covers.isNotEmpty()) {
                         cachedThumbnails.value = covers
                         return@launch

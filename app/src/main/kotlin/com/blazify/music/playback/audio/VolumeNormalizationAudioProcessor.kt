@@ -28,6 +28,12 @@ class VolumeNormalizationAudioProcessor : AudioProcessor {
         }
 
     private var outputBuffer: ByteBuffer = EMPTY_BUFFER
+    // The buffer the output is written into, kept across calls. getOutput() hands the output
+    // over by setting outputBuffer to EMPTY_BUFFER, so sizing the next one by outputBuffer made
+    // every call allocate a new buffer as large as the sound it carried: a full copy of the
+    // song's sound in fresh memory, several times a second, for as long as anything played.
+    // Reused the way media3's own processors reuse theirs.
+    private var buffer: ByteBuffer = EMPTY_BUFFER
     private var inputEnded = false
 
     private data class GainState(val targetGainMb: Int, val linearGain: Double)
@@ -173,6 +179,7 @@ class VolumeNormalizationAudioProcessor : AudioProcessor {
     @Deprecated("Deprecated in AudioProcessor")
     override fun reset() {
         flush()
+        buffer = EMPTY_BUFFER
         sampleRate = 0
         channelCount = 0
         encoding = C.ENCODING_INVALID
@@ -182,12 +189,13 @@ class VolumeNormalizationAudioProcessor : AudioProcessor {
     }
 
     private fun replaceOutputBuffer(size: Int): ByteBuffer {
-        if (outputBuffer.capacity() < size) {
-            outputBuffer = ByteBuffer.allocateDirect(size).order(ByteOrder.nativeOrder())
+        if (buffer.capacity() < size) {
+            buffer = ByteBuffer.allocateDirect(size).order(ByteOrder.nativeOrder())
         } else {
-            outputBuffer.clear()
+            buffer.clear()
         }
-        return outputBuffer
+        outputBuffer = buffer
+        return buffer
     }
 
     private fun read24Bit(buffer: ByteBuffer): Int {

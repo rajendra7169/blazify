@@ -11,10 +11,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.pages.HistoryPage
-import com.blazify.music.constants.HideVideoSongsKey
 import com.blazify.music.constants.HistorySource
 import com.blazify.music.db.MusicDatabase
-import com.blazify.music.utils.dataStore
 import com.blazify.music.utils.reportException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -22,8 +20,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -48,39 +44,35 @@ constructor(
 
     val historyPage = MutableStateFlow<HistoryPage?>(null)
 
+    // "Hide video songs" is for search results. History is what the person played themselves, so
+    // it shows the music videos too, as Liked and their own playlists do.
     val events =
-        context.dataStore.data
-            .map { it[HideVideoSongsKey] ?: false }
-            .distinctUntilChanged()
-            .flatMapLatest { hideVideoSongs ->
-                database
-                    .events()
-                    .map { events ->
-                        events
-                            .filter { !hideVideoSongs || !it.song.song.isVideo }
-                            .groupBy {
-                                val date = it.event.timestamp.toLocalDate()
-                                val daysAgo = ChronoUnit.DAYS.between(date, today).toInt()
-                                when {
-                                    daysAgo == 0 -> DateAgo.Today
-                                    daysAgo == 1 -> DateAgo.Yesterday
-                                    date >= thisMonday -> DateAgo.ThisWeek
-                                    date >= lastMonday -> DateAgo.LastWeek
-                                    else -> DateAgo.Other(date.withDayOfMonth(1))
-                                }
-                            }.toSortedMap(
-                                compareBy { dateAgo ->
-                                    when (dateAgo) {
-                                        DateAgo.Today -> 0L
-                                        DateAgo.Yesterday -> 1L
-                                        DateAgo.ThisWeek -> 2L
-                                        DateAgo.LastWeek -> 3L
-                                        is DateAgo.Other -> ChronoUnit.DAYS.between(dateAgo.date, today)
-                                    }
-                                },
-                            ).mapValues { entry ->
-                                entry.value.distinctBy { it.song.id }
+        database
+            .events()
+            .map { events ->
+                events
+                    .groupBy {
+                        val date = it.event.timestamp.toLocalDate()
+                        val daysAgo = ChronoUnit.DAYS.between(date, today).toInt()
+                        when {
+                            daysAgo == 0 -> DateAgo.Today
+                            daysAgo == 1 -> DateAgo.Yesterday
+                            date >= thisMonday -> DateAgo.ThisWeek
+                            date >= lastMonday -> DateAgo.LastWeek
+                            else -> DateAgo.Other(date.withDayOfMonth(1))
+                        }
+                    }.toSortedMap(
+                        compareBy { dateAgo ->
+                            when (dateAgo) {
+                                DateAgo.Today -> 0L
+                                DateAgo.Yesterday -> 1L
+                                DateAgo.ThisWeek -> 2L
+                                DateAgo.LastWeek -> 3L
+                                is DateAgo.Other -> ChronoUnit.DAYS.between(dateAgo.date, today)
                             }
+                        },
+                    ).mapValues { entry ->
+                        entry.value.distinctBy { it.song.id }
                     }
             }.stateIn(viewModelScope, SharingStarted.Lazily, emptyMap())
 

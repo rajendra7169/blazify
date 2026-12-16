@@ -48,6 +48,18 @@ class Spatializer(private val rate: Int) {
     private val room = Room(rate)
     private var time = 0L
 
+    // What the speakers so far add up to in each ear, for the frame being worked out. Kept here rather than
+    // handed back as a pair: a pair per speaker per frame was eleven small objects, 44,100 times a second, and
+    // the memory they took was most of what playing with 3D sound on cost.
+    private var sumL = 0.0
+    private var sumR = 0.0
+
+    private fun mix(source: Source, x: Double, angle: Double) {
+        source.render(x, angle)
+        sumL += source.left
+        sumR += source.right
+    }
+
     /** Processes [frames] frames from [input] into [output]; both interleaved left, right. */
     fun process(input: FloatArray, output: FloatArray, frames: Int) {
         val orbit = mode == SpatialMode.Orbit
@@ -56,48 +68,50 @@ class Spatializer(private val rate: Int) {
             val r = input[f * 2 + 1].toDouble()
             val turn = if (orbit) 2 * PI * ((time.toDouble() / rate / orbitSeconds) % 1.0) else 0.0
             time++
-            var outL = 0.0
-            var outR = 0.0
+            sumL = 0.0
+            sumR = 0.0
             if (orbit) {
                 // The song as one sound travelling round, a little wide so it stays stereo.
-                sources[0].render(l, turn - ORBIT_SPREAD).let { outL += it.first; outR += it.second }
-                sources[1].render(r, turn + ORBIT_SPREAD).let { outL += it.first; outR += it.second }
+                mix(sources[0], l, turn - ORBIT_SPREAD)
+                mix(sources[1], r, turn + ORBIT_SPREAD)
             } else {
                 // Surround: what both channels share goes to the centre, the rest to the front pair, and the
                 // difference between them (the song's width and room) to the pair behind, a moment later.
                 val mid = (l + r) * 0.5
                 val sideSig = (l - r) * 0.5
-                sources[0].render(l - 0.35 * mid, -FRONT).let { outL += it.first; outR += it.second }
-                sources[1].render(r - 0.35 * mid, FRONT).let { outL += it.first; outR += it.second }
-                centre.render(mid * 0.55, 0.0).let { outL += it.first; outR += it.second }
+                mix(sources[0], l - 0.35 * mid, -FRONT)
+                mix(sources[1], r - 0.35 * mid, FRONT)
+                mix(centre, mid * 0.55, 0.0)
                 rearLine.push(sideSig)
                 val late = rearLine.read(REAR_DELAY * rate)
                 rearLow += 0.35 * (late - rearLow)
-                rears[0].render(rearLow * REAR_GAIN, -REAR).let { outL += it.first; outR += it.second }
-                rears[1].render(-rearLow * REAR_GAIN, REAR).let { outL += it.first; outR += it.second }
+                mix(rears[0], rearLow * REAR_GAIN, -REAR)
+                mix(rears[1], -rearLow * REAR_GAIN, REAR)
             }
             // Echoes off the side walls, arriving from wider angles a few milliseconds later.
             echoLine.push(l)
             echoLineR.push(r)
-            for ((k, echo) in echoes.withIndex()) {
+            for (k in echoes.indices) {
                 val fromLeft = k % 2 == 0
                 val delay = ECHO_DELAYS[k] * rate
                 val s = (if (fromLeft) echoLine else echoLineR).read(delay) * ECHO_GAINS[k]
                 val angle = turn + (if (fromLeft) -1 else 1) * ECHO_ANGLES[k]
-                echo.render(s, angle).let { outL += it.first; outR += it.second }
+                mix(echoes[k], s, angle)
             }
             // A small room after it all. In surround it comes from behind, so even a song that's the same in both
             // channels has something round you.
-            val (wl, wr) = room.process(l + r)
+            room.process(l + r)
+            val wl = room.left
+            val wr = room.right
             if (orbit) {
-                outL += wl
-                outR += wr
+                sumL += wl
+                sumR += wr
             } else {
-                roomRears[0].render(wl * 1.8, -REAR - 0.3).let { outL += it.first; outR += it.second }
-                roomRears[1].render(wr * 1.8, REAR + 0.3).let { outL += it.first; outR += it.second }
+                mix(roomRears[0], wl * 1.8, -REAR - 0.3)
+                mix(roomRears[1], wr * 1.8, REAR + 0.3)
             }
-            output[f * 2] = soft(outL * GAIN).toFloat()
-            output[f * 2 + 1] = soft(outR * GAIN).toFloat()
+            output[f * 2] = soft(sumL * GAIN).toFloat()
+            output[f * 2 + 1] = soft(sumR * GAIN).toFloat()
         }
     }
 
@@ -115,8 +129,14 @@ class Spatializer(private val rate: Int) {
         private var darkL = 0.0
         private var darkR = 0.0
 
-        /** Left and right ear for [x] coming from [angle] radians clockwise from straight ahead. */
-        fun render(x: Double, angle: Double): Pair<Double, Double> {
+        /** What the left and right ear heard in the last [render]. */
+        var left = 0.0
+            private set
+        var right = 0.0
+            private set
+
+        /** Left and right ear ([left], [right]) for [x] coming from [angle] radians clockwise from straight ahead. */
+        fun render(x: Double, angle: Double) {
             line.push(x)
             val side = sin(angle)
             val front = cos(angle)
@@ -136,20 +156,21 @@ class Spatializer(private val rate: Int) {
             val presence = 0.18 * front
             val nearEar = nearLow + nearHigh * (1 + 0.25 * shade + presence)
             val farEarLit = farEar + (far - farLow) * presence * (1 - shade) * 0.5
-            var left = if (side >= 0) farEarLit else nearEar
-            var right = if (side >= 0) nearEar else farEarLit
+            var earL = if (side >= 0) farEarLit else nearEar
+            var earR = if (side >= 0) nearEar else farEarLit
             val behind = (-front).coerceAtLeast(0.0)
             if (behind > 0) {
                 val k = 0.2 + 0.6 * (1 - behind)
-                darkL += k * (left - darkL)
-                darkR += k * (right - darkR)
-                left = left * (1 - 0.4 * behind) + darkL * 0.4 * behind
-                right = right * (1 - 0.4 * behind) + darkR * 0.4 * behind
+                darkL += k * (earL - darkL)
+                darkR += k * (earR - darkR)
+                earL = earL * (1 - 0.4 * behind) + darkL * 0.4 * behind
+                earR = earR * (1 - 0.4 * behind) + darkR * 0.4 * behind
             } else {
-                darkL = left
-                darkR = right
+                darkL = earL
+                darkR = earR
             }
-            return left to right
+            left = earL
+            right = earR
         }
     }
 
@@ -179,23 +200,33 @@ class Spatializer(private val rate: Int) {
      */
     private class Room(rate: Int) {
         private val scale = rate / 44_100.0
-        private val combsL = intArrayOf(1116, 1188, 1277, 1356).map { Comb((it * scale).toInt()) }
-        private val combsR = intArrayOf(1139, 1211, 1300, 1379).map { Comb((it * scale).toInt()) }
-        private val passL = intArrayOf(556, 441).map { AllPass((it * scale).toInt()) }
-        private val passR = intArrayOf(579, 464).map { AllPass((it * scale).toInt()) }
+        // Arrays walked by index: a list's iterator was another object every frame.
+        private val combsL = intArrayOf(1116, 1188, 1277, 1356).let { s -> Array(s.size) { Comb((s[it] * scale).toInt()) } }
+        private val combsR = intArrayOf(1139, 1211, 1300, 1379).let { s -> Array(s.size) { Comb((s[it] * scale).toInt()) } }
+        private val passL = intArrayOf(556, 441).let { s -> Array(s.size) { AllPass((s[it] * scale).toInt()) } }
+        private val passR = intArrayOf(579, 464).let { s -> Array(s.size) { AllPass((s[it] * scale).toInt()) } }
         private val pre = DoubleArray((rate * 0.012).toInt())
         private var preAt = 0
 
-        fun process(x: Double): Pair<Double, Double> {
+        /** The room's left and right after the last [process]. */
+        var left = 0.0
+            private set
+        var right = 0.0
+            private set
+
+        fun process(x: Double) {
             val delayed = pre[preAt]
             pre[preAt] = x
             preAt = (preAt + 1) % pre.size
             val input = delayed * 0.015
-            var l = combsL.sumOf { it.process(input) }
-            var r = combsR.sumOf { it.process(input) }
-            for (p in passL) l = p.process(l)
-            for (p in passR) r = p.process(r)
-            return l * WET to r * WET
+            var l = 0.0
+            for (i in combsL.indices) l += combsL[i].process(input)
+            var r = 0.0
+            for (i in combsR.indices) r += combsR[i].process(input)
+            for (i in passL.indices) l = passL[i].process(l)
+            for (i in passR.indices) r = passR[i].process(r)
+            left = l * WET
+            right = r * WET
         }
 
         private class Comb(size: Int) {

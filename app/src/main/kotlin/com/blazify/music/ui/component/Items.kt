@@ -691,9 +691,12 @@ fun ArtistListItem(
         }
     },
     trailingContent: @Composable RowScope.() -> Unit = {},
+    // The library's Artists page counts every artist, none of them too: a followed artist
+    // with nothing played yet showed a blank line among artists with "7 songs".
+    showNoSongs: Boolean = false,
 ) = ListItem(
     title = artist.artist.name,
-    subtitle = if (artist.songCount > 0) pluralStringResource(R.plurals.n_song, artist.songCount, artist.songCount) else null,
+    subtitle = if (artist.songCount > 0 || showNoSongs) pluralStringResource(R.plurals.n_song, artist.songCount, artist.songCount) else null,
     badges = badges,
     thumbnailContent = {
         AsyncImage(
@@ -723,9 +726,10 @@ fun ArtistGridItem(
         }
     },
     fillMaxWidth: Boolean = false,
+    showNoSongs: Boolean = false,
 ) = GridItem(
     title = artist.artist.name,
-    subtitle = if (artist.songCount > 0) pluralStringResource(R.plurals.n_song, artist.songCount, artist.songCount) else "",
+    subtitle = if (artist.songCount > 0 || showNoSongs) pluralStringResource(R.plurals.n_song, artist.songCount, artist.songCount) else "",
     badges = badges,
     thumbnailContent = {
         AsyncImage(

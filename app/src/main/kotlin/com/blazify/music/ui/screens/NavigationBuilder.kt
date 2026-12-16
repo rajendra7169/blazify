@@ -36,6 +36,7 @@ import com.blazify.music.ui.screens.equalizer.wizard.WizardScreen
 import com.blazify.music.R
 import com.blazify.music.ui.screens.library.LibraryAlbumsScreen
 import com.blazify.music.ui.screens.library.LibraryArtistsScreen
+import com.blazify.music.ui.screens.library.LibraryPlaylistsScreen
 import com.blazify.music.ui.screens.library.LibraryScreen
 import com.blazify.music.ui.screens.library.LibrarySongsScreen
 import com.blazify.music.ui.screens.library.LocalFoldersScreen
@@ -188,6 +189,13 @@ fun NavGraphBuilder.navigationBuilder(
     composable("yours/albums") {
         YoursCategoryScreen(navController, R.string.albums) {
             LibraryAlbumsScreen(navController, onDeselect = {})
+        }
+    }
+    // Every playlist with sort and search, opened from Library's
+    // "Created by you" header.
+    composable("library/playlists") {
+        YoursCategoryScreen(navController, R.string.playlists) {
+            LibraryPlaylistsScreen(navController, filterContent = {}, showBuiltIn = false)
         }
     }
     composable("yours/artists") {

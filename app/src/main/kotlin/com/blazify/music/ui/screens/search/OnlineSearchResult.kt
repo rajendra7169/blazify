@@ -10,6 +10,9 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -55,8 +58,12 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -141,6 +148,7 @@ fun OnlineSearchResult(
     var lastHandledCount by rememberSaveable { mutableIntStateOf(0) }
     var isSearchFocused by remember { mutableStateOf(false) }
     val keyboardController = LocalSoftwareKeyboardController.current
+    val inputModeManager = LocalInputModeManager.current
 
     LaunchedEffect(scrollToTopCount) {
         if (scrollToTopCount > lastHandledCount) {
@@ -377,6 +385,8 @@ fun OnlineSearchResult(
         OutlinedTextField(
             value = query,
             onValueChange = { newQuery ->
+                // Typing in the box asks for suggestions, however the box got its focus.
+                if (newQuery.text != query.text) isSearchFocused = true
                 query = newQuery
             },
             placeholder = {
@@ -452,9 +462,30 @@ fun OnlineSearchResult(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
                     .focusRequester(focusRequester)
+                    // A tap on the box asks for the suggestions, even when it already has the
+                    // focus. After a hardware keyboard's Enter the box keeps the focus without
+                    // them (below), and a tap on it then moved no focus, so it showed only the
+                    // keyboard, tap after tap, until a letter was typed. Watched before the box
+                    // handles the tap, which it still does as before.
+                    .pointerInput(Unit) {
+                        awaitEachGesture {
+                            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                            if (waitForUpOrCancellation(PointerEventPass.Initial) != null) {
+                                isSearchFocused = true
+                            }
+                        }
+                    }
                     .onFocusChanged { focusState ->
+                        // After a search made with a hardware keyboard's Enter, Android hands the
+                        // focus straight back to the first box on screen, and that laid the
+                        // suggestions and the keyboard over the results just asked for. Focus
+                        // that came from a key rather than a tap waits for typing instead.
                         if (focusState.isFocused) {
-                            isSearchFocused = true
+                            if (inputModeManager.inputMode == InputMode.Touch) {
+                                isSearchFocused = true
+                            } else if (!isSearchFocused) {
+                                keyboardController?.hide()
+                            }
                         }
                     },
         )

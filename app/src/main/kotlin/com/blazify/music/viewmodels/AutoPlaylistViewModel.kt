@@ -11,13 +11,11 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.blazify.music.constants.HideExplicitKey
-import com.blazify.music.constants.HideVideoSongsKey
 import com.blazify.music.constants.SongSortDescendingKey
 import com.blazify.music.constants.SongSortType
 import com.blazify.music.constants.SongSortTypeKey
 import com.blazify.music.db.MusicDatabase
 import com.blazify.music.extensions.filterExplicit
-import com.blazify.music.extensions.filterVideoSongs
 import com.blazify.music.extensions.toEnum
 import com.blazify.music.utils.SyncUtils
 import com.blazify.music.utils.dataStore
@@ -56,19 +54,20 @@ constructor(
     val likedSongs =
         context.dataStore.data
             .map {
-                Triple(
+                Pair(
                     it[SongSortTypeKey].toEnum(SongSortType.CREATE_DATE) to (it[SongSortDescendingKey]
                         ?: true),
                     it[HideExplicitKey] ?: false,
-                    it[HideVideoSongsKey] ?: false
                 )
             }
             .distinctUntilChanged()
-            .flatMapLatest { (sortDesc, hideExplicit, hideVideoSongs) ->
+            // "Hide video songs" is for search results, not for songs the person liked, downloaded
+            // or uploaded themselves: with it on, Liked or Downloaded could look emptier than it is.
+            .flatMapLatest { (sortDesc, hideExplicit) ->
                 val (sortType, descending) = sortDesc
                 when (playlist) {
                     "liked" -> database.likedSongs(sortType, descending)
-                        .map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }
+                        .map { it.filterExplicit(hideExplicit) }
 
                     "local" ->
                         database.localSongs(sortType, descending).map { songs ->
@@ -82,10 +81,10 @@ constructor(
                             }
                         }
                     "downloaded" -> database.downloadedSongs(sortType, descending)
-                        .map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }
+                        .map { it.filterExplicit(hideExplicit) }
 
                     "uploaded" -> database.uploadedSongs(sortType, descending)
-                        .map { it.filterExplicit(hideExplicit).filterVideoSongs(hideVideoSongs) }
+                        .map { it.filterExplicit(hideExplicit) }
 
                     else -> kotlinx.coroutines.flow.flowOf(emptyList())
                 }

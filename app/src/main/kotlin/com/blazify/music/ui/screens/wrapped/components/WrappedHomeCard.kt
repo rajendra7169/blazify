@@ -13,11 +13,8 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
 import androidx.compose.animation.core.EaseInOutSine
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -406,13 +403,19 @@ private fun drawWall(
     return out.asImageBitmap()
 }
 
-/** −1…1 and back over [DRIFT_PERIOD_MS], eased at the ends so the turn is never seen. */
+/**
+ * −1…1 over [DRIFT_PERIOD_MS], eased at the ends, then back to the middle where it rests.
+ * It used to swing for ever: Home then drew sixty frames a second for as long as it was open,
+ * playing or not, about half a core on a Redmi Note 8. Now the wall drifts once each time
+ * the card comes into view and then holds still.
+ */
 @Composable
-private fun rememberDrift(): State<Float> =
-    rememberInfiniteTransition(label = "wallDrift").animateFloat(
-        initialValue = -1f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(DRIFT_PERIOD_MS, easing = EaseInOutSine), RepeatMode.Reverse),
-        label = "wallDrift",
-    )
+private fun rememberDrift(): State<Float> {
+    val drift = remember { androidx.compose.animation.core.Animatable(-1f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        drift.animateTo(1f, tween(DRIFT_PERIOD_MS, easing = EaseInOutSine))
+        drift.animateTo(0f, tween(DRIFT_PERIOD_MS / 2, easing = EaseInOutSine))
+    }
+    return drift.asState()
+}
 

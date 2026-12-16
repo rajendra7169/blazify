@@ -1587,4 +1587,39 @@
     <string name="whats_new_report_language_desc">Что пошло не так и что отправляется — теперь на 59 языках.</string>
     <string name="whats_new_long_words_title">В библиотеке хватает места <annotation type="accent">длинным словам</annotation></string>
     <string name="whats_new_long_words_desc">В русском и других языках с длинными словами кнопка «Импортировать» сокращается, чтобы поместиться, а названия больше не разрываются посреди слова.</string>
+    <string name="artist_follow">Подписаться</string>
+    <string name="artist_following">Вы подписаны</string>
+    <plurals name="artist_stat_plays">
+        <item quantity="one">прослушивание</item>
+        <item quantity="few">прослушивания</item>
+        <item quantity="many">прослушиваний</item>
+        <item quantity="other">прослушивания</item>
+    </plurals>
+    <string name="artist_stat_listened">прослушано</string>
+    <string name="artist_stat_this_year">в вашем году</string>
+    <string name="artist_your_most_played">Чаще всего вы слушаете</string>
+    <string name="artist_play_favourites">Включить любимые</string>
+    <string name="artist_discography">Дискография</string>
+    <string name="artist_videos">Видео</string>
+    <string name="artist_similar">Похожие</string>
+    <string name="artist_saved">Сохранено</string>
+    <string name="artist_search_hint">Искать песни: %1$s</string>
+    <string name="artist_play_top_next">Включить популярные следующими</string>
+    <string name="artist_add_top_to_queue">Добавить популярные в очередь</string>
+    <string name="artist_download_top">Скачать популярные</string>
+    <string name="artist_add_top_to_playlist">Добавить популярные в плейлист</string>
+    <string name="artist_share_card">Поделиться карточкой исполнителя</string>
+    <string name="artist_open_in_ytm">Открыть в YouTube Music</string>
+    <string name="artist_youtube_channel">Канал YouTube</string>
+    <string name="artist_share_artist">Поделиться исполнителем</string>
+    <string name="artist_about_title">Об исполнителе %1$s</string>
+    <string name="artist_source_wikipedia">Из Википедии · CC BY-SA</string>
+    <string name="artist_share_making">Создаём картинку…</string>
+    <string name="artist_top_already_saved">Популярные песни уже сохранены</string>
+    <plurals name="artist_downloading_songs">
+        <item quantity="one">Скачивается %1$d песня</item>
+        <item quantity="few">Скачиваются %1$d песни</item>
+        <item quantity="many">Скачиваются %1$d песен</item>
+        <item quantity="other">Скачиваются %1$d песни</item>
+    </plurals>
 </resources>

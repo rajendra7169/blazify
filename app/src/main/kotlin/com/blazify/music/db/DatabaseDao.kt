@@ -33,9 +33,12 @@ import com.blazify.music.db.entities.AlbumArtistMap
 import com.blazify.music.db.entities.AlbumEntity
 import com.blazify.music.db.entities.AlbumWithSongs
 import com.blazify.music.db.entities.Artist
+import com.blazify.music.db.entities.ArtistPlayStats
+import com.blazify.music.db.entities.ArtistRank
 import com.blazify.music.db.entities.ArtistEntity
 import com.blazify.music.db.entities.Event
 import com.blazify.music.db.entities.EventWithSong
+import com.blazify.music.db.entities.CoverWithDate
 import com.blazify.music.db.entities.FormatEntity
 import com.blazify.music.db.entities.LocalTagOverride
 import com.blazify.music.db.entities.LyricsEntity
@@ -294,6 +297,64 @@ interface DatabaseDao {
         artistId: String,
         limit: Int = 5,
     ): Flow<List<Song>>
+
+    /** Every play of an artist in the play history, counted and added up (milliseconds). */
+    @Query(
+        """
+        SELECT COUNT(*) AS plays, COALESCE(SUM(event.playTime), 0) AS playTime
+        FROM event
+        JOIN song_artist_map ON song_artist_map.songId = event.songId
+        WHERE song_artist_map.artistId = :artistId
+        """,
+    )
+    fun artistPlayStats(artistId: String): Flow<ArtistPlayStats>
+
+    /**
+     * Where an artist stands among everyone played since [fromTimeStamp], by time listened
+     * (rank 1 = most), with the artist's own time in that span (0 = not played then).
+     */
+    @Query(
+        """
+        SELECT COALESCE(mine.t, 0) AS playTime,
+            (SELECT COUNT(*) FROM (
+                SELECT sam.artistId
+                FROM event e
+                JOIN song_artist_map sam ON sam.songId = e.songId
+                WHERE e.timestamp >= :fromTimeStamp
+                GROUP BY sam.artistId
+                HAVING SUM(e.playTime) > COALESCE(mine.t, 0)
+            )) + 1 AS place
+        FROM (
+            SELECT SUM(e.playTime) AS t
+            FROM event e
+            JOIN song_artist_map sam ON sam.songId = e.songId
+            WHERE sam.artistId = :artistId AND e.timestamp >= :fromTimeStamp
+        ) AS mine
+        """,
+    )
+    fun artistRankSince(artistId: String, fromTimeStamp: LocalDateTime): Flow<ArtistRank>
+
+    /** An artist's songs that have been played, the most played first (by plays, then by time). */
+    @Transaction
+    @Query(
+        """
+        SELECT song.* FROM song
+        JOIN (
+            SELECT e.songId AS playedId, COUNT(*) AS plays, SUM(e.playTime) AS t
+            FROM event e
+            JOIN song_artist_map sam ON sam.songId = e.songId
+            WHERE sam.artistId = :artistId
+            GROUP BY e.songId
+        ) played ON played.playedId = song.id
+        ORDER BY played.plays DESC, played.t DESC
+        LIMIT :limit
+        """,
+    )
+    fun artistMostPlayedSongs(artistId: String, limit: Int): Flow<List<Song>>
+
+    /** Which of these artists are followed. */
+    @Query("SELECT id FROM artist WHERE id IN (:ids) AND bookmarkedAt IS NOT NULL")
+    fun followedArtistIds(ids: List<String>): Flow<List<String>>
 
     // Quick picks start from what someone listens to most, measured in time
     // listened. A single three-hour podcast outweighs a week of songs by that
@@ -1597,6 +1658,78 @@ interface DatabaseDao {
     @Query("SELECT * FROM event ORDER BY rowId DESC")
     fun events(): Flow<List<EventWithSong>>
 
+    // The Yours and Library cards show a count and up to four covers. They used to read every song
+    // of each list, with its artists, album and format, for that, and again at every change to the
+    // song table, which is every download that starts or finishes. With thousands of songs liked
+    // and downloaded that held several thousand-song lists in memory at once while downloading.
+    @Query("SELECT thumbnailUrl FROM song WHERE liked AND thumbnailUrl IS NOT NULL ORDER BY likedDate LIMIT 4")
+    fun likedSongThumbnails(): Flow<List<String>>
+
+    @Query(
+        "SELECT thumbnailUrl FROM song WHERE isDownloaded = 1 AND (isEpisode = 0 OR isEpisode IS NULL) " +
+            "AND thumbnailUrl IS NOT NULL ORDER BY dateDownload LIMIT 4",
+    )
+    fun downloadedSongThumbnails(): Flow<List<String>>
+
+    @Query("SELECT thumbnailUrl FROM song WHERE isUploaded = 1 AND thumbnailUrl IS NOT NULL ORDER BY dateDownload LIMIT 4")
+    fun uploadedSongThumbnails(): Flow<List<String>>
+
+    @Query("SELECT thumbnailUrl FROM song WHERE isLocal = 1 AND thumbnailUrl IS NOT NULL ORDER BY dateModified LIMIT 4")
+    fun localSongThumbnails(): Flow<List<String>>
+
+    @Query("SELECT thumbnailUrl FROM song WHERE isDownloaded = 1 AND thumbnailUrl IS NOT NULL")
+    suspend fun downloadedSongThumbnailUrls(): List<String>
+
+    @Query(
+        "SELECT thumbnailUrl, dateDownload FROM song WHERE id IN (:songIds) AND dateDownload IS NOT NULL " +
+            "AND thumbnailUrl IS NOT NULL ORDER BY dateDownload DESC LIMIT :limit",
+    )
+    suspend fun newestDownloadCoversInOneQuery(songIds: List<String>, limit: Int): List<CoverWithDate>
+
+    /** The covers of the [limit] most recently downloaded of [songIds], newest first. */
+    suspend fun newestDownloadCovers(songIds: List<String>, limit: Int): List<String> =
+        songIds.chunked(500)
+            .flatMap { newestDownloadCoversInOneQuery(it, limit) }
+            .sortedByDescending { it.dateDownload }
+            .map { it.thumbnailUrl }
+            .take(limit)
+
+    /** Songs marked as kept whole (played to the end, or downloaded), the newest first: the Cached list's candidates. */
+    @Transaction
+    @Query("SELECT * FROM song WHERE dateDownload IS NOT NULL ORDER BY dateDownload DESC")
+    fun songsWithDateDownload(): Flow<List<Song>>
+
+    /**
+     * Unmarks songs whose cached copy is gone. By column and only for songs that are not
+     * downloaded: writing the whole song row back could undo a download that finished meanwhile.
+     */
+    @Query("UPDATE song SET dateDownload = NULL WHERE id IN (:songIds) AND isDownloaded = 0")
+    fun clearCachedDateInOneQuery(songIds: List<String>)
+
+    fun clearCachedDate(songIds: List<String>) = songIds.chunked(500).forEach { clearCachedDateInOneQuery(it) }
+
+    /** The last [limit] songs played, each once, the most recent first. */
+    @Transaction
+    @Query(
+        "SELECT song.* FROM (SELECT songId, MAX(rowId) AS lastPlayed FROM event GROUP BY songId " +
+            "ORDER BY lastPlayed DESC LIMIT :limit) AS recent JOIN song ON song.id = recent.songId " +
+            "ORDER BY recent.lastPlayed DESC",
+    )
+    fun recentlyPlayedSongs(limit: Int): Flow<List<Song>>
+
+    @Transaction
+    @Query("SELECT * FROM event ORDER BY rowId DESC LIMIT 1")
+    suspend fun lastEvent(): EventWithSong?
+
+    /** The last song played that is not an episode and runs under half an hour. */
+    @Transaction
+    @Query(
+        "SELECT event.* FROM event JOIN song ON song.id = event.songId " +
+            "WHERE (song.isEpisode = 0 OR song.isEpisode IS NULL) AND song.duration < 1800 " +
+            "ORDER BY event.rowId DESC LIMIT 1",
+    )
+    suspend fun lastShortSongEvent(): EventWithSong?
+
     @Transaction
     @Query("SELECT * FROM event ORDER BY rowId ASC LIMIT 1")
     fun firstEvent(): Flow<EventWithSong?>
@@ -1923,11 +2056,45 @@ interface DatabaseDao {
         }
     }
 
+    /**
+     * Puts [artists] in place of the song's artists. An artist left with no song or album and not
+     * followed goes with it: one called "4 min 53 sec" is no one to keep.
+     */
+    @Transaction
+    fun replaceSongArtists(
+        songId: String,
+        artists: List<com.blazify.innertube.models.Artist>,
+    ) {
+        val old = songArtistMap(songId)
+        old.forEach(::delete)
+        artists.forEachIndexed { index, artist ->
+            val artistId = artist.id ?: artistByName(artist.name)?.id ?: ArtistEntity.generateArtistId()
+            insert(ArtistEntity(id = artistId, name = artist.name, channelId = artist.id))
+            insert(SongArtistMap(songId = songId, artistId = artistId, position = index))
+        }
+        old.forEach { deleteArtistIfUnused(it.artistId) }
+    }
+
+    @Query(
+        "DELETE FROM artist WHERE id = :artistId AND bookmarkedAt IS NULL " +
+            "AND id NOT IN (SELECT artistId FROM song_artist_map) " +
+            "AND id NOT IN (SELECT artistId FROM album_artist_map)",
+    )
+    fun deleteArtistIfUnused(artistId: String)
+
     @Update
     fun update(song: SongEntity)
 
     @Update
     fun update(artist: ArtistEntity)
+
+    // The artists that come with a song leave out the saved artist page (see Song.artists), so a
+    // change made to one of those goes in by column: writing the whole row back would erase it.
+    @Query("UPDATE artist SET name = :name WHERE id = :artistId")
+    fun updateArtistName(artistId: String, name: String)
+
+    @Query("UPDATE artist SET thumbnailUrl = :thumbnailUrl WHERE id = :artistId")
+    fun updateArtistThumbnail(artistId: String, thumbnailUrl: String)
 
     @Update
     fun update(album: AlbumEntity)

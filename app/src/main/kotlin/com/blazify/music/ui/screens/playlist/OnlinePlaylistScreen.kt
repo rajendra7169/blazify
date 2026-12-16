@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -151,6 +152,18 @@ fun OnlinePlaylistScreen(
 
     val lazyListState = rememberLazyListState()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    // Remove from playlist, only in the user's own playlists. YouTube goes
+    // first; a song it refuses stays on the page and a note says so.
+    val canRemoveSongs = playlist?.isEditable == true && !isPodcastPlaylist
+    val removeFailedText = stringResource(R.string.remove_from_playlist_failed)
+    val removeSongs: (List<SongItem>) -> Unit = { toRemove ->
+        coroutineScope.launch {
+            if (viewModel.removeSongs(toRemove) > 0) {
+                snackbarHostState.showSnackbar(removeFailedText)
+            }
+        }
+    }
 
     var isSearching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
@@ -345,7 +358,16 @@ fun OnlinePlaylistScreen(
                                 } else {
                                     IconButton(onClick = {
                                         menuState.show {
-                                            YouTubeSongMenu(songItem, menuState::dismiss)
+                                            YouTubeSongMenu(
+                                                song = songItem,
+                                                onDismiss = menuState::dismiss,
+                                                onRemoveFromPlaylist =
+                                                    if (canRemoveSongs && songItem.setVideoId != null) {
+                                                        { removeSongs(listOf(songItem)) }
+                                                    } else {
+                                                        null
+                                                    },
+                                            )
                                         }
                                     }) {
                                         Icon(painterResource(R.drawable.more_vert), null)
@@ -466,13 +488,20 @@ fun OnlinePlaylistScreen(
                         enabled = selection.isNotEmpty(),
                         onClick = {
                             menuState.show {
+                                val selectedSongs =
+                                    filteredSongs
+                                        .filter { it.second.id in selection }
+                                        .map { it.second }
                                 YouTubeSelectionSongMenu(
-                                    songSelection =
-                                        filteredSongs
-                                            .filter { it.second.id in selection }
-                                            .map { it.second },
+                                    songSelection = selectedSongs,
                                     onDismiss = menuState::dismiss,
                                     clearAction = onExitSelectionMode,
+                                    onRemoveFromPlaylist =
+                                        if (canRemoveSongs && selectedSongs.all { it.setVideoId != null }) {
+                                            { removeSongs(selectedSongs) }
+                                        } else {
+                                            null
+                                        },
                                 )
                             }
                         },
@@ -497,7 +526,10 @@ fun OnlinePlaylistScreen(
 
         BlazeSnackbarHost(
             hostState = snackbarHostState,
-            modifier = Modifier.align(Alignment.BottomCenter),
+            modifier =
+                Modifier
+                    .windowInsetsPadding(LocalPlayerAwareWindowInsets.current.union(WindowInsets.ime))
+                    .align(Alignment.BottomCenter),
         )
     }
 }

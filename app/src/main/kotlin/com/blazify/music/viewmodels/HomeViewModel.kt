@@ -512,9 +512,7 @@ class HomeViewModel @Inject constructor(
                 // they have not heard yet could only ever repeat what they had.
                 // They are saved first now, the way the player saves every
                 // related song it looks up.
-                val recentSong = database.events().first()
-                    .firstOrNull { !it.song.song.isEpisode && it.song.song.duration < 1800 }
-                    ?.song
+                val recentSong = database.lastShortSongEvent()?.song
                 val ytSimilarSongs = mutableListOf<Song>()
                 // One shuffle for both arrangements below. Each used to draw its own, so when
                 // YouTube's songs arrived the rows already on screen swapped places a few seconds
@@ -557,7 +555,7 @@ class HomeViewModel @Inject constructor(
                 ).filterNot { it.id in hiddenSongIds }.filterBlockedArtists(blockedArtists)
             }
             QuickPicks.LAST_LISTEN -> {
-                val song = database.events().first().firstOrNull()?.song
+                val song = database.lastEvent()?.song
                 if (song != null && database.hasRelatedSongs(song.id)) {
                     quickPicks.value = database.getRelatedSongs(song.id).first().filterVideoSongs(hideVideoSongs).filterNot { it.id in hiddenSongIds }.filterBlockedArtists(blockedArtists).shuffled().take(20)
                 }

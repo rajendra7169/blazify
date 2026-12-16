@@ -1501,7 +1501,10 @@ object LyricsUtils {
         romanizeCyrillicByLine: Boolean
     ): String? {
         val detectionText = if (romanizeCyrillicByLine) line else text
-        return when {
+        // The language is judged on the whole song, so one Devanagari danda (।) in Punjabi
+        // lyrics sends every Gurmukhi line through the Hindi romanizer, which hands it back
+        // unchanged. A line that comes back as it went in has nothing to add underneath it.
+        val romanized = when {
             "Japanese" in enabledLanguages && isJapanese(detectionText) && !isChinese(detectionText) -> romanizeJapanese(line)
             "Korean" in enabledLanguages && isKorean(detectionText) -> romanizeKorean(line)
             "Chinese" in enabledLanguages && isChinese(detectionText) -> romanizeChinese(line)
@@ -1515,6 +1518,7 @@ object LyricsUtils {
             "Macedonian" in enabledLanguages && isMacedonian(detectionText) -> romanizeCyrillic(line, "Macedonian")
             else -> null
         }
+        return romanized?.takeIf { it.trim() != line.trim() }
     }
 
     private fun isCyrillicVowel(char: Char): Boolean {
