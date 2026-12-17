@@ -29,11 +29,14 @@ import com.blazify.music.utils.cipher.FunctionNameExtractor
 import com.blazify.music.utils.cipher.PlayerJsFetcher
 import com.blazify.music.utils.potoken.PoTokenGenerator
 import com.blazify.music.utils.potoken.PoTokenResult
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
@@ -694,9 +697,14 @@ object YTPlayerUtils {
         // for the main client's answer, and the main client rests as when its stream is refused.
         var mainPlayerResponse = mainResult.getOrNull() ?: run {
             val error = mainResult.exceptionOrNull() ?: IllegalStateException("no answer")
+            // Cancelled is not refused: the quick path answered first and this search is no
+            // longer wanted. Resting the main client for that would send every song for the next
+            // five minutes round it.
+            if (error is CancellationException) throw error
             Timber.tag(TAG).w(error, "${MAIN_CLIENT.clientName} request failed for $videoId: asking the other clients")
             noteMainClientRefused()
             for (client in STREAM_FALLBACK_CLIENTS) {
+                currentCoroutineContext().ensureActive()
                 if (client.clientName in disabledStreamClients) continue
                 if (client.loginRequired && YouTube.cookie == null) continue
                 if (client.playerTokenFromSession && poToken?.streamingDataPoToken == null) continue
@@ -874,6 +882,9 @@ object YTPlayerUtils {
         var botChecked = false
 
         for (clientIndex in clientOrder) {
+            // Once the quick path has the song this search is cancelled; without this check every
+            // remaining client was still "asked", each failing at once as cancelled.
+            currentCoroutineContext().ensureActive()
             // reset for each client
             format = null
             streamUrl = null
