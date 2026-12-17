@@ -681,7 +681,40 @@ object YTPlayerUtils {
 
         // Try WEB_REMIX with signature timestamp and poToken (same as before)
         Timber.tag(logTag).d("Attempting to get player response using MAIN_CLIENT: ${MAIN_CLIENT.clientName}")
-        var mainPlayerResponse = YouTube.player(videoId, playlistId, MAIN_CLIENT, signatureTimestamp.timestamp, poToken?.playerRequestPoToken).getOrThrow()
+        val mainResult = YouTube.player(videoId, playlistId, MAIN_CLIENT, signatureTimestamp.timestamp, poToken?.playerRequestPoToken)
+
+        // Answers already fetched from the other clients, so the search for a stream below does
+        // not ask the same one twice.
+        val prefetched = mutableMapOf<String, PlayerResponse>()
+
+        // The main client's request can itself be turned away: a sign-in that has expired is
+        // answered with 401 "missing authentication credential" (issue 72, a Pixel on Android 17
+        // where every song failed). Ending the song there meant the other clients, three of which
+        // never send the sign-in, were never asked. Now the first of them that answers stands in
+        // for the main client's answer, and the main client rests as when its stream is refused.
+        var mainPlayerResponse = mainResult.getOrNull() ?: run {
+            val error = mainResult.exceptionOrNull() ?: IllegalStateException("no answer")
+            Timber.tag(TAG).w(error, "${MAIN_CLIENT.clientName} request failed for $videoId: asking the other clients")
+            noteMainClientRefused()
+            for (client in STREAM_FALLBACK_CLIENTS) {
+                if (client.clientName in disabledStreamClients) continue
+                if (client.loginRequired && YouTube.cookie == null) continue
+                if (client.playerTokenFromSession && poToken?.streamingDataPoToken == null) continue
+                val clientPoToken =
+                    when {
+                        !client.useWebPoTokens -> null
+                        client.playerTokenFromSession -> poToken?.streamingDataPoToken
+                        else -> poToken?.playerRequestPoToken
+                    }
+                val response =
+                    YouTube.player(videoId, playlistId, client, signatureTimestamp.timestamp, clientPoToken)
+                        .onFailure { Timber.tag(logTag).e(it, "player() request FAILED for %s", client.clientName) }
+                        .getOrNull() ?: continue
+                prefetched[client.clientName] = response
+                if (response.playabilityStatus.status == "OK") return@run response
+            }
+            prefetched.values.firstOrNull() ?: throw error
+        }
 
         // Debug uploaded track response
         if (isUploadedTrack || playlistId?.contains("MLPT") == true) {
@@ -891,10 +924,11 @@ object YTPlayerUtils {
                 // page needs to be reloaded".
                 val clientSigTimestamp = signatureTimestamp.timestamp
                 streamPlayerResponse =
-                    YouTube.player(videoId, playlistId, client, clientSigTimestamp, clientPoToken)
-                        .onFailure {
-                            Timber.tag(logTag).e(it, "player() request FAILED for %s", client.clientName)
-                        }.getOrNull()
+                    prefetched[client.clientName]
+                        ?: YouTube.player(videoId, playlistId, client, clientSigTimestamp, clientPoToken)
+                            .onFailure {
+                                Timber.tag(logTag).e(it, "player() request FAILED for %s", client.clientName)
+                            }.getOrNull()
             }
 
             // process current client response
