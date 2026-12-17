@@ -1934,6 +1934,15 @@
         <item quantity="other">No synced lyrics for this one. It played %1$d times anyway.</item>
     </plurals>
     <string name="yv_recap">%1$s minutes · %2$s songs · %3$s artists</string>
+
+    <!-- Listen Together room admins -->
+    <string name="admin_label">Admin</string>
+    <string name="make_admin">Make admin</string>
+    <string name="remove_admin">Remove admin</string>
+    <string name="make_admin_desc">Allow this listener to change and queue music in the room</string>
+    <string name="remove_admin_desc">Revoke permission to change music in the room</string>
+    <string name="only_admins_can_change_music">Only room admins can change music</string>
+
     <string name="remove_from_playlist_failed">Couldn\'t remove from the playlist. Check your connection and try again</string>
     <!-- Artist page redesign -->
     <string name="artist_follow">Follow</string>

@@ -606,7 +606,7 @@ private fun NewMiniPlayerPlayButton(
                     .border(1.dp, outlineColor.copy(alpha = 0.3f), CircleShape)
                     .clickable {
                         if (isListenTogetherGuest) {
-                            playerConnection.toggleMute()
+                            playerConnection.togglePlayPause()
                             return@clickable
                         }
                         if (isCasting) {
@@ -632,10 +632,8 @@ private fun NewMiniPlayerPlayButton(
                 )
             }
 
-            // Overlay for paused state or muted (guest)
-            if (isListenTogetherGuest && isMuted ||
-                (!isListenTogetherGuest && (!effectiveIsPlaying || playbackState == Player.STATE_ENDED))
-            ) {
+            // Overlay for paused state
+            if (!effectiveIsPlaying || (!isListenTogetherGuest && playbackState == Player.STATE_ENDED)) {
                 Box(
                     modifier =
                         Modifier
@@ -645,9 +643,7 @@ private fun NewMiniPlayerPlayButton(
                 Icon(
                     painter =
                         painterResource(
-                            if (isListenTogetherGuest) {
-                                if (isMuted) R.drawable.volume_off else R.drawable.volume_up
-                            } else if (playbackState == Player.STATE_ENDED) {
+                            if (!isListenTogetherGuest && playbackState == Player.STATE_ENDED) {
                                 R.drawable.replay
                             } else {
                                 R.drawable.play
@@ -933,8 +929,8 @@ private fun LegacyMiniPlayer(
                     actions = miniActions,
                     mediaMetadata = metadata,
                     isOnAir = isOnAir,
-                    canSkipPrevious = canSkipPrevious && !isListenTogetherGuest,
-                    canSkipNext = canSkipNext && !isListenTogetherGuest,
+                    canSkipPrevious = canSkipPrevious,
+                    canSkipNext = canSkipNext,
                     colors =
                         MiniPlayerColors(
                             primary = primaryColor,
@@ -977,7 +973,7 @@ internal fun LegacyPlayPauseButton(
     IconButton(
         onClick = {
             if (isListenTogetherGuest) {
-                playerConnection.toggleMute()
+                playerConnection.togglePlayPause()
                 return@IconButton
             }
             if (isCasting) {
@@ -994,8 +990,7 @@ internal fun LegacyPlayPauseButton(
             painter =
                 painterResource(
                     when {
-                        isListenTogetherGuest -> if (isMuted) R.drawable.volume_off else R.drawable.volume_up
-                        playbackState == Player.STATE_ENDED -> R.drawable.replay
+                        !isListenTogetherGuest && playbackState == Player.STATE_ENDED -> R.drawable.replay
                         effectiveIsPlaying -> R.drawable.pause
                         else -> R.drawable.play
                     },

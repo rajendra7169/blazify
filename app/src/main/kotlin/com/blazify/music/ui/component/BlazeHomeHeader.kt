@@ -105,6 +105,8 @@ private val SearchRowHeight = 52.dp
 fun BlazeHomeHeader(
     userName: String = stringResource(R.string.blaze_greeting_default_name),
     onAccountClick: () -> Unit = {},
+    onPlayTogetherClick: () -> Unit = {},
+    isInListenTogetherRoom: Boolean = false,
     onSettingsClick: () -> Unit = {},
     onSearchClick: () -> Unit = {},
     onMicClick: () -> Unit = {},
@@ -192,6 +194,16 @@ fun BlazeHomeHeader(
                             Brush.linearGradient(listOf(BlazeThemeColor, BlazeGradientEnd))
                         },
                     ),
+                )
+            }
+            IconButton(onClick = onPlayTogetherClick) {
+                Icon(
+                    painter = painterResource(
+                        if (isInListenTogetherRoom) R.drawable.group_filled else R.drawable.group_outlined,
+                    ),
+                    contentDescription = stringResource(R.string.together),
+                    tint = iconTint,
+                    modifier = Modifier.size(26.dp),
                 )
             }
             IconButton(onClick = onSettingsClick) {

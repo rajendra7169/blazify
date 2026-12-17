@@ -1749,7 +1749,7 @@ fun BottomSheetPlayer(
 
                             FilledIconButton(
                                 onClick = playerConnection::seekToPrevious,
-                                enabled = canSkipPrevious && !isListenTogetherGuest,
+                                enabled = canSkipPrevious,
                                 shape = RoundedCornerShape(50),
                                 interactionSource = backInteractionSource,
                                 colors =
@@ -1774,7 +1774,7 @@ fun BottomSheetPlayer(
                             FilledIconButton(
                                 onClick = {
                                     if (isListenTogetherGuest) {
-                                        playerConnection.toggleMute()
+                                        playerConnection.togglePlayPause()
                                         return@FilledIconButton
                                     }
                                     if (isCasting) {
@@ -1810,28 +1810,16 @@ fun BottomSheetPlayer(
                                     Icon(
                                         painter =
                                             painterResource(
-                                                if (isListenTogetherGuest) {
-                                                    if (isMuted) R.drawable.volume_off else R.drawable.volume_up
-                                                } else {
-                                                    if (effectiveIsPlaying) R.drawable.pause else R.drawable.play
-                                                },
+                                                if (effectiveIsPlaying) R.drawable.pause else R.drawable.play,
                                             ),
                                         contentDescription =
-                                            if (isListenTogetherGuest) {
-                                                if (isMuted) stringResource(R.string.unmute) else stringResource(R.string.mute)
-                                            } else {
-                                                if (effectiveIsPlaying) stringResource(R.string.pause) else stringResource(R.string.play)
-                                            },
+                                            if (effectiveIsPlaying) stringResource(R.string.pause) else stringResource(R.string.play),
                                         modifier = Modifier.size(32.dp),
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text =
-                                            if (isListenTogetherGuest) {
-                                                if (isMuted) stringResource(R.string.unmute) else stringResource(R.string.mute)
-                                            } else {
-                                                if (effectiveIsPlaying) stringResource(R.string.pause) else stringResource(R.string.play)
-                                            },
+                                            if (effectiveIsPlaying) stringResource(R.string.pause) else stringResource(R.string.play),
                                         style = MaterialTheme.typography.titleMedium,
                                     )
                                 }
@@ -1841,7 +1829,7 @@ fun BottomSheetPlayer(
 
                             FilledIconButton(
                                 onClick = playerConnection::seekToNext,
-                                enabled = canSkipNext && !isListenTogetherGuest,
+                                enabled = canSkipNext,
                                 shape = RoundedCornerShape(50),
                                 interactionSource = nextInteractionSource,
                                 colors =
@@ -1891,13 +1879,12 @@ fun BottomSheetPlayer(
                             Box(modifier = Modifier.weight(1f)) {
                                 ResizableIconButton(
                                     icon = R.drawable.skip_previous,
-                                    enabled = canSkipPrevious && !isListenTogetherGuest,
+                                    enabled = canSkipPrevious,
                                     color = TextBackgroundColor,
                                     modifier =
                                         Modifier
                                             .size(32.dp)
-                                            .align(Alignment.Center)
-                                            .alpha(if (isListenTogetherGuest) 0.5f else 1f),
+                                            .align(Alignment.Center),
                                     onClick = playerConnection::seekToPrevious,
                                 )
                             }
@@ -1912,7 +1899,7 @@ fun BottomSheetPlayer(
                                         .background(playButtonColor)
                                         .clickable {
                                             if (isListenTogetherGuest) {
-                                                playerConnection.toggleMute()
+                                                playerConnection.togglePlayPause()
                                                 return@clickable
                                             }
                                             if (isCasting) {
@@ -1925,7 +1912,7 @@ fun BottomSheetPlayer(
                                                 playerConnection.player.seekTo(0, 0)
                                                 playerConnection.player.playWhenReady = true
                                             } else {
-                                                playerConnection.player.togglePlayPause()
+                                                playerConnection.togglePlayPause()
                                             }
                                         }
                                         .focusRequester(focusRequester),
@@ -1933,11 +1920,7 @@ fun BottomSheetPlayer(
                                 Image(
                                     painter =
                                         painterResource(
-                                            if (isListenTogetherGuest) {
-                                                if (isMuted) R.drawable.volume_off else R.drawable.volume_up
-                                            } else if (playbackState ==
-                                                STATE_ENDED
-                                            ) {
+                                            if (!isListenTogetherGuest && playbackState == STATE_ENDED) {
                                                 R.drawable.replay
                                             } else if (effectiveIsPlaying) {
                                                 R.drawable.pause
@@ -1959,13 +1942,12 @@ fun BottomSheetPlayer(
                             Box(modifier = Modifier.weight(1f)) {
                                 ResizableIconButton(
                                     icon = R.drawable.skip_next,
-                                    enabled = canSkipNext && !isListenTogetherGuest,
+                                    enabled = canSkipNext,
                                     color = TextBackgroundColor,
                                     modifier =
                                         Modifier
                                             .size(32.dp)
-                                            .align(Alignment.Center)
-                                            .alpha(if (isListenTogetherGuest) 0.5f else 1f),
+                                            .align(Alignment.Center),
                                     onClick = playerConnection::seekToNext,
                                 )
                             }
