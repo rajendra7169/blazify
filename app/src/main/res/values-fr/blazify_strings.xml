@@ -845,7 +845,7 @@
     <string name="widget_playlists_description">Raccourcis vers les playlists avec commandes du mini-lecteur</string>
     <string name="choose_something_below">Faites votre choix parmi les options ci-dessous</string>
     <string name="and">et</string>
-    <string name="auto_radio_queue_desc">Créer automatiquement une file d\'attente radio lors de la lecture d\'un morceau issu de la recherche ou de la page d\'accueil</string>
+    <string name="auto_radio_queue_desc">Lorsque vous appuyez sur un titre dans la recherche, la page d\'accueil, l\'historique ou la section « Vos titres », celui-ci est lu avec d\'autres titres similaires.</string>
     <string name="auto_radio_queue">File d\'attente radio automatique</string>
     <string name="audio_track_playback_params">Utiliser le traitement audio matériel</string>
     <string name="audio_track_playback_params_description">Utilisez la fonction AudioTrack d\'Android pour modifier la vitesse ou la hauteur tonale, plutôt que de recourir à un traitement logiciel. Cette méthode est plus fiable pour les valeurs de hauteur tonale extrêmes</string>
@@ -1794,4 +1794,11 @@
         <item quantity="many">Téléchargement de %1$d titres</item>
         <item quantity="other">Téléchargement de %1$d titres</item>
     </plurals>
+    <string name="ignore_audio_focus">Ignorer la sélection audio</string>
+    <string name="ignore_audio_focus_description">Continuez à écouter de la musique sans interruption ni baisse du volume pendant les appels vocaux (comme sur Snapchat ou Discord) ou dans d\'autres applications</string>
+    <string name="wrapped_hide_confirm_title">Masquer la « Rétrospective » cette année ?</string>
+    <string name="wrapped_hide_confirm_body">La carte « Rétrospective » est disponible à partir de la page d\'accueil jusqu\'en décembre prochain. Vous pouvez la réafficher dans Paramètres › Contenu › Afficher la carte « Rétrospective ».</string>
+    <string name="wrapped_hide_confirm_yes">Masquer</string>
+    <string name="lyric_range_estimated">Ces paroles ne sont pas synchronisées, les phrases sont donc réparties tout au long de la chanson. Déplacez la partie jusqu\'à ce que les paroles correspondent au chant.</string>
+    <string name="remove_from_playlist_failed">Impossible de supprimer cet élément de la playlist. Vérifiez votre connexion et réessayez.</string>
 </resources>
