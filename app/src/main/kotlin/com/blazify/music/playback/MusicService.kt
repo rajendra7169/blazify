@@ -1247,8 +1247,14 @@ class MusicService :
             .collectLatest(scope) {
                 // Let the song that is starting have the network to itself first;
                 // a prefetch that competes with the song being waited on is worse
-                // than no prefetch at all.
-                delay(5000)
+                // than no prefetch at all. Once it plays the network is free, so the
+                // next address is fetched a moment later instead of a fixed five
+                // seconds in: a Next pressed in those first seconds found nothing ready.
+                // A song that never gets going still warms the next one at five seconds.
+                withTimeoutOrNull(5_000) {
+                    while (!(playerInitialized.value && player.isPlaying)) delay(250)
+                    delay(1_500)
+                }
                 // Off the main thread deliberately: this scope runs there, and the
                 // work below is a network round trip. Said out loud when it fails —
                 // a prefetch that quietly does nothing is indistinguishable from one
