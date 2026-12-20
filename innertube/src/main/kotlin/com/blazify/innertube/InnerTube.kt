@@ -136,6 +136,9 @@ class InnerTube {
                     )
                 )
                 
+                // Names looked up the way the user chose (Secure DNS or the network's own).
+                dns(NetworkRoute.dns)
+
                 // Apply proxy configuration
                 this@InnerTube.proxy?.let { proxyConfig ->
                     proxy(proxyConfig)

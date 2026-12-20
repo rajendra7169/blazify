@@ -233,6 +233,15 @@ class App :
             )
         }
 
+        // Secure DNS applies at once and follows the setting while the app runs.
+        com.blazify.innertube.NetworkRoute.secureDns =
+            settings[SecureDnsKey].toEnum(com.blazify.innertube.NetworkRoute.SecureDns.OFF)
+        applicationScope.launch {
+            dataStore.data.map { it[SecureDnsKey].toEnum(com.blazify.innertube.NetworkRoute.SecureDns.OFF) }
+                .distinctUntilChanged()
+                .collect { com.blazify.innertube.NetworkRoute.secureDns = it }
+        }
+
         if (settings[ProxyEnabledKey] == true) {
             val username = settings[ProxyUsernameKey].orEmpty()
             val password = settings[ProxyPasswordKey].orEmpty()
@@ -252,7 +261,16 @@ class App :
             }
             try {
                 settings[ProxyUrlKey]?.let {
-                    YouTube.proxy = Proxy(type, it.toInetSocketAddress())
+                    val proxy = Proxy(type, it.toInetSocketAddress())
+                    YouTube.proxy = proxy
+                    // Every other connection the app makes (lyrics, scrobbling, Discord, update
+                    // checks) asks the system's proxy choice; it gets the same proxy.
+                    java.net.ProxySelector.setDefault(
+                        object : java.net.ProxySelector() {
+                            override fun select(uri: java.net.URI?): List<Proxy> = listOf(proxy)
+                            override fun connectFailed(uri: java.net.URI?, sa: java.net.SocketAddress?, ioe: java.io.IOException?) = Unit
+                        },
+                    )
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
@@ -413,7 +431,15 @@ class App :
                 error { ArtPlaceholderDrawable(this@App).asImage() }
                 fallback { ArtPlaceholderDrawable(this@App).asImage() }
                 // Downloaded songs keep their covers on the phone, for use offline and online.
-                components { add(OfflineCovers.Serve(this@App)) }
+                components {
+                    add(OfflineCovers.Serve(this@App))
+                    // Covers take the same way out as the songs: the proxy and Secure DNS.
+                    add(
+                        coil3.network.okhttp.OkHttpNetworkFetcherFactory(
+                            callFactory = { com.blazify.innertube.NetworkRoute.applyTo(okhttp3.OkHttpClient.Builder()).build() },
+                        ),
+                    )
+                }
                 // Memory cache for fast image loading (prevents network requests on recomposition)
                 memoryCache {
                     MemoryCache

@@ -71,6 +71,7 @@ object YTPlayerUtils {
             .connectionPool(streamPool)
             .proxy(YouTube.proxy)
             .proxyAuthenticator(proxySignIn)
+            .dns(com.blazify.innertube.NetworkRoute.dns)
             .build()
 
     /**

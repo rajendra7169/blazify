@@ -462,7 +462,7 @@ fun VideoArt(
 
     val player =
         remember {
-            val http = OkHttpClient.Builder().proxy(YouTube.proxy).build()
+            val http = com.blazify.innertube.NetworkRoute.applyTo(OkHttpClient.Builder()).build()
             ExoPlayer
                 .Builder(context)
                 .setMediaSourceFactory(DefaultMediaSourceFactory(OkHttpDataSource.Factory(http)))

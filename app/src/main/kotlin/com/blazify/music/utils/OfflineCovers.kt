@@ -27,7 +27,7 @@ object OfflineCovers {
     /** The size the player shows a cover at; every smaller use scales down from it. */
     private const val SAVED_SIZE = 544
 
-    private val client by lazy { OkHttpClient.Builder().proxy(YouTube.proxy).build() }
+    private val client by lazy { com.blazify.innertube.NetworkRoute.applyTo(OkHttpClient.Builder()).build() }
 
     private fun dir(context: Context) = File(context.filesDir, "covers")
 

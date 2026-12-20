@@ -94,6 +94,7 @@ constructor(
                     OkHttpDataSource.Factory(
                         OkHttpClient.Builder()
                             .proxy(YouTube.proxy)
+                            .dns(com.blazify.innertube.NetworkRoute.dns)
                             .proxyAuthenticator { _, response ->
                                 YouTube.proxyAuth?.let { auth ->
                                     response.request.newBuilder()
@@ -150,6 +151,7 @@ constructor(
             val actualContentLength = format.contentLength ?: runCatching {
                 val client = OkHttpClient.Builder()
                     .proxy(YouTube.proxy)
+                    .dns(com.blazify.innertube.NetworkRoute.dns)
                     .proxyAuthenticator { _, response ->
                         YouTube.proxyAuth?.let { auth ->
                             response.request.newBuilder()
