@@ -1603,4 +1603,28 @@
         <item quantity="many">Download di %1$d brani</item>
         <item quantity="other">Download di %1$d brani</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Connessione</string>
+    <string name="connection_tagline">Scegli come Blazify raggiunge internet. Utile quando una rete blocca la musica.</string>
+    <string name="hint_connection">Proxy, DNS sicuro, test di connessione</string>
+    <string name="connection_direct">Connessione diretta</string>
+    <string name="connection_through_proxy">Tramite il tuo proxy</string>
+    <string name="connection_normal_dns">DNS normale</string>
+    <string name="connection_secure_dns_with">DNS sicuro: %1$s</string>
+    <string name="connection_test">Prova connessione</string>
+    <string name="connection_testing">Prova in corso…</string>
+    <string name="connection_test_ok">YouTube ha risposto in %1$d ms</string>
+    <string name="connection_test_failed">Impossibile raggiungere YouTube. Controlla l\'indirizzo o prova un\'altra rete.</string>
+    <string name="connection_restart_needed">Riavvia Blazify per usare il nuovo proxy</string>
+    <string name="connection_restart">Riavvia</string>
+    <string name="connection_use_proxy">Usa un proxy</string>
+    <string name="connection_proxy_address">Indirizzo</string>
+    <string name="connection_proxy_address_hint">host:porta, per esempio 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Scrivilo come host:porta, per esempio 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Il proxy richiede nome utente e password</string>
+    <string name="connection_save">Salva</string>
+    <string name="connection_saved">Salvato</string>
+    <string name="secure_dns">DNS sicuro</string>
+    <string name="secure_dns_desc">Cerca gli indirizzi su un collegamento cifrato, così una rete che blocca le ricerche non ferma la tua musica</string>
+    <string name="secure_dns_off">Disattivato</string>
 </resources>

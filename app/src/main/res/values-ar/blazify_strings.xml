@@ -1648,4 +1648,28 @@
         <item quantity="many">جارٍ تنزيل %1$d أغنية</item>
         <item quantity="other">جارٍ تنزيل %1$d أغنية</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">الاتصال</string>
+    <string name="connection_tagline">اختر كيف يصل Blazify إلى الإنترنت. يفيد عندما تحجب شبكةٌ الموسيقى.</string>
+    <string name="hint_connection">وكيل، DNS آمن، اختبار الاتصال</string>
+    <string name="connection_direct">اتصال مباشر</string>
+    <string name="connection_through_proxy">عبر الوكيل الخاص بك</string>
+    <string name="connection_normal_dns">DNS عادي</string>
+    <string name="connection_secure_dns_with">DNS آمن: %1$s</string>
+    <string name="connection_test">اختبار الاتصال</string>
+    <string name="connection_testing">جارٍ الاختبار…</string>
+    <string name="connection_test_ok">استجاب YouTube خلال %1$d ملّي ثانية</string>
+    <string name="connection_test_failed">تعذّر الوصول إلى YouTube. تحقّق من العنوان أو جرّب شبكة أخرى.</string>
+    <string name="connection_restart_needed">أعد تشغيل Blazify لاستخدام الوكيل الجديد</string>
+    <string name="connection_restart">إعادة التشغيل</string>
+    <string name="connection_use_proxy">استخدام وكيل</string>
+    <string name="connection_proxy_address">العنوان</string>
+    <string name="connection_proxy_address_hint">host:port، مثلاً 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">اكتبه بصيغة host:port، مثلاً 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">يحتاج الوكيل إلى اسم مستخدم وكلمة مرور</string>
+    <string name="connection_save">حفظ</string>
+    <string name="connection_saved">تم الحفظ</string>
+    <string name="secure_dns">DNS آمن</string>
+    <string name="secure_dns_desc">يبحث عن العناوين عبر رابط مشفّر، فلا تستطيع شبكة تحجب البحث إيقاف موسيقاك</string>
+    <string name="secure_dns_off">إيقاف</string>
 </resources>

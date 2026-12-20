@@ -1610,4 +1610,28 @@
         <item quantity="many">מוריד %1$d שירים</item>
         <item quantity="other">מוריד %1$d שירים</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">חיבור</string>
+    <string name="connection_tagline">בחרו איך Blazify מגיעה לאינטרנט. עוזר כשרשת חוסמת מוזיקה.</string>
+    <string name="hint_connection">פרוקסי, DNS מאובטח, בדיקת חיבור</string>
+    <string name="connection_direct">חיבור ישיר</string>
+    <string name="connection_through_proxy">דרך הפרוקסי שלך</string>
+    <string name="connection_normal_dns">DNS רגיל</string>
+    <string name="connection_secure_dns_with">DNS מאובטח: %1$s</string>
+    <string name="connection_test">בדיקת חיבור</string>
+    <string name="connection_testing">בודק…</string>
+    <string name="connection_test_ok">YouTube ענה תוך %1$d אלפיות שנייה</string>
+    <string name="connection_test_failed">אין גישה ל-YouTube. בדקו את הכתובת או נסו רשת אחרת.</string>
+    <string name="connection_restart_needed">יש להפעיל מחדש את Blazify כדי להשתמש בפרוקסי החדש</string>
+    <string name="connection_restart">הפעלה מחדש</string>
+    <string name="connection_use_proxy">שימוש בפרוקסי</string>
+    <string name="connection_proxy_address">כתובת</string>
+    <string name="connection_proxy_address_hint">host:port, למשל 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">כתבו בצורה host:port, למשל 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">הפרוקסי דורש שם משתמש וסיסמה</string>
+    <string name="connection_save">שמירה</string>
+    <string name="connection_saved">נשמר</string>
+    <string name="secure_dns">DNS מאובטח</string>
+    <string name="secure_dns_desc">מחפש כתובות דרך קישור מוצפן, כך שרשת שחוסמת חיפושים לא תעצור את המוזיקה שלך</string>
+    <string name="secure_dns_off">כבוי</string>
 </resources>

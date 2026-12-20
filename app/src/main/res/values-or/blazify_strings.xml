@@ -63,4 +63,28 @@
     <string name="developer_app_blazix">ବିଜ୍ଞାପନ ବିନା ଭିଡିଓ, ଅଫଲାଇନ ଓ ପପଅପରେ</string>
     <string name="developer_app_blazbuds">ଆପଣଙ୍କ ୱାୟରଲେସ ଇୟରବଡ୍ସ ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ</string>
     <string name="developer_app_fitevo">AI ସହ ଫିଟନେସ, ଖାଦ୍ୟ ଓ ବ୍ୟାୟାମ</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">ସଂଯୋଗ</string>
+    <string name="connection_tagline">Blazify କିପରି ଇଣ୍ଟରନେଟରେ ପହଞ୍ଚିବ ବାଛନ୍ତୁ। କୌଣସି ନେଟୱର୍କ ସଙ୍ଗୀତ ଅଟକାଇଲେ ସାହାଯ୍ୟ କରେ।</string>
+    <string name="hint_connection">ପ୍ରକ୍ସି, ସୁରକ୍ଷିତ DNS, ସଂଯୋଗ ପରୀକ୍ଷା</string>
+    <string name="connection_direct">ସିଧା ସଂଯୋଗ</string>
+    <string name="connection_through_proxy">ଆପଣଙ୍କ ପ୍ରକ୍ସି ଦେଇ</string>
+    <string name="connection_normal_dns">ସାଧାରଣ DNS</string>
+    <string name="connection_secure_dns_with">ସୁରକ୍ଷିତ DNS: %1$s</string>
+    <string name="connection_test">ସଂଯୋଗ ପରୀକ୍ଷା କରନ୍ତୁ</string>
+    <string name="connection_testing">ପରୀକ୍ଷା ଚାଲିଛି…</string>
+    <string name="connection_test_ok">YouTube %1$d ms ରେ ଉତ୍ତର ଦେଲା</string>
+    <string name="connection_test_failed">YouTube ରେ ପହଞ୍ଚିହେଉନାହିଁ। ଠିକଣା ଯାଞ୍ଚ କରନ୍ତୁ କିମ୍ବା ଅନ୍ୟ ନେଟୱର୍କ ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="connection_restart_needed">ନୂଆ ପ୍ରକ୍ସି ବ୍ୟବହାର ପାଇଁ Blazify ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="connection_restart">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="connection_use_proxy">ପ୍ରକ୍ସି ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="connection_proxy_address">ଠିକଣା</string>
+    <string name="connection_proxy_address_hint">host:port, ଯେପରି 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">host:port ଭାବେ ଲେଖନ୍ତୁ, ଯେପରି 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">ପ୍ରକ୍ସି ୟୁଜରନେମ ଓ ପାସୱାର୍ଡ ମାଗୁଛି</string>
+    <string name="connection_save">ସେଭ କରନ୍ତୁ</string>
+    <string name="connection_saved">ସେଭ ହେଲା</string>
+    <string name="secure_dns">ସୁରକ୍ଷିତ DNS</string>
+    <string name="secure_dns_desc">ଏନକ୍ରିପ୍ଟେଡ ଲିଙ୍କ ଦେଇ ଠିକଣା ଖୋଜେ, ଯାହାଫଳରେ ଖୋଜା ଅଟକାଉଥିବା ନେଟୱର୍କ ଆପଣଙ୍କ ସଙ୍ଗୀତ ବନ୍ଦ କରିପାରିବ ନାହିଁ</string>
+    <string name="secure_dns_off">ବନ୍ଦ</string>
 </resources>

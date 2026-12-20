@@ -1580,4 +1580,28 @@
     <plurals name="artist_downloading_songs">
         <item quantity="other">正在下载 %1$d 首歌曲</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">连接</string>
+    <string name="connection_tagline">选择 Blazify 访问互联网的方式。网络屏蔽音乐时很有用。</string>
+    <string name="hint_connection">代理、安全 DNS、连接测试</string>
+    <string name="connection_direct">直接连接</string>
+    <string name="connection_through_proxy">通过你的代理</string>
+    <string name="connection_normal_dns">普通 DNS</string>
+    <string name="connection_secure_dns_with">安全 DNS:%1$s</string>
+    <string name="connection_test">测试连接</string>
+    <string name="connection_testing">正在测试…</string>
+    <string name="connection_test_ok">YouTube 在 %1$d 毫秒内响应</string>
+    <string name="connection_test_failed">无法访问 YouTube。请检查地址或换一个网络。</string>
+    <string name="connection_restart_needed">重启 Blazify 以使用新代理</string>
+    <string name="connection_restart">重启</string>
+    <string name="connection_use_proxy">使用代理</string>
+    <string name="connection_proxy_address">地址</string>
+    <string name="connection_proxy_address_hint">host:port,例如 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">请按 host:port 格式填写,例如 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">代理需要用户名和密码</string>
+    <string name="connection_save">保存</string>
+    <string name="connection_saved">已保存</string>
+    <string name="secure_dns">安全 DNS</string>
+    <string name="secure_dns_desc">通过加密链路查询地址,屏蔽域名查询的网络也无法中断你的音乐</string>
+    <string name="secure_dns_off">关闭</string>
 </resources>

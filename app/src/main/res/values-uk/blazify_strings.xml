@@ -1622,4 +1622,28 @@
         <item quantity="many">Завантажується %1$d пісень</item>
         <item quantity="other">Завантажується %1$d пісні</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Підключення</string>
+    <string name="connection_tagline">Виберіть, як Blazify виходить в інтернет. Допомагає, коли мережа блокує музику.</string>
+    <string name="hint_connection">Проксі, захищений DNS, перевірка з\'єднання</string>
+    <string name="connection_direct">Пряме підключення</string>
+    <string name="connection_through_proxy">Через ваш проксі</string>
+    <string name="connection_normal_dns">Звичайний DNS</string>
+    <string name="connection_secure_dns_with">Захищений DNS: %1$s</string>
+    <string name="connection_test">Перевірити з\'єднання</string>
+    <string name="connection_testing">Перевірка…</string>
+    <string name="connection_test_ok">YouTube відповів за %1$d мс</string>
+    <string name="connection_test_failed">Не вдається зв\'язатися з YouTube. Перевірте адресу або спробуйте іншу мережу.</string>
+    <string name="connection_restart_needed">Перезапустіть Blazify, щоб увімкнути новий проксі</string>
+    <string name="connection_restart">Перезапустити</string>
+    <string name="connection_use_proxy">Використовувати проксі</string>
+    <string name="connection_proxy_address">Адреса</string>
+    <string name="connection_proxy_address_hint">хост:порт, наприклад 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Вкажіть як хост:порт, наприклад 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Проксі потребує логін і пароль</string>
+    <string name="connection_save">Зберегти</string>
+    <string name="connection_saved">Збережено</string>
+    <string name="secure_dns">Захищений DNS</string>
+    <string name="secure_dns_desc">Шукає адреси зашифрованим каналом, тож мережа, що блокує запити, не зупинить вашу музику</string>
+    <string name="secure_dns_off">Вимк.</string>
 </resources>

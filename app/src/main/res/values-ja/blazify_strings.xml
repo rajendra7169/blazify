@@ -1580,4 +1580,28 @@
     <plurals name="artist_downloading_songs">
         <item quantity="other">%1$d 曲をダウンロード中</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">接続</string>
+    <string name="connection_tagline">Blazify のインターネット接続方法を選びます。ネットワークが音楽をブロックするときに役立ちます。</string>
+    <string name="hint_connection">プロキシ、セキュア DNS、接続テスト</string>
+    <string name="connection_direct">直接接続</string>
+    <string name="connection_through_proxy">プロキシ経由</string>
+    <string name="connection_normal_dns">通常の DNS</string>
+    <string name="connection_secure_dns_with">セキュア DNS: %1$s</string>
+    <string name="connection_test">接続をテスト</string>
+    <string name="connection_testing">テスト中…</string>
+    <string name="connection_test_ok">YouTube が %1$d ms で応答しました</string>
+    <string name="connection_test_failed">YouTube に接続できません。アドレスを確認するか、別のネットワークをお試しください。</string>
+    <string name="connection_restart_needed">新しいプロキシを使うには Blazify を再起動してください</string>
+    <string name="connection_restart">再起動</string>
+    <string name="connection_use_proxy">プロキシを使う</string>
+    <string name="connection_proxy_address">アドレス</string>
+    <string name="connection_proxy_address_hint">host:port(例: 192.168.1.5:8080)</string>
+    <string name="connection_proxy_address_error">host:port の形式で入力してください(例: 192.168.1.5:8080)</string>
+    <string name="connection_proxy_sign_in">プロキシにユーザー名とパスワードが必要</string>
+    <string name="connection_save">保存</string>
+    <string name="connection_saved">保存済み</string>
+    <string name="secure_dns">セキュア DNS</string>
+    <string name="secure_dns_desc">暗号化された接続でアドレスを調べるので、名前解決をブロックするネットワークでも音楽が止まりません</string>
+    <string name="secure_dns_off">オフ</string>
 </resources>

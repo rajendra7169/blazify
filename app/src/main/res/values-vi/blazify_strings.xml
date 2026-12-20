@@ -1580,4 +1580,28 @@
     <plurals name="artist_downloading_songs">
         <item quantity="other">Đang tải %1$d bài hát</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Kết nối</string>
+    <string name="connection_tagline">Chọn cách Blazify vào internet. Hữu ích khi mạng chặn nhạc.</string>
+    <string name="hint_connection">Proxy, DNS an toàn, kiểm tra kết nối</string>
+    <string name="connection_direct">Kết nối trực tiếp</string>
+    <string name="connection_through_proxy">Qua proxy của bạn</string>
+    <string name="connection_normal_dns">DNS thường</string>
+    <string name="connection_secure_dns_with">DNS an toàn: %1$s</string>
+    <string name="connection_test">Kiểm tra kết nối</string>
+    <string name="connection_testing">Đang kiểm tra…</string>
+    <string name="connection_test_ok">YouTube trả lời sau %1$d ms</string>
+    <string name="connection_test_failed">Không kết nối được YouTube. Hãy kiểm tra địa chỉ hoặc thử mạng khác.</string>
+    <string name="connection_restart_needed">Khởi động lại Blazify để dùng proxy mới</string>
+    <string name="connection_restart">Khởi động lại</string>
+    <string name="connection_use_proxy">Dùng proxy</string>
+    <string name="connection_proxy_address">Địa chỉ</string>
+    <string name="connection_proxy_address_hint">host:port, ví dụ 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Viết dạng host:port, ví dụ 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy cần tên người dùng và mật khẩu</string>
+    <string name="connection_save">Lưu</string>
+    <string name="connection_saved">Đã lưu</string>
+    <string name="secure_dns">DNS an toàn</string>
+    <string name="secure_dns_desc">Tra địa chỉ qua kết nối được mã hóa, nên mạng chặn tra cứu không thể dừng nhạc của bạn</string>
+    <string name="secure_dns_off">Tắt</string>
 </resources>

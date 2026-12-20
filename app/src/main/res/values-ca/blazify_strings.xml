@@ -1575,4 +1575,28 @@
     <string name="whats_new_report_language_desc">Què ha fallat i què s\'envia ara està en 59 llengües.</string>
     <string name="whats_new_long_words_title">La biblioteca encaixa <annotation type="accent">paraules llargues</annotation></string>
     <string name="whats_new_long_words_desc">En rus i altres llengües llargues, el botó Importa s\'escurça per cabre i els títols ja no es tallen al mig d\'una paraula.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Connexió</string>
+    <string name="connection_tagline">Tria com arriba Blazify a internet. Ajuda quan una xarxa bloqueja la música.</string>
+    <string name="hint_connection">Proxy, DNS segur, prova de connexió</string>
+    <string name="connection_direct">Connexió directa</string>
+    <string name="connection_through_proxy">A través del teu proxy</string>
+    <string name="connection_normal_dns">DNS normal</string>
+    <string name="connection_secure_dns_with">DNS segur: %1$s</string>
+    <string name="connection_test">Prova la connexió</string>
+    <string name="connection_testing">S\'està provant…</string>
+    <string name="connection_test_ok">YouTube ha respost en %1$d ms</string>
+    <string name="connection_test_failed">No es pot arribar a YouTube. Revisa l\'adreça o prova una altra xarxa.</string>
+    <string name="connection_restart_needed">Reinicia Blazify per fer servir el nou proxy</string>
+    <string name="connection_restart">Reinicia</string>
+    <string name="connection_use_proxy">Fes servir un proxy</string>
+    <string name="connection_proxy_address">Adreça</string>
+    <string name="connection_proxy_address_hint">amfitrió:port, per exemple 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Escriu-la com amfitrió:port, per exemple 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">El proxy necessita usuari i contrasenya</string>
+    <string name="connection_save">Desa</string>
+    <string name="connection_saved">Desat</string>
+    <string name="secure_dns">DNS segur</string>
+    <string name="secure_dns_desc">Cerca adreces per un enllaç xifrat, perquè una xarxa que bloqueja cerques no aturi la teva música</string>
+    <string name="secure_dns_off">Desactivat</string>
 </resources>

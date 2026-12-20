@@ -1580,4 +1580,28 @@
     <plurals name="artist_downloading_songs">
         <item quantity="other">%1$d곡 다운로드 중</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">연결</string>
+    <string name="connection_tagline">Blazify가 인터넷에 연결하는 방법을 고르세요. 네트워크가 음악을 차단할 때 도움이 됩니다.</string>
+    <string name="hint_connection">프록시, 보안 DNS, 연결 테스트</string>
+    <string name="connection_direct">직접 연결</string>
+    <string name="connection_through_proxy">내 프록시를 통해</string>
+    <string name="connection_normal_dns">일반 DNS</string>
+    <string name="connection_secure_dns_with">보안 DNS: %1$s</string>
+    <string name="connection_test">연결 테스트</string>
+    <string name="connection_testing">테스트 중…</string>
+    <string name="connection_test_ok">YouTube가 %1$dms 만에 응답했어요</string>
+    <string name="connection_test_failed">YouTube에 연결할 수 없어요. 주소를 확인하거나 다른 네트워크를 사용해 보세요.</string>
+    <string name="connection_restart_needed">새 프록시를 사용하려면 Blazify를 다시 시작하세요</string>
+    <string name="connection_restart">다시 시작</string>
+    <string name="connection_use_proxy">프록시 사용</string>
+    <string name="connection_proxy_address">주소</string>
+    <string name="connection_proxy_address_hint">host:port, 예: 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">host:port 형식으로 입력하세요. 예: 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">프록시에 사용자 이름과 비밀번호가 필요해요</string>
+    <string name="connection_save">저장</string>
+    <string name="connection_saved">저장됨</string>
+    <string name="secure_dns">보안 DNS</string>
+    <string name="secure_dns_desc">암호화된 연결로 주소를 찾아서, 조회를 차단하는 네트워크도 음악을 멈출 수 없어요</string>
+    <string name="secure_dns_off">끄기</string>
 </resources>

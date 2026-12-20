@@ -1594,4 +1594,28 @@
         <item quantity="one">%1$d nummer downloaden</item>
         <item quantity="other">%1$d nummers downloaden</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Verbinding</string>
+    <string name="connection_tagline">Kies hoe Blazify het internet bereikt. Helpt als een netwerk muziek blokkeert.</string>
+    <string name="hint_connection">Proxy, beveiligde DNS, verbindingstest</string>
+    <string name="connection_direct">Directe verbinding</string>
+    <string name="connection_through_proxy">Via je proxy</string>
+    <string name="connection_normal_dns">Normale DNS</string>
+    <string name="connection_secure_dns_with">Beveiligde DNS: %1$s</string>
+    <string name="connection_test">Verbinding testen</string>
+    <string name="connection_testing">Testen…</string>
+    <string name="connection_test_ok">YouTube antwoordde in %1$d ms</string>
+    <string name="connection_test_failed">YouTube is niet bereikbaar. Controleer het adres of probeer een ander netwerk.</string>
+    <string name="connection_restart_needed">Start Blazify opnieuw om de nieuwe proxy te gebruiken</string>
+    <string name="connection_restart">Opnieuw starten</string>
+    <string name="connection_use_proxy">Een proxy gebruiken</string>
+    <string name="connection_proxy_address">Adres</string>
+    <string name="connection_proxy_address_hint">host:poort, bijvoorbeeld 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Schrijf het als host:poort, bijvoorbeeld 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">De proxy vraagt een gebruikersnaam en wachtwoord</string>
+    <string name="connection_save">Opslaan</string>
+    <string name="connection_saved">Opgeslagen</string>
+    <string name="secure_dns">Beveiligde DNS</string>
+    <string name="secure_dns_desc">Zoekt adressen op via een versleutelde verbinding, zodat een netwerk dat opzoekingen blokkeert je muziek niet stopt</string>
+    <string name="secure_dns_off">Uit</string>
 </resources>

@@ -1622,4 +1622,28 @@
         <item quantity="many">Скачиваются %1$d песен</item>
         <item quantity="other">Скачиваются %1$d песни</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Подключение</string>
+    <string name="connection_tagline">Выберите, как Blazify выходит в интернет. Помогает, когда сеть блокирует музыку.</string>
+    <string name="hint_connection">Прокси, защищённый DNS, проверка связи</string>
+    <string name="connection_direct">Прямое подключение</string>
+    <string name="connection_through_proxy">Через ваш прокси</string>
+    <string name="connection_normal_dns">Обычный DNS</string>
+    <string name="connection_secure_dns_with">Защищённый DNS: %1$s</string>
+    <string name="connection_test">Проверить связь</string>
+    <string name="connection_testing">Проверка…</string>
+    <string name="connection_test_ok">YouTube ответил за %1$d мс</string>
+    <string name="connection_test_failed">Не удаётся связаться с YouTube. Проверьте адрес или попробуйте другую сеть.</string>
+    <string name="connection_restart_needed">Перезапустите Blazify, чтобы включить новый прокси</string>
+    <string name="connection_restart">Перезапустить</string>
+    <string name="connection_use_proxy">Использовать прокси</string>
+    <string name="connection_proxy_address">Адрес</string>
+    <string name="connection_proxy_address_hint">хост:порт, например 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Укажите в виде хост:порт, например 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Прокси требует логин и пароль</string>
+    <string name="connection_save">Сохранить</string>
+    <string name="connection_saved">Сохранено</string>
+    <string name="secure_dns">Защищённый DNS</string>
+    <string name="secure_dns_desc">Ищет адреса по зашифрованному каналу, поэтому сеть, блокирующая запросы, не остановит вашу музыку</string>
+    <string name="secure_dns_off">Выкл.</string>
 </resources>

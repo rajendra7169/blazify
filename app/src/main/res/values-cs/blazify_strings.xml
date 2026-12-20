@@ -1622,4 +1622,28 @@
         <item quantity="many">Stahuje se %1$d skladby</item>
         <item quantity="other">Stahuje se %1$d skladeb</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Připojení</string>
+    <string name="connection_tagline">Vyberte, jak se Blazify dostane na internet. Pomůže, když síť blokuje hudbu.</string>
+    <string name="hint_connection">Proxy, zabezpečené DNS, test připojení</string>
+    <string name="connection_direct">Přímé připojení</string>
+    <string name="connection_through_proxy">Přes vaši proxy</string>
+    <string name="connection_normal_dns">Běžné DNS</string>
+    <string name="connection_secure_dns_with">Zabezpečené DNS: %1$s</string>
+    <string name="connection_test">Otestovat připojení</string>
+    <string name="connection_testing">Testování…</string>
+    <string name="connection_test_ok">YouTube odpověděl za %1$d ms</string>
+    <string name="connection_test_failed">YouTube není dostupný. Zkontrolujte adresu nebo zkuste jinou síť.</string>
+    <string name="connection_restart_needed">Restartujte Blazify, aby se použila nová proxy</string>
+    <string name="connection_restart">Restartovat</string>
+    <string name="connection_use_proxy">Použít proxy</string>
+    <string name="connection_proxy_address">Adresa</string>
+    <string name="connection_proxy_address_hint">host:port, například 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Zapište ji jako host:port, například 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy vyžaduje uživatelské jméno a heslo</string>
+    <string name="connection_save">Uložit</string>
+    <string name="connection_saved">Uloženo</string>
+    <string name="secure_dns">Zabezpečené DNS</string>
+    <string name="secure_dns_desc">Vyhledává adresy přes šifrované spojení, takže síť blokující dotazy nezastaví vaši hudbu</string>
+    <string name="secure_dns_off">Vypnuto</string>
 </resources>

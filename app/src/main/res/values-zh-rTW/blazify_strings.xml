@@ -1580,4 +1580,28 @@
     <plurals name="artist_downloading_songs">
         <item quantity="other">正在下載 %1$d 首歌曲</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">連線</string>
+    <string name="connection_tagline">選擇 Blazify 連上網際網路的方式。網路封鎖音樂時很有用。</string>
+    <string name="hint_connection">Proxy、安全 DNS、連線測試</string>
+    <string name="connection_direct">直接連線</string>
+    <string name="connection_through_proxy">透過你的 Proxy</string>
+    <string name="connection_normal_dns">一般 DNS</string>
+    <string name="connection_secure_dns_with">安全 DNS:%1$s</string>
+    <string name="connection_test">測試連線</string>
+    <string name="connection_testing">正在測試…</string>
+    <string name="connection_test_ok">YouTube 在 %1$d 毫秒內回應</string>
+    <string name="connection_test_failed">無法連上 YouTube。請檢查位址或改用其他網路。</string>
+    <string name="connection_restart_needed">重新啟動 Blazify 以使用新的 Proxy</string>
+    <string name="connection_restart">重新啟動</string>
+    <string name="connection_use_proxy">使用 Proxy</string>
+    <string name="connection_proxy_address">位址</string>
+    <string name="connection_proxy_address_hint">host:port,例如 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">請以 host:port 格式填寫,例如 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy 需要使用者名稱和密碼</string>
+    <string name="connection_save">儲存</string>
+    <string name="connection_saved">已儲存</string>
+    <string name="secure_dns">安全 DNS</string>
+    <string name="secure_dns_desc">透過加密連線查詢位址,封鎖查詢的網路也無法中斷你的音樂</string>
+    <string name="secure_dns_off">關閉</string>
 </resources>

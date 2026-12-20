@@ -309,4 +309,28 @@
     <string name="developer_app_blazix">Videi brez oglasov, brez povezave in v oknu</string>
     <string name="developer_app_blazbuds">Upravljaj brezžične slušalke</string>
     <string name="developer_app_fitevo">Fitnes, prehrana in vadba z UI</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Povezava</string>
+    <string name="connection_tagline">Izberite, kako Blazify doseže internet. Pomaga, ko omrežje blokira glasbo.</string>
+    <string name="hint_connection">Posredniški strežnik, varni DNS, preizkus povezave</string>
+    <string name="connection_direct">Neposredna povezava</string>
+    <string name="connection_through_proxy">Prek vašega posredniškega strežnika</string>
+    <string name="connection_normal_dns">Običajni DNS</string>
+    <string name="connection_secure_dns_with">Varni DNS: %1$s</string>
+    <string name="connection_test">Preizkusi povezavo</string>
+    <string name="connection_testing">Preizkušanje…</string>
+    <string name="connection_test_ok">YouTube je odgovoril v %1$d ms</string>
+    <string name="connection_test_failed">YouTube ni dosegljiv. Preverite naslov ali poskusite drugo omrežje.</string>
+    <string name="connection_restart_needed">Znova zaženite Blazify za uporabo novega posredniškega strežnika</string>
+    <string name="connection_restart">Znova zaženi</string>
+    <string name="connection_use_proxy">Uporabi posredniški strežnik</string>
+    <string name="connection_proxy_address">Naslov</string>
+    <string name="connection_proxy_address_hint">gostitelj:vrata, na primer 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Vpišite kot gostitelj:vrata, na primer 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Strežnik zahteva uporabniško ime in geslo</string>
+    <string name="connection_save">Shrani</string>
+    <string name="connection_saved">Shranjeno</string>
+    <string name="secure_dns">Varni DNS</string>
+    <string name="secure_dns_desc">Išče naslove prek šifrirane povezave, zato omrežje, ki blokira poizvedbe, ne ustavi vaše glasbe</string>
+    <string name="secure_dns_off">Izklopljeno</string>
 </resources>

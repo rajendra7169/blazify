@@ -1608,4 +1608,28 @@
         <item quantity="few">Se descarcă %1$d melodii</item>
         <item quantity="other">Se descarcă %1$d de melodii</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Conexiune</string>
+    <string name="connection_tagline">Alege cum ajunge Blazify la internet. Ajută când o rețea blochează muzica.</string>
+    <string name="hint_connection">Proxy, DNS securizat, test de conexiune</string>
+    <string name="connection_direct">Conexiune directă</string>
+    <string name="connection_through_proxy">Prin proxy-ul tău</string>
+    <string name="connection_normal_dns">DNS obișnuit</string>
+    <string name="connection_secure_dns_with">DNS securizat: %1$s</string>
+    <string name="connection_test">Testează conexiunea</string>
+    <string name="connection_testing">Se testează…</string>
+    <string name="connection_test_ok">YouTube a răspuns în %1$d ms</string>
+    <string name="connection_test_failed">YouTube nu poate fi accesat. Verifică adresa sau încearcă altă rețea.</string>
+    <string name="connection_restart_needed">Repornește Blazify ca să folosești noul proxy</string>
+    <string name="connection_restart">Repornește</string>
+    <string name="connection_use_proxy">Folosește un proxy</string>
+    <string name="connection_proxy_address">Adresă</string>
+    <string name="connection_proxy_address_hint">gazdă:port, de exemplu 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Scrie-o ca gazdă:port, de exemplu 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy-ul cere nume de utilizator și parolă</string>
+    <string name="connection_save">Salvează</string>
+    <string name="connection_saved">Salvat</string>
+    <string name="secure_dns">DNS securizat</string>
+    <string name="secure_dns_desc">Caută adresele printr-o legătură criptată, ca o rețea care blochează căutările să nu-ți oprească muzica</string>
+    <string name="secure_dns_off">Oprit</string>
 </resources>

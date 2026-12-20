@@ -355,4 +355,28 @@
     <string name="developer_app_blazix">Videoar utan reklame, fråkopla og i eige vindauge</string>
     <string name="developer_app_blazbuds">Styr dei trådlause øyreproppane dine</string>
     <string name="developer_app_fitevo">Trening, mat og økter med KI</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Tilkopling</string>
+    <string name="connection_tagline">Vel korleis Blazify når internett. Hjelper når eit nettverk blokkerer musikk.</string>
+    <string name="hint_connection">Mellomtenar, sikker DNS, tilkoplingstest</string>
+    <string name="connection_direct">Direkte tilkopling</string>
+    <string name="connection_through_proxy">Gjennom mellomtenaren din</string>
+    <string name="connection_normal_dns">Vanleg DNS</string>
+    <string name="connection_secure_dns_with">Sikker DNS: %1$s</string>
+    <string name="connection_test">Test tilkoplinga</string>
+    <string name="connection_testing">Testar…</string>
+    <string name="connection_test_ok">YouTube svarte på %1$d ms</string>
+    <string name="connection_test_failed">Når ikkje YouTube. Sjekk adressa eller prøv eit anna nettverk.</string>
+    <string name="connection_restart_needed">Start Blazify på nytt for å bruke den nye mellomtenaren</string>
+    <string name="connection_restart">Start på nytt</string>
+    <string name="connection_use_proxy">Bruk ein mellomtenar</string>
+    <string name="connection_proxy_address">Adresse</string>
+    <string name="connection_proxy_address_hint">vert:port, til dømes 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Skriv ho som vert:port, til dømes 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Mellomtenaren krev brukarnamn og passord</string>
+    <string name="connection_save">Lagre</string>
+    <string name="connection_saved">Lagra</string>
+    <string name="secure_dns">Sikker DNS</string>
+    <string name="secure_dns_desc">Slår opp adresser over ei kryptert kopling, så eit nettverk som blokkerer oppslag ikkje stoppar musikken din</string>
+    <string name="secure_dns_off">Av</string>
 </resources>

@@ -1601,4 +1601,28 @@
         <item quantity="many">A transferir %1$d músicas</item>
         <item quantity="other">A transferir %1$d músicas</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Ligação</string>
+    <string name="connection_tagline">Escolhe como o Blazify chega à internet. Ajuda quando uma rede bloqueia a música.</string>
+    <string name="hint_connection">Proxy, DNS seguro, teste de ligação</string>
+    <string name="connection_direct">Ligação direta</string>
+    <string name="connection_through_proxy">Através do teu proxy</string>
+    <string name="connection_normal_dns">DNS normal</string>
+    <string name="connection_secure_dns_with">DNS seguro: %1$s</string>
+    <string name="connection_test">Testar ligação</string>
+    <string name="connection_testing">A testar…</string>
+    <string name="connection_test_ok">O YouTube respondeu em %1$d ms</string>
+    <string name="connection_test_failed">Não é possível chegar ao YouTube. Verifica o endereço ou tenta outra rede.</string>
+    <string name="connection_restart_needed">Reinicia o Blazify para usar o novo proxy</string>
+    <string name="connection_restart">Reiniciar</string>
+    <string name="connection_use_proxy">Usar um proxy</string>
+    <string name="connection_proxy_address">Endereço</string>
+    <string name="connection_proxy_address_hint">host:porta, por exemplo 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Escreve como host:porta, por exemplo 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">O proxy precisa de utilizador e palavra-passe</string>
+    <string name="connection_save">Guardar</string>
+    <string name="connection_saved">Guardado</string>
+    <string name="secure_dns">DNS seguro</string>
+    <string name="secure_dns_desc">Procura endereços por uma ligação cifrada, para que uma rede que bloqueia pesquisas não pare a tua música</string>
+    <string name="secure_dns_off">Desligado</string>
 </resources>

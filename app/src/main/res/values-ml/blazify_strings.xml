@@ -1563,4 +1563,28 @@
     <string name="whats_new_report_language_desc">എന്താണ് തെറ്റിയത്, എന്താണ് അയയ്ക്കുന്നത് എന്നിവ ഇപ്പോൾ 59 ഭാഷകളിൽ ലഭ്യമാണ്.</string>
     <string name="whats_new_long_words_title">ലൈബ്രറിയിൽ <annotation type="accent">നീണ്ട വാക്കുകളും</annotation> ഒതുങ്ങും</string>
     <string name="whats_new_long_words_desc">റഷ്യൻ പോലുള്ള നീണ്ട വാക്കുകളുള്ള ഭാഷകളിൽ, ഇമ്പോർട്ട് ബട്ടൺ ഒതുങ്ങാൻ ചെറുതാകും, തലക്കെട്ടുകൾ ഇനി വാക്കിന്റെ നടുവിൽ മുറിയില്ല.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">കണക്ഷൻ</string>
+    <string name="connection_tagline">Blazify ഇന്റർനെറ്റിൽ എങ്ങനെ എത്തണമെന്ന് തിരഞ്ഞെടുക്കുക. ഒരു നെറ്റ്‌വർക്ക് സംഗീതം തടയുമ്പോൾ സഹായിക്കും.</string>
+    <string name="hint_connection">പ്രോക്സി, സുരക്ഷിത DNS, കണക്ഷൻ പരിശോധന</string>
+    <string name="connection_direct">നേരിട്ടുള്ള കണക്ഷൻ</string>
+    <string name="connection_through_proxy">നിങ്ങളുടെ പ്രോക്സി വഴി</string>
+    <string name="connection_normal_dns">സാധാരണ DNS</string>
+    <string name="connection_secure_dns_with">സുരക്ഷിത DNS: %1$s</string>
+    <string name="connection_test">കണക്ഷൻ പരിശോധിക്കുക</string>
+    <string name="connection_testing">പരിശോധിക്കുന്നു…</string>
+    <string name="connection_test_ok">YouTube %1$d ms-ൽ മറുപടി നൽകി</string>
+    <string name="connection_test_failed">YouTube-ൽ എത്താനാകുന്നില്ല. വിലാസം പരിശോധിക്കുക അല്ലെങ്കിൽ മറ്റൊരു നെറ്റ്‌വർക്ക് ശ്രമിക്കുക.</string>
+    <string name="connection_restart_needed">പുതിയ പ്രോക്സി ഉപയോഗിക്കാൻ Blazify വീണ്ടും തുടങ്ങുക</string>
+    <string name="connection_restart">വീണ്ടും തുടങ്ങുക</string>
+    <string name="connection_use_proxy">പ്രോക്സി ഉപയോഗിക്കുക</string>
+    <string name="connection_proxy_address">വിലാസം</string>
+    <string name="connection_proxy_address_hint">host:port, ഉദാ. 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">host:port ആയി എഴുതുക, ഉദാ. 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">പ്രോക്സിക്ക് ഉപയോക്തൃനാമവും പാസ്‌വേഡും വേണം</string>
+    <string name="connection_save">സേവ് ചെയ്യുക</string>
+    <string name="connection_saved">സേവ് ചെയ്തു</string>
+    <string name="secure_dns">സുരക്ഷിത DNS</string>
+    <string name="secure_dns_desc">എൻക്രിപ്റ്റ് ചെയ്ത ലിങ്കിലൂടെ വിലാസങ്ങൾ തിരയുന്നു, അതിനാൽ തിരച്ചിൽ തടയുന്ന നെറ്റ്‌വർക്കിന് നിങ്ങളുടെ സംഗീതം നിർത്താനാകില്ല</string>
+    <string name="secure_dns_off">ഓഫ്</string>
 </resources>

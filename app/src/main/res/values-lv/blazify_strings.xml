@@ -44,4 +44,28 @@
     <string name="developer_app_blazix">Video bez reklāmām, bezsaistē un logā</string>
     <string name="developer_app_blazbuds">Bezvadu austiņu vadība</string>
     <string name="developer_app_fitevo">Fitness, uzturs un treniņi ar MI</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Savienojums</string>
+    <string name="connection_tagline">Izvēlieties, kā Blazify sasniedz internetu. Palīdz, ja tīkls bloķē mūziku.</string>
+    <string name="hint_connection">Starpniekserveris, drošs DNS, savienojuma pārbaude</string>
+    <string name="connection_direct">Tiešs savienojums</string>
+    <string name="connection_through_proxy">Caur jūsu starpniekserveri</string>
+    <string name="connection_normal_dns">Parasts DNS</string>
+    <string name="connection_secure_dns_with">Drošs DNS: %1$s</string>
+    <string name="connection_test">Pārbaudīt savienojumu</string>
+    <string name="connection_testing">Pārbauda…</string>
+    <string name="connection_test_ok">YouTube atbildēja %1$d ms laikā</string>
+    <string name="connection_test_failed">Nevar sasniegt YouTube. Pārbaudiet adresi vai izmēģiniet citu tīklu.</string>
+    <string name="connection_restart_needed">Restartējiet Blazify, lai lietotu jauno starpniekserveri</string>
+    <string name="connection_restart">Restartēt</string>
+    <string name="connection_use_proxy">Lietot starpniekserveri</string>
+    <string name="connection_proxy_address">Adrese</string>
+    <string name="connection_proxy_address_hint">host:port, piemēram, 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Rakstiet kā host:port, piemēram, 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Starpniekserverim vajag lietotājvārdu un paroli</string>
+    <string name="connection_save">Saglabāt</string>
+    <string name="connection_saved">Saglabāts</string>
+    <string name="secure_dns">Drošs DNS</string>
+    <string name="secure_dns_desc">Meklē adreses pa šifrētu saiti, lai tīkls, kas bloķē vaicājumus, neapturētu jūsu mūziku</string>
+    <string name="secure_dns_off">Izslēgts</string>
 </resources>

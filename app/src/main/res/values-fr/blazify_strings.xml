@@ -1794,4 +1794,28 @@
         <item quantity="many">Téléchargement de %1$d titres</item>
         <item quantity="other">Téléchargement de %1$d titres</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Connexion</string>
+    <string name="connection_tagline">Choisissez comment Blazify accède à internet. Utile quand un réseau bloque la musique.</string>
+    <string name="hint_connection">Proxy, DNS sécurisé, test de connexion</string>
+    <string name="connection_direct">Connexion directe</string>
+    <string name="connection_through_proxy">Via votre proxy</string>
+    <string name="connection_normal_dns">DNS normal</string>
+    <string name="connection_secure_dns_with">DNS sécurisé : %1$s</string>
+    <string name="connection_test">Tester la connexion</string>
+    <string name="connection_testing">Test en cours…</string>
+    <string name="connection_test_ok">YouTube a répondu en %1$d ms</string>
+    <string name="connection_test_failed">Impossible de joindre YouTube. Vérifiez l\'adresse ou essayez un autre réseau.</string>
+    <string name="connection_restart_needed">Redémarrez Blazify pour utiliser le nouveau proxy</string>
+    <string name="connection_restart">Redémarrer</string>
+    <string name="connection_use_proxy">Utiliser un proxy</string>
+    <string name="connection_proxy_address">Adresse</string>
+    <string name="connection_proxy_address_hint">hôte:port, par exemple 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Écrivez-la sous la forme hôte:port, par exemple 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Le proxy demande un nom d\'utilisateur et un mot de passe</string>
+    <string name="connection_save">Enregistrer</string>
+    <string name="connection_saved">Enregistré</string>
+    <string name="secure_dns">DNS sécurisé</string>
+    <string name="secure_dns_desc">Cherche les adresses par un lien chiffré, pour qu\'un réseau qui bloque les recherches ne coupe pas votre musique</string>
+    <string name="secure_dns_off">Désactivé</string>
 </resources>

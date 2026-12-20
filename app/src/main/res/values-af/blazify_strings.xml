@@ -54,4 +54,28 @@
     <string name="developer_app_blazix">Video\'s sonder advertensies, aflyn en in \'n venster</string>
     <string name="developer_app_blazbuds">Beheer jou draadlose oorfone</string>
     <string name="developer_app_fitevo">Fiksheid, kos en oefeninge met KI</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Verbinding</string>
+    <string name="connection_tagline">Kies hoe Blazify die internet bereik. Help wanneer \'n netwerk musiek blokkeer.</string>
+    <string name="hint_connection">Instaanbediener, veilige DNS, verbindingstoets</string>
+    <string name="connection_direct">Direkte verbinding</string>
+    <string name="connection_through_proxy">Deur jou instaanbediener</string>
+    <string name="connection_normal_dns">Gewone DNS</string>
+    <string name="connection_secure_dns_with">Veilige DNS: %1$s</string>
+    <string name="connection_test">Toets verbinding</string>
+    <string name="connection_testing">Toets tans…</string>
+    <string name="connection_test_ok">YouTube het in %1$d ms geantwoord</string>
+    <string name="connection_test_failed">Kan YouTube nie bereik nie. Kyk die adres na of probeer \'n ander netwerk.</string>
+    <string name="connection_restart_needed">Herbegin Blazify om die nuwe instaanbediener te gebruik</string>
+    <string name="connection_restart">Herbegin</string>
+    <string name="connection_use_proxy">Gebruik \'n instaanbediener</string>
+    <string name="connection_proxy_address">Adres</string>
+    <string name="connection_proxy_address_hint">gasheer:poort, byvoorbeeld 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Skryf dit as gasheer:poort, byvoorbeeld 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Die instaanbediener vra \'n gebruikersnaam en wagwoord</string>
+    <string name="connection_save">Stoor</string>
+    <string name="connection_saved">Gestoor</string>
+    <string name="secure_dns">Veilige DNS</string>
+    <string name="secure_dns_desc">Soek adresse oor \'n geënkripteerde skakel, sodat \'n netwerk wat opsoeke blokkeer nie jou musiek stop nie</string>
+    <string name="secure_dns_off">Af</string>
 </resources>

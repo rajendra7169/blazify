@@ -1587,4 +1587,28 @@
     <string name="whats_new_report_language_desc">Čo sa pokazilo a čo sa odosiela je teraz v 59 jazykoch.</string>
     <string name="whats_new_long_words_title">Knižnica zvládne <annotation type="accent">dlhé slová</annotation></string>
     <string name="whats_new_long_words_desc">V ruštine a ďalších jazykoch s dlhými slovami sa tlačidlo Importovať skráti, aby sa zmestilo, a názvy sa už nelámu v strede slova.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Pripojenie</string>
+    <string name="connection_tagline">Vyberte, ako sa Blazify dostane na internet. Pomôže, keď sieť blokuje hudbu.</string>
+    <string name="hint_connection">Proxy, zabezpečené DNS, test pripojenia</string>
+    <string name="connection_direct">Priame pripojenie</string>
+    <string name="connection_through_proxy">Cez vašu proxy</string>
+    <string name="connection_normal_dns">Bežné DNS</string>
+    <string name="connection_secure_dns_with">Zabezpečené DNS: %1$s</string>
+    <string name="connection_test">Otestovať pripojenie</string>
+    <string name="connection_testing">Testuje sa…</string>
+    <string name="connection_test_ok">YouTube odpovedal za %1$d ms</string>
+    <string name="connection_test_failed">YouTube nie je dostupný. Skontrolujte adresu alebo skúste inú sieť.</string>
+    <string name="connection_restart_needed">Reštartujte Blazify, aby sa použila nová proxy</string>
+    <string name="connection_restart">Reštartovať</string>
+    <string name="connection_use_proxy">Použiť proxy</string>
+    <string name="connection_proxy_address">Adresa</string>
+    <string name="connection_proxy_address_hint">host:port, napríklad 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Zapíšte ju ako host:port, napríklad 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy vyžaduje používateľské meno a heslo</string>
+    <string name="connection_save">Uložiť</string>
+    <string name="connection_saved">Uložené</string>
+    <string name="secure_dns">Zabezpečené DNS</string>
+    <string name="secure_dns_desc">Vyhľadáva adresy cez šifrované spojenie, takže sieť blokujúca dopyty nezastaví vašu hudbu</string>
+    <string name="secure_dns_off">Vypnuté</string>
 </resources>

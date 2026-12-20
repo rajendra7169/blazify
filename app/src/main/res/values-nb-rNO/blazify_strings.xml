@@ -1563,4 +1563,28 @@
     <string name="whats_new_report_language_desc">Hva som gikk galt og hva som sendes, finnes nå på 59 språk.</string>
     <string name="whats_new_long_words_title">Biblioteket får plass til <annotation type="accent">lange ord</annotation></string>
     <string name="whats_new_long_words_desc">På russisk og andre språk med lange ord krymper Importer-knappen så den får plass, og titler brytes ikke lenger midt i et ord.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Tilkobling</string>
+    <string name="connection_tagline">Velg hvordan Blazify når internett. Hjelper når et nettverk blokkerer musikk.</string>
+    <string name="hint_connection">Mellomtjener, sikker DNS, tilkoblingstest</string>
+    <string name="connection_direct">Direkte tilkobling</string>
+    <string name="connection_through_proxy">Gjennom mellomtjeneren din</string>
+    <string name="connection_normal_dns">Vanlig DNS</string>
+    <string name="connection_secure_dns_with">Sikker DNS: %1$s</string>
+    <string name="connection_test">Test tilkoblingen</string>
+    <string name="connection_testing">Tester…</string>
+    <string name="connection_test_ok">YouTube svarte på %1$d ms</string>
+    <string name="connection_test_failed">Når ikke YouTube. Sjekk adressen eller prøv et annet nettverk.</string>
+    <string name="connection_restart_needed">Start Blazify på nytt for å bruke den nye mellomtjeneren</string>
+    <string name="connection_restart">Start på nytt</string>
+    <string name="connection_use_proxy">Bruk en mellomtjener</string>
+    <string name="connection_proxy_address">Adresse</string>
+    <string name="connection_proxy_address_hint">vert:port, for eksempel 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Skriv den som vert:port, for eksempel 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Mellomtjeneren krever brukernavn og passord</string>
+    <string name="connection_save">Lagre</string>
+    <string name="connection_saved">Lagret</string>
+    <string name="secure_dns">Sikker DNS</string>
+    <string name="secure_dns_desc">Slår opp adresser over en kryptert kobling, så et nettverk som blokkerer oppslag ikke stopper musikken din</string>
+    <string name="secure_dns_off">Av</string>
 </resources>

@@ -59,4 +59,28 @@
     <string name="developer_app_blazix">វីដេអូគ្មានពាណិជ្ជកម្ម អហ្វឡាញ និងក្នុងផ្ទាំងតូច</string>
     <string name="developer_app_blazbuds">គ្រប់គ្រងកាសឥតខ្សែរបស់អ្នក</string>
     <string name="developer_app_fitevo">ហាត់ប្រាណ អាហារ និងលំហាត់ជាមួយ AI</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">ការតភ្ជាប់</string>
+    <string name="connection_tagline">ជ្រើសរើសរបៀបដែល Blazify ទៅដល់អ៊ីនធឺណិត។ ជួយពេលបណ្ដាញណាមួយរារាំងតន្ត្រី។</string>
+    <string name="hint_connection">ប្រូកស៊ី, DNS សុវត្ថិភាព, សាកល្បងការតភ្ជាប់</string>
+    <string name="connection_direct">ការតភ្ជាប់ផ្ទាល់</string>
+    <string name="connection_through_proxy">តាមរយៈប្រូកស៊ីរបស់អ្នក</string>
+    <string name="connection_normal_dns">DNS ធម្មតា</string>
+    <string name="connection_secure_dns_with">DNS សុវត្ថិភាព: %1$s</string>
+    <string name="connection_test">សាកល្បងការតភ្ជាប់</string>
+    <string name="connection_testing">កំពុងសាកល្បង…</string>
+    <string name="connection_test_ok">YouTube បានឆ្លើយក្នុង %1$d ms</string>
+    <string name="connection_test_failed">មិនអាចទៅដល់ YouTube បានទេ។ ពិនិត្យអាសយដ្ឋាន ឬសាកបណ្ដាញផ្សេង។</string>
+    <string name="connection_restart_needed">ចាប់ផ្ដើម Blazify ឡើងវិញ ដើម្បីប្រើប្រូកស៊ីថ្មី</string>
+    <string name="connection_restart">ចាប់ផ្ដើមឡើងវិញ</string>
+    <string name="connection_use_proxy">ប្រើប្រូកស៊ី</string>
+    <string name="connection_proxy_address">អាសយដ្ឋាន</string>
+    <string name="connection_proxy_address_hint">host:port ឧ. 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">សរសេរជា host:port ឧ. 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">ប្រូកស៊ីត្រូវការឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់</string>
+    <string name="connection_save">រក្សាទុក</string>
+    <string name="connection_saved">បានរក្សាទុក</string>
+    <string name="secure_dns">DNS សុវត្ថិភាព</string>
+    <string name="secure_dns_desc">ស្វែងរកអាសយដ្ឋានតាមតំណដែលបានអ៊ិនគ្រីប ដូច្នេះបណ្ដាញដែលរារាំងការស្វែងរកមិនអាចបញ្ឈប់តន្ត្រីរបស់អ្នកបានទេ</string>
+    <string name="secure_dns_off">បិទ</string>
 </resources>

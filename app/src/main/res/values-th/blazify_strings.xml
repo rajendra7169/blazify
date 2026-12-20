@@ -1580,4 +1580,28 @@
     <plurals name="artist_downloading_songs">
         <item quantity="other">กำลังดาวน์โหลด %1$d เพลง</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">การเชื่อมต่อ</string>
+    <string name="connection_tagline">เลือกวิธีที่ Blazify เข้าถึงอินเทอร์เน็ต ช่วยได้เมื่อเครือข่ายบล็อกเพลง</string>
+    <string name="hint_connection">พร็อกซี, DNS ที่ปลอดภัย, ทดสอบการเชื่อมต่อ</string>
+    <string name="connection_direct">เชื่อมต่อโดยตรง</string>
+    <string name="connection_through_proxy">ผ่านพร็อกซีของคุณ</string>
+    <string name="connection_normal_dns">DNS ปกติ</string>
+    <string name="connection_secure_dns_with">DNS ที่ปลอดภัย: %1$s</string>
+    <string name="connection_test">ทดสอบการเชื่อมต่อ</string>
+    <string name="connection_testing">กำลังทดสอบ…</string>
+    <string name="connection_test_ok">YouTube ตอบกลับใน %1$d ms</string>
+    <string name="connection_test_failed">เข้าถึง YouTube ไม่ได้ ตรวจสอบที่อยู่หรือลองเครือข่ายอื่น</string>
+    <string name="connection_restart_needed">รีสตาร์ท Blazify เพื่อใช้พร็อกซีใหม่</string>
+    <string name="connection_restart">รีสตาร์ท</string>
+    <string name="connection_use_proxy">ใช้พร็อกซี</string>
+    <string name="connection_proxy_address">ที่อยู่</string>
+    <string name="connection_proxy_address_hint">host:port เช่น 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">เขียนในรูป host:port เช่น 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">พร็อกซีต้องใช้ชื่อผู้ใช้และรหัสผ่าน</string>
+    <string name="connection_save">บันทึก</string>
+    <string name="connection_saved">บันทึกแล้ว</string>
+    <string name="secure_dns">DNS ที่ปลอดภัย</string>
+    <string name="secure_dns_desc">ค้นหาที่อยู่ผ่านลิงก์ที่เข้ารหัส เครือข่ายที่บล็อกการค้นหาจึงหยุดเพลงของคุณไม่ได้</string>
+    <string name="secure_dns_off">ปิด</string>
 </resources>

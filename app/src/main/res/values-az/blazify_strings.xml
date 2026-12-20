@@ -1563,4 +1563,28 @@
     <string name="whats_new_report_language_desc">Nəyin səhv getdiyi və nəyin göndərildiyi indi 59 dildədir.</string>
     <string name="whats_new_long_words_title">Kitabxana <annotation type="accent">uzun sözlərə</annotation> sığır</string>
     <string name="whats_new_long_words_desc">Rus və digər uzun sözlü dillərdə İdxal düyməsi sığmaq üçün qısalır, başlıqlar isə artıq sözün ortasında bölünmür.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Bağlantı</string>
+    <string name="connection_tagline">Blazify-ın internetə necə çatacağını seçin. Şəbəkə musiqini bloklayanda kömək edir.</string>
+    <string name="hint_connection">Proksi, təhlükəsiz DNS, bağlantı testi</string>
+    <string name="connection_direct">Birbaşa bağlantı</string>
+    <string name="connection_through_proxy">Proksiniz vasitəsilə</string>
+    <string name="connection_normal_dns">Adi DNS</string>
+    <string name="connection_secure_dns_with">Təhlükəsiz DNS: %1$s</string>
+    <string name="connection_test">Bağlantını yoxla</string>
+    <string name="connection_testing">Yoxlanılır…</string>
+    <string name="connection_test_ok">YouTube %1$d ms-də cavab verdi</string>
+    <string name="connection_test_failed">YouTube-a çatmaq olmur. Ünvanı yoxlayın və ya başqa şəbəkə sınayın.</string>
+    <string name="connection_restart_needed">Yeni proksini işlətmək üçün Blazify-ı yenidən başladın</string>
+    <string name="connection_restart">Yenidən başlat</string>
+    <string name="connection_use_proxy">Proksi işlət</string>
+    <string name="connection_proxy_address">Ünvan</string>
+    <string name="connection_proxy_address_hint">host:port, məsələn 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">host:port kimi yazın, məsələn 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proksi istifadəçi adı və parol istəyir</string>
+    <string name="connection_save">Saxla</string>
+    <string name="connection_saved">Saxlanıldı</string>
+    <string name="secure_dns">Təhlükəsiz DNS</string>
+    <string name="secure_dns_desc">Ünvanları şifrəli kanalla axtarır, belə ki sorğuları bloklayan şəbəkə musiqinizi dayandıra bilməz</string>
+    <string name="secure_dns_off">Söndürülüb</string>
 </resources>

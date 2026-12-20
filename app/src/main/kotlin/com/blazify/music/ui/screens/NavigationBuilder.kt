@@ -595,6 +595,6 @@ fun NavGraphBuilder.navigationBuilder(
     }
 
     composable("settings/connection") {
-        ConnectionSettings(navController, scrollBehavior)
+        ConnectionSettings(navController)
     }
 }

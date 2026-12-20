@@ -60,7 +60,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -173,7 +172,6 @@ private fun restartApp(context: Context) {
 @Composable
 fun ConnectionSettings(
     navController: NavController,
-    scrollBehavior: TopAppBarScrollBehavior,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -413,7 +411,7 @@ fun ConnectionSettings(
                                     onValueChange = { draftPassword = it },
                                     singleLine = true,
                                     label = { Text(stringResource(R.string.proxy_password)) },
-                                    leadingIcon = { Icon(painterResource(R.drawable.key), null) },
+                                    leadingIcon = { Icon(painterResource(R.drawable.key_vertical), null) },
                                     trailingIcon = {
                                         IconButton(onClick = { showPassword = !showPassword }, onLongClick = {}) {
                                             Icon(painterResource(if (showPassword) R.drawable.lock_open else R.drawable.lock), null)
@@ -477,7 +475,6 @@ fun ConnectionSettings(
                 Icon(painterResource(R.drawable.arrow_back), contentDescription = null)
             }
         },
-        scrollBehavior = scrollBehavior,
     )
 }
 

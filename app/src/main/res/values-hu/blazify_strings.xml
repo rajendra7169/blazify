@@ -1594,4 +1594,28 @@
         <item quantity="one">%1$d dal letöltése</item>
         <item quantity="other">%1$d dal letöltése</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Kapcsolat</string>
+    <string name="connection_tagline">Válaszd ki, hogyan éri el a Blazify az internetet. Segít, ha egy hálózat zenét tilt.</string>
+    <string name="hint_connection">Proxy, biztonságos DNS, kapcsolatteszt</string>
+    <string name="connection_direct">Közvetlen kapcsolat</string>
+    <string name="connection_through_proxy">A proxyd útján</string>
+    <string name="connection_normal_dns">Normál DNS</string>
+    <string name="connection_secure_dns_with">Biztonságos DNS: %1$s</string>
+    <string name="connection_test">Kapcsolat tesztelése</string>
+    <string name="connection_testing">Tesztelés…</string>
+    <string name="connection_test_ok">A YouTube %1$d ms alatt válaszolt</string>
+    <string name="connection_test_failed">A YouTube nem érhető el. Ellenőrizd a címet, vagy próbálj másik hálózatot.</string>
+    <string name="connection_restart_needed">Indítsd újra a Blazifyt az új proxy használatához</string>
+    <string name="connection_restart">Újraindítás</string>
+    <string name="connection_use_proxy">Proxy használata</string>
+    <string name="connection_proxy_address">Cím</string>
+    <string name="connection_proxy_address_hint">gazdagép:port, például 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Írd gazdagép:port formában, például 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">A proxy felhasználónevet és jelszót kér</string>
+    <string name="connection_save">Mentés</string>
+    <string name="connection_saved">Mentve</string>
+    <string name="secure_dns">Biztonságos DNS</string>
+    <string name="secure_dns_desc">Titkosított kapcsolaton keresi a címeket, így a lekérdezéseket tiltó hálózat sem állítja le a zenédet</string>
+    <string name="secure_dns_off">Ki</string>
 </resources>

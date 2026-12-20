@@ -566,4 +566,28 @@
     <string name="developer_app_blazix">Iragarkirik gabeko bideoak, lineaz kanpo eta leihoan</string>
     <string name="developer_app_blazbuds">Kontrolatu zure entzungailu hari gabeak</string>
     <string name="developer_app_fitevo">Fitnessa, janaria eta entrenamenduak AArekin</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Konexioa</string>
+    <string name="connection_tagline">Aukeratu nola iristen den Blazify internetera. Sare batek musika blokeatzen duenean laguntzen du.</string>
+    <string name="hint_connection">Proxya, DNS segurua, konexio-proba</string>
+    <string name="connection_direct">Konexio zuzena</string>
+    <string name="connection_through_proxy">Zure proxyaren bidez</string>
+    <string name="connection_normal_dns">DNS arrunta</string>
+    <string name="connection_secure_dns_with">DNS segurua: %1$s</string>
+    <string name="connection_test">Probatu konexioa</string>
+    <string name="connection_testing">Probatzen…</string>
+    <string name="connection_test_ok">YouTubek %1$d ms-tan erantzun du</string>
+    <string name="connection_test_failed">Ezin da YouTubera iritsi. Begiratu helbidea edo probatu beste sare bat.</string>
+    <string name="connection_restart_needed">Berrabiarazi Blazify proxy berria erabiltzeko</string>
+    <string name="connection_restart">Berrabiarazi</string>
+    <string name="connection_use_proxy">Erabili proxy bat</string>
+    <string name="connection_proxy_address">Helbidea</string>
+    <string name="connection_proxy_address_hint">ostalaria:ataka, adibidez 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Idatzi ostalaria:ataka gisa, adibidez 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxyak erabiltzaile-izena eta pasahitza behar ditu</string>
+    <string name="connection_save">Gorde</string>
+    <string name="connection_saved">Gordeta</string>
+    <string name="secure_dns">DNS segurua</string>
+    <string name="secure_dns_desc">Helbideak lotura zifratu baten bidez bilatzen ditu, bilaketak blokeatzen dituen sare batek zure musika gelditu ez dezan</string>
+    <string name="secure_dns_off">Desaktibatuta</string>
 </resources>

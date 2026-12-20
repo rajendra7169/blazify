@@ -1551,4 +1551,28 @@
     <string name="whats_new_report_language_desc">Apa yang tidak kena dan apa yang dihantar kini tersedia dalam 59 bahasa.</string>
     <string name="whats_new_long_words_title">Pustaka kini memuatkan <annotation type="accent">perkataan panjang</annotation></string>
     <string name="whats_new_long_words_desc">Dalam bahasa Rusia dan bahasa lain yang perkataannya panjang, butang Import memendek supaya muat dan tajuk tidak lagi terputus di tengah perkataan.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Sambungan</string>
+    <string name="connection_tagline">Pilih cara Blazify mencapai internet. Membantu apabila rangkaian menyekat muzik.</string>
+    <string name="hint_connection">Proksi, DNS selamat, ujian sambungan</string>
+    <string name="connection_direct">Sambungan terus</string>
+    <string name="connection_through_proxy">Melalui proksi anda</string>
+    <string name="connection_normal_dns">DNS biasa</string>
+    <string name="connection_secure_dns_with">DNS selamat: %1$s</string>
+    <string name="connection_test">Uji sambungan</string>
+    <string name="connection_testing">Sedang menguji…</string>
+    <string name="connection_test_ok">YouTube menjawab dalam %1$d ms</string>
+    <string name="connection_test_failed">Tidak dapat mencapai YouTube. Semak alamat atau cuba rangkaian lain.</string>
+    <string name="connection_restart_needed">Mulakan semula Blazify untuk guna proksi baharu</string>
+    <string name="connection_restart">Mulakan semula</string>
+    <string name="connection_use_proxy">Guna proksi</string>
+    <string name="connection_proxy_address">Alamat</string>
+    <string name="connection_proxy_address_hint">host:port, contohnya 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Tulis sebagai host:port, contohnya 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proksi memerlukan nama pengguna dan kata laluan</string>
+    <string name="connection_save">Simpan</string>
+    <string name="connection_saved">Disimpan</string>
+    <string name="secure_dns">DNS selamat</string>
+    <string name="secure_dns_desc">Mencari alamat melalui pautan disulitkan, jadi rangkaian yang menyekat carian tidak dapat menghentikan muzik anda</string>
+    <string name="secure_dns_off">Mati</string>
 </resources>

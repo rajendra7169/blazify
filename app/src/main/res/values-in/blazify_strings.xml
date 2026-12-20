@@ -1580,4 +1580,28 @@
     <plurals name="artist_downloading_songs">
         <item quantity="other">Mengunduh %1$d lagu</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Koneksi</string>
+    <string name="connection_tagline">Pilih cara Blazify menjangkau internet. Berguna saat jaringan memblokir musik.</string>
+    <string name="hint_connection">Proxy, DNS aman, tes koneksi</string>
+    <string name="connection_direct">Koneksi langsung</string>
+    <string name="connection_through_proxy">Melalui proxy Anda</string>
+    <string name="connection_normal_dns">DNS biasa</string>
+    <string name="connection_secure_dns_with">DNS aman: %1$s</string>
+    <string name="connection_test">Tes koneksi</string>
+    <string name="connection_testing">Menguji…</string>
+    <string name="connection_test_ok">YouTube menjawab dalam %1$d md</string>
+    <string name="connection_test_failed">Tidak bisa menjangkau YouTube. Periksa alamat atau coba jaringan lain.</string>
+    <string name="connection_restart_needed">Mulai ulang Blazify untuk memakai proxy baru</string>
+    <string name="connection_restart">Mulai ulang</string>
+    <string name="connection_use_proxy">Gunakan proxy</string>
+    <string name="connection_proxy_address">Alamat</string>
+    <string name="connection_proxy_address_hint">host:port, misalnya 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Tulis sebagai host:port, misalnya 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy memerlukan nama pengguna dan kata sandi</string>
+    <string name="connection_save">Simpan</string>
+    <string name="connection_saved">Tersimpan</string>
+    <string name="secure_dns">DNS aman</string>
+    <string name="secure_dns_desc">Mencari alamat lewat tautan terenkripsi, sehingga jaringan yang memblokir pencarian tidak bisa menghentikan musik Anda</string>
+    <string name="secure_dns_off">Mati</string>
 </resources>

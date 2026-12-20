@@ -1594,4 +1594,28 @@
         <item quantity="one">%1$d şarkı indiriliyor</item>
         <item quantity="other">%1$d şarkı indiriliyor</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Bağlantı</string>
+    <string name="connection_tagline">Blazify\'ın internete nasıl ulaşacağını seçin. Bir ağ müziği engellediğinde işe yarar.</string>
+    <string name="hint_connection">Proxy, güvenli DNS, bağlantı testi</string>
+    <string name="connection_direct">Doğrudan bağlantı</string>
+    <string name="connection_through_proxy">Proxy\'niz üzerinden</string>
+    <string name="connection_normal_dns">Normal DNS</string>
+    <string name="connection_secure_dns_with">Güvenli DNS: %1$s</string>
+    <string name="connection_test">Bağlantıyı test et</string>
+    <string name="connection_testing">Test ediliyor…</string>
+    <string name="connection_test_ok">YouTube %1$d ms\'de yanıt verdi</string>
+    <string name="connection_test_failed">YouTube\'a ulaşılamıyor. Adresi kontrol edin veya başka bir ağ deneyin.</string>
+    <string name="connection_restart_needed">Yeni proxy\'yi kullanmak için Blazify\'ı yeniden başlatın</string>
+    <string name="connection_restart">Yeniden başlat</string>
+    <string name="connection_use_proxy">Proxy kullan</string>
+    <string name="connection_proxy_address">Adres</string>
+    <string name="connection_proxy_address_hint">sunucu:port, örneğin 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">sunucu:port biçiminde yazın, örneğin 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy kullanıcı adı ve şifre istiyor</string>
+    <string name="connection_save">Kaydet</string>
+    <string name="connection_saved">Kaydedildi</string>
+    <string name="secure_dns">Güvenli DNS</string>
+    <string name="secure_dns_desc">Adresleri şifreli bir bağlantı üzerinden arar; aramaları engelleyen bir ağ müziğinizi durduramaz</string>
+    <string name="secure_dns_off">Kapalı</string>
 </resources>

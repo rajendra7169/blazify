@@ -1563,4 +1563,28 @@
     <string name="whats_new_report_language_desc">Vad som gick fel och vad som skickas finns nu på 59 språk.</string>
     <string name="whats_new_long_words_title">Biblioteket rymmer <annotation type="accent">långa ord</annotation></string>
     <string name="whats_new_long_words_desc">På ryska och andra språk med långa ord kortas Importera-knappen så att den får plats, och titlar bryts inte längre mitt i ett ord.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Anslutning</string>
+    <string name="connection_tagline">Välj hur Blazify når internet. Hjälper när ett nätverk blockerar musik.</string>
+    <string name="hint_connection">Proxy, säker DNS, anslutningstest</string>
+    <string name="connection_direct">Direkt anslutning</string>
+    <string name="connection_through_proxy">Via din proxy</string>
+    <string name="connection_normal_dns">Vanlig DNS</string>
+    <string name="connection_secure_dns_with">Säker DNS: %1$s</string>
+    <string name="connection_test">Testa anslutning</string>
+    <string name="connection_testing">Testar…</string>
+    <string name="connection_test_ok">YouTube svarade på %1$d ms</string>
+    <string name="connection_test_failed">Når inte YouTube. Kontrollera adressen eller prova ett annat nätverk.</string>
+    <string name="connection_restart_needed">Starta om Blazify för att använda den nya proxyn</string>
+    <string name="connection_restart">Starta om</string>
+    <string name="connection_use_proxy">Använd en proxy</string>
+    <string name="connection_proxy_address">Adress</string>
+    <string name="connection_proxy_address_hint">värd:port, till exempel 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Skriv den som värd:port, till exempel 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxyn kräver användarnamn och lösenord</string>
+    <string name="connection_save">Spara</string>
+    <string name="connection_saved">Sparad</string>
+    <string name="secure_dns">Säker DNS</string>
+    <string name="secure_dns_desc">Slår upp adresser över en krypterad länk, så att ett nätverk som blockerar uppslag inte stoppar din musik</string>
+    <string name="secure_dns_off">Av</string>
 </resources>

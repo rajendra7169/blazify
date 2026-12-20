@@ -88,4 +88,28 @@
     <string name="developer_app_blazix">বিজ্ঞাপন নোহোৱা ভিডিঅ\', অফলাইন আৰু পপআপত</string>
     <string name="developer_app_blazbuds">আপোনাৰ ৱায়াৰলেছ ইয়াৰবাড নিয়ন্ত্ৰণ কৰক</string>
     <string name="developer_app_fitevo">AIৰ সৈতে ফিটনেছ, খাদ্য আৰু ব্যায়াম</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">সংযোগ</string>
+    <string name="connection_tagline">Blazify কেনেকৈ ইণ্টাৰনেটলৈ যাব বাছক। কোনো নেটৱৰ্কে সংগীত বন্ধ কৰিলে সহায় কৰে।</string>
+    <string name="hint_connection">প্ৰক্সি, সুৰক্ষিত DNS, সংযোগ পৰীক্ষা</string>
+    <string name="connection_direct">প্ৰত্যক্ষ সংযোগ</string>
+    <string name="connection_through_proxy">আপোনাৰ প্ৰক্সিৰ জৰিয়তে</string>
+    <string name="connection_normal_dns">সাধাৰণ DNS</string>
+    <string name="connection_secure_dns_with">সুৰক্ষিত DNS: %1$s</string>
+    <string name="connection_test">সংযোগ পৰীক্ষা কৰক</string>
+    <string name="connection_testing">পৰীক্ষা চলি আছে…</string>
+    <string name="connection_test_ok">YouTube-এ %1$d ms ত উত্তৰ দিলে</string>
+    <string name="connection_test_failed">YouTube লৈ যাব পৰা নাই। ঠিকনা চাওক বা আন নেটৱৰ্ক চেষ্টা কৰক।</string>
+    <string name="connection_restart_needed">নতুন প্ৰক্সি ব্যৱহাৰ কৰিবলৈ Blazify পুনৰ আৰম্ভ কৰক</string>
+    <string name="connection_restart">পুনৰ আৰম্ভ কৰক</string>
+    <string name="connection_use_proxy">প্ৰক্সি ব্যৱহাৰ কৰক</string>
+    <string name="connection_proxy_address">ঠিকনা</string>
+    <string name="connection_proxy_address_hint">host:port, যেনে 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">host:port ৰূপত লিখক, যেনে 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">প্ৰক্সিয়ে ব্যৱহাৰকাৰীৰ নাম আৰু পাছৱৰ্ড বিচাৰে</string>
+    <string name="connection_save">ছেভ কৰক</string>
+    <string name="connection_saved">ছেভ হ\'ল</string>
+    <string name="secure_dns">সুৰক্ষিত DNS</string>
+    <string name="secure_dns_desc">এনক্ৰিপ্ট কৰা সংযোগেৰে ঠিকনা বিচাৰে, যাতে সন্ধান বন্ধ কৰা নেটৱৰ্কে আপোনাৰ সংগীত ৰখাব নোৱাৰে</string>
+    <string name="secure_dns_off">বন্ধ</string>
 </resources>

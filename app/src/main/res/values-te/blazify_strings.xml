@@ -1563,4 +1563,28 @@
     <string name="whats_new_report_language_desc">ఏమి తప్పు జరిగింది, ఏమి పంపబడుతుంది అనేవి ఇప్పుడు 59 భాషల్లో ఉన్నాయి.</string>
     <string name="whats_new_long_words_title">లైబ్రరీలో <annotation type="accent">పొడవైన పదాలకూ</annotation> చోటు</string>
     <string name="whats_new_long_words_desc">రష్యన్ వంటి పొడవైన పదాలున్న భాషల్లో, దిగుమతి బటన్ సరిపోయేలా కుదించబడుతుంది, శీర్షికలు ఇక పదం మధ్యలో విరగవు.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">కనెక్షన్</string>
+    <string name="connection_tagline">Blazify ఇంటర్నెట్‌ను ఎలా చేరాలో ఎంచుకోండి. ఏదైనా నెట్‌వర్క్ సంగీతాన్ని అడ్డుకున్నప్పుడు సహాయపడుతుంది.</string>
+    <string name="hint_connection">ప్రాక్సీ, సురక్షిత DNS, కనెక్షన్ పరీక్ష</string>
+    <string name="connection_direct">నేరుగా కనెక్షన్</string>
+    <string name="connection_through_proxy">మీ ప్రాక్సీ ద్వారా</string>
+    <string name="connection_normal_dns">సాధారణ DNS</string>
+    <string name="connection_secure_dns_with">సురక్షిత DNS: %1$s</string>
+    <string name="connection_test">కనెక్షన్ పరీక్షించండి</string>
+    <string name="connection_testing">పరీక్షిస్తోంది…</string>
+    <string name="connection_test_ok">YouTube %1$d ms లో స్పందించింది</string>
+    <string name="connection_test_failed">YouTube చేరలేకపోతున్నాం. చిరునామా చూడండి లేదా వేరే నెట్‌వర్క్ ప్రయత్నించండి.</string>
+    <string name="connection_restart_needed">కొత్త ప్రాక్సీ వాడేందుకు Blazify ని మళ్లీ ప్రారంభించండి</string>
+    <string name="connection_restart">మళ్లీ ప్రారంభించు</string>
+    <string name="connection_use_proxy">ప్రాక్సీ వాడండి</string>
+    <string name="connection_proxy_address">చిరునామా</string>
+    <string name="connection_proxy_address_hint">host:port, ఉదా. 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">host:port రూపంలో రాయండి, ఉదా. 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">ప్రాక్సీకి యూజర్‌నేమ్, పాస్‌వర్డ్ కావాలి</string>
+    <string name="connection_save">సేవ్ చేయి</string>
+    <string name="connection_saved">సేవ్ అయింది</string>
+    <string name="secure_dns">సురక్షిత DNS</string>
+    <string name="secure_dns_desc">ఎన్‌క్రిప్ట్ చేసిన లింక్ ద్వారా చిరునామాలు వెతుకుతుంది, కాబట్టి వెతుకులాటను అడ్డుకునే నెట్‌వర్క్ మీ సంగీతాన్ని ఆపలేదు</string>
+    <string name="secure_dns_off">ఆఫ్</string>
 </resources>

@@ -1594,4 +1594,28 @@
         <item quantity="one">Dina-download ang %1$d kanta</item>
         <item quantity="other">Dina-download ang %1$d kanta</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Koneksyon</string>
+    <string name="connection_tagline">Piliin kung paano naaabot ng Blazify ang internet. Nakakatulong kapag hinaharangan ng network ang musika.</string>
+    <string name="hint_connection">Proxy, secure na DNS, pagsubok ng koneksyon</string>
+    <string name="connection_direct">Direktang koneksyon</string>
+    <string name="connection_through_proxy">Sa pamamagitan ng iyong proxy</string>
+    <string name="connection_normal_dns">Karaniwang DNS</string>
+    <string name="connection_secure_dns_with">Secure na DNS: %1$s</string>
+    <string name="connection_test">Subukan ang koneksyon</string>
+    <string name="connection_testing">Sinusubukan…</string>
+    <string name="connection_test_ok">Sumagot ang YouTube sa loob ng %1$d ms</string>
+    <string name="connection_test_failed">Hindi maabot ang YouTube. Suriin ang address o sumubok ng ibang network.</string>
+    <string name="connection_restart_needed">I-restart ang Blazify para gamitin ang bagong proxy</string>
+    <string name="connection_restart">I-restart</string>
+    <string name="connection_use_proxy">Gumamit ng proxy</string>
+    <string name="connection_proxy_address">Address</string>
+    <string name="connection_proxy_address_hint">host:port, halimbawa 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Isulat bilang host:port, halimbawa 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Kailangan ng proxy ng username at password</string>
+    <string name="connection_save">I-save</string>
+    <string name="connection_saved">Na-save</string>
+    <string name="secure_dns">Secure na DNS</string>
+    <string name="secure_dns_desc">Hinahanap ang mga address sa naka-encrypt na link, kaya hindi mapapahinto ng network na humaharang sa paghahanap ang iyong musika</string>
+    <string name="secure_dns_off">Naka-off</string>
 </resources>

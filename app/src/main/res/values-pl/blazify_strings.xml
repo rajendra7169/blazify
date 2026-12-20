@@ -1622,4 +1622,28 @@
         <item quantity="many">Pobieranie %1$d utworów</item>
         <item quantity="other">Pobieranie %1$d utworu</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Połączenie</string>
+    <string name="connection_tagline">Wybierz, jak Blazify łączy się z internetem. Pomaga, gdy sieć blokuje muzykę.</string>
+    <string name="hint_connection">Proxy, bezpieczny DNS, test połączenia</string>
+    <string name="connection_direct">Połączenie bezpośrednie</string>
+    <string name="connection_through_proxy">Przez Twoje proxy</string>
+    <string name="connection_normal_dns">Zwykły DNS</string>
+    <string name="connection_secure_dns_with">Bezpieczny DNS: %1$s</string>
+    <string name="connection_test">Testuj połączenie</string>
+    <string name="connection_testing">Testowanie…</string>
+    <string name="connection_test_ok">YouTube odpowiedział w %1$d ms</string>
+    <string name="connection_test_failed">Nie można połączyć się z YouTube. Sprawdź adres lub spróbuj innej sieci.</string>
+    <string name="connection_restart_needed">Uruchom ponownie Blazify, aby użyć nowego proxy</string>
+    <string name="connection_restart">Uruchom ponownie</string>
+    <string name="connection_use_proxy">Użyj proxy</string>
+    <string name="connection_proxy_address">Adres</string>
+    <string name="connection_proxy_address_hint">host:port, na przykład 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Wpisz jako host:port, na przykład 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy wymaga nazwy użytkownika i hasła</string>
+    <string name="connection_save">Zapisz</string>
+    <string name="connection_saved">Zapisano</string>
+    <string name="secure_dns">Bezpieczny DNS</string>
+    <string name="secure_dns_desc">Wyszukuje adresy przez szyfrowane łącze, więc sieć blokująca zapytania nie zatrzyma Twojej muzyki</string>
+    <string name="secure_dns_off">Wył.</string>
 </resources>

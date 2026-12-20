@@ -1594,4 +1594,28 @@
         <item quantity="one">%1$dটি গান ডাউনলোড হচ্ছে</item>
         <item quantity="other">%1$dটি গান ডাউনলোড হচ্ছে</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">সংযোগ</string>
+    <string name="connection_tagline">Blazify কীভাবে ইন্টারনেটে পৌঁছাবে তা বেছে নিন। কোনো নেটওয়ার্ক গান আটকালে কাজে আসে।</string>
+    <string name="hint_connection">প্রক্সি, নিরাপদ DNS, সংযোগ পরীক্ষা</string>
+    <string name="connection_direct">সরাসরি সংযোগ</string>
+    <string name="connection_through_proxy">আপনার প্রক্সির মাধ্যমে</string>
+    <string name="connection_normal_dns">সাধারণ DNS</string>
+    <string name="connection_secure_dns_with">নিরাপদ DNS: %1$s</string>
+    <string name="connection_test">সংযোগ পরীক্ষা করুন</string>
+    <string name="connection_testing">পরীক্ষা চলছে…</string>
+    <string name="connection_test_ok">YouTube %1$d ms-এ উত্তর দিয়েছে</string>
+    <string name="connection_test_failed">YouTube-এ পৌঁছানো যাচ্ছে না। ঠিকানা দেখুন বা অন্য নেটওয়ার্ক চেষ্টা করুন।</string>
+    <string name="connection_restart_needed">নতুন প্রক্সি ব্যবহার করতে Blazify আবার চালু করুন</string>
+    <string name="connection_restart">আবার চালু করুন</string>
+    <string name="connection_use_proxy">প্রক্সি ব্যবহার করুন</string>
+    <string name="connection_proxy_address">ঠিকানা</string>
+    <string name="connection_proxy_address_hint">host:port, যেমন 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">host:port আকারে লিখুন, যেমন 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">প্রক্সির ব্যবহারকারীর নাম ও পাসওয়ার্ড লাগবে</string>
+    <string name="connection_save">সংরক্ষণ করুন</string>
+    <string name="connection_saved">সংরক্ষিত</string>
+    <string name="secure_dns">নিরাপদ DNS</string>
+    <string name="secure_dns_desc">এনক্রিপ্ট করা লিংকে ঠিকানা খোঁজে, তাই খোঁজ আটকানো নেটওয়ার্ক আপনার গান থামাতে পারবে না</string>
+    <string name="secure_dns_off">বন্ধ</string>
 </resources>

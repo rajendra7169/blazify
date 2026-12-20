@@ -132,4 +132,28 @@
     <string name="developer_app_blazix">Vidéo san reklam, offline ek dan enn pti fenet</string>
     <string name="developer_app_blazbuds">Kontrol ou bann earbuds san fil</string>
     <string name="developer_app_fitevo">Fitness, manze ek lexersis avek AI</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Konneksion</string>
+    <string name="connection_tagline">Swazir kouma Blazify ariv lor internet. Ed kan enn rezo bloke lamizik.</string>
+    <string name="hint_connection">Proxy, DNS sekirize, test konneksion</string>
+    <string name="connection_direct">Konneksion direk</string>
+    <string name="connection_through_proxy">Atraver ou proxy</string>
+    <string name="connection_normal_dns">DNS normal</string>
+    <string name="connection_secure_dns_with">DNS sekirize: %1$s</string>
+    <string name="connection_test">Test konneksion</string>
+    <string name="connection_testing">Pe teste…</string>
+    <string name="connection_test_ok">YouTube finn reponn dan %1$d ms</string>
+    <string name="connection_test_failed">Pa kapav ariv lor YouTube. Verifye ladres ouswa sey enn lot rezo.</string>
+    <string name="connection_restart_needed">Relans Blazify pou servi nouvo proxy la</string>
+    <string name="connection_restart">Relanse</string>
+    <string name="connection_use_proxy">Servi enn proxy</string>
+    <string name="connection_proxy_address">Ladres</string>
+    <string name="connection_proxy_address_hint">host:port, par egzanp 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Ekrir li kouma host:port, par egzanp 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy la bizin enn non itilizater ek enn modpas</string>
+    <string name="connection_save">Sove</string>
+    <string name="connection_saved">Finn sove</string>
+    <string name="secure_dns">DNS sekirize</string>
+    <string name="secure_dns_desc">Rod ladres atraver enn lien kripte, kumsa enn rezo ki bloke rod pa kapav aret ou lamizik</string>
+    <string name="secure_dns_off">Fermen</string>
 </resources>

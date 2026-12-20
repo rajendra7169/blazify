@@ -1563,4 +1563,28 @@
     <string name="whats_new_report_language_desc">Mikä meni vikaan ja mitä lähetetään on nyt 59 kielellä.</string>
     <string name="whats_new_long_words_title">Kirjasto mahduttaa <annotation type="accent">pitkät sanat</annotation></string>
     <string name="whats_new_long_words_desc">Venäjässä ja muissa pitkien sanojen kielissä Tuo-painike lyhenee mahtuakseen, eivätkä otsikot enää katkea keskeltä sanaa.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Yhteys</string>
+    <string name="connection_tagline">Valitse, miten Blazify pääsee internetiin. Auttaa, kun verkko estää musiikin.</string>
+    <string name="hint_connection">Välityspalvelin, suojattu DNS, yhteystesti</string>
+    <string name="connection_direct">Suora yhteys</string>
+    <string name="connection_through_proxy">Välityspalvelimesi kautta</string>
+    <string name="connection_normal_dns">Tavallinen DNS</string>
+    <string name="connection_secure_dns_with">Suojattu DNS: %1$s</string>
+    <string name="connection_test">Testaa yhteys</string>
+    <string name="connection_testing">Testataan…</string>
+    <string name="connection_test_ok">YouTube vastasi %1$d ms:ssa</string>
+    <string name="connection_test_failed">YouTubeen ei saada yhteyttä. Tarkista osoite tai kokeile toista verkkoa.</string>
+    <string name="connection_restart_needed">Käynnistä Blazify uudelleen käyttääksesi uutta välityspalvelinta</string>
+    <string name="connection_restart">Käynnistä uudelleen</string>
+    <string name="connection_use_proxy">Käytä välityspalvelinta</string>
+    <string name="connection_proxy_address">Osoite</string>
+    <string name="connection_proxy_address_hint">isäntä:portti, esimerkiksi 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Kirjoita muodossa isäntä:portti, esimerkiksi 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Välityspalvelin vaatii käyttäjänimen ja salasanan</string>
+    <string name="connection_save">Tallenna</string>
+    <string name="connection_saved">Tallennettu</string>
+    <string name="secure_dns">Suojattu DNS</string>
+    <string name="secure_dns_desc">Hakee osoitteet salatun yhteyden kautta, joten hakuja estävä verkko ei pysäytä musiikkiasi</string>
+    <string name="secure_dns_off">Pois</string>
 </resources>

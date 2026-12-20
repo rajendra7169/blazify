@@ -1587,4 +1587,28 @@
     <string name="whats_new_report_language_desc">Kas nutiko ne taip ir kas siunčiama, dabar rodoma 59 kalbomis.</string>
     <string name="whats_new_long_words_title">Bibliotekoje telpa <annotation type="accent">ilgi žodžiai</annotation></string>
     <string name="whats_new_long_words_desc">Rusų ir kitose ilgų žodžių kalbose mygtukas Importuoti sutrumpėja, kad tilptų, o pavadinimai nebekeliami į kitą eilutę žodžio viduryje.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Ryšys</string>
+    <string name="connection_tagline">Pasirinkite, kaip Blazify pasiekia internetą. Padeda, kai tinklas blokuoja muziką.</string>
+    <string name="hint_connection">Tarpinis serveris, saugus DNS, ryšio patikra</string>
+    <string name="connection_direct">Tiesioginis ryšys</string>
+    <string name="connection_through_proxy">Per jūsų tarpinį serverį</string>
+    <string name="connection_normal_dns">Įprastas DNS</string>
+    <string name="connection_secure_dns_with">Saugus DNS: %1$s</string>
+    <string name="connection_test">Tikrinti ryšį</string>
+    <string name="connection_testing">Tikrinama…</string>
+    <string name="connection_test_ok">YouTube atsakė per %1$d ms</string>
+    <string name="connection_test_failed">Nepavyksta pasiekti YouTube. Patikrinkite adresą arba bandykite kitą tinklą.</string>
+    <string name="connection_restart_needed">Paleiskite Blazify iš naujo, kad būtų naudojamas naujas tarpinis serveris</string>
+    <string name="connection_restart">Paleisti iš naujo</string>
+    <string name="connection_use_proxy">Naudoti tarpinį serverį</string>
+    <string name="connection_proxy_address">Adresas</string>
+    <string name="connection_proxy_address_hint">host:port, pavyzdžiui 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Rašykite kaip host:port, pavyzdžiui 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Tarpiniam serveriui reikia naudotojo vardo ir slaptažodžio</string>
+    <string name="connection_save">Išsaugoti</string>
+    <string name="connection_saved">Išsaugota</string>
+    <string name="secure_dns">Saugus DNS</string>
+    <string name="secure_dns_desc">Ieško adresų per šifruotą ryšį, kad užklausas blokuojantis tinklas nesustabdytų jūsų muzikos</string>
+    <string name="secure_dns_off">Išjungta</string>
 </resources>

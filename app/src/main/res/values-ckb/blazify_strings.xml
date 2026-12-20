@@ -88,4 +88,28 @@
     <string name="developer_app_blazix">ڤیدیۆی بێ ڕیکلام، بێ ئینتەرنێت و لە پەنجەرەیەکی بچووکدا</string>
     <string name="developer_app_blazbuds">ئێربەدە بێتەلەکانت کۆنترۆڵ بکە</string>
     <string name="developer_app_fitevo">وەرزش، خۆراک و ڕاهێنان بە AI</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">پەیوەندی</string>
+    <string name="connection_tagline">هەڵبژێرە Blazify چۆن بگاتە ئینتەرنێت. یارمەتیدەرە کاتێک تۆڕێک مۆسیقا دادەخات.</string>
+    <string name="hint_connection">پرۆکسی، DNSی پارێزراو، تاقیکردنەوەی پەیوەندی</string>
+    <string name="connection_direct">پەیوەندیی ڕاستەوخۆ</string>
+    <string name="connection_through_proxy">لە ڕێگەی پرۆکسییەکەتەوە</string>
+    <string name="connection_normal_dns">DNSی ئاسایی</string>
+    <string name="connection_secure_dns_with">DNSی پارێزراو: %1$s</string>
+    <string name="connection_test">تاقیکردنەوەی پەیوەندی</string>
+    <string name="connection_testing">تاقی دەکرێتەوە…</string>
+    <string name="connection_test_ok">YouTube لە %1$d ms وەڵامی دایەوە</string>
+    <string name="connection_test_failed">ناتوانرێت بگەیتە YouTube. ناونیشانەکە بپشکنە یان تۆڕێکی تر تاقی بکەرەوە.</string>
+    <string name="connection_restart_needed">Blazify دووبارە دەستپێبکەرەوە بۆ بەکارهێنانی پرۆکسیی نوێ</string>
+    <string name="connection_restart">دووبارە دەستپێکردنەوە</string>
+    <string name="connection_use_proxy">بەکارهێنانی پرۆکسی</string>
+    <string name="connection_proxy_address">ناونیشان</string>
+    <string name="connection_proxy_address_hint">host:port، بۆ نموونە 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">وەک host:port بینووسە، بۆ نموونە 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">پرۆکسییەکە ناوی بەکارهێنەر و وشەی نهێنی دەوێت</string>
+    <string name="connection_save">پاشەکەوت</string>
+    <string name="connection_saved">پاشەکەوت کرا</string>
+    <string name="secure_dns">DNSی پارێزراو</string>
+    <string name="secure_dns_desc">ناونیشانەکان بە بەستەرێکی شاردراوە دەدۆزێتەوە، بۆیە تۆڕێک کە گەڕان دادەخات ناتوانێت مۆسیقاکەت ڕابگرێت</string>
+    <string name="secure_dns_off">کوژاوە</string>
 </resources>

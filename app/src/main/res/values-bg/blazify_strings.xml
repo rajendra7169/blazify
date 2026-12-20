@@ -1563,4 +1563,28 @@
     <string name="whats_new_report_language_desc">Какво се е объркало и какво се изпраща вече е на 59 езика.</string>
     <string name="whats_new_long_words_title">Библиотеката побира <annotation type="accent">дълги думи</annotation></string>
     <string name="whats_new_long_words_desc">На руски и други езици с дълги думи бутонът Импортирай се съкращава, за да се събере, а заглавията вече не се пренасят по средата на думата.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Връзка</string>
+    <string name="connection_tagline">Изберете как Blazify стига до интернет. Помага, когато мрежа блокира музиката.</string>
+    <string name="hint_connection">Прокси, защитен DNS, тест на връзката</string>
+    <string name="connection_direct">Пряка връзка</string>
+    <string name="connection_through_proxy">През вашия прокси</string>
+    <string name="connection_normal_dns">Обикновен DNS</string>
+    <string name="connection_secure_dns_with">Защитен DNS: %1$s</string>
+    <string name="connection_test">Тест на връзката</string>
+    <string name="connection_testing">Тества се…</string>
+    <string name="connection_test_ok">YouTube отговори за %1$d ms</string>
+    <string name="connection_test_failed">YouTube е недостъпен. Проверете адреса или опитайте друга мрежа.</string>
+    <string name="connection_restart_needed">Рестартирайте Blazify, за да ползва новия прокси</string>
+    <string name="connection_restart">Рестарт</string>
+    <string name="connection_use_proxy">Използване на прокси</string>
+    <string name="connection_proxy_address">Адрес</string>
+    <string name="connection_proxy_address_hint">host:port, например 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Въведете го като host:port, например 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Проксито иска потребителско име и парола</string>
+    <string name="connection_save">Запази</string>
+    <string name="connection_saved">Запазено</string>
+    <string name="secure_dns">Защитен DNS</string>
+    <string name="secure_dns_desc">Търси адреси по шифрована връзка, така че мрежа, която блокира заявки, не спира музиката ви</string>
+    <string name="secure_dns_off">Изкл.</string>
 </resources>

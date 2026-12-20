@@ -1575,4 +1575,28 @@
     <string name="whats_new_report_language_desc">Što je pošlo po zlu i što se šalje sada je na 59 jezika.</string>
     <string name="whats_new_long_words_title">Zbirka prima <annotation type="accent">duge riječi</annotation></string>
     <string name="whats_new_long_words_desc">Na ruskom i drugim jezicima s dugim riječima gumb Uvezi se skraćuje da stane, a naslovi se više ne lome usred riječi.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Veza</string>
+    <string name="connection_tagline">Odaberite kako Blazify dolazi do interneta. Pomaže kad mreža blokira glazbu.</string>
+    <string name="hint_connection">Proxy, sigurni DNS, test veze</string>
+    <string name="connection_direct">Izravna veza</string>
+    <string name="connection_through_proxy">Preko vašeg proxyja</string>
+    <string name="connection_normal_dns">Obični DNS</string>
+    <string name="connection_secure_dns_with">Sigurni DNS: %1$s</string>
+    <string name="connection_test">Testiraj vezu</string>
+    <string name="connection_testing">Testiranje…</string>
+    <string name="connection_test_ok">YouTube je odgovorio za %1$d ms</string>
+    <string name="connection_test_failed">YouTube nije dostupan. Provjerite adresu ili pokušajte drugu mrežu.</string>
+    <string name="connection_restart_needed">Ponovno pokrenite Blazify za novi proxy</string>
+    <string name="connection_restart">Ponovno pokreni</string>
+    <string name="connection_use_proxy">Koristi proxy</string>
+    <string name="connection_proxy_address">Adresa</string>
+    <string name="connection_proxy_address_hint">host:port, na primjer 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Upišite kao host:port, na primjer 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy traži korisničko ime i lozinku</string>
+    <string name="connection_save">Spremi</string>
+    <string name="connection_saved">Spremljeno</string>
+    <string name="secure_dns">Sigurni DNS</string>
+    <string name="secure_dns_desc">Traži adrese preko šifrirane veze, pa mreža koja blokira upite ne može zaustaviti vašu glazbu</string>
+    <string name="secure_dns_off">Isključeno</string>
 </resources>

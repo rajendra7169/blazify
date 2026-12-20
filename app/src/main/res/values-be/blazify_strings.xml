@@ -97,4 +97,28 @@
     <string name="developer_app_blazix">Відэа без рэкламы, афлайн і ў акенцы</string>
     <string name="developer_app_blazbuds">Кіраванне бесправаднымі навушнікамі</string>
     <string name="developer_app_fitevo">Фітнес, ежа і трэніроўкі з ШІ</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Падключэнне</string>
+    <string name="connection_tagline">Выберыце, як Blazify выходзіць у інтэрнэт. Дапамагае, калі сетка блакуе музыку.</string>
+    <string name="hint_connection">Проксі, абаронены DNS, праверка сувязі</string>
+    <string name="connection_direct">Простае падключэнне</string>
+    <string name="connection_through_proxy">Праз ваш проксі</string>
+    <string name="connection_normal_dns">Звычайны DNS</string>
+    <string name="connection_secure_dns_with">Абаронены DNS: %1$s</string>
+    <string name="connection_test">Праверыць сувязь</string>
+    <string name="connection_testing">Праверка…</string>
+    <string name="connection_test_ok">YouTube адказаў за %1$d мс</string>
+    <string name="connection_test_failed">Не ўдаецца звязацца з YouTube. Праверце адрас або паспрабуйце іншую сетку.</string>
+    <string name="connection_restart_needed">Перазапусціце Blazify, каб уключыць новы проксі</string>
+    <string name="connection_restart">Перазапусціць</string>
+    <string name="connection_use_proxy">Выкарыстоўваць проксі</string>
+    <string name="connection_proxy_address">Адрас</string>
+    <string name="connection_proxy_address_hint">хост:порт, напрыклад 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Укажыце як хост:порт, напрыклад 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Проксі патрабуе лагін і пароль</string>
+    <string name="connection_save">Захаваць</string>
+    <string name="connection_saved">Захавана</string>
+    <string name="secure_dns">Абаронены DNS</string>
+    <string name="secure_dns_desc">Шукае адрасы па зашыфраваным канале, таму сетка, што блакуе запыты, не спыніць вашу музыку</string>
+    <string name="secure_dns_off">Выкл.</string>
 </resources>

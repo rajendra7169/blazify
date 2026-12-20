@@ -275,4 +275,28 @@
     <string name="developer_app_blazix">Video pa reklama, offline dhe në dritare</string>
     <string name="developer_app_blazbuds">Kontrollo kufjet e tua pa tel</string>
     <string name="developer_app_fitevo">Fitnes, ushqim dhe stërvitje me AI</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Lidhja</string>
+    <string name="connection_tagline">Zgjidh si arrin Blazify internetin. Ndihmon kur një rrjet bllokon muzikën.</string>
+    <string name="hint_connection">Proxy, DNS i sigurt, test lidhjeje</string>
+    <string name="connection_direct">Lidhje e drejtpërdrejtë</string>
+    <string name="connection_through_proxy">Përmes proxy-t tënd</string>
+    <string name="connection_normal_dns">DNS i zakonshëm</string>
+    <string name="connection_secure_dns_with">DNS i sigurt: %1$s</string>
+    <string name="connection_test">Testo lidhjen</string>
+    <string name="connection_testing">Po testohet…</string>
+    <string name="connection_test_ok">YouTube u përgjigj në %1$d ms</string>
+    <string name="connection_test_failed">YouTube nuk arrihet. Kontrollo adresën ose provo një rrjet tjetër.</string>
+    <string name="connection_restart_needed">Rinis Blazify për të përdorur proxy-n e ri</string>
+    <string name="connection_restart">Rinis</string>
+    <string name="connection_use_proxy">Përdor një proxy</string>
+    <string name="connection_proxy_address">Adresa</string>
+    <string name="connection_proxy_address_hint">host:port, për shembull 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Shkruaje si host:port, për shembull 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Proxy kërkon emër përdoruesi dhe fjalëkalim</string>
+    <string name="connection_save">Ruaj</string>
+    <string name="connection_saved">U ruajt</string>
+    <string name="secure_dns">DNS i sigurt</string>
+    <string name="secure_dns_desc">Kërkon adresat përmes një lidhjeje të enkriptuar, që një rrjet që bllokon kërkimet të mos e ndalë muzikën tënde</string>
+    <string name="secure_dns_off">Joaktiv</string>
 </resources>

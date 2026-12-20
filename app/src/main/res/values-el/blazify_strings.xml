@@ -1594,4 +1594,28 @@
         <item quantity="one">Λήψη %1$d τραγουδιού</item>
         <item quantity="other">Λήψη %1$d τραγουδιών</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Σύνδεση</string>
+    <string name="connection_tagline">Διάλεξε πώς φτάνει το Blazify στο διαδίκτυο. Βοηθά όταν ένα δίκτυο μπλοκάρει τη μουσική.</string>
+    <string name="hint_connection">Διακομιστής μεσολάβησης, ασφαλές DNS, δοκιμή σύνδεσης</string>
+    <string name="connection_direct">Άμεση σύνδεση</string>
+    <string name="connection_through_proxy">Μέσω του διακομιστή σου</string>
+    <string name="connection_normal_dns">Κανονικό DNS</string>
+    <string name="connection_secure_dns_with">Ασφαλές DNS: %1$s</string>
+    <string name="connection_test">Δοκιμή σύνδεσης</string>
+    <string name="connection_testing">Δοκιμή…</string>
+    <string name="connection_test_ok">Το YouTube απάντησε σε %1$d ms</string>
+    <string name="connection_test_failed">Δεν είναι δυνατή η πρόσβαση στο YouTube. Έλεγξε τη διεύθυνση ή δοκίμασε άλλο δίκτυο.</string>
+    <string name="connection_restart_needed">Επανεκκίνησε το Blazify για να χρησιμοποιήσει τον νέο διακομιστή</string>
+    <string name="connection_restart">Επανεκκίνηση</string>
+    <string name="connection_use_proxy">Χρήση διακομιστή μεσολάβησης</string>
+    <string name="connection_proxy_address">Διεύθυνση</string>
+    <string name="connection_proxy_address_hint">host:port, για παράδειγμα 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Γράψ\' την ως host:port, για παράδειγμα 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Ο διακομιστής ζητά όνομα χρήστη και κωδικό</string>
+    <string name="connection_save">Αποθήκευση</string>
+    <string name="connection_saved">Αποθηκεύτηκε</string>
+    <string name="secure_dns">Ασφαλές DNS</string>
+    <string name="secure_dns_desc">Αναζητά διευθύνσεις μέσω κρυπτογραφημένης σύνδεσης, ώστε ένα δίκτυο που μπλοκάρει αναζητήσεις να μη σταματά τη μουσική σου</string>
+    <string name="secure_dns_off">Ανενεργό</string>
 </resources>

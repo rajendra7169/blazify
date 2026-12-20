@@ -1594,4 +1594,28 @@
         <item quantity="one">در حال بارگیری %1$d آهنگ</item>
         <item quantity="other">در حال بارگیری %1$d آهنگ</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">اتصال</string>
+    <string name="connection_tagline">انتخاب کنید Blazify چطور به اینترنت برسد. وقتی شبکه‌ای موسیقی را مسدود می‌کند کمک می‌کند.</string>
+    <string name="hint_connection">پراکسی، DNS امن، آزمایش اتصال</string>
+    <string name="connection_direct">اتصال مستقیم</string>
+    <string name="connection_through_proxy">از طریق پراکسی شما</string>
+    <string name="connection_normal_dns">DNS معمولی</string>
+    <string name="connection_secure_dns_with">DNS امن: %1$s</string>
+    <string name="connection_test">آزمایش اتصال</string>
+    <string name="connection_testing">در حال آزمایش…</string>
+    <string name="connection_test_ok">YouTube در %1$d میلی‌ثانیه پاسخ داد</string>
+    <string name="connection_test_failed">دسترسی به YouTube ممکن نیست. نشانی را بررسی کنید یا شبکهٔ دیگری را امتحان کنید.</string>
+    <string name="connection_restart_needed">برای استفاده از پراکسی جدید، Blazify را دوباره راه‌اندازی کنید</string>
+    <string name="connection_restart">راه‌اندازی دوباره</string>
+    <string name="connection_use_proxy">استفاده از پراکسی</string>
+    <string name="connection_proxy_address">نشانی</string>
+    <string name="connection_proxy_address_hint">host:port، مثلاً 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">به شکل host:port بنویسید، مثلاً 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">پراکسی نام کاربری و گذرواژه می‌خواهد</string>
+    <string name="connection_save">ذخیره</string>
+    <string name="connection_saved">ذخیره شد</string>
+    <string name="secure_dns">DNS امن</string>
+    <string name="secure_dns_desc">نشانی‌ها را از راه یک پیوند رمزگذاری‌شده پیدا می‌کند تا شبکه‌ای که جست‌وجو را مسدود می‌کند موسیقی شما را متوقف نکند</string>
+    <string name="secure_dns_off">خاموش</string>
 </resources>

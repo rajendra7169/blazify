@@ -179,4 +179,28 @@
     <string name="developer_app_blazix">Reklaamivabad videod, võrguta ja hüpikaknas</string>
     <string name="developer_app_blazbuds">Juhi oma juhtmevabu kõrvaklappe</string>
     <string name="developer_app_fitevo">Fitness, toit ja treeningud AI abil</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Ühendus</string>
+    <string name="connection_tagline">Vali, kuidas Blazify internetti jõuab. Aitab, kui võrk muusikat blokeerib.</string>
+    <string name="hint_connection">Puhverserver, turvaline DNS, ühenduse test</string>
+    <string name="connection_direct">Otseühendus</string>
+    <string name="connection_through_proxy">Sinu puhverserveri kaudu</string>
+    <string name="connection_normal_dns">Tavaline DNS</string>
+    <string name="connection_secure_dns_with">Turvaline DNS: %1$s</string>
+    <string name="connection_test">Testi ühendust</string>
+    <string name="connection_testing">Testimine…</string>
+    <string name="connection_test_ok">YouTube vastas %1$d ms-ga</string>
+    <string name="connection_test_failed">YouTube\'i ei saa kätte. Kontrolli aadressi või proovi teist võrku.</string>
+    <string name="connection_restart_needed">Taaskäivita Blazify, et uut puhverserverit kasutada</string>
+    <string name="connection_restart">Taaskäivita</string>
+    <string name="connection_use_proxy">Kasuta puhverserverit</string>
+    <string name="connection_proxy_address">Aadress</string>
+    <string name="connection_proxy_address_hint">host:port, näiteks 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Kirjuta kujul host:port, näiteks 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Puhverserver vajab kasutajanime ja parooli</string>
+    <string name="connection_save">Salvesta</string>
+    <string name="connection_saved">Salvestatud</string>
+    <string name="secure_dns">Turvaline DNS</string>
+    <string name="secure_dns_desc">Otsib aadresse krüpteeritud ühenduse kaudu, nii et päringuid blokeeriv võrk ei peata sinu muusikat</string>
+    <string name="secure_dns_off">Väljas</string>
 </resources>

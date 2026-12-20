@@ -27,4 +27,28 @@
     <string name="developer_app_blazix">Videos ooni Wärbig, offline und im Fänschterli</string>
     <string name="developer_app_blazbuds">Dini kabellose Ohrhörer stüüre</string>
     <string name="developer_app_fitevo">Fitness, Ässe und Training mit KI</string>
-    </resources>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Verbindung</string>
+    <string name="connection_tagline">Wähle, wie Blazify ins Internet kommt. Hilft, wenn ein Netz Musik blockiert.</string>
+    <string name="hint_connection">Proxy, sicheres DNS, Verbindungstest</string>
+    <string name="connection_direct">Direkte Verbindung</string>
+    <string name="connection_through_proxy">Über deinen Proxy</string>
+    <string name="connection_normal_dns">Normales DNS</string>
+    <string name="connection_secure_dns_with">Sicheres DNS: %1$s</string>
+    <string name="connection_test">Verbindung testen</string>
+    <string name="connection_testing">Wird getestet…</string>
+    <string name="connection_test_ok">YouTube hat in %1$d ms geantwortet</string>
+    <string name="connection_test_failed">YouTube ist nicht erreichbar. Prüfe die Adresse oder nutze ein anderes Netz.</string>
+    <string name="connection_restart_needed">Starte Blazify neu, um den neuen Proxy zu nutzen</string>
+    <string name="connection_restart">Neu starten</string>
+    <string name="connection_use_proxy">Proxy verwenden</string>
+    <string name="connection_proxy_address">Adresse</string>
+    <string name="connection_proxy_address_hint">host:port, zum Beispiel 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Schreibe sie als host:port, zum Beispiel 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">Der Proxy braucht Benutzername und Passwort</string>
+    <string name="connection_save">Speichern</string>
+    <string name="connection_saved">Gespeichert</string>
+    <string name="secure_dns">Sicheres DNS</string>
+    <string name="secure_dns_desc">Sucht Adressen über eine verschlüsselte Verbindung, damit ein Netz, das Abfragen blockiert, deine Musik nicht stoppt</string>
+    <string name="secure_dns_off">Aus</string>
+</resources>

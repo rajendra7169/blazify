@@ -1563,4 +1563,28 @@
     <string name="whats_new_report_language_desc">என்ன தவறு நடந்தது, என்ன அனுப்பப்படுகிறது என்பவை இப்போது 59 மொழிகளில் உள்ளன.</string>
     <string name="whats_new_long_words_title">நூலகத்தில் <annotation type="accent">நீண்ட சொற்களுக்கும்</annotation> இடம்</string>
     <string name="whats_new_long_words_desc">ரஷ்ய மொழி போன்ற நீண்ட சொற்கள் கொண்ட மொழிகளில், இறக்குமதி பொத்தான் பொருந்தும்படி சுருங்குகிறது; தலைப்புகள் இனி சொல்லின் நடுவில் உடையாது.</string>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">இணைப்பு</string>
+    <string name="connection_tagline">Blazify இணையத்தை எப்படி அடைய வேண்டும் எனத் தேர்ந்தெடுங்கள். ஒரு நெட்வொர்க் இசையைத் தடுக்கும்போது உதவும்.</string>
+    <string name="hint_connection">ப்ராக்ஸி, பாதுகாப்பான DNS, இணைப்புச் சோதனை</string>
+    <string name="connection_direct">நேரடி இணைப்பு</string>
+    <string name="connection_through_proxy">உங்கள் ப்ராக்ஸி வழியாக</string>
+    <string name="connection_normal_dns">சாதாரண DNS</string>
+    <string name="connection_secure_dns_with">பாதுகாப்பான DNS: %1$s</string>
+    <string name="connection_test">இணைப்பைச் சோதி</string>
+    <string name="connection_testing">சோதிக்கிறது…</string>
+    <string name="connection_test_ok">YouTube %1$d ms-இல் பதிலளித்தது</string>
+    <string name="connection_test_failed">YouTube-ஐ அடைய முடியவில்லை. முகவரியைச் சரிபாருங்கள் அல்லது வேறு நெட்வொர்க்கை முயலுங்கள்.</string>
+    <string name="connection_restart_needed">புதிய ப்ராக்ஸியைப் பயன்படுத்த Blazify-ஐ மீண்டும் தொடங்குங்கள்</string>
+    <string name="connection_restart">மீண்டும் தொடங்கு</string>
+    <string name="connection_use_proxy">ப்ராக்ஸியைப் பயன்படுத்து</string>
+    <string name="connection_proxy_address">முகவரி</string>
+    <string name="connection_proxy_address_hint">host:port, எ.கா. 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">host:port எனும் வடிவில் எழுதுங்கள், எ.கா. 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">ப்ராக்ஸிக்குப் பயனர்பெயரும் கடவுச்சொல்லும் தேவை</string>
+    <string name="connection_save">சேமி</string>
+    <string name="connection_saved">சேமிக்கப்பட்டது</string>
+    <string name="secure_dns">பாதுகாப்பான DNS</string>
+    <string name="secure_dns_desc">மறைகுறியாக்கப்பட்ட இணைப்பில் முகவரிகளைத் தேடுகிறது, எனவே தேடலைத் தடுக்கும் நெட்வொர்க் உங்கள் இசையை நிறுத்த முடியாது</string>
+    <string name="secure_dns_off">முடக்கம்</string>
 </resources>
