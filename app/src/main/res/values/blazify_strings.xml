@@ -1971,4 +1971,28 @@
         <item quantity="one">Downloading %1$d song</item>
         <item quantity="other">Downloading %1$d songs</item>
     </plurals>
+    <!-- Connection page: proxy, Secure DNS and a connection test -->
+    <string name="connection_title">Connection</string>
+    <string name="connection_tagline">Choose how Blazify reaches the internet. Helps when a network blocks music.</string>
+    <string name="hint_connection">Proxy, Secure DNS, connection test</string>
+    <string name="connection_direct">Direct connection</string>
+    <string name="connection_through_proxy">Through your proxy</string>
+    <string name="connection_normal_dns">Normal DNS</string>
+    <string name="connection_secure_dns_with">Secure DNS: %1$s</string>
+    <string name="connection_test">Test connection</string>
+    <string name="connection_testing">Testing…</string>
+    <string name="connection_test_ok">YouTube answered in %1$d ms</string>
+    <string name="connection_test_failed">Can\'t reach YouTube. Check the address or try another network.</string>
+    <string name="connection_restart_needed">Restart Blazify to use the new proxy</string>
+    <string name="connection_restart">Restart</string>
+    <string name="connection_use_proxy">Use a proxy</string>
+    <string name="connection_proxy_address">Address</string>
+    <string name="connection_proxy_address_hint">host:port, for example 192.168.1.5:8080</string>
+    <string name="connection_proxy_address_error">Write it as host:port, for example 192.168.1.5:8080</string>
+    <string name="connection_proxy_sign_in">The proxy needs a username and password</string>
+    <string name="connection_save">Save</string>
+    <string name="connection_saved">Saved</string>
+    <string name="secure_dns">Secure DNS</string>
+    <string name="secure_dns_desc">Looks up addresses over an encrypted link, so a network that blocks lookups can\'t stop your music</string>
+    <string name="secure_dns_off">Off</string>
 </resources>

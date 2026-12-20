@@ -135,7 +135,7 @@ object PlayerConfigStore {
     // reuse one connection pool/dispatcher instead of allocating a fresh client per fetch.
     private val httpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
-            .apply { YouTube.proxy?.let { proxy(it) } }
+            .let { com.blazify.innertube.NetworkRoute.applyTo(it) }
             .build()
     }
 

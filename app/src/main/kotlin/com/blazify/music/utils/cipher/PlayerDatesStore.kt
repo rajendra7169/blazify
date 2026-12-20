@@ -105,7 +105,7 @@ object PlayerDatesStore {
         val client = SecureHttp.client.newBuilder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.SECONDS)
-            .proxy(YouTube.proxy)
+            .let { com.blazify.innertube.NetworkRoute.applyTo(it) }
             .build()
         val request = Request.Builder().url(remoteUrl).header("User-Agent", "Mozilla/5.0").build()
         return client.newCall(request).execute().use { response ->

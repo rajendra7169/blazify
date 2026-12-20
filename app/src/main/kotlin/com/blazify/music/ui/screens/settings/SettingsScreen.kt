@@ -178,6 +178,9 @@ fun SettingsScreen(
             SettingRow(R.drawable.group_outlined, stringResource(R.string.together), stringResource(R.string.hint_together_settings)) {
                 navController.navigate("settings/integrations/listen_together")
             },
+            SettingRow(R.drawable.wifi_proxy, stringResource(R.string.connection_title), stringResource(R.string.hint_connection)) {
+                navController.navigate("settings/connection")
+            },
         ),
         stringResource(R.string.settings_group_privacy_data) to listOf(
             SettingRow(R.drawable.security, stringResource(R.string.privacy), stringResource(R.string.hint_privacy)) {

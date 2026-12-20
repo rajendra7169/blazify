@@ -264,8 +264,10 @@ class App :
                     val proxy = Proxy(type, it.toInetSocketAddress())
                     YouTube.proxy = proxy
                     // Every other connection the app makes (lyrics, scrobbling, Discord, update
-                    // checks) asks the system's proxy choice; it gets the same proxy.
-                    java.net.ProxySelector.setDefault(
+                    // checks) asks the system's proxy choice; it gets the same proxy. Not an HTTP
+                    // proxy with a password: those connections can't send it and would be refused,
+                    // so they go direct as before. SOCKS passwords are sent for every connection.
+                    if (type == Proxy.Type.SOCKS || (username.isEmpty() && password.isEmpty())) java.net.ProxySelector.setDefault(
                         object : java.net.ProxySelector() {
                             override fun select(uri: java.net.URI?): List<Proxy> = listOf(proxy)
                             override fun connectFailed(uri: java.net.URI?, sa: java.net.SocketAddress?, ioe: java.io.IOException?) = Unit

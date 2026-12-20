@@ -21,7 +21,7 @@ object PlayerJsFetcher {
     private const val CACHE_TTL_MS = 6 * 60 * 60 * 1000L // 6 hours
 
     private val httpClient = OkHttpClient.Builder()
-        .proxy(YouTube.proxy)
+        .let { com.blazify.innertube.NetworkRoute.applyTo(it) }
         .build()
 
     // Regex to extract player hash from iframe_api response

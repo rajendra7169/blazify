@@ -100,7 +100,7 @@ object NetworkRoute {
                 response.request.newBuilder().header("Proxy-Authorization", auth).build()
             }
         }
-        dns(dns)
+        dns(this@NetworkRoute.dns)
     }
 
     private const val ANSWER_KEPT_MS = 5 * 60_000L

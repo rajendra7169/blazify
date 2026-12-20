@@ -45,7 +45,7 @@ object ConnectionHealth {
             runCatching {
                 OkHttpClient
                     .Builder()
-                    .proxy(YouTube.proxy)
+                    .let { com.blazify.innertube.NetworkRoute.applyTo(it) }
                     .callTimeout(REACH_TIMEOUT_MS, TimeUnit.MILLISECONDS)
                     .build()
                     .newCall(Request.Builder().url(REACH_URL).head().build())
