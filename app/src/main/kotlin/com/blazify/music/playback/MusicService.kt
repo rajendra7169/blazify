@@ -361,6 +361,8 @@ class MusicService :
 
     @Volatile
     var controllerChoseQueue = false
+
+    private val offloadFailed = MutableStateFlow(false)
     private var hasAudioFocus = false
     private var cachedIgnoreAudioFocus = false
     private var reentrantFocusGain = false
@@ -1338,7 +1340,9 @@ class MusicService :
             }
 
         combine(
-            dataStore.data.map { it[AudioOffload] ?: false },
+            // Off for the rest of this run once the sound chip has failed a song: on some phones
+            // offloaded sound stalls mid-song, and each retry on the same path stalls again.
+            dataStore.data.map { it[AudioOffload] ?: false }.combine(offloadFailed) { pref, failed -> pref && !failed },
             dataStore.data.map { it[CrossfadeEnabledKey] ?: false },
             dataStore.data.map { it[SpatialSoundKey].toEnum(com.blazify.music.eq.audio.SpatialSound.OFF) },
             dataStore.data.map { it[IgnoreAudioFocusKey] ?: false },
@@ -4574,6 +4578,14 @@ class MusicService :
         }
 
         incrementRetryCount(mediaId)
+
+        if (!offloadFailed.value && player.trackSelectionParameters.audioOffloadPreferences.audioOffloadMode ==
+            androidx.media3.common.TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_ENABLED
+        ) {
+            Timber.tag(TAG).w("Sound output failed with offload on: playing without offload until the app restarts")
+            ProblemLog.note("Sound", "offload turned off after an output failure")
+            offloadFailed.value = true
+        }
 
         // Whether music was meant to be playing when the output failed. Recovery has to give it
         // back: it used to stay paused, so on a speaker whose link kept dropping, every press of
