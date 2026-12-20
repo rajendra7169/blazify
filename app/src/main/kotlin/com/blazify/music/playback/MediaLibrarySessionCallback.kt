@@ -65,6 +65,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.guava.future
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
@@ -581,83 +583,12 @@ constructor(
             }
 
             try {
-                val searchResults = mutableListOf<MediaItem>()
-
-                val localSongs = database.allSongs().first().filter { song ->
-                    song.song.title.contains(query, ignoreCase = true) ||
-                    song.artists.any { it.name.contains(query, ignoreCase = true) } ||
-                    song.album?.title?.contains(query, ignoreCase = true) == true
-                }
-                
-                val artistSongs = database.searchArtists(query).first().flatMap { artist ->
-                    database.artistSongsByCreateDateAsc(artist.id).first()
-                }
-                
-                val albumSongs = database.searchAlbums(query).first().flatMap { album ->
-                    database.albumSongs(album.id).first()
-                }
-                
-                val playlistSongs = database.searchPlaylists(query).first().flatMap { playlist ->
-                    database.playlistSongs(playlist.id).first().map { it.song }
-                }
-
-                val allLocalSongs = (localSongs + artistSongs + albumSongs + playlistSongs)
-                    .distinctBy { it.id }
-                
-                allLocalSongs.forEach { song ->
-                    searchResults.add(song.toMediaItem(
-                        path = "${MusicService.SEARCH}/$query",
-                        isPlayable = true,
-                        isBrowsable = true
-                    ))
-                }
-
-                try {
-                    val onlineResults = YouTube.search(query, YouTube.SearchFilter.FILTER_SONG)
-                        .getOrNull()
-                        ?.items
-                        ?.filterIsInstance<SongItem>()
-                        ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
-                        ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false))
-                        ?.filter { onlineSong ->
-                            !allLocalSongs.any { localSong ->
-                                localSong.id == onlineSong.id ||
-                                (localSong.song.title.equals(onlineSong.title, ignoreCase = true) &&
-                                 localSong.artists.any { artist ->
-                                     onlineSong.artists.any {
-                                         it.name.equals(artist.name, ignoreCase = true)
-                                     }
-                                 })
-                            }
-                        } ?: emptyList()
-
-                    onlineResults.forEach { songItem ->
-                        try {
-                            database.query { insert(songItem.toMediaMetadata()) }
-                        } catch (e: Exception) {
-                        }
-                        
-                        searchResults.add(
-                            MediaItem.Builder()
-                                .setMediaId("${MusicService.SEARCH}/$query/${songItem.id}")
-                                .setMediaMetadata(
-                                    MediaMetadata.Builder()
-                                        .setTitle(songItem.title)
-                                        .setSubtitle(songItem.artists.joinToArtistString(getArtistSeparator(context)) { it.name })
-                                        .setArtist(songItem.artists.joinToArtistString(getArtistSeparator(context)) { it.name })
-                                        .setArtworkUri(carArtwork(songItem.thumbnail))
-                                        .setIsPlayable(true)
-                                        .setIsBrowsable(true)
-                                        .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
-                                        .build()
-                                )
-                                .build()
-                        )
-                    }
-                } catch (e: Exception) {
-                    reportException(e)
-                }
-                
+                val found = carSearch(query)
+                val fromLibrary = context.getString(R.string.from_your_library)
+                val songs = context.getString(R.string.songs)
+                val searchResults =
+                    found.library.map { it.toMediaItem("${MusicService.SEARCH}/$query", isPlayable = true, isBrowsable = true, listGroupTitle = fromLibrary) } +
+                        found.online.map { it.toMediaItem("${MusicService.SEARCH}/$query", isPlayable = true, isBrowsable = true, listGroupTitle = songs) }
                 LibraryResult.ofItemList(searchResults, params)
                 
             } catch (e: Exception) {
@@ -832,63 +763,11 @@ constructor(
                     val songId = path.getOrNull(2) ?: return@future defaultResult
                     val searchQuery = path.getOrNull(1) ?: return@future defaultResult
                     
-                    val searchResults = mutableListOf<Song>()
+                    // The list the car is showing, kept from its search, instead of searching
+                    // again (a second wait, and a list that could differ from the one tapped).
+                    val found = carSearch(searchQuery)
+                    val searchResults = found.library + found.online
 
-                    val localSongs = database.allSongs().first().filter { song ->
-                        song.song.title.contains(searchQuery, ignoreCase = true) ||
-                        song.artists.any { it.name.contains(searchQuery, ignoreCase = true) } ||
-                        song.album?.title?.contains(searchQuery, ignoreCase = true) == true
-                    }
-                    
-                    val artistSongs = database.searchArtists(searchQuery).first().flatMap { artist ->
-                        database.artistSongsByCreateDateAsc(artist.id).first()
-                    }
-                    
-                    val albumSongs = database.searchAlbums(searchQuery).first().flatMap { album ->
-                        database.albumSongs(album.id).first()
-                    }
-                    
-                    val playlistSongs = database.searchPlaylists(searchQuery).first().flatMap { playlist ->
-                        database.playlistSongs(playlist.id).first().map { it.song }
-                    }
-
-                    val allLocalSongs = (localSongs + artistSongs + albumSongs + playlistSongs)
-                        .distinctBy { it.id }
-                    
-                    searchResults.addAll(allLocalSongs)
-                    
-                    try {
-                        val onlineResults = YouTube.search(searchQuery, YouTube.SearchFilter.FILTER_SONG)
-                            .getOrNull()
-                            ?.items
-                            ?.filterIsInstance<SongItem>()
-                            ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
-                            ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false))
-                            ?.filter { onlineSong ->
-                                !allLocalSongs.any { localSong ->
-                                    localSong.id == onlineSong.id ||
-                                    (localSong.song.title.equals(onlineSong.title, ignoreCase = true) &&
-                                     localSong.artists.any { artist ->
-                                         onlineSong.artists.any {
-                                             it.name.equals(artist.name, ignoreCase = true)
-                                         }
-                                     })
-                                }
-                            } ?: emptyList()
-
-                        onlineResults.forEach { songItem ->
-                            try {
-                                database.query { insert(songItem.toMediaMetadata()) }
-                                database.song(songItem.id).first()?.let { newSong ->
-                                    searchResults.add(newSong)
-                                }
-                            } catch (e: Exception) {
-                            }
-                        }
-                    } catch (e: Exception) {
-                        reportException(e)
-                    }
-                    
                     if (searchResults.isEmpty()) {
                         return@future defaultResult
                     }
@@ -965,6 +844,51 @@ constructor(
      * picture's bytes made a long list wait for every cover first. Only web links are given:
      * the car cannot open files of this app.
      */
+    private class CarSearchResult(val library: List<Song>, val online: List<Song>)
+
+    // The last search, so tapping one of its songs plays that list without asking again.
+    @Volatile private var lastCarSearch: Pair<String, CarSearchResult>? = null
+
+    /**
+     * Songs for a search typed or spoken in the car: from the library first (at most
+     * CAR_SEARCH_LIBRARY_MAX, read by the database's own search, not every song in it), then
+     * songs found online, asked at the same time so the car waits for the slower of the two only.
+     */
+    private suspend fun carSearch(query: String): CarSearchResult {
+        lastCarSearch?.let { (q, result) -> if (q == query) return result }
+        val result = coroutineScope {
+            val online = async {
+                runCatching {
+                    YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).getOrNull()?.items
+                        ?.filterIsInstance<SongItem>()
+                        ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
+                        ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false))
+                        .orEmpty()
+                }.onFailure { reportException(it) }.getOrDefault(emptyList())
+            }
+            val library = (
+                database.searchSongs(query, CAR_SEARCH_LIBRARY_MAX).first() +
+                    database.searchArtists(query, 3).first().flatMap { database.artistSongsByCreateDateAsc(it.id).first() } +
+                    database.searchAlbums(query, 3).first().flatMap { database.albumSongs(it.id).first() }
+                ).distinctBy { it.id }.take(CAR_SEARCH_LIBRARY_MAX)
+            val libraryIds = library.mapTo(HashSet()) { it.id }
+            val onlineSongs = online.await().filter { song ->
+                song.id !in libraryIds && library.none { local ->
+                    local.song.title.equals(song.title, ignoreCase = true) &&
+                        local.artists.any { a -> song.artists.any { it.name.equals(a.name, ignoreCase = true) } }
+                }
+            }.mapNotNull { item ->
+                runCatching {
+                    database.query { insert(item.toMediaMetadata()) }
+                    database.song(item.id).first()
+                }.getOrNull()
+            }
+            CarSearchResult(library, onlineSongs)
+        }
+        lastCarSearch = query to result
+        return result
+    }
+
     private fun carArtwork(url: String?): Uri? =
         url?.takeIf { it.startsWith("http") }?.resize(CAR_ARTWORK_PX, CAR_ARTWORK_PX)?.toUri()
 
@@ -973,8 +897,10 @@ constructor(
         isPlayable: Boolean = true,
         isBrowsable: Boolean = false,
         groupTitle: String? = null,
+        listGroupTitle: String? = null,
     ): MediaItem {
         val extras = Bundle().apply {
+            if (listGroupTitle != null) putString(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE, listGroupTitle)
             if (song.explicit) {
                 putLong(MediaConstants.EXTRAS_KEY_IS_EXPLICIT, MediaConstants.EXTRAS_VALUE_ATTRIBUTE_PRESENT)
             }
@@ -1017,6 +943,7 @@ private val FOR_YOU_GROUPS = listOf(
     FOR_YOU_FORGOTTEN to R.string.forgotten_favorites,
 )
 private const val FOR_YOU_GROUP_SIZE = 10
+private const val CAR_SEARCH_LIBRARY_MAX = 30
 
 // Big enough for the largest car tiles, small enough to load quickly over mobile data.
 private const val CAR_ARTWORK_PX = 400
