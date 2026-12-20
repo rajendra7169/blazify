@@ -1598,7 +1598,12 @@ class MusicService :
             dataStore.data.map { it[SaveDataOnMobileKey] ?: true }.distinctUntilChanged().collect { YTPlayerUtils.saveDataOnMobile = it }
         }
         scope.launch {
-            dataStore.data.map { it[IgnoreAudioFocusKey] ?: false }.distinctUntilChanged().collect { ignore ->
+            // In a car the setting is set aside: a car plays only the app that holds the sound,
+            // so a Blazify that never took it or gave it up could not be paused by another app
+            // and kept the car's speakers to itself.
+            dataStore.data.map { it[IgnoreAudioFocusKey] ?: false }.distinctUntilChanged()
+                .combine(CarConnection.connected(this@MusicService)) { ignore, inCar -> ignore && !inCar }
+                .distinctUntilChanged().collect { ignore ->
                 cachedIgnoreAudioFocus = ignore
                 if (ignore) {
                     audioFocusVolumeMultiplier.value = 1f
