@@ -166,6 +166,7 @@ class ListenTogetherManager
         val events = client.events
         val blockedUsernames = client.blockedUsernames
         val pendingSuggestions = client.pendingSuggestions
+        val adminUserIds = client.adminUserIds
 
         val isInRoom: Boolean get() = client.isInRoom
         val isHost: Boolean get() = client.isHost
@@ -324,6 +325,7 @@ class ListenTogetherManager
                     playerListenerRegistered = false
                 }
                 oldConnection?.shouldBlockPlaybackChanges = null
+                oldConnection?.onRoomGuestTrackAction = null
                 oldConnection?.onSkipPrevious = null
                 oldConnection?.onSkipNext = null
                 oldConnection?.onRestartSong = null
@@ -337,6 +339,11 @@ class ListenTogetherManager
                 connection?.shouldBlockPlaybackChanges = {
                     // Block if we're in a room as a guest (not host)
                     isInRoom && !isHost
+                }
+                connection?.onRoomGuestTrackAction = { metadata, action ->
+                    if (isInRoom && !isHost) {
+                        requestRoomTrackAction(metadata, action)
+                    }
                 }
 
                 // Add listener if in room
@@ -711,6 +718,10 @@ class ListenTogetherManager
                 is ListenTogetherEvent.ConnectionError -> {
                     Timber.tag(TAG).e("Connection error: ${event.error}")
                     cleanup()
+                }
+
+                is ListenTogetherEvent.AdminTrackAction -> {
+                    handleAdminTrackAction(event)
                 }
 
                 else -> { /* Other events handled by UI */ }
@@ -2083,6 +2094,80 @@ class ListenTogetherManager
          * Suggest the given track to the host (guest only)
          */
         fun suggestTrack(track: TrackInfo) = client.suggestTrack(track)
+
+        /**
+         * Grant or revoke admin permission for a room member (host only).
+         */
+        fun setUserAdmin(
+            userId: String,
+            isAdmin: Boolean,
+        ) = client.setUserAdmin(userId, isAdmin)
+
+        /**
+         * Forward a track action from a room member/admin to the host.
+         */
+        fun requestRoomTrackAction(
+            metadata: MediaMetadata,
+            action: String,
+        ) {
+            if (!isInRoom || isHost) return
+            val durationMs = if (metadata.duration > 0) metadata.duration.toLong() * 1000 else 180000L
+            val trackInfo =
+                TrackInfo(
+                    id = metadata.id,
+                    title = metadata.title,
+                    artist = metadata.artists.joinToArtistString(getArtistSeparator(context)) { it.name },
+                    album = metadata.album?.title,
+                    duration = durationMs,
+                    thumbnail = metadata.thumbnailUrl,
+                    suggestedBy = action,
+                )
+            client.suggestTrack(trackInfo)
+        }
+
+        private fun handleAdminTrackAction(event: ListenTogetherEvent.AdminTrackAction) {
+            if (!isHost) return
+            val connection = playerConnection ?: return
+            val metadata = event.trackInfo.toMediaMetadata()
+            scope.launch(Dispatchers.Main) {
+                when (event.action) {
+                    AdminTrackActions.PLAY -> {
+                        Timber.tag(TAG).d("Executing admin PLAY from ${event.fromUsername}: ${metadata.title}")
+                        connection.playQueue(
+                            YouTubeQueue(
+                                endpoint = WatchEndpoint(videoId = event.trackInfo.id),
+                                preloadItem = metadata,
+                            ),
+                        )
+                    }
+
+                    AdminTrackActions.PLAY_NEXT -> {
+                        Timber.tag(TAG).d("Executing admin PLAY_NEXT from ${event.fromUsername}: ${metadata.title}")
+                        connection.playNext(metadata.toMediaItem())
+                    }
+
+                    AdminTrackActions.ADD_TO_QUEUE -> {
+                        Timber.tag(TAG).d("Executing admin ADD_TO_QUEUE from ${event.fromUsername}: ${metadata.title}")
+                        connection.addToQueue(metadata.toMediaItem())
+                    }
+
+                    AdminTrackActions.TOGGLE_PLAY_PAUSE -> {
+                        Timber.tag(TAG).d("Executing admin TOGGLE_PLAY_PAUSE from ${event.fromUsername}")
+                        connection.togglePlayPause()
+                    }
+
+                    AdminTrackActions.SKIP_NEXT -> {
+                        Timber.tag(TAG).d("Executing admin SKIP_NEXT from ${event.fromUsername}")
+                        connection.seekToNext()
+                    }
+
+                    AdminTrackActions.SKIP_PREV -> {
+                        Timber.tag(TAG).d("Executing admin SKIP_PREV from ${event.fromUsername}")
+                        connection.seekToPrevious()
+                    }
+                }
+            }
+        }
 
         /**
          * Approve a suggestion (host only)
