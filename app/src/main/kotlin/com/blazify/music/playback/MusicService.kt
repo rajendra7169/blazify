@@ -347,6 +347,10 @@ class MusicService :
     private var audioFocusRequest: AudioFocusRequest? = null
     private var lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
     private var wasPlayingBeforeAudioFocusLoss = false
+
+    // Set for the moment the focus handler pauses the player itself, so that pause is not read
+    // as the listener's own.
+    private var pausingForFocus = false
     private var hasAudioFocus = false
     private var cachedIgnoreAudioFocus = false
     private var reentrantFocusGain = false
@@ -1890,7 +1894,9 @@ class MusicService :
                 audioFocusVolumeMultiplier.value = 1f
                 wasPlayingBeforeAudioFocusLoss = player.isPlaying
                 if (player.isPlaying) {
+                    pausingForFocus = true
                     player.pause()
+                    pausingForFocus = false
                 }
                 abandonAudioFocus()
                 lastAudioFocusState = focusChange
@@ -1901,7 +1907,9 @@ class MusicService :
                 audioFocusVolumeMultiplier.value = 1f
                 wasPlayingBeforeAudioFocusLoss = player.isPlaying
                 if (player.isPlaying) {
+                    pausingForFocus = true
                     player.pause()
+                    pausingForFocus = false
                 }
                 lastAudioFocusState = focusChange
             }
@@ -3897,6 +3905,13 @@ class MusicService :
         reason: Int,
     ) {
         ProblemLog.note("Player", (if (playWhenReady) "play" else "pause") + " because " + BugReport.playReason(reason))
+        // A pause the listener asks for while another sound has the speaker (a navigation voice,
+        // the Assistant) is theirs to keep: the music used to come back by itself the moment that
+        // sound ended, because it was still marked as playing before the interruption. Seen in
+        // the car, where pause "did not hold".
+        if (!playWhenReady && !pausingForFocus && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) {
+            wasPlayingBeforeAudioFocusLoss = false
+        }
         // Safety net: if local player tries to start while casting, immediately pause it
         if (playWhenReady && castConnectionHandler?.isCasting?.value == true) {
             player.pause()
