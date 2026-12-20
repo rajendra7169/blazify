@@ -86,6 +86,19 @@ class VolumeNormalizationAudioProcessor : AudioProcessor {
         val sampleCount = inputSize / bytesPerSample
         val out = replaceOutputBuffer(sampleCount * bytesPerSample)
 
+        // With no gain to apply the sound goes through unchanged, so it is copied in one go
+        // instead of sample by sample: the same bytes, for a fraction of the work, on every
+        // phone with normalization off or a song that needs no change.
+        if (!applyGain) {
+            val bytes = sampleCount * bytesPerSample
+            val limit = inputBuffer.limit()
+            inputBuffer.limit(inputBuffer.position() + bytes)
+            out.put(inputBuffer)
+            inputBuffer.limit(limit)
+            out.flip()
+            return
+        }
+
         inputBuffer.order(ByteOrder.LITTLE_ENDIAN)
         out.order(ByteOrder.LITTLE_ENDIAN)
 
