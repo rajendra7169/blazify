@@ -630,8 +630,22 @@ constructor(
                 withTimeoutOrNull(3_000) { service.savedQueueSettled.await() }
             }
 
-            val path = if (!voiceQuery.isNullOrBlank()) {
-                listOf(MusicService.SEARCH, voiceQuery, "")
+            // What the voice request named, when the car's assistant says: "play songs by X"
+            // asks for X's songs, "play Y by X" for that song of X's. The plain words alone found
+            // whoever matched best, often another singer with a song called X.
+            val voiceExtras = mediaItems.firstOrNull()?.requestMetadata?.extras
+            val voiceArtist = voiceExtras?.getString(android.provider.MediaStore.EXTRA_MEDIA_ARTIST)?.takeIf { it.isNotBlank() }
+            val voiceTitle = voiceExtras?.getString(android.provider.MediaStore.EXTRA_MEDIA_TITLE)?.takeIf { it.isNotBlank() }
+            val voiceWantsArtist = voiceExtras?.getString(android.provider.MediaStore.EXTRA_MEDIA_FOCUS) ==
+                android.provider.MediaStore.Audio.Artists.ENTRY_CONTENT_TYPE
+            val voiceSearch = when {
+                voiceTitle != null && voiceArtist != null -> "$voiceTitle $voiceArtist"
+                voiceWantsArtist && voiceArtist != null -> voiceArtist
+                else -> voiceQuery
+            }
+
+            val path = if (!voiceSearch.isNullOrBlank()) {
+                listOf(MusicService.SEARCH, voiceSearch, "")
             } else {
                 mediaItems.firstOrNull()?.mediaId?.split("/")
             } ?: return@future defaultResult
@@ -766,7 +780,15 @@ constructor(
                     // The list the car is showing, kept from its search, instead of searching
                     // again (a second wait, and a list that could differ from the one tapped).
                     val found = carSearch(searchQuery)
-                    val searchResults = found.library + found.online
+                    var searchResults = found.library + found.online
+                    if (songId.isEmpty() && voiceArtist != null) {
+                        val byArtist = searchResults.filter { song -> song.artists.any { it.name.contains(voiceArtist, ignoreCase = true) } }
+                        searchResults = when {
+                            byArtist.isEmpty() -> searchResults
+                            voiceWantsArtist -> byArtist
+                            else -> byArtist + (searchResults - byArtist.toSet())
+                        }
+                    }
 
                     if (searchResults.isEmpty()) {
                         return@future defaultResult
