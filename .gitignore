@@ -116,3 +116,4 @@ docs/*.pdf
 
 # Python caches from the scripts/ tools
 __pycache__/
+**/.claude-flow/
