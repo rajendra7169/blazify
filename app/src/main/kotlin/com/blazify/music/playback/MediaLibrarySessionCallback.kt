@@ -65,6 +65,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.guava.future
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import java.time.LocalDateTime
@@ -180,9 +181,17 @@ constructor(
         mediaSession: MediaSession,
         controller: MediaSession.ControllerInfo
     ): ListenableFuture<MediaItemsWithStartPosition> =
-        Futures.immediateFuture(
-            MediaItemsWithStartPosition(emptyList(), 0, C.TIME_UNSET),
-        )
+        // Play pressed in a car or on headphones with nothing loaded: hand back what was playing
+        // last time, which the service brings back from the saved queue as it starts, instead of
+        // nothing (the car then had nothing to play).
+        scope.future(Dispatchers.Main) {
+            if (!::service.isInitialized) return@future MediaItemsWithStartPosition(emptyList(), 0, C.TIME_UNSET)
+            withTimeoutOrNull(3_000) { service.savedQueueSettled.await() }
+            val player = service.player
+            val items = (0 until player.mediaItemCount).map { player.getMediaItemAt(it) }
+            if (items.isEmpty()) MediaItemsWithStartPosition(emptyList(), 0, C.TIME_UNSET)
+            else MediaItemsWithStartPosition(items, player.currentMediaItemIndex.coerceAtLeast(0), player.currentPosition)
+        }
 
     override fun onGetLibraryRoot(
         session: MediaLibrarySession,
@@ -681,6 +690,12 @@ constructor(
         scope.future(Dispatchers.IO) {
             val defaultResult = MediaItemsWithStartPosition(emptyList(), startIndex, startPositionMs)
             val voiceQuery = mediaItems.firstOrNull()?.requestMetadata?.searchQuery
+            // Picked in the car while the app was still starting: the saved queue from last time
+            // must not land on top of it a moment later.
+            if (::service.isInitialized) {
+                service.controllerChoseQueue = true
+                withTimeoutOrNull(3_000) { service.savedQueueSettled.await() }
+            }
 
             val path = if (!voiceQuery.isNullOrBlank()) {
                 listOf(MusicService.SEARCH, voiceQuery, "")

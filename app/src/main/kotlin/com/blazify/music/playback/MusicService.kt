@@ -351,6 +351,16 @@ class MusicService :
     // Set for the moment the focus handler pauses the player itself, so that pause is not read
     // as the listener's own.
     private var pausingForFocus = false
+
+    /**
+     * Done once the saved queue is back in the player, or there was none to bring back. A car or
+     * another controller that starts playing right at start-up waits for it, and a choice made
+     * before it lands is not written over by the saved queue arriving late.
+     */
+    val savedQueueSettled = kotlinx.coroutines.CompletableDeferred<Unit>()
+
+    @Volatile
+    var controllerChoseQueue = false
     private var hasAudioFocus = false
     private var cachedIgnoreAudioFocus = false
     private var reentrantFocusGain = false
@@ -1646,6 +1656,7 @@ class MusicService :
         // the saved queue until something is playing, so if the link fails the next start still
         // brings it back.
         val openedForLink = consumeOpenedForLink()
+        var restoringSavedQueue = false
         if ((startupPrefs!![PersistentQueueKey] ?: true) && !openedForLink) {
             val queueFile = filesDir.resolve(PERSISTENT_QUEUE_FILE)
             if (queueFile.exists()) {
@@ -1658,15 +1669,19 @@ class MusicService :
                 }.onSuccess { queue ->
                     runCatching {
                         val restoredQueue = restoreRadio(queue) ?: queue.toQueue()
+                        restoringSavedQueue = true
                         scope.launch {
                             playerInitialized.first { it }
-                            if (isActive) {
+                            // A song picked in the car while the app was starting wins over the
+                            // queue from last time.
+                            if (isActive && !controllerChoseQueue) {
                                 playQueue(
                                     queue = restoredQueue,
                                     playWhenReady = false,
                                     restoringQueue = true,
                                 )
                             }
+                            savedQueueSettled.complete(Unit)
                         }
                     }.onFailure { error ->
                         Timber.tag(TAG).w(error, "Failed to restore persisted queue, clearing data")
@@ -1677,6 +1692,8 @@ class MusicService :
                     clearPersistedQueueFiles()
                 }
             }
+
+            if (!restoringSavedQueue) savedQueueSettled.complete(Unit)
 
             val automixFile = filesDir.resolve(PERSISTENT_AUTOMIX_FILE)
             if (automixFile.exists()) {
