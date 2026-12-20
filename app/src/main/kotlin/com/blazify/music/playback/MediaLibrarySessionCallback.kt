@@ -694,6 +694,8 @@ constructor(
             // must not land on top of it a moment later.
             if (::service.isInitialized) {
                 service.controllerChoseQueue = true
+                // A queue started from the car is not the one the title was for.
+                service.queueTitle = null
                 withTimeoutOrNull(3_000) { service.savedQueueSettled.await() }
             }
 
@@ -708,6 +710,9 @@ constructor(
                     val group = path.getOrNull(1) ?: return@future defaultResult
                     val songId = path.getOrNull(2) ?: return@future defaultResult
                     var songs = forYouSongs(group)
+                    FOR_YOU_GROUPS.firstOrNull { it.first == group }?.let { (_, title) ->
+                        if (::service.isInitialized) service.queueTitle = context.getString(title)
+                    }
                     // The groups change as music is played; a song that has since left its
                     // group still plays, ahead of the rest.
                     if (songs.none { it.id == songId }) {

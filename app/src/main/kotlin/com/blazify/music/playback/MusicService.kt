@@ -419,6 +419,15 @@ class MusicService :
 
     private var currentQueue: Queue = EmptyQueue
     var queueTitle: String? = null
+        set(value) {
+            field = value
+            // The car shows this above its queue; without it the queue had no heading.
+            if (::player.isInitialized) {
+                scope.launch(Dispatchers.Main) {
+                    player.playlistMetadata = androidx.media3.common.MediaMetadata.Builder().setTitle(value).build()
+                }
+            }
+        }
 
     val currentMediaMetadata = MutableStateFlow<com.blazify.music.models.MediaMetadata?>(null)
     private val currentSong =
