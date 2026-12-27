@@ -1604,4 +1604,210 @@
     <string name="secure_dns">セキュア DNS</string>
     <string name="secure_dns_desc">暗号化された接続でアドレスを調べるので、名前解決をブロックするネットワークでも音楽が止まりません</string>
     <string name="secure_dns_off">オフ</string>
+    <string name="developer_name">Rajendra Pandey</string>
+    <string name="developer_website_url">https://rajendrapandey.info.np</string>
+    <string name="developer_github_url">https://github.com/rajendra7169</string>
+    <string name="blazify_repo_url">https://github.com/rajendra7169/blazify</string>
+    <string name="ignore_audio_focus">オーディオフォーカスを無視</string>
+    <string name="ignore_audio_focus_description">通話（SnapchatやDiscordなど）や他のアプリの再生中も、一時停止や音量を下げずに音楽を流し続けます</string>
+    <string name="wrapped_card_minutes">%1$s 分</string>
+    <string name="wrapped_card_top_artist">トップは%1$s</string>
+    <string name="wrapped_card_video">ビデオ</string>
+    <string name="wrapped_card_hide">今年のWrappedを非表示</string>
+    <string name="wrapped_hide_confirm_title">今年のWrappedを非表示にしますか？</string>
+    <string name="wrapped_hide_confirm_body">Wrappedカードは来年の12月までホームに表示されなくなります。設定 › コンテンツ › Wrappedカードを表示 から戻せます。</string>
+    <string name="wrapped_hide_confirm_yes">非表示にする</string>
+    <string name="spatial_sound_hint_off">曲そのままの通常のステレオ</string>
+    <string name="spatial_sound_hint_surround">まわりをスピーカーに囲まれ、曲の空間の響きが後ろに広がります</string>
+    <string name="spatial_sound_hint_orbit">曲がゆっくり頭のまわりを回ります</string>
+    <string name="spatial_sound_headphones">ヘッドホン推奨</string>
+    <string name="whats_new_preview_popup">ポップアップを表示（デバッグビルドのみ）</string>
+    <string name="year_video_make">今年のビデオを作る</string>
+    <string name="wrapped_share_video">今年のビデオを共有</string>
+    <string name="year_video_title">今年をビデオに</string>
+    <string name="year_video_ready">準備完了</string>
+    <string name="year_video_intro">よく聴いた5曲を、実際の音と歌詞で30秒に。見た目を選んでください。</string>
+    <string name="year_video_theme_vinyl">レコード</string>
+    <string name="year_video_theme_neon">ネオン</string>
+    <string name="year_video_theme_paper">ペーパー</string>
+    <string name="year_video_create">ビデオを作る</string>
+    <string name="year_video_getting_ready">曲を準備しています…</string>
+    <string name="year_video_fetching">曲を取得中</string>
+    <string name="year_video_drawing">ビデオを作成中</string>
+    <string name="year_video_keep_open">終わるまでBlazifyを開いたままにしてください。</string>
+    <string name="lyric_video_share">ビデオとして共有</string>
+    <string name="lyric_video_title">歌詞をビデオに</string>
+    <string name="lyric_video_eyebrow">歌詞</string>
+    <string name="lyric_video_meta">%1$s · %2$d 秒</string>
+    <string name="lyric_video_look_cover">カバー</string>
+    <string name="lyric_video_look_poster">ポスター</string>
+    <string name="lyric_video_sound">ビデオの曲</string>
+    <string name="lyric_video_sound_on">WhatsAppステータスなど、そのまま投稿できます。</string>
+    <string name="lyric_video_sound_off">TikTokやInstagramで曲を自分で追加すると、曲のページに紐づきます。</string>
+    <string name="lyric_video_start_at">投稿先のアプリで曲を追加して、%s から始めてください。</string>
+    <string name="lyric_video_step_song">曲を取得中</string>
+    <string name="lyric_video_step_line">%2$d行中 %1$d行目を作成中</string>
+    <string name="lyric_video_no_timing">この歌詞にはタイミング情報がないため、ビデオに合わせられません。歌詞メニューから別のソースを試してください。</string>
+    <string name="lyric_video_look_custom">自分のスタイル</string>
+    <string name="lyric_video_look_photos">写真</string>
+    <string name="lyric_photos_even_hint">最大%d枚まで追加できます。各写真が均等に表示され、その上に歌詞だけが重なります。</string>
+    <string name="lyric_video_text_style">テキストアニメーション</string>
+    <string name="lyric_video_photos">あなたの写真</string>
+    <string name="lyric_video_photos_hint">最大%d枚まで追加できます。曲のビートに合わせて切り替わります。</string>
+    <string name="lyric_video_photos_add">写真を追加</string>
+    <string name="lyric_video_photo_remove">写真を削除</string>
+    <string name="lyric_video_text_hint">歌詞をドラッグして移動できます。ピンチ、またはA−とA+でサイズを変更できます。</string>
+    <string name="lyric_video_smaller">文字を小さく</string>
+    <string name="lyric_video_bigger">文字を大きく</string>
+    <string name="lyric_video_reset">リセット</string>
+    <string name="lyric_style_karaoke">カラオケ</string>
+    <string name="lyric_style_pop">ポップ</string>
+    <string name="lyric_style_typewriter">タイプライター</string>
+    <string name="lyric_style_blur">フォーカス</string>
+    <string name="lyric_style_rise">ライズ</string>
+    <string name="lyric_style_neon">ネオン</string>
+    <string name="lyric_style_one_word">1ワード</string>
+    <string name="lyric_tool_animation">アニメーション</string>
+    <string name="lyric_tool_font">フォント</string>
+    <string name="lyric_tool_colour">カラー</string>
+    <string name="lyric_tool_effect">エフェクト</string>
+    <string name="lyric_tool_photos">写真</string>
+    <string name="lyric_tool_shape">サイズ</string>
+    <string name="lyric_tool_length">長さ</string>
+    <string name="lyric_tool_timing">タイミング</string>
+    <string name="lyric_tool_words">歌詞</string>
+    <string name="lyric_tool_look">見た目</string>
+    <string name="lyric_video_text_tap">歌詞をタップして移動・サイズ変更</string>
+    <string name="lyric_tool_text">テキスト</string>
+    <string name="lyric_tool_fix">歌詞</string>
+    <string name="lyric_tool_sound">サウンド</string>
+    <string name="lyric_tool_size">サイズ</string>
+    <string name="lyric_tool_close">ツールを閉じる</string>
+    <string name="lyric_speed">速度</string>
+    <string name="lyric_speed_slow">ゆっくり</string>
+    <string name="lyric_speed_normal">標準</string>
+    <string name="lyric_speed_fast">速い</string>
+    <string name="lyric_font_auto">自動</string>
+    <string name="lyric_font_hint">自動ではアニメーション専用のフォントを使います。</string>
+    <string name="lyric_colour_words">歌詞</string>
+    <string name="lyric_colour_highlight">ハイライト</string>
+    <string name="lyric_colour_auto">曲から</string>
+    <string name="lyric_effect_none">なし</string>
+    <string name="lyric_effect_outline">縁取り</string>
+    <string name="lyric_effect_box">ボックス</string>
+    <string name="lyric_effect_shadow">影</string>
+    <string name="lyric_effect_glow">グロー</string>
+    <string name="lyric_effect_hint">写真がにぎやかでも歌詞を読みやすくします。</string>
+    <string name="lyric_filter">フィルター</string>
+    <string name="lyric_filter_none">オリジナル</string>
+    <string name="lyric_filter_warm">ウォーム</string>
+    <string name="lyric_filter_cool">クール</string>
+    <string name="lyric_filter_mono">白黒</string>
+    <string name="lyric_filter_faded">フェード</string>
+    <string name="lyric_filter_vivid">ビビッド</string>
+    <string name="lyric_vignette">四隅を暗く</string>
+    <string name="lyric_grain">フィルムグレイン</string>
+    <string name="lyric_photos_order">写真を長押ししてドラッグすると順番を変えられます。</string>
+    <string name="lyric_shape_tall">縦長</string>
+    <string name="lyric_shape_tall_for">ステータス、Reels、TikTok、Shorts</string>
+    <string name="lyric_shape_portrait">フィード</string>
+    <string name="lyric_shape_portrait_for">InstagramとFacebookの投稿</string>
+    <string name="lyric_shape_square">正方形</string>
+    <string name="lyric_shape_square_for">どのフィードでも</string>
+    <string name="lyric_length_picked">選んだ行</string>
+    <string name="lyric_length_seconds">%d 秒</string>
+    <string name="lyric_length_hint">長いビデオほど、作るのに少し時間がかかります。</string>
+    <string name="lyric_length_custom">範囲を選ぶ</string>
+    <string name="lyric_range_start">開始</string>
+    <string name="lyric_range_end">終了</string>
+    <string name="lyric_range_earlier">%s を1秒早く</string>
+    <string name="lyric_range_later">%s を1秒遅く</string>
+    <string name="lyric_range_listen">試聴</string>
+    <string name="lyric_range_stop">停止</string>
+    <string name="lyric_range_no_words">この範囲に歌詞がありません。歌詞のあるところへ移動してください。</string>
+    <string name="lyric_range_hint">端をドラッグして範囲を変更、真ん中をドラッグして移動できます。最大60秒。</string>
+    <string name="lyric_range_estimated">この歌詞にはタイミング情報がないため、行を曲全体に広げています。歌詞が歌に合うまで範囲を動かしてください。</string>
+    <plurals name="lyric_range_lines">
+        <item quantity="one">%d 行</item>
+        <item quantity="other">%d 行</item>
+    </plurals>
+    <string name="lyric_make_video">ビデオを作る</string>
+    <string name="lyric_timing_hint">歌詞が早すぎる・遅すぎる場合は、曲に合うまで動かしてください。</string>
+    <string name="lyric_timing_earlier">早める</string>
+    <string name="lyric_timing_later">遅らせる</string>
+    <string name="lyric_timing_value">%1$s 秒</string>
+    <string name="lyric_words_hint">行をタップして単語を直せます。</string>
+    <string name="lyric_words_edit">この行を直す</string>
+    <string name="lyric_words_original">オリジナル</string>
+    <string name="lyric_video_personal">個人的な共有用です。曲と歌詞の権利は権利者にあり、音楽入りのビデオはアプリ側でミュートされたり権利を主張されたりする場合があります。</string>
+    <string name="year_video_step_songs">%2$d曲中 %1$d曲目を取得中</string>
+    <string name="year_video_step_mixing">サウンドトラックをミックス中</string>
+    <string name="year_video_step_minutes">再生時間を集計中</string>
+    <string name="year_video_step_song">#%1$d · %2$s を作成中</string>
+    <string name="year_video_step_five">トップ5を並べています</string>
+    <string name="year_video_step_end">今年を締めくくっています</string>
+    <string name="year_video_step_finishing">ビデオを仕上げています</string>
+    <string name="year_video_left">残り約%d秒</string>
+    <string-array name="year_video_verbs">
+        <item>回しています</item>
+        <item>ミックス中</item>
+        <item>グルーヴ中</item>
+        <item>チューニング中</item>
+        <item>重ねています</item>
+        <item>ビートを合わせています</item>
+        <item>磨いています</item>
+        <item>リミックス中</item>
+        <item>口ずさんでいます</item>
+        <item>レコードをプレス中</item>
+        <item>音量を上げています</item>
+        <item>きらめきを追加中</item>
+    </string-array>
+    <string name="year_video_done">ビデオができました</string>
+    <string name="year_video_share">共有</string>
+    <string name="year_video_save">ギャラリーに保存</string>
+    <string name="year_video_saved">Movies/Blazify に保存しました</string>
+    <string name="year_video_another">別の見た目を試す</string>
+    <string name="year_video_failed">ビデオを作れませんでした。接続を確認して、もう一度試してください。</string>
+    <string name="year_video_some_silent">%d曲を取得できなかったため、その部分は無音です。</string>
+    <string name="year_video_need_five">ビデオを作るには、今年5曲以上再生してください。</string>
+    <string name="year_video_try_again">もう一度試す</string>
+    <string name="wrapped_share_card">このカードを共有</string>
+    <string name="wrapped_share_card_failed">このカードを共有できませんでした</string>
+    <string name="yv_your_year">あなたの%1$d年</string>
+    <string name="yv_name_year">%1$sの%2$d年</string>
+    <string name="yv_in_music">音楽とともに。</string>
+    <string name="yv_minutes_label">聴いた時間（分）</string>
+    <plurals name="yv_days">
+        <item quantity="one">音に換算して%1$d日分です。</item>
+        <item quantity="other">音に換算して%1$d日分です。</item>
+    </plurals>
+    <plurals name="yv_hours">
+        <item quantity="one">音に換算して%1$d時間分です。</item>
+        <item quantity="other">音に換算して%1$d時間分です。</item>
+    </plurals>
+    <string name="yv_songs_played">再生した曲</string>
+    <string name="yv_artists">アーティスト</string>
+    <string name="yv_top_song">今年いちばん聴いた曲</string>
+    <plurals name="yv_plays">
+        <item quantity="one">今年%1$d回再生</item>
+        <item quantity="other">今年%1$d回再生</item>
+    </plurals>
+    <plurals name="yv_plays_short">
+        <item quantity="one">%1$d回再生</item>
+        <item quantity="other">%1$d回再生</item>
+    </plurals>
+    <string name="yv_artist_of_year">今年のアーティスト</string>
+    <string name="yv_artist_of_year_line">%1$sが今年のアーティストでした</string>
+    <string name="yv_folio">BLAZIFY — YEAR IN MUSIC</string>
+    <string name="yv_numbers">数字で見る</string>
+    <string name="yv_contents">目次</string>
+    <string name="yv_number">NO. %1$s</string>
+    <string name="yv_in_this_issue">今回の内容</string>
+    <string name="yv_issue_for">5曲と、1年。</string>
+    <plurals name="yv_no_lyrics">
+        <item quantity="one">この曲には同期歌詞がありません。それでも%1$d回再生されました。</item>
+        <item quantity="other">この曲には同期歌詞がありません。それでも%1$d回再生されました。</item>
+    </plurals>
+    <string name="yv_recap">%1$s 分 · %2$s 曲 · %3$s アーティスト</string>
+    <string name="remove_from_playlist_failed">プレイリストから削除できませんでした。接続を確認して、もう一度試してください</string>
 </resources>
