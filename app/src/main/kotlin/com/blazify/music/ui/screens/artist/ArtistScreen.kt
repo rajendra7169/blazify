@@ -451,7 +451,6 @@ fun ArtistScreen(
 
         // Playing.
         val playAll: () -> Unit = playAll@{
-            if (isGuest) return@playAll
             if (showLocal) {
                 if (librarySongs.isNotEmpty()) {
                     playerConnection.playQueue(ListQueue(title = artistName, items = librarySongs.map { it.toMediaItem() }))
@@ -483,14 +482,12 @@ fun ArtistScreen(
             }
         }
         val canPlayAll =
-            !isGuest && (
-                (showLocal && librarySongs.isNotEmpty()) ||
-                    (!showLocal && (topSongs.isNotEmpty() || artistPage?.artist?.shuffleEndpoint != null))
-            )
+            (showLocal && librarySongs.isNotEmpty()) ||
+                (!showLocal && (topSongs.isNotEmpty() || artistPage?.artist?.shuffleEndpoint != null))
         val onShuffle: (() -> Unit)? =
-            if (!showLocal && !isGuest) artistPage?.artist?.shuffleEndpoint?.let { endpoint -> { playerConnection.playQueue(YouTubeQueue(endpoint)) } } else null
+            if (!showLocal) artistPage?.artist?.shuffleEndpoint?.let { endpoint -> { playerConnection.playQueue(YouTubeQueue(endpoint)) } } else null
         val onRadio: (() -> Unit)? =
-            if (!showLocal && !isGuest) artistPage?.artist?.radioEndpoint?.let { endpoint -> { playerConnection.playQueue(YouTubeQueue(endpoint)) } } else null
+            if (!showLocal) artistPage?.artist?.radioEndpoint?.let { endpoint -> { playerConnection.playQueue(YouTubeQueue(endpoint)) } } else null
         val playFavourites: () -> Unit = {
             coroutineScope.launch {
                 val songs = viewModel.favouriteSongs()
@@ -553,14 +550,12 @@ fun ArtistScreen(
         val openYTItem: (YTItem) -> Unit = { item ->
             when (item) {
                 is SongItem, is EpisodeItem ->
-                    if (!isGuest) {
-                        playerConnection.playQueue(
-                            YouTubeQueue(
-                                WatchEndpoint(videoId = item.id),
-                                if (item is SongItem) item.toMediaMetadata() else (item as EpisodeItem).toMediaMetadata(),
-                            ),
-                        )
-                    }
+                    playerConnection.playQueue(
+                        YouTubeQueue(
+                            WatchEndpoint(videoId = item.id),
+                            if (item is SongItem) item.toMediaMetadata() else (item as EpisodeItem).toMediaMetadata(),
+                        ),
+                    )
                 is AlbumItem -> navController.navigate("album/${item.id}")
                 is ArtistItem -> navController.navigate("artist/${item.id}")
                 is PlaylistItem -> navController.navigate("online_playlist/${item.id}")
@@ -706,7 +701,7 @@ fun ArtistScreen(
                                     YouAndArtistCard(
                                         artistName = artistName,
                                         you = you,
-                                        onPlayFavourites = if (isGuest) null else playFavourites,
+                                        onPlayFavourites = playFavourites,
                                         modifier = Modifier.padding(horizontal = 16.dp).padding(top = 16.dp),
                                     )
                                 }
@@ -715,7 +710,7 @@ fun ArtistScreen(
                                 LatestReleaseCard(
                                     release = row.album,
                                     onClick = { navController.navigate("album/${row.album.id}") },
-                                    onPlay = if (isGuest) null else { { playAlbum(row.album) } },
+                                    onPlay = { playAlbum(row.album) },
                                     modifier = Modifier.padding(horizontal = 16.dp).padding(top = 16.dp),
                                 )
 
@@ -748,12 +743,10 @@ fun ArtistScreen(
                                             .fillMaxWidth()
                                             .combinedClickable(
                                                 onClick = {
-                                                    if (!isGuest) {
-                                                        if (song.id == mediaMetadata?.id) {
-                                                            playerConnection.togglePlayPause()
-                                                        } else {
-                                                            playerConnection.playQueue(YouTubeQueue(WatchEndpoint(videoId = song.id), song.toMediaMetadata()))
-                                                        }
+                                                    if (song.id == mediaMetadata?.id) {
+                                                        playerConnection.togglePlayPause()
+                                                    } else {
+                                                        playerConnection.playQueue(YouTubeQueue(WatchEndpoint(videoId = song.id), song.toMediaMetadata()))
                                                     }
                                                 },
                                                 onLongClick = { showYTItemMenu(song) },
@@ -920,18 +913,16 @@ fun ArtistScreen(
                                             .fillMaxWidth()
                                             .combinedClickable(
                                                 onClick = {
-                                                    if (!isGuest) {
-                                                        if (song.id == mediaMetadata?.id) {
-                                                            playerConnection.togglePlayPause()
-                                                        } else {
-                                                            playerConnection.playQueue(
-                                                                ListQueue(
-                                                                    title = libraryArtist?.artist?.name ?: "Unknown Artist",
-                                                                    items = librarySongs.map { it.toMediaItem() },
-                                                                    startIndex = librarySongs.indexOfFirst { it.id == song.id }.coerceAtLeast(0),
-                                                                ),
-                                                            )
-                                                        }
+                                                    if (song.id == mediaMetadata?.id) {
+                                                        playerConnection.togglePlayPause()
+                                                    } else {
+                                                        playerConnection.playQueue(
+                                                            ListQueue(
+                                                                title = libraryArtist?.artist?.name ?: "Unknown Artist",
+                                                                items = librarySongs.map { it.toMediaItem() },
+                                                                startIndex = librarySongs.indexOfFirst { it.id == song.id }.coerceAtLeast(0),
+                                                            ),
+                                                        )
                                                     }
                                                 },
                                                 onLongClick = {
@@ -1041,20 +1032,18 @@ fun ArtistScreen(
                 contentPadding = PaddingValues(bottom = bottomPadding),
                 onClose = { searchOpen = false },
                 onPlay = { hit, shown ->
-                    if (!isGuest) {
-                        when (hit) {
-                            is ArtistSearchHit.Online ->
-                                playerConnection.playQueue(YouTubeQueue(WatchEndpoint(videoId = hit.song.id), hit.song.toMediaMetadata()))
-                            is ArtistSearchHit.Library -> {
-                                val library = shown.filterIsInstance<ArtistSearchHit.Library>()
-                                playerConnection.playQueue(
-                                    ListQueue(
-                                        title = artistName,
-                                        items = library.map { it.song.toMediaItem() },
-                                        startIndex = library.indexOf(hit).coerceAtLeast(0),
-                                    ),
-                                )
-                            }
+                    when (hit) {
+                        is ArtistSearchHit.Online ->
+                            playerConnection.playQueue(YouTubeQueue(WatchEndpoint(videoId = hit.song.id), hit.song.toMediaMetadata()))
+                        is ArtistSearchHit.Library -> {
+                            val library = shown.filterIsInstance<ArtistSearchHit.Library>()
+                            playerConnection.playQueue(
+                                ListQueue(
+                                    title = artistName,
+                                    items = library.map { it.song.toMediaItem() },
+                                    startIndex = library.indexOf(hit).coerceAtLeast(0),
+                                ),
+                            )
                         }
                     }
                 },

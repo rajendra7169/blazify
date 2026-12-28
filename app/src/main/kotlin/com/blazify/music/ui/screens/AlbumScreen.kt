@@ -325,22 +325,18 @@ fun AlbumScreen(
                             }
                         },
                         onPlay = {
-                            if (!isListenTogetherGuest) {
-                                playerConnection.service.getAutomix(playlistId)
-                                playerConnection.playQueue(
-                                    LocalAlbumRadio(albumWithSongs),
-                                )
-                            }
+                            playerConnection.service.getAutomix(playlistId)
+                            playerConnection.playQueue(
+                                LocalAlbumRadio(albumWithSongs),
+                            )
                         },
                         onShuffle = {
-                            if (!isListenTogetherGuest) {
-                                playerConnection.playQueue(
-                                    ListQueue(
-                                        title = albumWithSongs.album.title,
-                                        items = albumWithSongs.songs.shuffled().map { it.toMediaItem() },
-                                    ),
-                                )
-                            }
+                            playerConnection.playQueue(
+                                ListQueue(
+                                    title = albumWithSongs.album.title,
+                                    items = albumWithSongs.songs.shuffled().map { it.toMediaItem() },
+                                ),
+                            )
                         },
                         onMore = {
                             menuState.show {
@@ -409,7 +405,7 @@ fun AlbumScreen(
                                     onClick = {
                                         if (inSelectMode) {
                                             onCheckedChange(song.id !in selection)
-                                        } else if (!isListenTogetherGuest) {
+                                        } else {
                                             if (song.id == mediaMetadata?.id) {
                                                 playerConnection.togglePlayPause()
                                             } else {
