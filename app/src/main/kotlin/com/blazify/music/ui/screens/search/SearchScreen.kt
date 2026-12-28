@@ -297,7 +297,11 @@ fun SearchScreen(
                                 ),
                             keyboardActions =
                                 KeyboardActions(
-                                    onSearch = { onSearch(query.text) },
+                                    onSearch = {
+                                        keyboardController?.hide()
+                                        focusManager.clearFocus()
+                                        onSearch(query.text)
+                                    },
                                 ),
                         )
 

@@ -13,8 +13,11 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -50,9 +53,21 @@ class MenuState(
 ) {
     var isVisible by mutableStateOf(isVisible)
     var content by mutableStateOf(content)
+    var horizontalPadding by mutableStateOf(20.dp)
+    var expandFully by mutableStateOf(false)
 
     fun show(content: @Composable ColumnScope.() -> Unit) {
+        show(20.dp, false, content)
+    }
+
+    fun show(
+        horizontalPadding: Dp,
+        expandFully: Boolean = false,
+        content: @Composable ColumnScope.() -> Unit,
+    ) {
         isVisible = true
+        this.horizontalPadding = horizontalPadding
+        this.expandFully = expandFully
         this.content = content
     }
 
@@ -75,7 +90,7 @@ fun AnimatedBottomSheet(
     tonalElevation: Dp = 0.dp,
     scrimColor: Color = BottomSheetDefaults.ScrimColor,
     dragHandle: @Composable (() -> Unit)? = { BottomSheetDefaults.DragHandle() },
-    contentWindowInsets: @Composable () -> WindowInsets = { BottomSheetDefaults.modalWindowInsets },
+    contentWindowInsets: @Composable () -> WindowInsets = { WindowInsets.navigationBars },
     properties: ModalBottomSheetProperties = ModalBottomSheetDefaults.properties,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -101,7 +116,7 @@ fun AnimatedBottomSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
-        modifier = modifier,
+        modifier = modifier.windowInsetsPadding(WindowInsets.statusBars),
         sheetState = sheetState,
         sheetMaxWidth = sheetMaxWidth,
         shape = shape,
@@ -124,7 +139,7 @@ fun BottomSheetMenu(
     background: Color = MaterialTheme.colorScheme.surface,
 ) {
     val focusManager = LocalFocusManager.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = state.expandFully)
 
     AnimatedBottomSheet(
         isVisible = state.isVisible,
@@ -149,7 +164,7 @@ fun BottomSheetMenu(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = state.horizontalPadding)
         ) {
             state.content(this)
         }

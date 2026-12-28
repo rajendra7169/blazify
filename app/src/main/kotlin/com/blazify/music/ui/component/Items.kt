@@ -62,6 +62,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -79,6 +80,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEachIndexed
 import androidx.compose.ui.zIndex
 import androidx.media3.common.MediaItem
@@ -445,6 +447,11 @@ fun GridItem(
     fillMaxWidth: Boolean = false,
 ) {
     val gridHeight = currentGridThumbnailHeight()
+    // Reserve identical text slots for every card in a shelf, including cards
+    // without subtitles. sp keeps the slots aligned with the user's font scale;
+    // extra room accommodates taller glyph metrics in some writing systems.
+    val titleSlotHeight = with(LocalDensity.current) { 28.sp.toDp() }
+    val subtitleSlotHeight = with(LocalDensity.current) { 48.sp.toDp() }
     Column(
         modifier = if (fillMaxWidth) {
             modifier
@@ -470,11 +477,22 @@ fun GridItem(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        title()
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(titleSlotHeight),
+            contentAlignment = Alignment.TopStart,
+        ) {
+            title()
+        }
 
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.Top,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(subtitleSlotHeight),
+        ) {
             badges()
-
             subtitle()
         }
     }

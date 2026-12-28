@@ -22,9 +22,11 @@ class WrappedConstantsTest {
     }
 
     @Test
-    fun `the card is offered in december and january only`() {
+    fun `the card is offered in december through january fourth`() {
         assertTrue(WrappedConstants.isSeason(LocalDate.of(2026, 12, 5)))
-        assertTrue(WrappedConstants.isSeason(LocalDate.of(2027, 1, 31)))
+        assertTrue(WrappedConstants.isSeason(LocalDate.of(2027, 1, 4)))
+        assertFalse(WrappedConstants.isSeason(LocalDate.of(2027, 1, 5)))
+        assertFalse(WrappedConstants.isSeason(LocalDate.of(2027, 1, 31)))
         assertFalse(WrappedConstants.isSeason(LocalDate.of(2027, 2, 1)))
         assertFalse(WrappedConstants.isSeason(LocalDate.of(2026, 11, 30)))
     }

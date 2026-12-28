@@ -9,9 +9,11 @@ package com.blazify.music.ui.component
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -38,11 +40,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.PaddingValues
+import kotlin.math.roundToInt
 
 // Enhanced Action Button - Material 3 Expressive Design
 @Composable
@@ -84,7 +90,7 @@ fun NewActionButton(
             CardDefaults.cardColors(
                 containerColor = animatedBackground,
             ),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(22.dp),
         elevation =
             CardDefaults.cardElevation(),
     ) {
@@ -92,7 +98,7 @@ fun NewActionButton(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(12.dp),
+                    .padding(horizontal = 6.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -107,7 +113,7 @@ fun NewActionButton(
 
             Text(
                 text = text,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                 color = animatedContent,
                 textAlign = TextAlign.Center,
                 // One line, and a label too long for its tile keeps going round rather
@@ -231,33 +237,103 @@ fun NewActionGrid(
 fun NewActionRow(
     actions: List<NewAction>,
     modifier: Modifier = Modifier,
+    startPadding: androidx.compose.ui.unit.Dp = 12.dp,
+    accentColor: Color = MaterialTheme.colorScheme.primary,
 ) {
-    LazyRow(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        contentPadding = PaddingValues(horizontal = 4.dp),
-        modifier = modifier,
-    ) {
-        items(actions.size) { index ->
-            val action = actions[index]
-            NewActionButton(
-                icon = action.icon,
-                text = action.text,
-                onClick = action.onClick,
-                modifier = Modifier.width(108.dp),
-                enabled = action.enabled,
-                backgroundColor =
-                    if (action.backgroundColor != Color.Unspecified) {
-                        action.backgroundColor
-                    } else {
-                        MaterialTheme.colorScheme.surfaceVariant
-                    },
-                contentColor =
-                    if (action.contentColor != Color.Unspecified) {
-                        action.contentColor
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-            )
+    if (actions.isEmpty()) return
+
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val gap = 10.dp
+        val availableWidth = (maxWidth - startPadding).coerceAtLeast(1.dp)
+        val visibleTiles = minOf(actions.size.toFloat(), 3.4f)
+        val visibleGaps = (kotlin.math.ceil(visibleTiles).toInt() - 1).coerceAtLeast(0)
+        val actionWidth =
+            ((availableWidth - gap * visibleGaps) / visibleTiles)
+                .coerceIn(1.dp, 144.dp)
+        val listState = rememberLazyListState()
+        val density = LocalDensity.current
+        val viewportWidthPx = with(density) { maxWidth.roundToPx() }
+        val contentWidthPx = with(density) {
+            (startPadding + actionWidth * actions.size + gap * (actions.size - 1)).roundToPx()
+        }
+        val itemStepPx = with(density) { (actionWidth + gap).roundToPx() }
+        val maxScrollPx = (contentWidthPx - viewportWidthPx).coerceAtLeast(0)
+        // Dots represent viewport-sized swipes, not pairs of actions. With three full
+        // buttons and a peek of the next, six actions fit in two actual swipe pages.
+        val pageCount =
+            if (maxScrollPx == 0 || viewportWidthPx == 0) {
+                1
+            } else {
+                kotlin.math.ceil(maxScrollPx.toDouble() / viewportWidthPx).toInt() + 1
+            }
+        val activePage by remember(listState, pageCount) {
+            derivedStateOf {
+                if (pageCount <= 1 || maxScrollPx == 0) {
+                    0
+                } else {
+                    val scrollOffsetPx = listState.firstVisibleItemIndex * itemStepPx + listState.firstVisibleItemScrollOffset
+                    (scrollOffsetPx.toFloat() / maxScrollPx * (pageCount - 1))
+                        .roundToInt()
+                        .coerceIn(0, pageCount - 1)
+                }
+            }
+        }
+
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            LazyRow(
+                state = listState,
+                horizontalArrangement = Arrangement.spacedBy(gap),
+                contentPadding = PaddingValues(start = startPadding),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                items(actions.size) { index ->
+                    val action = actions[index]
+                    NewActionButton(
+                        icon = action.icon,
+                        text = action.text,
+                        onClick = action.onClick,
+                        modifier = Modifier.width(actionWidth).height(82.dp),
+                        enabled = action.enabled,
+                        backgroundColor =
+                            if (action.backgroundColor != Color.Unspecified) {
+                                action.backgroundColor
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                            },
+                        contentColor =
+                            if (action.contentColor != Color.Unspecified) {
+                                action.contentColor
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                    )
+                }
+            }
+
+            if (pageCount > 1) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(top = 12.dp),
+                ) {
+                    repeat(pageCount) { page ->
+                        Spacer(
+                            modifier =
+                                Modifier
+                                    .size(width = if (page == activePage) 16.dp else 8.dp, height = 6.dp)
+                                    .background(
+                                        color =
+                                            if (page == activePage) {
+                                                accentColor
+                                            } else {
+                                                MaterialTheme.colorScheme.outlineVariant
+                                            },
+                                        shape = CircleShape,
+                                    ),
+                        )
+                    }
+                }
+            }
         }
     }
 }

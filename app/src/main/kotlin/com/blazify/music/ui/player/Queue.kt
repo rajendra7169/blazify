@@ -404,7 +404,7 @@ fun Queue(
                                 .clip(CircleShape)
                                 .background(textButtonColor)
                                 .clickable {
-                                    menuState.show {
+                                    menuState.show(horizontalPadding = 12.dp, expandFully = true) {
                                         PlayerMenu(
                                             mediaMetadata = mediaMetadata,
                                             playerBottomSheetState = playerBottomSheetState,

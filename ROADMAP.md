@@ -68,6 +68,17 @@ Newest first. Each version's page has the downloads and the full notes:
 
 ---
 
+### 9.22.0 · 28 December 2026
+
+- **Make a video from any lyrics**, including lyrics with no timing, and adjust the selected part to match the singing.
+- **Open Wrapped from the Home greeting card** and confirm before hiding its card.
+- **Connection settings:** HTTP or SOCKS proxy support and Secure DNS through Cloudflare or Google.
+- **Redesigned artist pages** with play, shuffle, radio, top songs, releases, videos and your listening history.
+- **Android Auto improvements** for search, voice requests, queue state and audio focus.
+- **Playback fallback** when YouTube Music refuses the first request, signed in or out ([#72](https://github.com/rajendra7169/blazify/issues/72)).
+- Large-library memory work addresses the out-of-memory report ([#70](https://github.com/rajendra7169/blazify/issues/70)); Library layouts fit long words ([#64](https://github.com/rajendra7169/blazify/issues/64)).
+- Report a problem is available in 59 languages; the app includes the Japanese translation.
+
 ### 9.21.0 · 12 December 2026
 
 **Highlights**

@@ -22,7 +22,10 @@ import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -30,14 +33,17 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun Material3MenuGroup(
-    items: List<Material3MenuItemData>
+    items: List<Material3MenuItemData>,
+    individualCards: Boolean = false,
+    iconTint: Color? = null,
 ) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(if (individualCards) 12.dp else 4.dp)
     ) {
         items.forEachIndexed { index, item ->
             val shape = when {
+                individualCards -> RoundedCornerShape(24.dp)
                 items.size == 1 -> RoundedCornerShape(24.dp)
                 index == 0 -> RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
                 index == items.size - 1 -> RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
@@ -50,11 +56,16 @@ fun Material3MenuGroup(
                     .animateContentSize(),
                 shape = shape,
                 colors = item.cardColors ?: CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                    containerColor =
+                        if (individualCards) {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                        },
                 ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
             ) {
-                Material3MenuItemRow(item = item)
+                Material3MenuItemRow(item = item, individualCard = individualCards, iconTint = iconTint)
             }
         }
     }
@@ -62,7 +73,9 @@ fun Material3MenuGroup(
 
 @Composable
 private fun Material3MenuItemRow(
-    item: Material3MenuItemData
+    item: Material3MenuItemData,
+    individualCard: Boolean,
+    iconTint: Color?,
 ) {
     Row(
         modifier = Modifier
@@ -72,12 +85,19 @@ private fun Material3MenuItemRow(
                 onClick = { item.onClick?.invoke() }
             )
             .alpha(if (item.enabled) 1f else 0.4f)
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(
+                horizontal = if (individualCard) 24.dp else 20.dp,
+                vertical = if (individualCard) 10.dp else 16.dp,
+            ),
         verticalAlignment = Alignment.CenterVertically
     ) {
         item.icon?.let { icon ->
-            icon()
-            Spacer(modifier = Modifier.width(16.dp))
+            if (iconTint != null) {
+                CompositionLocalProvider(LocalContentColor provides iconTint) { icon() }
+            } else {
+                icon()
+            }
+            Spacer(modifier = Modifier.width(if (individualCard) 32.dp else 16.dp))
         }
 
         Column(

@@ -36,7 +36,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
@@ -55,7 +54,7 @@ import okhttp3.OkHttpClient
 import timber.log.Timber
 import java.io.IOException
 import java.time.LocalDateTime
-import java.util.concurrent.Executor
+import java.util.concurrent.Executors
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -77,6 +76,14 @@ constructor(
     private val songUrlCache = java.util.concurrent.ConcurrentHashMap<String, Pair<String, Long>>()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    // A direct executor runs each DownloadManager task on the thread that submitted it.
+    // That couples a download's network work to the manager's dispatch path and can stall
+    // playback state handling while a song is being downloaded during playback.
+    private val downloadExecutor =
+        Executors.newFixedThreadPool(3) { runnable ->
+            Thread(runnable, "BlazifyDownload").apply { isDaemon = true }
+        }
 
     val downloads = MutableStateFlow<Map<String, Download>>(emptyMap())
 
@@ -243,7 +250,7 @@ constructor(
             databaseProvider,
             downloadCache,
             dataSourceFactory,
-            Executor(Runnable::run)
+            downloadExecutor,
         ).apply {
             maxParallelDownloads = 3
             // A whole playlist at once can meet a few refusals in a row before YouTube settles;

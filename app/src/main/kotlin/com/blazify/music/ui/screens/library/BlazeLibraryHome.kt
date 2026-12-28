@@ -56,6 +56,7 @@ import com.blazify.music.ui.component.BlazeMusicCard
 import com.blazify.music.ui.component.BlazePlaylistCard
 import com.blazify.music.ui.component.BlazePlaylistPalette
 import com.blazify.music.ui.component.BlazeSectionHeader
+import com.blazify.music.ui.component.LocalMusicPermissionDialog
 import com.blazify.music.viewmodels.YoursViewModel
 
 private const val LONG_RATIO = 2.9f
@@ -79,6 +80,7 @@ fun BlazeLibraryHome(
     val context = LocalContext.current
     val database = LocalDatabase.current
     val scope = rememberCoroutineScope()
+    var showLocalMusicPermissionDialog by remember { mutableStateOf(false) }
     // Scans started from here honour the folders picked in Storage settings.
     val (localMusicFolders) = rememberPreference(LocalMusicFoldersKey, emptySet())
     var localGranted by remember { mutableStateOf(LocalMusic.hasPermission(context)) }
@@ -89,6 +91,8 @@ fun BlazeLibraryHome(
                 scope.launch(Dispatchers.IO) {
                     runCatching { LocalMusic(context, database).scan(localMusicFolders) }
                 }
+            } else {
+                showLocalMusicPermissionDialog = true
             }
         }
     val topThumbs by viewModel.topThumbnails.collectAsStateWithLifecycle()
@@ -368,6 +372,10 @@ fun BlazeLibraryHome(
         }
 
         item("bottom") { Spacer(Modifier.height(12.dp)) }
+    }
+
+    if (showLocalMusicPermissionDialog) {
+        LocalMusicPermissionDialog(onDismiss = { showLocalMusicPermissionDialog = false })
     }
 }
 

@@ -76,6 +76,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -387,14 +388,30 @@ class HomeViewModel @Inject constructor(
 
     // Offered in December and January for the year Wrapped looks back on. Seen is kept per
     // year, so having opened last year's Wrapped doesn't hide this year's.
-    val showWrappedCard: StateFlow<Boolean> = context.dataStore.data.map { prefs ->
+    val showWrappedCard: StateFlow<Boolean> = combine(
+        context.dataStore.data,
+        flow {
+            while (true) {
+                emit(Unit)
+                delay(30_000)
+            }
+        },
+    ) { prefs, _ ->
         val showWrappedPref = prefs[ShowWrappedCardKey] ?: false
         val seen = prefs[WrappedSeenYearKey] == WrappedConstants.year()
         WrappedConstants.isSeason() && (!seen || showWrappedPref)
     }.stateIn(viewModelScope, SharingStarted.Lazily, false)
 
     // The greeting card's year-video button: its own season, and only with five songs to show.
-    val showWrappedVideoButton: StateFlow<Boolean> = wrappedManager.state.map { state ->
+    val showWrappedVideoButton: StateFlow<Boolean> = combine(
+        wrappedManager.state,
+        flow {
+            while (true) {
+                emit(Unit)
+                delay(30_000)
+            }
+        },
+    ) { state, _ ->
         WrappedConstants.isVideoSeason() && state.isDataReady && state.topSongs.size >= 5
     }.stateIn(viewModelScope, SharingStarted.Lazily, false)
 

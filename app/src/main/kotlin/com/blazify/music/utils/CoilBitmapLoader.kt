@@ -9,6 +9,7 @@ package com.blazify.music.utils
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.net.Uri
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
@@ -61,6 +62,25 @@ class CoilBitmapLoader(
     override fun loadBitmap(uri: Uri): ListenableFuture<Bitmap> =
         scope.future(Dispatchers.IO) {
             try {
+                if (uri.scheme == "android.resource" && uri.authority == context.packageName) {
+                    val resourceName = uri.pathSegments.lastOrNull()
+                    val resourceType = uri.pathSegments.getOrNull(uri.pathSegments.lastIndex - 1)
+                    val resourceId =
+                        if (resourceName != null && resourceType != null) {
+                            context.resources.getIdentifier(resourceName, resourceType, context.packageName)
+                        } else {
+                            0
+                        }
+                    if (resourceId != 0) {
+                        // Vector icons otherwise decode at their 24dp intrinsic size and look
+                        // blurry when Android Auto expands them into a large browse tile.
+                        val bitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888)
+                        val drawable = context.getDrawable(resourceId) ?: return@future createFallbackBitmap()
+                        drawable.setBounds(0, 0, bitmap.width, bitmap.height)
+                        drawable.draw(Canvas(bitmap))
+                        return@future bitmap
+                    }
+                }
                 val request =
                     ImageRequest
                         .Builder(context)
@@ -70,7 +90,10 @@ class CoilBitmapLoader(
 
                 when (val result = context.imageLoader.execute(request)) {
                     is ErrorResult -> {
-                        createFallbackBitmap()
+                        // Returning a transparent bitmap marks a temporary offline miss as a
+                        // successful artwork load. Android Auto then keeps that blank bitmap
+                        // after the connection returns instead of requesting the URI again.
+                        throw result.throwable
                     }
 
                     is SuccessResult -> {
@@ -85,7 +108,9 @@ class CoilBitmapLoader(
                 }
             } catch (e: Exception) {
                 Timber.tag("CoilBitmapLoader").w(e, "Failed to load bitmap from uri")
-                createFallbackBitmap()
+                // An empty bitmap is cached as a successful load by Android Auto. Let the
+                // request fail so a later browse refresh can retry artwork after reconnect.
+                throw e
             }
         }
 

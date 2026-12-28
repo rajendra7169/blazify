@@ -2851,7 +2851,7 @@ fun MoreActionsButton(
                 .clip(RoundedCornerShape(24.dp))
                 .background(textButtonColor)
                 .clickable {
-                    menuState.show {
+                    menuState.show(horizontalPadding = 12.dp, expandFully = true) {
                         PlayerMenu(
                             mediaMetadata = mediaMetadata,
                             playerBottomSheetState = state,
@@ -3965,7 +3965,7 @@ private fun CassetteTitleKeys(
                 onLyricsMenu()
                 return@RetroIconKey
             }
-            menuState.show {
+            menuState.show(horizontalPadding = 12.dp, expandFully = true) {
                 PlayerMenu(
                     mediaMetadata = mediaMetadata,
                     playerBottomSheetState = state,
@@ -4189,7 +4189,7 @@ private fun PlayerMoreMenuButton(
                 .clip(RoundedCornerShape(24.dp))
                 .background(textButtonColor)
                 .clickable {
-                    menuState.show {
+                    menuState.show(horizontalPadding = 12.dp, expandFully = true) {
                         PlayerMenu(
                             mediaMetadata = mediaMetadata,
                             playerBottomSheetState = state,

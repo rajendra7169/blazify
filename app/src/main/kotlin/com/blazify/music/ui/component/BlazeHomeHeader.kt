@@ -9,6 +9,11 @@ import com.blazify.music.utils.loadedBitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CircleShape
@@ -26,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -303,28 +309,74 @@ fun BlazeHomeHeader(
             // In the card's corner, in front of her: a "Wrapped 2026" pill in the Blaze amber, so
             // the year's recap reads as what it is at a glance (a bare share mark did not).
             onWrappedVideoClick?.let { onClick ->
-                val label = stringResource(R.string.wrapped_group_title) + " " +
-                    com.blazify.music.ui.screens.wrapped.WrappedConstants.year()
+                val year = com.blazify.music.ui.screens.wrapped.WrappedConstants.year()
+                val label = stringResource(R.string.wrapped_group_title) + " " + year
+                val transition = rememberInfiniteTransition(label = "wrapped-year-mark")
+                val markScale by transition.animateFloat(
+                    initialValue = 0.96f,
+                    targetValue = 1f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(2200, easing = LinearEasing),
+                        repeatMode = RepeatMode.Reverse,
+                    ),
+                    label = "wrapped-year-scale",
+                )
+                val markAlpha by transition.animateFloat(
+                    initialValue = 0.68f,
+                    targetValue = 0.9f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(2200, easing = LinearEasing),
+                        repeatMode = RepeatMode.Reverse,
+                    ),
+                    label = "wrapped-year-alpha",
+                )
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
-                        .padding(10.dp)
-                        .height(30.dp)
-                        .clip(CircleShape)
-                        .background(Brush.horizontalGradient(listOf(BlazeThemeColor, BlazeGradientEnd)))
+                        .padding(6.dp)
+                        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .clickable(onClick = onClick)
-                        .semantics { role = Role.Button }
-                        .padding(horizontal = 12.dp),
+                        .semantics {
+                            role = Role.Button
+                            contentDescription = label
+                        },
                 ) {
-                    Text(
-                        text = label,
-                        color = Color(0xFF1A0E00),
-                        fontSize = 13.sp,
-                        lineHeight = 13.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        maxLines = 1,
-                    )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(11.dp))
+                            .background(Color.Black.copy(alpha = 0.32f))
+                            .padding(horizontal = 8.dp, vertical = 5.dp),
+                    ) {
+                        Text(
+                            text = "BLAZIFY",
+                            color = Color.White.copy(alpha = 0.62f),
+                            fontSize = 7.sp,
+                            lineHeight = 8.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            letterSpacing = 1.sp,
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Image(
+                                painter = painterResource(R.drawable.blaze_logo_white),
+                                contentDescription = null,
+                                modifier = Modifier.size(12.dp).alpha(markAlpha),
+                            )
+                            Text(
+                                text = (year % 100).toString().padStart(2, '0'),
+                                color = Color.White.copy(alpha = markAlpha),
+                                fontSize = 21.sp,
+                                lineHeight = 22.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.graphicsLayer {
+                                    scaleX = markScale
+                                    scaleY = markScale
+                                },
+                            )
+                        }
+                    }
                 }
             }
         }

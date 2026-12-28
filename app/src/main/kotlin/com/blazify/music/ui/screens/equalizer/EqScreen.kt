@@ -2,6 +2,7 @@ package com.blazify.music.ui.screens.equalizer
 
 import android.annotation.SuppressLint
 import android.provider.OpenableColumns
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.blazify.music.LocalNavController
+import com.blazify.music.LocalPlayerBottomSheetState
 import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.R
 import com.blazify.music.eq.data.SavedEQProfile
@@ -60,6 +62,18 @@ fun EqScreen(
     viewModel: EQViewModel = hiltViewModel(),
 ) {
     val navController = LocalNavController.current
+    val playerBottomSheetState = LocalPlayerBottomSheetState.current
+    val restoreExpandedPlayer = remember(navController) {
+        navController.previousBackStackEntry?.savedStateHandle?.get<Boolean>("expandPlayerOnEqualizerBack") == true
+    }
+    val navigateBack = {
+        if (restoreExpandedPlayer) {
+            navController.previousBackStackEntry?.savedStateHandle?.set("expandPlayerOnEqualizerBack", false)
+        }
+        navController.navigateUp()
+        if (restoreExpandedPlayer) playerBottomSheetState?.expandSoft()
+    }
+    BackHandler(onBack = navigateBack)
     val state by viewModel.state.collectAsStateWithLifecycle()
     val effects by viewModel.effects.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -118,7 +132,7 @@ fun EqScreen(
         activeProfileId = state.activeProfileId,
         activeProfile = activeProfile,
         onProfileSelected = { viewModel.selectProfile(it) },
-        onNavigateBack = { navController.navigateUp() },
+        onNavigateBack = navigateBack,
         showAddMenu = showAddMenu,
         onAddClicked = { showAddMenu = true },
         onAddMenuDismissed = { showAddMenu = false },

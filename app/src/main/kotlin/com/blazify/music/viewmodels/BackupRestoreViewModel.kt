@@ -16,6 +16,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import com.blazify.innertube.utils.parseCookieString
 import com.blazify.innertube.utils.sha1
+import com.blazify.innertube.utils.YouTubeUrlParser
 import com.blazify.music.R
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -553,7 +554,10 @@ class BackupRestoreViewModel @Inject constructor(
 
                                 val mockSong = Song(
                                     song = SongEntity(
-                                        id = "",
+                                        id = columnMapping.urlColumnIndex
+                                            .takeIf { it >= 0 && it < parts.size }
+                                            ?.let { YouTubeUrlParser.extractVideoId(parts[it]) }
+                                            .orEmpty(),
                                         title = title,
                                     ),
                                     artists = artists,

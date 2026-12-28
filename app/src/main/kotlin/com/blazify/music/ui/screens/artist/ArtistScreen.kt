@@ -1495,7 +1495,9 @@ private fun ArtistAboutSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
         sheetState = sheetState,
+        contentWindowInsets = { WindowInsets.navigationBars },
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(

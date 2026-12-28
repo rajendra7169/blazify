@@ -1034,6 +1034,8 @@
     <string name="continue_action">Continue</string>
     <string name="importing_csv">Importing CSV…</string>
     <string name="importing_playlist">Importing playlist…</string>
+    <string name="csv_import_results_title">CSV import results</string>
+    <string name="csv_import_results_counts">Added %1$d of %2$d songs. %3$d had no matching song and %4$d could not be completed.</string>
 
     <string name="recently_converted">Recently converted</string>
     <string name="column_label">Column %d</string>

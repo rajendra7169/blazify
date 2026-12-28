@@ -20,10 +20,12 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.draw.clip
 import android.content.Context
 import android.content.Intent
 import android.media.audiofx.AudioEffect
+import android.icu.text.NumberFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import android.content.res.Configuration
@@ -37,15 +39,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -84,6 +83,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -121,6 +121,8 @@ import com.blazify.music.ui.component.BottomSheetState
 import com.blazify.music.ui.component.ListDialog
 import com.blazify.music.ui.component.Material3MenuGroup
 import com.blazify.music.ui.component.Material3MenuItemData
+import com.blazify.music.ui.component.animated
+import com.blazify.music.ui.component.rememberSongColors
 import com.blazify.music.ui.component.NewAction
 import com.blazify.music.ui.component.NewActionGrid
 import com.blazify.music.ui.component.VolumeSlider
@@ -154,6 +156,12 @@ fun PlayerMenu(
     val isHidden = mediaMetadata.id in hiddenSongIds
     val navController = LocalNavController.current
     val context = LocalContext.current
+    val isDarkTheme = isSystemInDarkTheme()
+    val songAccent = lerp(
+        MaterialTheme.colorScheme.primary,
+        animated(rememberSongColors(isDarkTheme)).start,
+        if (isDarkTheme) 0.25f else 0.6f,
+    )
     val database = LocalDatabase.current
     val playerConnection = LocalPlayerConnection.current ?: return
     val repeatTimesLeft by playerConnection.repeatTimesLeft.collectAsState()
@@ -335,8 +343,7 @@ fun PlayerMenu(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-                    .padding(top = 24.dp, bottom = 6.dp),
+                    .padding(top = 38.dp),
         ) {
             // Show Cast indicator when casting
             if (isCasting && castDeviceName != null) {
@@ -352,59 +359,104 @@ fun PlayerMenu(
                         painter = painterResource(R.drawable.cast),
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = songAccent,
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
                         text = stringResource(R.string.casting_to, castDeviceName ?: ""),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = songAccent,
                     )
                 }
             }
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
+            val displayedVolume = (if (isCasting) castVolume else playerVolume.value).coerceIn(0f, 1f)
+            val volumeLabel = NumberFormat
+                .getPercentInstance(context.resources.configuration.locales[0])
+                .format(displayedVolume)
+            Surface(
                 modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(50),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                ),
             ) {
-                FilledTonalButton(
-                    onClick = {
-                        navController.navigate("equalizer")
-                        onDismiss()
-                    },
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
-                    modifier = Modifier.height(40.dp),
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.equalizer),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
+                    FilledTonalButton(
+                        onClick = {
+                            navController.currentBackStackEntry?.savedStateHandle?.set(
+                                "expandPlayerOnEqualizerBack",
+                                playerBottomSheetState.isExpanded,
+                            )
+                            navController.navigate("equalizer")
+                            onDismiss()
+                        },
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                        modifier = Modifier.height(42.dp),
+                        shape = RoundedCornerShape(50),
+                        colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                            contentColor = songAccent,
+                        ),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.equalizer),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("EQ", style = MaterialTheme.typography.labelLarge)
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Box(
+                        modifier =
+                            Modifier
+                                .width(1.dp)
+                                .height(28.dp)
+                                .background(MaterialTheme.colorScheme.outlineVariant),
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("EQ", style = MaterialTheme.typography.labelMedium)
+                    Icon(
+                        painter = painterResource(R.drawable.volume_up),
+                        contentDescription = null,
+                        modifier = Modifier.padding(horizontal = 10.dp).size(24.dp),
+                        tint = songAccent,
+                    )
+                    VolumeSlider(
+                        value = displayedVolume,
+                        onValueChange = { volume ->
+                            if (isCasting) {
+                                castHandler?.setVolume(volume)
+                            } else {
+                                playerConnection.service.playerVolume.value = volume
+                            }
+                        },
+                        modifier = Modifier.weight(1f),
+                        accentColor = songAccent,
+                        showVolumeIconInTrack = false,
+                    )
+                    Text(
+                        text = volumeLabel,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(start = 4.dp, end = 8.dp),
+                    )
                 }
-                Spacer(modifier = Modifier.width(8.dp))
-                VolumeSlider(
-                    value = if (isCasting) castVolume else playerVolume.value,
-                    onValueChange = { volume ->
-                        if (isCasting) {
-                            castHandler?.setVolume(volume)
-                        } else {
-                            playerConnection.service.playerVolume.value = volume
-                        }
-                    },
-                    modifier = Modifier.weight(1f),
-                    accentColor = MaterialTheme.colorScheme.primary,
-                )
             }
         }
     }
 
-    Spacer(modifier = Modifier.height(20.dp))
-
-    HorizontalDivider()
-
-    Spacer(modifier = Modifier.height(12.dp))
+    if (isQueueTrigger == true) {
+        Spacer(modifier = Modifier.height(12.dp))
+        HorizontalDivider()
+        Spacer(modifier = Modifier.height(12.dp))
+    } else {
+        Spacer(modifier = Modifier.height(16.dp))
+    }
 
     val configuration = LocalConfiguration.current
     val isPortrait = configuration.orientation == Configuration.ORIENTATION_PORTRAIT
@@ -415,7 +467,7 @@ fun PlayerMenu(
                 start = 0.dp,
                 top = 0.dp,
                 end = 0.dp,
-                bottom = 8.dp + WindowInsets.systemBars.asPaddingValues().calculateBottomPadding(),
+                bottom = 8.dp,
             ),
     ) {
         item {
@@ -432,7 +484,7 @@ fun PlayerMenu(
                                     painter = painterResource(R.drawable.queue_music),
                                     contentDescription = null,
                                     modifier = Modifier.size(32.dp),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    tint = songAccent,
                                 )
                             },
                             text = stringResource(R.string.add_to_queue),
@@ -448,7 +500,7 @@ fun PlayerMenu(
                                     painter = painterResource(R.drawable.playlist_add),
                                     contentDescription = null,
                                     modifier = Modifier.size(32.dp),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    tint = songAccent,
                                 )
                             },
                             text = stringResource(R.string.add_to_playlist),
@@ -465,7 +517,7 @@ fun PlayerMenu(
                                                 painter = painterResource(R.drawable.offline),
                                                 contentDescription = null,
                                                 modifier = Modifier.size(32.dp),
-                                                tint = BlazeThemeColor,
+                                                tint = songAccent,
                                             )
                                         },
                                         text = stringResource(R.string.remove_download),
@@ -505,7 +557,7 @@ fun PlayerMenu(
                                                 painter = painterResource(R.drawable.download),
                                                 contentDescription = null,
                                                 modifier = Modifier.size(32.dp),
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                tint = songAccent,
                                             )
                                         },
                                         text = stringResource(R.string.action_download),
@@ -533,6 +585,34 @@ fun PlayerMenu(
                         } else {
                             null
                         },
+                        if (!isLocal) {
+                            NewAction(
+                                icon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.share),
+                                        contentDescription = null,
+                                        modifier = Modifier.size(32.dp),
+                                        tint = songAccent,
+                                    )
+                                },
+                                text = stringResource(R.string.share),
+                                enabled = !isLive,
+                                onClick = {
+                                    onDismiss()
+                                    val intent =
+                                        Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(
+                                                Intent.EXTRA_TEXT,
+                                                "https://music.youtube.com/watch?v=${mediaMetadata.id}",
+                                            )
+                                        }
+                                    context.startActivity(Intent.createChooser(intent, null))
+                                },
+                            )
+                        } else {
+                            null
+                        },
                         if (artists.isNotEmpty() && !isLocal) {
                             NewAction(
                                 icon = {
@@ -540,7 +620,7 @@ fun PlayerMenu(
                                         painter = painterResource(R.drawable.artist),
                                         contentDescription = null,
                                         modifier = Modifier.size(32.dp),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        tint = songAccent,
                                     )
                                 },
                                 text = stringResource(R.string.view_artist),
@@ -564,7 +644,7 @@ fun PlayerMenu(
                                         painter = painterResource(R.drawable.radio),
                                         contentDescription = null,
                                         modifier = Modifier.size(32.dp),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        tint = songAccent,
                                     )
                                 },
                                 text = stringResource(R.string.start_radio),
@@ -578,7 +658,9 @@ fun PlayerMenu(
                             null
                         },
                     ),
-                modifier = Modifier.padding(vertical = 16.dp),
+                modifier = Modifier.padding(top = 8.dp, bottom = 20.dp),
+                startPadding = 0.dp,
+                accentColor = songAccent,
             )
         }
 
@@ -792,6 +874,8 @@ fun PlayerMenu(
                             ),
                         )
                     },
+                individualCards = true,
+                iconTint = songAccent,
             )
         }
 
@@ -817,7 +901,7 @@ fun PlayerMenu(
                                         if (pendingSuggestions.isNotEmpty()) {
                                             Surface(
                                                 shape = RoundedCornerShape(12.dp),
-                                                color = MaterialTheme.colorScheme.primary,
+                                                color = songAccent,
                                                 modifier =
                                                     Modifier
                                                         .offset(x = 8.dp, y = (-6).dp)
@@ -861,6 +945,8 @@ fun PlayerMenu(
                             )
                         }
                     },
+                individualCards = true,
+                iconTint = songAccent,
             )
         }
 
@@ -922,6 +1008,10 @@ fun PlayerMenu(
                                         )
                                     },
                                     onClick = {
+                                        navController.currentBackStackEntry?.savedStateHandle?.set(
+                                            "expandPlayerOnEqualizerBack",
+                                            playerBottomSheetState.isExpanded,
+                                        )
                                         navController.navigate("equalizer")
                                         onDismiss()
                                     },
@@ -973,6 +1063,8 @@ fun PlayerMenu(
                             )
                         }
                     },
+                individualCards = true,
+                iconTint = songAccent,
             )
         }
 

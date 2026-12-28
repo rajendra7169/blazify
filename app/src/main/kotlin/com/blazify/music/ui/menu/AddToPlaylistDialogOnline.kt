@@ -57,6 +57,8 @@ import com.blazify.music.ui.component.SortHeader
 import com.blazify.music.utils.rememberEnumPreference
 import com.blazify.music.utils.rememberPreference
 import com.blazify.music.utils.reportException
+import com.blazify.music.utils.CsvPlaylistImportSummary
+import com.blazify.music.utils.resolveCsvPlaylistSongs
 import com.blazify.music.viewmodels.PlaylistsViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -100,6 +102,7 @@ fun AddToPlaylistDialogOnline(
     onProgressStart: (Boolean) -> Unit,
     onPercentageChange: (Int) -> Unit,
     onSongChange: (String) -> Unit = {},
+    onImportFinished: ((CsvPlaylistImportSummary) -> Unit)? = null,
     viewModel: PlaylistsViewModel = hiltViewModel()
 ) {
     val database = LocalDatabase.current
@@ -296,66 +299,64 @@ fun AddToPlaylistDialogOnline(
                         selectedPlaylist = playlist
                         coroutineScope.launch(Dispatchers.IO) {
                             onDismiss()
-                            val songsTot = songs.count()
-                            if (songsTot == 0) return@launch
-                            
-                            val songsIdx = AtomicInteger(0)
-                            val semaphore = kotlinx.coroutines.sync.Semaphore(15)
+                            val sourceSongs = songs.toList()
+                            if (sourceSongs.isEmpty()) return@launch
+
                             onProgressStart(true)
                             try {
-                                val jobs = songs.reversed().map { song ->
-                                    coroutineScope.launch {
-                                        semaphore.withPermit {
-                                            try {
-                                                var allArtists = ""
-                                                song.artists.forEach { artist ->
-                                                    allArtists += " ${URLDecoder.decode(artist.name, StandardCharsets.UTF_8.toString())}"
+                                val summary = resolveCsvPlaylistSongs(
+                                    songs = sourceSongs,
+                                    onProgress = { percent, sourceSong ->
+                                        onSongChange(sourceSong.song.title)
+                                        onPercentageChange(percent)
+                                    },
+                                ) { song ->
+                                    var allArtists = ""
+                                    song.artists.forEach { artist ->
+                                        allArtists += " ${URLDecoder.decode(artist.name, StandardCharsets.UTF_8.toString())}"
+                                    }
+                                    val query = "${song.title} - $allArtists"
+                                    val track = com.blazify.music.utils.SpotifyPlaylist.Track(
+                                        title = song.title,
+                                        artists = song.artists.joinToString(", ") {
+                                            URLDecoder.decode(it.name, StandardCharsets.UTF_8.toString())
+                                        },
+                                        durationSeconds = 0,
+                                    )
+                                    val directMatch = song.id.takeIf { it.isNotBlank() }
+                                        ?.let { videoId ->
+                                            YouTube.queue(videoIds = listOf(videoId))
+                                                .getOrNull()
+                                                ?.firstOrNull()
+                                                ?.takeIf { candidate ->
+                                                    com.blazify.music.utils.SpotifyImport.pickMatch(listOf(candidate), track) != null
                                                 }
-                                                val query = "${song.title} - $allArtists"
-
-                                                YouTube.search(query, YouTube.SearchFilter.FILTER_SONG)
-                                                    .onSuccess { result ->
-                                                        val items = result.items.distinctBy { it.id }
-                                                        if (items.isNotEmpty()) {
-                                                            // The same check as the Spotify import: the first result
-                                                            // is often a cover or another song by the artist, and a gap
-                                                            // is better than the wrong song.
-                                                            val firstSong = com.blazify.music.utils.SpotifyImport.pickMatch(
-                                                                items.filterIsInstance<SongItem>(),
-                                                                com.blazify.music.utils.SpotifyPlaylist.Track(
-                                                                    title = song.title,
-                                                                    artists = song.artists.joinToString(", ") {
-                                                                        URLDecoder.decode(it.name, StandardCharsets.UTF_8.toString())
-                                                                    },
-                                                                    durationSeconds = 0,
-                                                                ),
-                                                            )
-                                                            if (firstSong != null) {
-                                                                val firstSongMedia = firstSong.toMediaMetadata()
-                                                                val ids = listOf(firstSong.id)
-                                                                withContext(Dispatchers.IO) {
-                                                                    try {
-                                                                        database.insert(firstSongMedia)
-                                                                    } catch (e: Exception) {
-                                                                        Timber.tag("Exception").e(e.toString())
-                                                                    }
-                                                                    database.addSongsToPlaylist(playlist, ids.map { it to null })
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                    .onFailure { reportException(it) }
-                                            } catch (e: Exception) {
-                                                Timber.tag("ERROR").v(e.toString())
-                                            } finally {
-                                                val completed = songsIdx.incrementAndGet()
-                                                onSongChange(song.title)
-                                                onPercentageChange(((completed.toDouble() / songsTot) * 100).toInt())
-                                            }
+                                        }
+                                    if (directMatch != null) {
+                                        Result.success(directMatch)
+                                    } else {
+                                        YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).map { result ->
+                                            val items = result.items.distinctBy { it.id }.filterIsInstance<SongItem>()
+                                            com.blazify.music.utils.SpotifyImport.pickMatch(items, track)
                                         }
                                     }
                                 }
-                                jobs.forEach { it.join() }
+                                val finalSummary = try {
+                                    database.transaction {
+                                        summary.matches.forEach { database.insert(it.matched.toMediaMetadata()) }
+                                        database.addSongsToPlaylist(playlist, summary.matches.map { it.matched.id to null })
+                                    }
+                                    summary
+                                } catch (e: Exception) {
+                                    Timber.tag("CsvPlaylistImport").e(e, "Failed to save CSV playlist matches")
+                                    summary.copy(
+                                        matches = emptyList(),
+                                        failed = summary.failed + summary.matches.map { it.source },
+                                    )
+                                }
+                                withContext(Dispatchers.Main) {
+                                    onImportFinished?.invoke(finalSummary)
+                                }
                             } finally {
                                 withContext(Dispatchers.Main) {
                                     onProgressStart(false)

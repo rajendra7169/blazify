@@ -40,14 +40,10 @@ import com.blazify.music.R
  * Material 3 Expressive Volume Slider dimensions (Size M)
  */
 private object VolumeSliderDefaults {
-    val TrackHeight: Dp = 40.dp
-    val HandleHeight: Dp = 52.dp
-    val HandleWidth: Dp = 4.dp
-    val TrackCornerRadius: Dp = 12.dp
+    val TrackHeight: Dp = 16.dp
     val InsetIconSize: Dp = 24.dp
     val IconPadding: Dp = 10.dp
     val ThumbTrackGapSize: Dp = 6.dp
-    val StopIndicatorRadius: Dp = 4.dp
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -58,7 +54,8 @@ fun VolumeSlider(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onValueChangeFinished: (() -> Unit)? = null,
-    accentColor: Color = MaterialTheme.colorScheme.primary
+    accentColor: Color = MaterialTheme.colorScheme.primary,
+    showVolumeIconInTrack: Boolean = true,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -82,8 +79,6 @@ fun VolumeSlider(
         inactiveTickColor = MaterialTheme.colorScheme.onSurfaceVariant
     )
     
-    val stopIndicatorColor = MaterialTheme.colorScheme.onSurfaceVariant
-
     Slider(
         value = value,
         onValueChange = onValueChange,
@@ -93,6 +88,14 @@ fun VolumeSlider(
         onValueChangeFinished = onValueChangeFinished,
         colors = colors,
         interactionSource = interactionSource,
+        thumb = { _ ->
+            SliderDefaults.Thumb(
+                interactionSource = interactionSource,
+                colors = colors,
+                enabled = enabled,
+                thumbSize = DpSize(28.dp, 28.dp),
+            )
+        },
         track = { sliderState ->
             val iconSize = DpSize(VolumeSliderDefaults.InsetIconSize, VolumeSliderDefaults.InsetIconSize)
             val activeIconColor = colors.activeTickColor
@@ -112,30 +115,26 @@ fun VolumeSlider(
                         val activeTrackWidth = activeTrackEnd
                         val inactiveTrackWidth = size.width - inactiveTrackStart
 
-                        drawVolumeIcon(
-                            icon = currentIcon,
-                            iconSize = iconSize,
-                            iconPadding = VolumeSliderDefaults.IconPadding,
-                            yOffset = yOffset,
-                            activeTrackWidth = activeTrackWidth,
-                            inactiveTrackStart = inactiveTrackStart,
-                            inactiveTrackWidth = inactiveTrackWidth,
-                            activeIconColor = activeIconColor,
-                            inactiveIconColor = inactiveIconColor,
-                            volumeOffIcon = volumeOffIcon
-                        )
+                        if (showVolumeIconInTrack) {
+                            drawVolumeIcon(
+                                icon = currentIcon,
+                                iconSize = iconSize,
+                                iconPadding = VolumeSliderDefaults.IconPadding,
+                                yOffset = yOffset,
+                                activeTrackWidth = activeTrackWidth,
+                                inactiveTrackStart = inactiveTrackStart,
+                                inactiveTrackWidth = inactiveTrackWidth,
+                                activeIconColor = activeIconColor,
+                                inactiveIconColor = inactiveIconColor,
+                                volumeOffIcon = volumeOffIcon,
+                            )
+                        }
                     },
                 colors = colors,
                 enabled = enabled,
-                thumbTrackGapSize = VolumeSliderDefaults.ThumbTrackGapSize,
-                trackCornerSize = VolumeSliderDefaults.TrackCornerRadius,
-                drawStopIndicator = if (value < 0.90f) { offset ->
-                    drawCircle(
-                        color = stopIndicatorColor,
-                        radius = VolumeSliderDefaults.StopIndicatorRadius.toPx(),
-                        center = offset
-                    )
-                } else null
+                thumbTrackGapSize = 0.dp,
+                trackInsideCornerSize = 0.dp,
+                drawStopIndicator = null,
             )
         }
     )

@@ -84,6 +84,7 @@ fun CsvColumnMappingDialog(
 
             // Preview rows
             if (csvState.previewRows.isNotEmpty()) {
+                val previewHorizontalScrollState = rememberScrollState()
                 Column(
                     modifier =
                         Modifier
@@ -99,17 +100,34 @@ fun CsvColumnMappingDialog(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(
+                            modifier = Modifier.horizontalScroll(previewHorizontalScrollState),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            repeat(csvState.previewRows.firstOrNull()?.size ?: 0) { colIndex ->
+                                Box(
+                                    modifier =
+                                        Modifier
+                                            .width(120.dp)
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .background(MaterialTheme.colorScheme.primaryContainer)
+                                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.column_label, colIndex + 1),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        maxLines = 1,
+                                    )
+                                }
+                            }
+                        }
+
                         csvState.previewRows.take(5).forEachIndexed { rowIndex, row ->
-                            Column(
-                                modifier = Modifier,
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            Row(
+                                modifier = Modifier.horizontalScroll(previewHorizontalScrollState),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 row.forEachIndexed { colIndex, cell ->
                                     Box(
@@ -119,11 +137,11 @@ fun CsvColumnMappingDialog(
                                                 .clip(RoundedCornerShape(4.dp))
                                                 .background(
                                                     when {
-                                                        rowIndex == 0 && hasHeader -> MaterialTheme.colorScheme.primaryContainer
-                                                        colIndex == artistColumnIndex -> MaterialTheme.colorScheme.tertiaryContainer
-                                                        colIndex == titleColumnIndex -> MaterialTheme.colorScheme.secondaryContainer
-                                                        colIndex == urlColumnIndex && urlColumnIndex >= 0 -> MaterialTheme.colorScheme.tertiaryContainer
-                                                        else -> MaterialTheme.colorScheme.background
+                                                    rowIndex == 0 && hasHeader -> MaterialTheme.colorScheme.primaryContainer
+                                                    colIndex == artistColumnIndex -> MaterialTheme.colorScheme.tertiaryContainer
+                                                    colIndex == titleColumnIndex -> MaterialTheme.colorScheme.secondaryContainer
+                                                    colIndex == urlColumnIndex && urlColumnIndex >= 0 -> MaterialTheme.colorScheme.tertiaryContainer
+                                                    else -> MaterialTheme.colorScheme.background
                                                     },
                                                 ).padding(6.dp),
                                     ) {

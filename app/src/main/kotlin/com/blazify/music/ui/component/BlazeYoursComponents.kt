@@ -44,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -115,6 +116,8 @@ fun BlazeMusicCard(
     @DrawableRes fallbackIcon: Int = R.drawable.music_note,
 ) {
     val shape = if (isCircular) CircleShape else RoundedCornerShape(12.dp)
+    val titleSlotHeight = with(LocalDensity.current) { 22.sp.toDp() }
+    val subtitleSlotHeight = with(LocalDensity.current) { 20.sp.toDp() }
     Column(
         modifier = modifier
             .width(140.dp)
@@ -138,27 +141,39 @@ fun BlazeMusicCard(
             )
         }
         Spacer(Modifier.height(8.dp))
-        Text(
-            text = title,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onBackground,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = if (isCircular) androidx.compose.ui.text.style.TextAlign.Center else null,
-            modifier = if (isCircular) Modifier.fillMaxWidth() else Modifier,
-        )
-        if (subtitle.isNotEmpty()) {
-            Spacer(Modifier.height(2.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(titleSlotHeight),
+        ) {
             Text(
-                text = subtitle,
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = title,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = if (isCircular) androidx.compose.ui.text.style.TextAlign.Center else null,
                 modifier = if (isCircular) Modifier.fillMaxWidth() else Modifier,
             )
+        }
+        Spacer(Modifier.height(2.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(subtitleSlotHeight),
+        ) {
+            if (subtitle.isNotEmpty()) {
+                Text(
+                    text = subtitle,
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = if (isCircular) androidx.compose.ui.text.style.TextAlign.Center else null,
+                    modifier = if (isCircular) Modifier.fillMaxWidth() else Modifier,
+                )
+            }
         }
     }
 }

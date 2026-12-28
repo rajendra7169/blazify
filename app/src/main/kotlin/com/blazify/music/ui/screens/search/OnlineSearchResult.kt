@@ -176,6 +176,10 @@ fun OnlineSearchResult(
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(decodedQuery, TextRange(decodedQuery.length)))
     }
+    // The route query is the query that produced the results. Keep a separately
+    // saved edit marker so revisiting this destination doesn't overwrite a
+    // cleared (or otherwise edited) search field with that original query.
+    var queryEdited by rememberSaveable(encodedQuery) { mutableStateOf(false) }
 
     // Leaving the suggestions without searching goes back to the results with the words they
     // belong to. Keeping the half-edited words left the results under a box that said
@@ -184,6 +188,7 @@ fun OnlineSearchResult(
         isSearchFocused = false
         focusManager.clearFocus()
         query = TextFieldValue(decodedQuery, TextRange(decodedQuery.length))
+        queryEdited = false
     }
 
     BackHandler(enabled = isSearchFocused) { backToResults() }
@@ -214,7 +219,9 @@ fun OnlineSearchResult(
 
     // Update query when decodedQuery changes
     LaunchedEffect(decodedQuery) {
-        query = TextFieldValue(decodedQuery, TextRange(decodedQuery.length))
+        if (!queryEdited) {
+            query = TextFieldValue(decodedQuery, TextRange(decodedQuery.length))
+        }
     }
 
     // Clear video filter if hideVideoSongs setting is enabled and filter is set to FILTER_VIDEO
@@ -386,7 +393,10 @@ fun OnlineSearchResult(
             value = query,
             onValueChange = { newQuery ->
                 // Typing in the box asks for suggestions, however the box got its focus.
-                if (newQuery.text != query.text) isSearchFocused = true
+                if (newQuery.text != query.text) {
+                    isSearchFocused = true
+                    queryEdited = true
+                }
                 query = newQuery
             },
             placeholder = {
@@ -415,6 +425,7 @@ fun OnlineSearchResult(
                             // keyboard, as deleting the words one by one does. Left unfocused it
                             // showed an empty box above the old results (issue 35).
                             query = TextFieldValue("")
+                            queryEdited = true
                             isSearchFocused = true
                             runCatching { focusRequester.requestFocus() }
                             keyboardController?.show()
@@ -435,6 +446,8 @@ fun OnlineSearchResult(
             keyboardActions =
                 KeyboardActions(
                     onSearch = {
+                        keyboardController?.hide()
+                        focusManager.clearFocus()
                         onSearch(query.text)
                     },
                 ),

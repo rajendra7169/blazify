@@ -52,6 +52,7 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata as Media3Metadata
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
@@ -195,6 +196,7 @@ import com.blazify.music.db.entities.LyricsEntity
 import com.blazify.music.db.entities.PlaylistEntity
 import com.blazify.music.db.entities.RelatedSongMap
 import com.blazify.music.db.entities.Song
+import com.blazify.music.db.entities.OfflineSong
 import com.blazify.music.di.DownloadCache
 import com.blazify.music.di.PlayerCache
 import com.blazify.music.eq.AudioEffectsService
@@ -218,6 +220,7 @@ import com.blazify.music.lyrics.LyricsHelper
 import com.blazify.music.models.PersistPlayerState
 import com.blazify.music.models.PersistQueue
 import com.blazify.music.models.QueueType
+import com.blazify.music.models.MediaMetadata as AppMediaMetadata
 import com.blazify.music.models.toMediaMetadata
 import com.blazify.music.playback.alarm.MusicAlarmScheduler
 import com.blazify.music.playback.alarm.MusicAlarmStore
@@ -2231,12 +2234,14 @@ class MusicService :
         val duration =
             song?.song?.duration?.takeIf { it != -1 }
                 ?: mediaMetadata?.duration?.takeIf { it != -1 }
+                ?: playbackData?.videoDetails?.lengthSeconds?.toInt()
                 ?: (
-                    playbackData?.videoDetails ?: YTPlayerUtils
-                        .playerResponseForMetadata(mediaId)
-                        .getOrNull()
-                        ?.videoDetails
-                )?.lengthSeconds?.toInt()
+                    if (LocalMusic.isLocal(mediaId)) {
+                        null
+                    } else {
+                        YTPlayerUtils.playerResponseForMetadata(mediaId).getOrNull()?.videoDetails?.lengthSeconds?.toInt()
+                    }
+                )
                 ?: -1
 
         database.query {
@@ -2547,41 +2552,92 @@ class MusicService :
                 Queue.Status(title = null, items = listOf(first) + local.map { it.toMediaItem() }, mediaItemIndex = 0)
             }
         }
-        val related = database.getRelatedSongs(id).first().filter { it.id != id }
+        val relatedIds = database.relatedSongIds(id).filterNot { it == id }
         // With YouTube out of reach, what comes next has to be on the phone already, or each song
         // after the first fails in turn: the saved songs that belong with this one first, then
         // the rest of what is saved, shuffled.
         if (!canReachYouTube()) {
-            val saved = songsOnPhone().filter { it.id != id }
+            val saved = songsOnPhone().filter { it.mediaId != id }
             if (saved.isNotEmpty()) {
-                val relatedIds = related.map { it.id }.toSet()
-                val (near, rest) = saved.partition { it.id in relatedIds }
+                val relatedIdSet = relatedIds.toHashSet()
+                val (near, rest) = saved.partition { it.mediaId in relatedIdSet }
                 Timber.tag(TAG).i("No connection: the queue goes on with ${saved.size} songs on the phone")
                 return Queue.Status(
                     title = null,
-                    items = listOf(first) + (near.shuffled() + rest.shuffled()).map { it.toMediaItem() },
+                    items = listOf(first) + near.shuffled() + rest.shuffled(),
                     mediaItemIndex = 0,
                 )
             }
         }
+        if (relatedIds.isEmpty()) return null
+        val related = database.offlineSongsByIds(relatedIds).map { it.toOfflineMediaItem() }
         if (related.isEmpty()) return null
-        return Queue.Status(title = null, items = listOf(first) + related.map { it.toMediaItem() }, mediaItemIndex = 0)
+        return Queue.Status(title = null, items = listOf(first) + related, mediaItemIndex = 0)
     }
 
     /** Every song that plays without a connection: saved whole, downloaded, or the listener's own files. */
-    private suspend fun songsOnPhone(): List<Song> {
+    private suspend fun songsOnPhone(): List<MediaItem> {
         val ids = (playerCache.keys + downloadCache.keys).filterNot { LocalMusic.isLocal(it) }
-        // A few hundred at a time: Android 8's database takes at most 999 values in one query.
+        // Do not fetch Room's full Song relation graph here: an offline fallback may inspect every
+        // cached ID, and resolving artists, albums and formats for thousands of songs can exhaust
+        // the small heap on older phones before playback resumes.
         val saved =
-            ids.chunked(500).flatMap { database.getSongsByIds(it) }.filter { song ->
+            database.offlineSongsByIds(ids).mapNotNull { song ->
                 val length =
-                    song.format?.contentLength
+                    song.contentLength?.takeIf { it > 0 }
                         ?: ContentMetadata.getContentLength(playerCache.getContentMetadata(song.id)).takeIf { it > 0 }
                         ?: ContentMetadata.getContentLength(downloadCache.getContentMetadata(song.id)).takeIf { it > 0 }
-                length != null &&
+                if (length != null &&
                     (downloadCache.isCached(song.id, 0, length) || playerCache.isCached(song.id, 0, length))
+                ) {
+                    song.toOfflineMediaItem()
+                } else {
+                    null
+                }
             }
-        return (saved + database.localSongsBlocking()).distinctBy { it.id }.filterNot { it.song.isEpisode }
+        val local = database.localSongsBlocking().filterNot { it.song.isEpisode }.map { it.toMediaItem() }
+        return (saved + local).distinctBy { it.mediaId }
+    }
+
+    private fun OfflineSong.toOfflineMediaItem(): MediaItem {
+        val artistNames = artistName?.split('\u001f').orEmpty()
+        val artistIdList = artistIds?.split('\u001f').orEmpty()
+        val artists =
+            artistNames.mapIndexedNotNull { index, name ->
+                name.takeIf { it.isNotBlank() }?.let { AppMediaMetadata.Artist(artistIdList.getOrNull(index), it) }
+            }
+        val artistLine = artists.joinToString(" • ") { it.name }.takeIf { it.isNotBlank() }
+        val metadata =
+            AppMediaMetadata(
+                id = id,
+                title = title,
+                artists = artists,
+                duration = duration,
+                thumbnailUrl = thumbnailUrl,
+                album = albumName?.let { AppMediaMetadata.Album(albumId.orEmpty(), it) },
+                explicit = explicit,
+                isEpisode = isEpisode,
+                uploadEntityId = uploadEntityId,
+            )
+        return MediaItem
+            .Builder()
+            .setMediaId(id)
+            .setUri(id)
+            .setCustomCacheKey(id)
+            .setTag(metadata)
+            .setMediaMetadata(
+                Media3Metadata
+                    .Builder()
+                    .setTitle(title)
+                    .setArtist(artistLine)
+                    .setSubtitle(artistLine)
+                    .setAlbumTitle(albumName)
+                    .setArtworkUri(thumbnailUrl?.toUri())
+                    .setDisplayTitle(title)
+                    .setMediaType(Media3Metadata.MEDIA_TYPE_MUSIC)
+                    .setIsPlayable(true)
+                    .build(),
+            ).build()
     }
 
     fun startRadioSeamlessly() {
@@ -5205,6 +5261,11 @@ class MusicService :
 
     /** Looks up [nextId]'s address and file details ahead of time — see [warmNextStream]. */
     private suspend fun warmStream(nextId: String) {
+        // Local files already have their address in the library. Resolving their
+        // local: ID as an online video both wastes a lookup and logs a false
+        // "video unavailable" error while local playback is working normally.
+        if (LocalMusic.isLocal(nextId)) return
+
         // Already answered: a live address, a download, or a song held in the cache.
         if (songUrlCache[nextId]?.takeIf { it.second > System.currentTimeMillis() } != null) return
         if (downloadCache.isCached(nextId, 0, 1)) return
@@ -6010,6 +6071,7 @@ class MusicService :
         // is paused, which used to stop only the history kept on the phone.
         if (playbackStats.totalPlayTimeMs >= historyDurationMs &&
             !dataStore.get(PauseListenHistoryKey, false) &&
+            !LocalMusic.isLocal(mediaItem.mediaId) &&
             YouTube.cookie?.let { "SAPISID" in parseCookieString(it) } == true
         ) {
             scope.launch(Dispatchers.IO) {

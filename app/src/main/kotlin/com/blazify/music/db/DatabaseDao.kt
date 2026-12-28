@@ -41,6 +41,7 @@ import com.blazify.music.db.entities.EventWithSong
 import com.blazify.music.db.entities.CoverWithDate
 import com.blazify.music.db.entities.FormatEntity
 import com.blazify.music.db.entities.LocalTagOverride
+import com.blazify.music.db.entities.OfflineSong
 import com.blazify.music.db.entities.LyricsEntity
 import com.blazify.music.db.entities.PlayCountEntity
 import com.blazify.music.db.entities.Playlist
@@ -752,6 +753,42 @@ interface DatabaseDao {
     suspend fun getSongsByIds(songIds: List<String>): List<Song> =
         songIds.chunked(500).flatMap { songsByIdsInOneQuery(it) }
 
+    @Query(
+        """
+        SELECT song.id, song.title, song.duration, song.thumbnailUrl, song.albumId, song.albumName,
+               format.contentLength,
+               song.explicit, song.isEpisode, song.uploadEntityId,
+               (SELECT group_concat(orderedArtists.id, char(31))
+                FROM (
+                    SELECT artist.id AS id
+                    FROM song_artist_map
+                    JOIN artist ON artist.id = song_artist_map.artistId
+                    WHERE song_artist_map.songId = song.id
+                    ORDER BY song_artist_map.position
+                ) AS orderedArtists) AS artistIds,
+               (SELECT group_concat(orderedArtists.name, char(31))
+                FROM (
+                    SELECT artist.name AS name
+                    FROM song_artist_map
+                    JOIN artist ON artist.id = song_artist_map.artistId
+                    WHERE song_artist_map.songId = song.id
+                    ORDER BY song_artist_map.position
+                ) AS orderedArtists) AS artistName
+        FROM song
+        LEFT JOIN format ON format.id = song.id
+        WHERE song.id IN (:songIds) AND song.isEpisode = 0
+        """,
+    )
+    suspend fun offlineSongsByIdsInOneQuery(songIds: List<String>): List<OfflineSong>
+
+    suspend fun offlineSongsByIds(songIds: List<String>): List<OfflineSong> =
+        songIds.chunked(500).flatMap { offlineSongsByIdsInOneQuery(it) }
+
+    // Queue recovery only needs the IDs to prioritize cached songs. Loading full Song relations
+    // here also loads artist pages for every related track, which can exhaust memory on large queues.
+    @Query("SELECT DISTINCT relatedSongId FROM related_song_map WHERE songId = :songId ORDER BY relatedSongId")
+    fun relatedSongIds(songId: String): List<String>
+
 
     @Transaction
     @Query("SELECT * FROM song_artist_map WHERE songId = :songId")
@@ -1391,6 +1428,21 @@ interface DatabaseDao {
             }
         }
         updatePlaylistLastUpdated(playlist.id)
+    }
+
+    @Query("SELECT * FROM playlist_song_map WHERE playlistId = :playlistId ORDER BY position, id")
+    fun orderedPlaylistSongMaps(playlistId: String): List<PlaylistSongMap>
+
+    /** Remove only the selected rows, then repair duplicate or gapped positions. */
+    @Transaction
+    fun removePlaylistSongs(maps: List<PlaylistSongMap>) {
+        maps.groupBy { it.playlistId }.forEach { (playlistId, playlistMaps) ->
+            playlistMaps.distinctBy { it.id }.forEach(::delete)
+            orderedPlaylistSongMaps(playlistId).forEachIndexed { position, map ->
+                if (map.position != position) update(map.copy(position = position))
+            }
+            updatePlaylistLastUpdated(playlistId)
+        }
     }
 
     fun downloadedSongs(

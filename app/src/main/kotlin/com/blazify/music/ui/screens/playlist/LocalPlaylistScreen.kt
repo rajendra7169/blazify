@@ -640,10 +640,7 @@ fun LocalPlaylistScreen(
                         val songId = currentItem.map.songId
                         val playlistId = currentItem.map.playlistId
 
-                        database.transaction {
-                            move(playlistId, currentItem.map.position, Int.MAX_VALUE)
-                            delete(currentItem.map.copy(position = Int.MAX_VALUE))
-                        }
+                        database.removePlaylistSongs(listOf(currentItem.map))
 
                         if (browseId != null) {
                             syncUtils.scheduleRemoveFromPlaylist(

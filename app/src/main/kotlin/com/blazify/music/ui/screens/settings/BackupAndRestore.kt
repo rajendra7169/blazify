@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import com.blazify.music.ui.component.BlazeLoader
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -67,6 +68,7 @@ import com.blazify.music.viewmodels.BackupPreviewInfo
 import com.blazify.music.viewmodels.BackupRestoreViewModel
 import com.blazify.music.viewmodels.ConvertedSongLog
 import com.blazify.music.viewmodels.CsvImportState
+import com.blazify.music.utils.CsvPlaylistImportSummary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
@@ -98,6 +100,7 @@ fun BackupAndRestore(
     var showCsvColumnMapping by rememberSaveable { mutableStateOf(false) }
     var showCsvImportProgress by rememberSaveable { mutableStateOf(false) }
     var csvImportProgress by rememberSaveable { mutableIntStateOf(0) }
+    var csvPlaylistImportSummary by remember { mutableStateOf<CsvPlaylistImportSummary?>(null) }
     val csvRecentLogs = remember { mutableStateListOf<ConvertedSongLog>() }
     var pendingCsvUri by remember { mutableStateOf<android.net.Uri?>(null) }
 
@@ -242,7 +245,49 @@ fun BackupAndRestore(
         onProgressStart = { newVal -> isProgressStarted = newVal },
         onPercentageChange = { newPercentage -> progressPercentage = newPercentage },
         onSongChange = { currentImportSong = it },
+        onImportFinished = { summary ->
+            if (pendingCsvUri != null) {
+                csvPlaylistImportSummary = summary
+                pendingCsvUri = null
+            }
+        },
     )
+
+    csvPlaylistImportSummary?.let { summary ->
+        AlertDialog(
+            onDismissRequest = { csvPlaylistImportSummary = null },
+            title = { Text(stringResource(R.string.csv_import_results_title)) },
+            text = {
+                Column {
+                    Text(
+                        stringResource(
+                            R.string.csv_import_results_counts,
+                            summary.matches.size,
+                            summary.total,
+                            summary.notFound.size,
+                            summary.failed.size,
+                        ),
+                    )
+                    val missingSongs = summary.notFound + summary.failed
+                    if (missingSongs.isNotEmpty()) {
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            missingSongs.joinToString("\n") { song ->
+                                val artists = song.artists.joinToString(", ") { it.name }
+                                if (artists.isBlank()) song.song.title else "${song.song.title} — $artists"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { csvPlaylistImportSummary = null }) {
+                    Text(stringResource(android.R.string.ok))
+                }
+            },
+        )
+    }
 
     LoadingScreen(
         isVisible = isProgressStarted,

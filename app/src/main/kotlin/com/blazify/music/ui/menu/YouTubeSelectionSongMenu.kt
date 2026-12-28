@@ -7,11 +7,8 @@
 package com.blazify.music.ui.menu
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
 import com.blazify.music.ui.component.BlazeDownloadLoader
 import androidx.compose.material3.Icon
@@ -230,7 +227,7 @@ fun YouTubeSelectionSongMenu(
                 start = 8.dp,
                 top = 8.dp,
                 end = 8.dp,
-                bottom = 8.dp + WindowInsets.systemBars.asPaddingValues().calculateBottomPadding(),
+                bottom = 8.dp,
             ),
     ) {
         item {

@@ -70,6 +70,7 @@ import com.blazify.music.constants.MaxSongCacheSizeKey
 import com.blazify.music.extensions.tryOrNull
 import com.blazify.music.ui.component.ActionPromptDialog
 import com.blazify.music.ui.component.IconButton
+import com.blazify.music.ui.component.LocalMusicPermissionDialog
 import com.blazify.music.ui.component.Material3SettingsGroup
 import com.blazify.music.ui.component.Material3SettingsItem
 import android.text.format.Formatter
@@ -105,6 +106,7 @@ fun StorageSettings(
     val localMusic = remember(context, database) { LocalMusic(context, database) }
     val localCount by database.localSongCount().collectAsState(initial = 0)
     var scanning by remember { mutableStateOf(false) }
+    var showLocalMusicPermissionDialog by remember { mutableStateOf(false) }
     var selectedFolders by rememberPreference(LocalMusicFoldersKey, emptySet())
     val minDuration by rememberPreference(LocalMusicMinDurationKey, 0)
     val minSize by rememberPreference(LocalMusicMinSizeKey, 0)
@@ -143,7 +145,7 @@ fun StorageSettings(
 
     val audioPermission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) runScan()
+            if (granted) runScan() else showLocalMusicPermissionDialog = true
         }
     val songCacheString = stringResource(R.string.song_cache).lowercase()
     val imageCacheString = stringResource(R.string.image_cache).lowercase()
@@ -699,6 +701,10 @@ fun StorageSettings(
             }
         },
     )
+
+    if (showLocalMusicPermissionDialog) {
+        LocalMusicPermissionDialog(onDismiss = { showLocalMusicPermissionDialog = false })
+    }
 }
 
 
@@ -732,4 +738,5 @@ private fun FolderRow(
             }
         }
     }
+
 }
